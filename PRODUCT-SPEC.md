@@ -1,16 +1,16 @@
-# NusaData product spec
+# Refnusa product spec
 
 ## 1. Scope by milestone
 
 MVP, ships week 2 (`PLAN.md` section 6): Worker plus D1 live locally, holidays, wilayah and postal codes ingested and passing their contract tests, REST routes for those three datasets.
 
-v1, ships month 1 (day 30): all six datasets loaded (holidays, UMP plus starter UMK, wilayah and postal codes, PPh 21 TER and PTKP, computed prayer times, NIK and plate validators), REST and MCP both live on `api.nusadata.dev`, listed in the official MCP registry plus Smithery and Glama, harness green, Polar.sh objects created but unpublished.
+v1, ships month 1 (day 30): all six datasets loaded (holidays, UMP plus starter UMK, wilayah and postal codes, PPh 21 TER and PTKP, computed prayer times, NIK and plate validators), REST and MCP both live on `api.refnusa.dev`, listed in the official MCP registry plus Smithery and Glama, harness green, Polar.sh objects created but unpublished.
 
 v2, ships month 3 (day 90): Polar.sh paid tier live and purchasable (day 46), RapidAPI and Zyla listings live, x402 endpoint live on one route (day 76), all gated by `PLAN.md` section 1's calendar, never earlier.
 
 ## 2. Consumers and user stories
 
-- An agent developer connects an MCP client (Claude, ChatGPT) to `api.nusadata.dev/mcp` and calls a tool such as `get_holidays` without reading REST docs first.
+- An agent developer connects an MCP client (Claude, ChatGPT) to `api.refnusa.dev/mcp` and calls a tool such as `get_holidays` without reading REST docs first.
 - A human developer calls the REST API directly, or through a RapidAPI or Zyla listing, to get one JSON answer (a UMP figure, a postal code, a PTKP amount) into their own app.
 - An HR or payroll integrator with a Polar.sh licence key pulls a bulk export or subscribes to the update webhook instead of polling.
 - A builder checks `/changelog.json` before trusting a value in production.
@@ -160,7 +160,7 @@ The NIK validator needs no table of its own: it is a regex over the 16-digit str
 
 ## 4. REST routes
 
-Base `https://api.nusadata.dev`. All responses JSON, all include the record's `source_instrument` and `effective_date`.
+Base `https://api.refnusa.dev`. All responses JSON, all include the record's `source_instrument` and `effective_date`.
 
 | Method and path | Params | Response shape |
 |---|---|---|
@@ -244,18 +244,18 @@ Applies the memo's rule (fail when a dataset's effective year is older than the 
 ```json
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.a-data3/nusadata",
+  "name": "io.github.a-data3/refnusa",
   "description": "Indonesian holidays, wages, wilayah and postal codes, tax tables, prayer times, and NIK and plate validators, as a remote MCP server and REST API.",
   "version": "1.0.0",
-  "repository": { "url": "https://github.com/a-data3/nusadata", "source": "github" },
+  "repository": { "url": "https://github.com/a-data3/refnusa", "source": "github" },
   "remotes": [
-    { "type": "streamable-http", "url": "https://api.nusadata.dev/mcp" },
-    { "type": "sse", "url": "https://api.nusadata.dev/sse" }
+    { "type": "streamable-http", "url": "https://api.refnusa.dev/mcp" },
+    { "type": "sse", "url": "https://api.refnusa.dev/sse" }
   ]
 }
 ```
 
-**Polar.sh wiring**, objects created in week 5 but not published before day 46: one product, "NusaData Pro," monthly, priced at the memo's Rp 49,000 example, with a licence-key benefit attached. On checkout, Polar issues the key through its own customer portal. The `increment_usage` call described in section 7 is enough metering for v1; Polar's fuller usage-meter and event system (Count, Sum, Min, max, average, Unique, per `indonesia-data-mcp.md` section 5) stays unused until a bulk-export or per-row billing model is wanted.
+**Polar.sh wiring**, objects created in week 5 but not published before day 46: one product, "Refnusa Pro," monthly, priced at the memo's Rp 49,000 example, with a licence-key benefit attached. On checkout, Polar issues the key through its own customer portal. The `increment_usage` call described in section 7 is enough metering for v1; Polar's fuller usage-meter and event system (Count, Sum, Min, max, average, Unique, per `indonesia-data-mcp.md` section 5) stays unused until a bulk-export or per-row billing model is wanted.
 
 **x402 endpoint**, live only from day 76: one route, `GET /v1/x402/export/wilayah.csv`, separate from the Polar-gated `/v1/export/` path so the two rails never collide. No `X-PAYMENT` header returns HTTP 402 with the price (an illustrative $0.01 in USDC, chosen as a plausible single-call price, not a sourced figure), the asset, and the network. A valid header is verified and settled through a facilitator, Coinbase's own reference implementation first, tested against Base Sepolia (supported by Satoshi Facilitator per `indonesia-data-mcp.md` section 5) before any mainnet call. Settled USDC is later sold manually on a Bappebti-licensed exchange, Indodax or Tokocrypto, with the automatic 0.21% final tax withheld since 2025-08-01.
 
@@ -273,7 +273,7 @@ Applies the memo's rule (fail when a dataset's effective year is older than the 
 
 ## 14. Accessibility and mobile requirements
 
-The API itself has no UI. The `nusadata.dev` docs site (Cloudflare Pages) follows the same baseline as every other project here: keyboard-navigable, sufficient colour contrast, readable at 375px width without horizontal scroll, and no information conveyed by colour alone (for example the changelog's dataset tags need a label, not just a colour swatch).
+The API itself has no UI. The `refnusa.dev` docs site (Cloudflare Pages) follows the same baseline as every other project here: keyboard-navigable, sufficient colour contrast, readable at 375px width without horizontal scroll, and no information conveyed by colour alone (for example the changelog's dataset tags need a label, not just a colour swatch).
 
 ## 15. Design system reference
 

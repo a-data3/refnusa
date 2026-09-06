@@ -1,12 +1,12 @@
-# NusaData go to market
+# Refnusa go to market
 
-Brand, domain and persona are fixed by the memo, not open candidates: NusaData, nusadata.dev (Cloudflare Registrar), persona Bayu Santoso, developer, bayu@nusadata.dev on a Zoho free organisation, disclosed as the maker on every listing and post.
+Brand, domain and persona are fixed by the memo, not open candidates: Refnusa, refnusa.dev (Cloudflare Registrar), persona Bayu Santoso, developer, bayu@refnusa.dev on a Zoho free organisation, disclosed as the maker on every listing and post.
 
 ## 1. Registries and directories
 
 | Where | Requirement | When |
 |---|---|---|
-| Official MCP registry (registry.modelcontextprotocol.io) | `server.json` manifest (schema dated 2025-12-11); namespace ownership via GitHub login (`io.github.a-data3`) or a DNS TXT record on nusadata.dev; submit with the `mcp-publisher` CLI | Week 4 |
+| Official MCP registry (registry.modelcontextprotocol.io) | `server.json` manifest (schema dated 2025-12-11); namespace ownership via GitHub login (`io.github.a-data3`) or a DNS TXT record on refnusa.dev; submit with the `mcp-publisher` CLI | Week 4 |
 | Smithery | Manual submission, hosted remote server; about 7,000+ listed (self-reported, 2026-09) | Week 4 |
 | Glama | Manual submission; largest directory checked, 21,000 to 81,811 listed (self-reported, daily updates) | Week 4 |
 | PulseMCP | Manual submission; about 11,840+ listed (hand-reviewed daily) | Week 5 |
@@ -20,7 +20,7 @@ Both list the REST twin only, from day 46, never the MCP side:
 
 - RapidAPI: provider account with PayPal payout, flat 25% marketplace cut effective 2025-11-15, PayPal fee about 2% capped near $20 on top, paid 4 to 6 weeks after the monthly charge (`developer-ai-products.md` section 2.1). Category: Data or Location, matching the platform's 500,000+ developer, 350B+ calls/month scale (same source).
 - Zyla: provider account with PayPal payout, 80% revenue share to the provider, paid only after 60 days with 95% or higher uptime that month and no disputes or refunds (`developer-ai-products.md` section 2.2). Any working API is accepted at signup.
-- Shared listing copy: title "NusaData, Indonesian holidays, wages, regions, tax tables and prayer times"; description covers the six datasets and the per-record source and effective date; pricing mirrors the Polar tier, Rp 49,000 a month (about USD 4, the memo's own figure).
+- Shared listing copy: title "Refnusa, Indonesian holidays, wages, regions, tax tables and prayer times"; description covers the six datasets and the per-record source and effective date; pricing mirrors the Polar tier, Rp 49,000 a month (about USD 4, the memo's own figure).
 
 ## 3. Dev.to article outline
 
@@ -28,7 +28,7 @@ Working title: "A free MCP server for Indonesian holidays, wages and tax tables.
 
 ## 4. Show HN draft
 
-Title: "Show HN: NusaData, free MCP server and REST API for Indonesian holidays, wages, tax tables." Body: what it is, why (the gap this research found), the stack (Cloudflare Workers, D1, Hono, the Agents SDK), what is free, a link to the docs and the GitHub repo. Post after the Dev.to article, once at least one full week of the day 15 to 45 instrumentation window has real traffic to reference honestly if asked in the comments.
+Title: "Show HN: Refnusa, free MCP server and REST API for Indonesian holidays, wages, tax tables." Body: what it is, why (the gap this research found), the stack (Cloudflare Workers, D1, Hono, the Agents SDK), what is free, a link to the docs and the GitHub repo. Post after the Dev.to article, once at least one full week of the day 15 to 45 instrumentation window has real traffic to reference honestly if asked in the comments.
 
 ## 5. Community rules
 

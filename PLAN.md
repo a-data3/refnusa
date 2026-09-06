@@ -1,4 +1,4 @@
-# NusaData plan
+# Refnusa plan
 
 ## 1. Mandate and targets
 
@@ -70,7 +70,7 @@ Weeks 1 to 4 follow the deep dive's two-week build table, spread across four wee
 - Week 1: Worker scaffold (Hono plus the Agents SDK), D1 schema for all six datasets with source and effective-date columns (`PRODUCT-SPEC.md` section 3); ingest wilayah and postal codes, adapted from cahyadsn/wilayah or emsifa/api-wilayah-indonesia with attribution, and the current year's SKB holiday list with its decree number as a field. Done: a known holiday date and a known postal code both pass their contract tests.
 - Week 2: UMP for all 38 provinces plus a starter UMK set for the largest regencies; PPh 21 TER and PTKP tables from PMK 168/2023; the NIK validator cross-checked against the wilayah table; a dated plate-prefix table. Done: a known province's current-year UMP and a known PTKP amount both pass.
 - Week 3: the independent prayer-time hisab calculation, documented as such (`PRODUCT-SPEC.md` section 8); the `McpAgent`, stateless Streamable HTTP at `/mcp` and `/sse`, the same handlers as REST; the free-tier rate limit; the API-key header check stubbed but unbilled. Done: a computed prayer time matches a published table within tolerance and every REST route has an MCP tool twin.
-- Week 4: the `server.json` manifest published through `mcp-publisher` to the official registry, then submitted by hand to Smithery and Glama; `api.nusadata.dev` and the `nusadata.dev` docs site live on Cloudflare Pages with the OpenAPI file and MCP connection instructions for Claude and ChatGPT. Done: the server is live and listed and the harness (`PRODUCT-SPEC.md` section 12) is green.
+- Week 4: the `server.json` manifest published through `mcp-publisher` to the official registry, then submitted by hand to Smithery and Glama; `api.refnusa.dev` and the `refnusa.dev` docs site live on Cloudflare Pages with the OpenAPI file and MCP connection instructions for Claude and ChatGPT. Done: the server is live and listed and the harness (`PRODUCT-SPEC.md` section 12) is green.
 - Week 5, start of the day 15 to 45 window: Polar.sh product, licence-key and usage-meter objects wired but unpublished; submissions to PulseMCP and mcp.so; the weekly KPI pull (section 8) starts.
 - Week 6: first full week of instrumentation reading; the first status-log entry with real numbers; no new features unless a bug blocks an instrument from being read.
 
@@ -94,7 +94,7 @@ Yearly data calendar, the ongoing maintenance backbone from month 4 onward regar
 
 Registries and directories first, then marketplaces, then content, no ads (memo):
 
-- The official MCP registry (registry.modelcontextprotocol.io) through `mcp-publisher` and `server.json`, namespace proven through GitHub login or a DNS TXT record on nusadata.dev, then manual submissions to Smithery, Glama, PulseMCP and mcp.so, since individual submission steps for each were not confirmed in research and propagation from the official registry is not guaranteed on any fixed timeline (`indonesia-data-mcp.md` section 4).
+- The official MCP registry (registry.modelcontextprotocol.io) through `mcp-publisher` and `server.json`, namespace proven through GitHub login or a DNS TXT record on refnusa.dev, then manual submissions to Smithery, Glama, PulseMCP and mcp.so, since individual submission steps for each were not confirmed in research and propagation from the official registry is not guaranteed on any fixed timeline (`indonesia-data-mcp.md` section 4).
 - RapidAPI and Zyla listings for the REST twin, from day 46, riding existing marketplace traffic (memo).
 - One Dev.to article and one Show HN post once the server is stable, plus drafted replies in Indonesian developer communities after the operator approves the persona's accounts. Full copy in `GTM.md`.
 
@@ -133,6 +133,6 @@ Newest first.
 
 ## 11. Next actions
 
-- Operator: work through `OPERATOR-ACTIONS.md` in order, starting with the nusadata.dev domain and the Cloudflare account.
+- Operator: work through `OPERATOR-ACTIONS.md` in order, starting with the refnusa.dev domain and the Cloudflare account.
 - Build session: scaffold the Worker and D1 schema per `PRODUCT-SPEC.md` section 3, following week 1 of section 6.
 - Do not turn on Polar.sh pricing or the x402 endpoint ahead of their day-46 and day-76 gates, even if the code is ready sooner.

@@ -1,6 +1,6 @@
-# NusaData
+# Refnusa
 
-NusaData is a Cloudflare Worker that serves Indonesian reference data as a remote MCP server for AI agents and as a REST API twin for human developers, from one D1 database. Version 1 covers six datasets: public holidays and cuti bersama, provincial UMP wages plus a starter UMK set, administrative region and postal codes, PPh 21 TER and PTKP tax tables, computed prayer times, and NIK and vehicle plate validators. Every record carries its source decree and an effective date. The decisions below are fixed by the CEO memo (`memos/06-nusadata.md` in the portfolio repo); this document set expands them, it does not change them.
+Refnusa is a Cloudflare Worker that serves Indonesian reference data as a remote MCP server for AI agents and as a REST API twin for human developers, from one D1 database. Version 1 covers six datasets: public holidays and cuti bersama, provincial UMP wages plus a starter UMK set, administrative region and postal codes, PPh 21 TER and PTKP tax tables, computed prayer times, and NIK and vehicle plate validators. Every record carries its source decree and an effective date. The decisions below are fixed by the CEO memo (`memos/06-refnusa.md` in the portfolio repo); this document set expands them, it does not change them.
 
 Who it serves: AI agents and the developers who build them, plus HR, payroll and e-commerce teams. Human developers already pay Rp 19,000 to 149,000 a month for pieces of this same data from apiindonesia.id and api.co.id (see RESEARCH.md).
 

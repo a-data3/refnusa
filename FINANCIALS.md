@@ -1,10 +1,10 @@
-# NusaData financials
+# Refnusa financials
 
 Two cases to month 12. Both are gated by `PLAN.md` section 1's instrumentation windows: no revenue is possible before day 46 (Polar tier) or day 76 (x402) by rule, not by assumption.
 
 ## 1. Costs
 
-Operating cost is USD 0 in both cases: Workers, D1, Pages and Cloudflare Web Analytics are all free tier for plausible year-one traffic (`RESEARCH.md` section 5). The one paid line item is the nusadata.dev domain, about USD 12 to 15 one time, already the project's only approved paid item under the portfolio's free-tier rule. Because operating cost is USD 0, the traditional break-even question does not apply; the real decision points are the day 45, 75 and 90 gates in `PLAN.md` section 1.
+Operating cost is USD 0 in both cases: Workers, D1, Pages and Cloudflare Web Analytics are all free tier for plausible year-one traffic (`RESEARCH.md` section 5). The one paid line item is the refnusa.dev domain, about USD 12 to 15 one time, already the project's only approved paid item under the portfolio's free-tier rule. Because operating cost is USD 0, the traditional break-even question does not apply; the real decision points are the day 45, 75 and 90 gates in `PLAN.md` section 1.
 
 ## 2. Pessimistic case
 

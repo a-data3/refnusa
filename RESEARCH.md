@@ -1,4 +1,4 @@
-# NusaData research
+# Refnusa research
 
 Condensed from the portfolio's own research so a build session need not re-research. Full detail: `00 - Portfolio/portfolio/research/wave1/developer-ai-products.md`, `research/wave2/indonesia-data-mcp.md`, `research/wave1/payout-feasibility.md`. All dates as given in those files; most fetches are dated 2026-09-06.
 
@@ -43,7 +43,7 @@ Free floor: cahyadsn/wilayah (1,290 stars) and emsifa/api-wilayah-indonesia (739
 
 ## 4. MCP servers found
 
-| Server | Scope | Stars | Last push | Overlap with NusaData |
+| Server | Scope | Stars | Last push | Overlap with Refnusa |
 |---|---|---|---|---|
 | ilhamfp/pasal | Legal and regulation search | 273 | 2026-03-01 | None directly, proves the ceiling |
 | suryast/indonesia-gov-apis | 50+ gov APIs and MCP servers | 165 | 2026-09-05 | Adjacent |
@@ -51,7 +51,7 @@ Free floor: cahyadsn/wilayah (1,290 stars) and emsifa/api-wilayah-indonesia (739
 | suryast/indonesia-civic-stack | 14 gov sources, 46 tools | 6 | 2026-08-11 | Adjacent |
 | Rasyidarfan/bps-webapi-mcp | BPS statistics | 1 | 2026-03-26 | None |
 
-No incumbent bundles all six NusaData datasets. Wages and tax tables have zero MCP wrappers found anywhere (`indonesia-data-mcp.md` sections 2 to 5).
+No incumbent bundles all six Refnusa datasets. Wages and tax tables have zero MCP wrappers found anywhere (`indonesia-data-mcp.md` sections 2 to 5).
 
 ## 5. Cloudflare mechanics
 
