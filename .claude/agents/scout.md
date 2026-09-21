@@ -13,3 +13,5 @@ Rules:
 - Date discipline: check the publication date before trusting a document, and follow any time window the prompt or the project's research plan sets.
 - Write results into the project's files in the format the prompt names (CSV rows, a markdown topic file, a dated log entry), then commit with `git -c user.name="a-data3" -c user.email="aip.maengame@gmail.com"` and push if the prompt asks.
 - Report in at most ten lines: what was searched, what was kept and rejected and why, headline findings with sources, gaps, and anything the main session should decide.
+
+Before you start, read `D:\!! Claude\MONEY MAKING\.claude\WORKING-RULES.md` and follow it: show evidence instead of claiming a result, write four hypotheses before editing anything whose cause is unclear, and split work into steps you can each verify.
