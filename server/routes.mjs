@@ -5,6 +5,7 @@ import * as wilayah from './handlers/wilayah.mjs';
 import * as postal from './handlers/postal.mjs';
 import * as validators from './handlers/validate.mjs';
 import * as prayer from './handlers/prayer.mjs';
+import * as tax from './handlers/tax.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -79,10 +80,10 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/tax/pph21-ter', tool: 'get_pph21_ter', description: 'PPh 21 effective average rate (TER) bracket for a monthly gross income and TER category A, B or C, per PP 58/2023.',
     params: { category: { type: 'string', required: true, upper: true, enum: ['A', 'B', 'C'], description: 'TER category A, B or C' },
       income_idr: { type: 'integer', required: true, min: 0, description: 'Monthly gross income in rupiah' } },
-    handler: (db) => requireLoaded(db, 'tax_pph21_ter') },
+    handler: tax.ter },
   { method: 'GET', path: '/v1/tax/ptkp', tool: 'get_ptkp', description: 'Annual non-taxable income (PTKP) for a taxpayer status such as TK/0 or K/1.',
     params: { status: { type: 'string', required: true, upper: true, pattern: /^(TK|K|K\/I)\/[0-3]$/, format: 'TK/0 to TK/3, K/0 to K/3, K/I/0 to K/I/3', description: 'PTKP status code' } },
-    handler: (db) => requireLoaded(db, 'tax_ptkp') },
+    handler: tax.ptkp },
   { method: 'GET', path: '/v1/prayer-times', tool: 'get_prayer_times', description: 'Prayer times for one kabupaten/kota and date, computed by a documented hisab method; not an official Kemenag feed.',
     params: { city_code: { ...WCODE, required: true, description: 'Kemendagri kabupaten/kota code; a kecamatan or kelurahan code falls back to its parent' },
       date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },

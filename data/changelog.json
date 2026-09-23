@@ -33,5 +33,19 @@
     "effective_date": "2026-09-23",
     "summary": "Loaded the prayer-time calculation method (Refnusa hisab v1): a solar-position hisab computing Subuh, Terbit, Dzuhur, Ashar, Maghrib and Isya per request from each kabupaten/kota's coordinates and UTC offset. Checked against the Bimas Islam jadwal shalat for Kota Jakarta on six dates in February and March 2026, every time within 1 minute.",
     "recorded_at": "2026-09-24"
+  },
+  {
+    "dataset": "tax_ptkp",
+    "source_instrument": "Peraturan Menteri Keuangan Nomor 101/PMK.010/2016 tentang Penyesuaian Besarnya Penghasilan Tidak Kena Pajak",
+    "effective_date": "2016-01-01",
+    "summary": "Loaded the annual PTKP (penghasilan tidak kena pajak) amount for all 12 taxpayer statuses, TK/0 to TK/3, K/0 to K/3 and K/I/0 to K/I/3.",
+    "recorded_at": "2026-09-24"
+  },
+  {
+    "dataset": "tax_pph21_ter",
+    "source_instrument": "Peraturan Pemerintah Nomor 58 Tahun 2023 tentang Tarif Pemotongan Pajak Penghasilan Pasal 21 atas Penghasilan Sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Wajib Pajak Orang Pribadi, Lampiran huruf A, B, dan C (Tarif Efektif Bulanan)",
+    "effective_date": "2024-01-01",
+    "summary": "Loaded the monthly PPh 21 effective rate (TER) brackets: 44 brackets in category A, 40 in B and 41 in C, top rate 34 percent in each.",
+    "recorded_at": "2026-09-24"
   }
 ]

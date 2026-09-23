@@ -1,0 +1,21 @@
+{
+  "source_instrument": "Peraturan Menteri Keuangan Nomor 101/PMK.010/2016 tentang Penyesuaian Besarnya Penghasilan Tidak Kena Pajak",
+  "effective_date": "2016-01-01",
+  "source_url": "https://peraturan.bpk.go.id/Download/111866/PMK%20Nomor%20101%20Tahun%202016.pdf",
+  "retrieved": "2026-09-23",
+  "note": "Pasal 1 gives four components: Rp54.000.000 for the taxpayer (a), Rp4.500.000 added if married (b), Rp54.000.000 added if the wife's income is combined with the husband's under Pasal 8 ayat (1) UU PPh (c), and Rp4.500.000 per dependent up to 3 (d). Each status below is the sum of the components that apply to it. Pasal 3 sets the amounts effective from Tahun Pajak 2016 (1 January 2016); Pasal 5 separately dates the regulation's own promulgation (diundangkan) to 27 June 2016.",
+  "rows": [
+    { "status_code": "TK/0", "amount_idr": 54000000 },
+    { "status_code": "TK/1", "amount_idr": 58500000 },
+    { "status_code": "TK/2", "amount_idr": 63000000 },
+    { "status_code": "TK/3", "amount_idr": 67500000 },
+    { "status_code": "K/0", "amount_idr": 58500000 },
+    { "status_code": "K/1", "amount_idr": 63000000 },
+    { "status_code": "K/2", "amount_idr": 67500000 },
+    { "status_code": "K/3", "amount_idr": 72000000 },
+    { "status_code": "K/I/0", "amount_idr": 112500000 },
+    { "status_code": "K/I/1", "amount_idr": 117000000 },
+    { "status_code": "K/I/2", "amount_idr": 121500000 },
+    { "status_code": "K/I/3", "amount_idr": 126000000 }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "source_instrument": "Peraturan Pemerintah Nomor 58 Tahun 2023 tentang Tarif Pemotongan Pajak Penghasilan Pasal 21 atas Penghasilan Sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Wajib Pajak Orang Pribadi, Lampiran huruf A, B, dan C (Tarif Efektif Bulanan)",
+  "effective_date": "2024-01-01",
+  "source_url": "https://peraturan.bpk.go.id/Download/332609/PP%20Nomor%2058%20Tahun%202023.pdf",
+  "retrieved": "2026-09-23",
+  "note": "Category-to-PTKP-status mapping is from Pasal 2 ayat (4) of this same PP, cross-checked word for word against the TER legend printed in Peraturan Menteri Keuangan Nomor 168 Tahun 2023 (the implementing PMK, https://pajak.go.id/sites/default/files/2024-02/PMK%20168%20Tahun%202023%20Tentang%20PPh%20Pasal%2021%20TER.pdf), which states 'TER A = PTKP: TK/0 (54 juta); TK/1 & K/0 (58,5 juta)', 'TER B = PTKP: TK/2 & K/1 (63 juta); TK/3 & K/2 (67,5 juta)', 'TER C = PTKP: K/3 (72 juta)'. Neither document assigns a TER category to K/I statuses; Pasal 2 ayat (3) bases the monthly category only on status perkawinan (kawin/tidak kawin) and jumlah tanggungan, not on whether the wife's income is combined, so K/I/0-3 are left out of the categories map below rather than guessed.",
+  "categories": {
+    "A": [
+      "TK/0",
+      "TK/1",
+      "K/0"
+    ],
+    "B": [
+      "TK/2",
+      "TK/3",
+      "K/1",
+      "K/2"
+    ],
+    "C": [
+      "K/3"
+    ]
+  },
+  "rows": [
+    {
+      "ter_category": "A",
+      "income_lower_idr": 0,
+      "income_upper_idr": 5400000,
+      "rate_percent": 0
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 5400001,
+      "income_upper_idr": 5650000,
+      "rate_percent": 0.25
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 5650001,
+      "income_upper_idr": 5950000,
+      "rate_percent": 0.5
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 5950001,
+      "income_upper_idr": 6300000,
+      "rate_percent": 0.75
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 6300001,
+      "income_upper_idr": 6750000,
+      "rate_percent": 1
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 6750001,
+      "income_upper_idr": 7500000,
+      "rate_percent": 1.25
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 7500001,
+      "income_upper_idr": 8550000,
+      "rate_percent": 1.5
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 8550001,
+      "income_upper_idr": 9650000,
+      "rate_percent": 1.75
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 9650001,
+      "income_upper_idr": 10050000,
+      "rate_percent": 2
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 10050001,
+      "income_upper_idr": 10350000,
+      "rate_percent": 2.25
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 10350001,
+      "income_upper_idr": 10700000,
+      "rate_percent": 2.5
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 10700001,
+      "income_upper_idr": 11050000,
+      "rate_percent": 3
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 11050001,
+      "income_upper_idr": 11600000,
+      "rate_percent": 3.5
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 11600001,
+      "income_upper_idr": 12500000,
+      "rate_percent": 4
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 12500001,
+      "income_upper_idr": 13750000,
+      "rate_percent": 5
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 13750001,
+      "income_upper_idr": 15100000,
+      "rate_percent": 6
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 15100001,
+      "income_upper_idr": 16950000,
+      "rate_percent": 7
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 16950001,
+      "income_upper_idr": 19750000,
+      "rate_percent": 8
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 19750001,
+      "income_upper_idr": 24150000,
+      "rate_percent": 9
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 24150001,
+      "income_upper_idr": 26450000,
+      "rate_percent": 10
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 26450001,
+      "income_upper_idr": 28000000,
+      "rate_percent": 11
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 28000001,
+      "income_upper_idr": 30050000,
+      "rate_percent": 12
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 30050001,
+      "income_upper_idr": 32400000,
+      "rate_percent": 13
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 32400001,
+      "income_upper_idr": 35400000,
+      "rate_percent": 14
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 35400001,
+      "income_upper_idr": 39100000,
+      "rate_percent": 15
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 39100001,
+      "income_upper_idr": 43850000,
+      "rate_percent": 16
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 43850001,
+      "income_upper_idr": 47800000,
+      "rate_percent": 17
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 47800001,
+      "income_upper_idr": 51400000,
+      "rate_percent": 18
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 51400001,
+      "income_upper_idr": 56300000,
+      "rate_percent": 19
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 56300001,
+      "income_upper_idr": 62200000,
+      "rate_percent": 20
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 62200001,
+      "income_upper_idr": 68600000,
+      "rate_percent": 21
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 68600001,
+      "income_upper_idr": 77500000,
+      "rate_percent": 22
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 77500001,
+      "income_upper_idr": 89000000,
+      "rate_percent": 23
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 89000001,
+      "income_upper_idr": 103000000,
+      "rate_percent": 24
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 103000001,
+      "income_upper_idr": 125000000,
+      "rate_percent": 25
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 125000001,
+      "income_upper_idr": 157000000,
+      "rate_percent": 26
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 157000001,
+      "income_upper_idr": 206000000,
+      "rate_percent": 27
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 206000001,
+      "income_upper_idr": 337000000,
+      "rate_percent": 28
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 337000001,
+      "income_upper_idr": 454000000,
+      "rate_percent": 29
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 454000001,
+      "income_upper_idr": 550000000,
+      "rate_percent": 30
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 550000001,
+      "income_upper_idr": 695000000,
+      "rate_percent": 31
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 695000001,
+      "income_upper_idr": 910000000,
+      "rate_percent": 32
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 910000001,
+      "income_upper_idr": 1400000000,
+      "rate_percent": 33
+    },
+    {
+      "ter_category": "A",
+      "income_lower_idr": 1400000001,
+      "income_upper_idr": null,
+      "rate_percent": 34
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 0,
+      "income_upper_idr": 6200000,
+      "rate_percent": 0
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 6200001,
+      "income_upper_idr": 6500000,
+      "rate_percent": 0.25
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 6500001,
+      "income_upper_idr": 6850000,
+      "rate_percent": 0.5
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 6850001,
+      "income_upper_idr": 7300000,
+      "rate_percent": 0.75
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 7300001,
+      "income_upper_idr": 9200000,
+      "rate_percent": 1
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 9200001,
+      "income_upper_idr": 10750000,
+      "rate_percent": 1.5
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 10750001,
+      "income_upper_idr": 11250000,
+      "rate_percent": 2
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 11250001,
+      "income_upper_idr": 11600000,
+      "rate_percent": 2.5
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 11600001,
+      "income_upper_idr": 12600000,
+      "rate_percent": 3
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 12600001,
+      "income_upper_idr": 13600000,
+      "rate_percent": 4
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 13600001,
+      "income_upper_idr": 14950000,
+      "rate_percent": 5
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 14950001,
+      "income_upper_idr": 16400000,
+      "rate_percent": 6
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 16400001,
+      "income_upper_idr": 18450000,
+      "rate_percent": 7
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 18450001,
+      "income_upper_idr": 21850000,
+      "rate_percent": 8
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 21850001,
+      "income_upper_idr": 26000000,
+      "rate_percent": 9
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 26000001,
+      "income_upper_idr": 27700000,
+      "rate_percent": 10
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 27700001,
+      "income_upper_idr": 29350000,
+      "rate_percent": 11
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 29350001,
+      "income_upper_idr": 31450000,
+      "rate_percent": 12
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 31450001,
+      "income_upper_idr": 33950000,
+      "rate_percent": 13
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 33950001,
+      "income_upper_idr": 37100000,
+      "rate_percent": 14
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 37100001,
+      "income_upper_idr": 41100000,
+      "rate_percent": 15
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 41100001,
+      "income_upper_idr": 45800000,
+      "rate_percent": 16
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 45800001,
+      "income_upper_idr": 49500000,
+      "rate_percent": 17
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 49500001,
+      "income_upper_idr": 53800000,
+      "rate_percent": 18
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 53800001,
+      "income_upper_idr": 58500000,
+      "rate_percent": 19
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 58500001,
+      "income_upper_idr": 64000000,
+      "rate_percent": 20
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 64000001,
+      "income_upper_idr": 71000000,
+      "rate_percent": 21
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 71000001,
+      "income_upper_idr": 80000000,
+      "rate_percent": 22
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 80000001,
+      "income_upper_idr": 93000000,
+      "rate_percent": 23
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 93000001,
+      "income_upper_idr": 109000000,
+      "rate_percent": 24
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 109000001,
+      "income_upper_idr": 129000000,
+      "rate_percent": 25
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 129000001,
+      "income_upper_idr": 163000000,
+      "rate_percent": 26
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 163000001,
+      "income_upper_idr": 211000000,
+      "rate_percent": 27
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 211000001,
+      "income_upper_idr": 374000000,
+      "rate_percent": 28
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 374000001,
+      "income_upper_idr": 459000000,
+      "rate_percent": 29
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 459000001,
+      "income_upper_idr": 555000000,
+      "rate_percent": 30
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 555000001,
+      "income_upper_idr": 704000000,
+      "rate_percent": 31
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 704000001,
+      "income_upper_idr": 957000000,
+      "rate_percent": 32
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 957000001,
+      "income_upper_idr": 1405000000,
+      "rate_percent": 33
+    },
+    {
+      "ter_category": "B",
+      "income_lower_idr": 1405000001,
+      "income_upper_idr": null,
+      "rate_percent": 34
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 0,
+      "income_upper_idr": 6600000,
+      "rate_percent": 0
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 6600001,
+      "income_upper_idr": 6950000,
+      "rate_percent": 0.25
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 6950001,
+      "income_upper_idr": 7350000,
+      "rate_percent": 0.5
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 7350001,
+      "income_upper_idr": 7800000,
+      "rate_percent": 0.75
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 7800001,
+      "income_upper_idr": 8850000,
+      "rate_percent": 1
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 8850001,
+      "income_upper_idr": 9800000,
+      "rate_percent": 1.25
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 9800001,
+      "income_upper_idr": 10950000,
+      "rate_percent": 1.5
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 10950001,
+      "income_upper_idr": 11200000,
+      "rate_percent": 1.75
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 11200001,
+      "income_upper_idr": 12050000,
+      "rate_percent": 2
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 12050001,
+      "income_upper_idr": 12950000,
+      "rate_percent": 3
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 12950001,
+      "income_upper_idr": 14150000,
+      "rate_percent": 4
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 14150001,
+      "income_upper_idr": 15550000,
+      "rate_percent": 5
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 15550001,
+      "income_upper_idr": 17050000,
+      "rate_percent": 6
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 17050001,
+      "income_upper_idr": 19500000,
+      "rate_percent": 7
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 19500001,
+      "income_upper_idr": 22700000,
+      "rate_percent": 8
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 22700001,
+      "income_upper_idr": 26600000,
+      "rate_percent": 9
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 26600001,
+      "income_upper_idr": 28100000,
+      "rate_percent": 10
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 28100001,
+      "income_upper_idr": 30100000,
+      "rate_percent": 11
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 30100001,
+      "income_upper_idr": 32600000,
+      "rate_percent": 12
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 32600001,
+      "income_upper_idr": 35400000,
+      "rate_percent": 13
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 35400001,
+      "income_upper_idr": 38900000,
+      "rate_percent": 14
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 38900001,
+      "income_upper_idr": 43000000,
+      "rate_percent": 15
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 43000001,
+      "income_upper_idr": 47400000,
+      "rate_percent": 16
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 47400001,
+      "income_upper_idr": 51200000,
+      "rate_percent": 17
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 51200001,
+      "income_upper_idr": 55800000,
+      "rate_percent": 18
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 55800001,
+      "income_upper_idr": 60400000,
+      "rate_percent": 19
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 60400001,
+      "income_upper_idr": 66700000,
+      "rate_percent": 20
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 66700001,
+      "income_upper_idr": 74500000,
+      "rate_percent": 21
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 74500001,
+      "income_upper_idr": 83200000,
+      "rate_percent": 22
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 83200001,
+      "income_upper_idr": 95600000,
+      "rate_percent": 23
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 95600001,
+      "income_upper_idr": 110000000,
+      "rate_percent": 24
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 110000001,
+      "income_upper_idr": 134000000,
+      "rate_percent": 25
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 134000001,
+      "income_upper_idr": 169000000,
+      "rate_percent": 26
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 169000001,
+      "income_upper_idr": 221000000,
+      "rate_percent": 27
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 221000001,
+      "income_upper_idr": 390000000,
+      "rate_percent": 28
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 390000001,
+      "income_upper_idr": 463000000,
+      "rate_percent": 29
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 463000001,
+      "income_upper_idr": 561000000,
+      "rate_percent": 30
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 561000001,
+      "income_upper_idr": 709000000,
+      "rate_percent": 31
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 709000001,
+      "income_upper_idr": 965000000,
+      "rate_percent": 32
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 965000001,
+      "income_upper_idr": 1419000000,
+      "rate_percent": 33
+    },
+    {
+      "ter_category": "C",
+      "income_lower_idr": 1419000001,
+      "income_upper_idr": null,
+      "rate_percent": 34
+    }
+  ]
+}
