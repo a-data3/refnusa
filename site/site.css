@@ -1,0 +1,276 @@
+/* Refnusa docs page: government gazette turned developer documentation.
+   Paper, ink, hairline rules, one accent. See design-system/refnusa/MASTER.md
+   ("Decision (planner, 2026-09-23)") for the source of every value below. */
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+
+:root {
+  --paper: #FAF9F6;
+  --surface: #FFFFFF;
+  --ink: #1C1917;
+  --ink-muted: #57534E;
+  --rule: #E7E5E4;
+  --rule-strong: #D6D3D1;
+  --accent: #A31621;
+  --accent-ink: #7F1019;
+  --code-bg: #F4F3EF;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, h1, h2, p, dl, dt, dd, figure, pre { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+p { max-width: 68ch; }
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .wrap { padding-inline: 32px; }
+}
+
+/* Links */
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms;
+}
+a:hover { color: var(--accent-ink); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.skip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  background: var(--surface);
+  color: var(--ink);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  z-index: 10;
+  transition: transform 150ms;
+}
+.skip:focus { transform: translateY(0); }
+
+/* Masthead */
+.masthead {
+  border-bottom: 1px solid var(--rule);
+}
+.masthead .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  padding-block: var(--space-md);
+}
+@media (max-width: 479px) {
+  .masthead .wrap { flex-direction: column; align-items: flex-start; }
+}
+.wordmark {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 500;
+}
+
+/* Hero */
+.hero {
+  padding-block: var(--space-3xl) var(--space-2xl);
+}
+.hero .rule {
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: var(--space-md);
+}
+.kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-sm);
+}
+.hero h1 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  max-width: 18ch;
+  margin-bottom: var(--space-md);
+}
+.lede {
+  font-size: 1.125rem;
+  color: var(--ink-muted);
+  max-width: 60ch;
+  margin-bottom: var(--space-xl);
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+@media (min-width: 1024px) {
+  .examples { grid-template-columns: 1fr 1fr; }
+}
+.examples figure {
+  /* Grid items default to min-width: auto, which sizes to the unwrapped
+     command line and defeats the pre's own overflow-x: auto. Let it shrink. */
+  min-width: 0;
+}
+
+/* Section headings */
+h2 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 1.75rem;
+  margin-bottom: var(--space-md);
+}
+.num {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--accent);
+  font-size: 0.875rem;
+  margin-right: var(--space-sm);
+}
+main section {
+  padding-block: var(--space-2xl);
+}
+
+/* Tables */
+.table-scroll { overflow-x: auto; }
+table {
+  /* min-width, not width: fills the wrap on wide viewports, but on narrow
+     ones can still grow past it so short mono identifiers (e.g. postal_codes)
+     stay on one line instead of being forced to break mid-word; .table-scroll
+     absorbs the extra width as an internal scrollbar, not a page scroll. */
+  min-width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-sm) 12px;
+  border-bottom: 1px solid var(--rule);
+}
+thead th {
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+td code { overflow-wrap: anywhere; }
+/* The row key (dataset id, route method + path) reads as one token: nowrap
+   keeps it intact and lets the table grow into .table-scroll's horizontal
+   scroll instead of the auto-layout algorithm starving this column and
+   breaking mid-word (e.g. "postal_" / "codes") to make room for prose cells. */
+#datasets td:first-child code, #rest td:first-child code { white-space: nowrap; }
+
+/* Code */
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.875rem;
+}
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 12px 16px;
+  overflow-x: auto;
+}
+figcaption {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-xs);
+}
+
+/* nowrap: "Not loaded yet" is a short fixed-vocabulary label; without this the
+   auto table layout gives most of the row's width to the long source-instrument
+   prose column and squeezes this one into an awkward 3-line wrap even when the
+   table has plenty of spare width overall. */
+.status { font-family: 'IBM Plex Mono', monospace; font-size: 0.875rem; white-space: nowrap; }
+
+/* MCP tools list */
+.tools dt {
+  font-family: 'IBM Plex Mono', monospace;
+  margin-top: var(--space-md);
+}
+.tools dd {
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-md);
+}
+
+footer.wrap {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--space-xl);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a, .skip { transition: none; }
+}
