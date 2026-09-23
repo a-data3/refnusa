@@ -60,6 +60,15 @@ test('protocol errors: unknown tool, unknown method, batch, bad JSON, GET', asyn
   assert.match(get.headers.get('allow'), /POST/);
 });
 
+test('unknown tool and unknown method errors never echo the caller value', async () => {
+  const toolErr = await rpc(s.base, 'tools/call', { name: 'zq7-not-a-tool', arguments: {} });
+  assert.equal(toolErr.body.error.code, -32602);
+  assert.doesNotMatch(JSON.stringify(toolErr.body), /zq7/);
+  const methodErr = await rpc(s.base, 'zq8/nope', {});
+  assert.equal(methodErr.body.error.code, -32601);
+  assert.doesNotMatch(JSON.stringify(methodErr.body), /zq8/);
+});
+
 test('ping answers an empty result', async () => {
   assert.deepEqual((await rpc(s.base, 'ping', {})).body.result, {});
 });

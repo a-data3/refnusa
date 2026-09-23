@@ -62,7 +62,11 @@ const compiled = ROUTES.filter((r) => r.method).map((r) => ({
 function matchRoute(method, pathname) {
   for (const c of compiled) {
     const m = c.re.exec(pathname);
-    if (m && c.route.method === method) return { route: c.route, pathParams: Object.fromEntries(c.names.map((n, i) => [n, decodeURIComponent(m[i + 1])])) };
+    if (m && c.route.method === method) {
+      let pathParams;
+      try { pathParams = Object.fromEntries(c.names.map((n, i) => [n, decodeURIComponent(m[i + 1])])); } catch { throw new ApiError(400, 'invalid_parameter', 'the path contains a malformed percent-encoding'); }
+      return { route: c.route, pathParams };
+    }
   }
   return null;
 }

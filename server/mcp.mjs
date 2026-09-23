@@ -42,7 +42,7 @@ export async function handleMcp(req, res, body, { db, brand, version, instructio
     case 'tools/list': return result({ tools: toolList() });
     case 'tools/call': {
       const route = ROUTES.find((r) => r.tool === params.name);
-      if (!route) return json(res, 200, rpcError(id, -32602, `unknown tool: ${String(params.name).slice(0, 64)}`), { 'cache-control': 'no-store' });
+      if (!route) return json(res, 200, rpcError(id, -32602, 'unknown tool'), { 'cache-control': 'no-store' });
       try {
         const out = await runTool(db, route, params.arguments && typeof params.arguments === 'object' ? params.arguments : {});
         return result({ content: [{ type: 'text', text: JSON.stringify(out) }], structuredContent: out });
@@ -52,6 +52,6 @@ export async function handleMcp(req, res, body, { db, brand, version, instructio
       }
     }
     default:
-      return json(res, 200, rpcError(id, -32601, `method not found: ${String(method).slice(0, 64)}`), { 'cache-control': 'no-store' });
+      return json(res, 200, rpcError(id, -32601, 'method not found'), { 'cache-control': 'no-store' });
   }
 }

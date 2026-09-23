@@ -35,6 +35,12 @@ test('/v1/datasets lists every dataset with its coverage fields', async () => {
   }
 });
 
+test('a path with malformed percent-encoding answers 400 invalid_parameter, not a 500', async () => {
+  const r = await api(s.base, '/v1/wilayah/%zz');
+  assert.equal(r.status, 400);
+  assert.equal(r.body.error, 'invalid_parameter');
+});
+
 test('a route whose dataset is not loaded answers 404 dataset_not_loaded, never a figure', async () => {
   const r = await api(s.base, '/v1/wages/umk?year=2026&regency_code=32.73');
   assert.equal(r.status, 404);
