@@ -1,0 +1,67 @@
+# Refnusa API. Installed by deploy/vps/deploy.sh to /etc/systemd/system/.
+# Sized so it cannot starve other services on the shared server: capped memory and CPU, low
+# priority, first in line for the kernel OOM killer, no outbound network.
+[Unit]
+Description=Refnusa API (127.0.0.1:8788)
+After=network.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=refnusa
+Group=refnusa
+WorkingDirectory=/opt/refnusa/app
+EnvironmentFile=/etc/refnusa/env
+Environment=NODE_ENV=production
+Environment=PATH=/opt/refnusa/node/bin:/usr/bin:/bin
+ExecStart=/opt/refnusa/node/bin/node --max-old-space-size=96 --disable-warning=ExperimentalWarning server/server.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+SyslogIdentifier=refnusa-api
+
+# Resource limits
+MemoryMax=160M
+MemorySwapMax=0
+CPUQuota=50%
+TasksMax=64
+Nice=10
+OOMScoreAdjust=500
+
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+KeyringMode=private
+UMask=0027
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# Loopback only. The API serves read-only reference data and never needs outbound network access.
+IPAddressDeny=any
+IPAddressAllow=localhost
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @mount @debug @cpu-emulation @obsolete
+SystemCallErrorNumber=EPERM
+# Left out on purpose: MemoryDenyWriteExecute (breaks the V8 JIT), PrivateUsers (published
+# JSON must get the nginx group from the setgid data directory), ProcSubset=pid (libuv reads
+# /proc/meminfo), StateDirectory (it would reset the directory modes deploy.sh sets).
+
+[Install]
+WantedBy=multi-user.target

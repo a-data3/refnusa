@@ -1,3 +1,8 @@
 # Shell scripts must keep LF endings to run under bash.
 .claude/superpowers/scripts/* text eol=lf
 *.sh text eol=lf
+
+# Deploy templates are tarred and shipped byte-for-byte to a Linux server; a CRLF checkout
+# would ship a stray \r into nginx configs and the systemd unit.
+deploy/vps/nginx/* text eol=lf
+deploy/vps/systemd/* text eol=lf
