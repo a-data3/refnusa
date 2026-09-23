@@ -3,6 +3,7 @@ import { ApiError, requireLoaded } from './core.mjs';
 import * as holidays from './handlers/holidays.mjs';
 import * as wilayah from './handlers/wilayah.mjs';
 import * as postal from './handlers/postal.mjs';
+import * as validators from './handlers/validate.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -87,8 +88,8 @@ export const ROUTES = [
     handler: (db) => requireLoaded(db, 'prayer_times') },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
-    handler: (db) => requireLoaded(db, 'wilayah') },
+    handler: validators.nik },
   { method: 'GET', path: '/v1/validate/plate', tool: 'validate_plate', description: 'Checks the format of an Indonesian vehicle plate and names the region of its prefix when the prefix table is loaded.',
     params: { plate: { type: 'string', required: true, maxLength: 16, description: 'Plate such as B 1234 XYZ' } },
-    handler: (db, { plate }) => ({ plate, valid: false, reason: 'plate validator not implemented yet' }) }
+    handler: validators.plate }
 ];

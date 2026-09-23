@@ -1,0 +1,38 @@
+import { requireLoaded } from '../core.mjs';
+import { parseNik } from '../nik.mjs';
+import { parsePlate } from '../plate.mjs';
+
+// Set from data/nik-source.json when scout task D5 verified the instrument that defines the NIK
+// structure; null leaves the field out rather than naming an unchecked source.
+const NIK_STRUCTURE_SOURCE = null;
+
+export function nik(db, { nik: value }) {
+  requireLoaded(db, 'wilayah');
+  const src = db.prepare("SELECT source_instrument, effective_date FROM datasets WHERE dataset = 'wilayah'").get();
+  const p = parseNik(value);
+  const base = { ...(NIK_STRUCTURE_SOURCE ? { structure_source: NIK_STRUCTURE_SOURCE } : {}), ...src };
+  if (!p.format_valid) return { format_valid: false, reason: p.reason, region_found: false, ...base };
+  const name = (code) => db.prepare('SELECT name FROM wilayah WHERE code = ?').get(code)?.name;
+  const kec = name(p.kecamatan_code);
+  const kab = name(p.kecamatan_code.slice(0, 5));
+  const prov = name(p.kecamatan_code.slice(0, 2));
+  return {
+    format_valid: true,
+    region_found: Boolean(kec),
+    ...(prov ? { province: prov } : {}),
+    ...(kab ? { kabupaten_kota: kab } : {}),
+    ...(kec ? { kecamatan: kec } : { note: 'The region digits match no current wilayah code. A NIK issued before a regency split can still be genuine.' }),
+    sex: p.sex,
+    birth: p.birth,
+    ...base
+  };
+}
+
+export function plate(db, { plate: value }) {
+  const p = parsePlate(value);
+  if (!p.valid) return p;
+  const table = db.prepare("SELECT status FROM datasets WHERE dataset = 'plate_prefixes'").get();
+  if (!table || table.status === 'not_loaded') return { ...p, note: 'plate_prefixes: not loaded yet, so only the format was checked' };
+  const row = db.prepare('SELECT region_name, source_instrument, effective_date FROM plate_prefixes WHERE prefix = ?').get(p.prefix);
+  return row ? { ...p, ...row } : { ...p, note: 'the prefix is not in the loaded table' };
+}

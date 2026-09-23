@@ -1,0 +1,70 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseNik } from '../server/nik.mjs';
+import { parsePlate } from '../server/plate.mjs';
+import { startServer, api, rpc } from './helpers.mjs';
+
+let s;
+before(async () => { s = await startServer(); });
+after(() => s.stop());
+const nik = (value) => api(s.base, '/v1/validate/nik', { method: 'POST', body: { nik: value } });
+
+test('parseNik reads region, sex and birth digits', () => {
+  assert.deepEqual(parseNik('3171010101900001'), { format_valid: true, kecamatan_code: '31.71.01', sex: 'male', birth: { day: 1, month: 1, year_2digit: '90' } });
+  assert.equal(parseNik('3171014101900001').sex, 'female');
+  assert.equal(parseNik('3171014101900001').birth.day, 1);
+});
+
+test('parseNik refuses bad structure', () => {
+  for (const bad of ['317101010190000', '31710101019000011', '31710101019O0001', '3171010113900001', '3171013002900001', '3171010101900000', '3171013202900001']) {
+    assert.equal(parseNik(bad).format_valid, false, bad);
+  }
+  assert.equal(parseNik('3171012902000001').format_valid, true);
+  assert.equal(parseNik('3171012902010001').format_valid, false);
+});
+
+test('POST /v1/validate/nik names the region and never returns the NIK', async () => {
+  const r = await nik('3171010101900001');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.format_valid, true);
+  assert.equal(r.body.region_found, true);
+  assert.equal(r.body.kecamatan, 'Gambir');
+  assert.equal(r.body.kabupaten_kota, 'Kota Administrasi Jakarta Pusat');
+  assert.match(r.body.source_instrument, /Kepmendagri/);
+  assert.doesNotMatch(JSON.stringify(r.body), /3171010101900001/);
+});
+
+test('region digits that match no code: format valid, region not found, not "invalid"', async () => {
+  const r = await nik('9999010101900001');
+  assert.equal(r.body.format_valid, true);
+  assert.equal(r.body.region_found, false);
+  assert.match(r.body.note, /regency split/);
+});
+
+test('the NIK never reaches the log, and GET is not a route', async () => {
+  await nik('3171010101901234');
+  const get = await api(s.base, '/v1/validate/nik?nik=3171010101905678');
+  assert.equal(get.status, 404);
+  await new Promise((ok) => setTimeout(ok, 100));
+  assert.doesNotMatch(s.logs(), /3171010101901234|3171010101905678/);
+});
+
+test('plates: format first, region when the prefix table is loaded', async () => {
+  assert.deepEqual(parsePlate(' b 1234  xyz '), { valid: true, plate: 'B 1234 XYZ', prefix: 'B' });
+  assert.equal(parsePlate('1234 B').valid, false);
+  assert.equal(parsePlate('ABC 1').valid, false);
+  const r = await api(s.base, '/v1/validate/plate?plate=D%201%20AB');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.valid, true);
+  assert.equal(r.body.prefix, 'D');
+  const bad = await api(s.base, '/v1/validate/plate?plate=12345');
+  assert.equal(bad.body.valid, false);
+  assert.doesNotMatch(JSON.stringify(bad.body), /12345/);
+});
+
+test('MCP validate_nik and validate_plate', async () => {
+  const n = await rpc(s.base, 'tools/call', { name: 'validate_nik', arguments: { nik: '3171010101900001' } });
+  assert.equal(n.body.result.structuredContent.region_found, true);
+  const p = await rpc(s.base, 'tools/call', { name: 'validate_plate', arguments: { plate: 'B 1234 XYZ' } });
+  assert.equal(p.body.result.structuredContent.valid, true);
+});
