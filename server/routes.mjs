@@ -1,5 +1,6 @@
 // One table drives REST and MCP: each entry is one route and, when `tool` is set, one MCP tool.
 import { ApiError, requireLoaded } from './core.mjs';
+import * as holidays from './handlers/holidays.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -45,10 +46,10 @@ export const ROUTES = [
     handler: (db) => ({ datasets: db.prepare('SELECT dataset, status, row_count, source_instrument, effective_date, note FROM datasets').all() }) },
   { method: 'GET', path: '/v1/holidays', tool: 'get_holidays', description: 'Public holidays (libur nasional) and joint leave days (cuti bersama) for one year, from that year\'s SKB 3 Menteri decree.',
     params: { year: YEAR },
-    handler: (db) => requireLoaded(db, 'holidays') },
-  { method: 'GET', path: '/v1/holidays/:date', tool: 'check_holiday', description: 'Whether one date is a public holiday or cuti bersama, with the decree it was checked against.',
+    handler: holidays.list },
+  { method: 'GET', path: '/v1/holidays/:date', tool: 'check_holiday', description: 'Whether one date is a public holiday or cuti bersama, with the decree it was checked against. Weekends count only when the decree names them.',
     params: { date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
-    handler: (db) => requireLoaded(db, 'holidays') },
+    handler: holidays.check },
   { method: 'GET', path: '/v1/wages/ump', tool: 'get_ump', description: 'Provincial minimum wage (UMP) for one year, all provinces or one province, with the governor decree behind each figure.',
     params: { year: YEAR, province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional' } },
     handler: (db) => requireLoaded(db, 'wages_ump') },

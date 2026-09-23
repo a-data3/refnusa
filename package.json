@@ -12,7 +12,8 @@
     "build": "node --disable-warning=ExperimentalWarning scripts/build-db.mjs",
     "pretest": "npm run build",
     "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
-    "start": "node --disable-warning=ExperimentalWarning server/server.mjs"
+    "start": "node --disable-warning=ExperimentalWarning server/server.mjs",
+    "freshness": "node --disable-warning=ExperimentalWarning scripts/check-freshness.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0"
