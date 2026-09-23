@@ -47,5 +47,12 @@
     "effective_date": "2024-01-01",
     "summary": "Loaded the monthly PPh 21 effective rate (TER) brackets: 44 brackets in category A, 40 in B and 41 in C, top rate 34 percent in each.",
     "recorded_at": "2026-09-24"
+  },
+  {
+    "dataset": "wages_ump",
+    "source_instrument": "Keputusan Gubernur per province for 2026 (a Pengumuman Gubernur for Kalimantan Timur); data/ump-2026.json names each province's own decree.",
+    "effective_date": "2026-01-01",
+    "summary": "Loaded UMP (upah minimum provinsi) 2026 for 19 of 38 provinces, each sourced from its own governor's decree; the other 19 are not yet sourced.",
+    "recorded_at": "2026-09-24"
   }
 ]

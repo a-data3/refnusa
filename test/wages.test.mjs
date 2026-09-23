@@ -1,0 +1,49 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { startServer, api, rpc, ROOT } from './helpers.mjs';
+
+const ump = JSON.parse(readFileSync(`${ROOT}data/ump-2026.json`, 'utf8'));
+const UMK = `${ROOT}data/umk-2026.json`;
+let s;
+before(async () => { s = await startServer(); });
+after(() => s.stop());
+
+test('every UMP row the file holds comes back with its own decree', async () => {
+  const r = await api(s.base, '/v1/wages/ump?year=2026');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.ump.length, ump.rows.length);
+  for (const row of ump.rows) {
+    const got = r.body.ump.find((x) => x.province_code === row.province_code);
+    assert.equal(got.amount_idr, row.amount_idr, row.province_code);
+    assert.equal(got.source_instrument, row.source_instrument, row.province_code);
+  }
+});
+
+test('one province; a year with no figures names the loaded years', async () => {
+  const code = ump.rows[0].province_code;
+  const one = await api(s.base, `/v1/wages/ump?year=2026&province_code=${code}`);
+  assert.equal(one.body.ump.length, 1);
+  const none = await api(s.base, '/v1/wages/ump?year=2019');
+  assert.equal(none.status, 404);
+  assert.match(none.body.message, /2026/);
+});
+
+test('coverage says loaded for 38 provinces, partial otherwise', async () => {
+  const d = (await api(s.base, '/v1/datasets')).body.datasets.find((x) => x.dataset === 'wages_ump');
+  assert.equal(d.status, ump.rows.length === 38 ? 'loaded' : 'partial');
+});
+
+test('UMK: a regency outside the starter set is a 404 that names the scope', { skip: !existsSync(UMK) && 'scout task D6 found no UMK decrees' }, async () => {
+  const set = JSON.parse(readFileSync(UMK, 'utf8'));
+  const inside = await api(s.base, `/v1/wages/umk?year=2026&regency_code=${set.rows[0].regency_code}`);
+  assert.equal(inside.body.umk[0].amount_idr, set.rows[0].amount_idr);
+  const outside = await api(s.base, '/v1/wages/umk?year=2026&regency_code=94.01');
+  assert.equal(outside.status, 404);
+  assert.match(outside.body.message, /starter set/);
+});
+
+test('MCP get_ump', async () => {
+  const r = await rpc(s.base, 'tools/call', { name: 'get_ump', arguments: { year: 2026, province_code: ump.rows[0].province_code } });
+  assert.equal(r.body.result.structuredContent.ump[0].amount_idr, ump.rows[0].amount_idr);
+});
