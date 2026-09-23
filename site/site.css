@@ -70,7 +70,15 @@ body {
   background: var(--paper);
 }
 
-p { max-width: 68ch; }
+p { max-width: 68ch; margin-bottom: var(--space-md); }
+
+/* Vertical rhythm: 16px between consecutive paragraphs (a single bottom margin,
+   collapsing with whatever follows). Tables, code figures and the tools list
+   get margin on both sides so they keep a full 24px gap before themselves too,
+   regardless of a smaller paragraph margin collapsing into them. */
+.table-scroll, figure, dl {
+  margin-block: var(--space-lg);
+}
 
 .wrap {
   max-width: 1120px;
@@ -170,17 +178,19 @@ a:hover { color: var(--accent-ink); }
   margin-bottom: var(--space-xl);
 }
 .examples {
+  /* Single column at every width: a two-column layout at 1024px+ left each
+     figure too narrow for the MCP command, clipping it inside the pre. Full
+     content width lets both commands show in full on desktop; horizontal
+     scroll inside a pre stays acceptable on phones. */
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-lg);
-}
-@media (min-width: 1024px) {
-  .examples { grid-template-columns: 1fr 1fr; }
 }
 .examples figure {
   /* Grid items default to min-width: auto, which sizes to the unwrapped
      command line and defeats the pre's own overflow-x: auto. Let it shrink. */
   min-width: 0;
+  margin: 0; /* the grid gap already spaces these; skip the general figure rhythm below */
 }
 
 /* Section headings */
@@ -228,6 +238,37 @@ td code { overflow-wrap: anywhere; }
    scroll instead of the auto-layout algorithm starving this column and
    breaking mid-word (e.g. "postal_" / "codes") to make room for prose cells. */
 #datasets td:first-child code, #rest td:first-child code { white-space: nowrap; }
+
+/* Below 768px both tables lay out as stacked row-blocks instead of columns.
+   The real column layout above lets a long "Source instrument" prose column
+   squeeze the mono id column to a sliver, ballooning the holidays row to
+   ~20 lines and needing a sideways scroll inside the table. Stacked, every
+   cell gets the full row width, and its column name (from the data-label
+   build-site.mjs writes on every td) shows above the value as a small label. */
+@media (max-width: 767px) {
+  thead { display: none; }
+  tbody, tr, td { display: block; width: 100%; }
+  tr { border-bottom: 1px solid var(--rule); padding-block: var(--space-md); }
+  td { border-bottom: none; padding: var(--space-xs) 0; }
+  td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-bottom: var(--space-xs);
+  }
+}
+
+/* Second line under "What it holds": the dataset's note (e.g. which years'
+   decrees are actually loaded), so a single Source instrument citation
+   doesn't read as if only that one year were covered. */
+.note {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  margin-top: var(--space-xs);
+}
 
 /* Code */
 code {

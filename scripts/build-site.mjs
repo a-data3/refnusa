@@ -26,12 +26,14 @@ const LABEL = {
 export function buildSite(origin, out = join(ROOT, 'build/site'), dbPath = join(ROOT, 'build/refnusa.db')) {
   if (!/^https?:\/\/[a-z0-9.:-]+$/i.test(origin)) throw new Error('origin must look like https://host');
   const db = new DatabaseSync(dbPath, { readOnly: true });
-  const datasets = db.prepare('SELECT dataset, status, row_count, source_instrument FROM datasets').all();
+  const datasets = db.prepare('SELECT dataset, status, row_count, source_instrument, note FROM datasets').all();
   db.close();
-  const cell = (s) => `<td>${s}</td>`;
+  // data-label feeds td::before on narrow viewports (site.css), where the table lays out as
+  // stacked rows instead of columns and each value needs its column name shown inline.
+  const cell = (s, label) => `<td data-label="${esc(label)}">${s}</td>`;
   const blocks = {
-    '<!--DATASETS-->': datasets.map((d) => `<tr>${cell(`<code>${esc(d.dataset)}</code>`)}${cell(esc(LABEL[d.dataset] ?? d.dataset))}${cell(d.source_instrument ? esc(d.source_instrument) : 'Not sourced yet')}${cell(d.row_count.toLocaleString('en-US'))}${cell(`<span class="status">${STATUS[d.status]}</span>`)}</tr>`).join('\n'),
-    '<!--ROUTES-->': ROUTES.filter((r) => r.method).map((r) => `<tr>${cell(`<code>${r.method} ${esc(r.path)}</code>`)}${cell(Object.entries(r.params).map(([k, p]) => `<code>${esc(k)}</code>${p.required ? '' : ' (optional)'}`).join(', ') || 'None')}${cell(esc(r.description))}</tr>`).join('\n'),
+    '<!--DATASETS-->': datasets.map((d) => `<tr>${cell(`<code>${esc(d.dataset)}</code>`, 'Dataset')}${cell(`${esc(LABEL[d.dataset] ?? d.dataset)}<span class="note">${esc(d.note)}</span>`, 'What it holds')}${cell(d.source_instrument ? esc(d.source_instrument) : 'Not sourced yet', 'Source instrument')}${cell(d.row_count.toLocaleString('en-US'), 'Rows')}${cell(`<span class="status">${STATUS[d.status]}</span>`, 'Status')}</tr>`).join('\n'),
+    '<!--ROUTES-->': ROUTES.filter((r) => r.method).map((r) => `<tr>${cell(`<code>${r.method} ${esc(r.path)}</code>`, 'Route')}${cell(Object.entries(r.params).map(([k, p]) => `<code>${esc(k)}</code>${p.required ? '' : ' (optional)'}`).join(', ') || 'None', 'Parameters')}${cell(esc(r.description), 'Returns')}</tr>`).join('\n'),
     '<!--TOOLS-->': ROUTES.filter((r) => r.tool).map((r) => `<dt><code>${esc(r.tool)}</code></dt><dd>${esc(r.description)}</dd>`).join('\n')
   };
   rmSync(out, { recursive: true, force: true });
