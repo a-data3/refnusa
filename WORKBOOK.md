@@ -15,7 +15,7 @@ From the portfolio root (`D:\!! Claude\MONEY MAKING\README.md`), unchanged here:
 - The assistant never creates accounts, enters passwords or payment details, or wipes anything; the operator does those (`OPERATOR-ACTIONS.md`).
 - Listings and articles go out after the operator agrees; community replies are drafted first, posted only after approval, ten link-free for every one with a link.
 - Source of truth is the private repo `a-data3/refnusa`; secrets go in `_local_state`, never in the repo.
-- Main session runs on Claude Fable 5.1, stop and say so if not. `reviewer`/Fable plans, `scout`/Sonnet researches, `fixer`/Opus maintains, `planner`/Opus expands documents, `scripter`/Fable or Opus writes code by the week's usage budget.
+- Main session runs on Claude Opus. Agents run on Sonnet, except the `planner` (Fable 5.1, operator's request 2026-09-23) and the `final-reviewer` (Opus). Agents run only when the operator asks. Roster in section 8.
 - Design and copy: one accent colour, hairline borders, no emoji icons, sentence-case labels, no em dashes as clause glue, no filler adverbs. UI/UX Pro Max and ponytail are mandatory for every visual or build decision (section 8).
 - Every change ships through the harness (`PRODUCT-SPEC.md` section 12), then deploy, live check, dated status line in `PLAN.md`.
 - Reporting says what shipped, what the instruments show, what needs the operator's hand, nothing a rule already answers.
@@ -42,7 +42,7 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 
 ## 5. Recurring routines
 
-- Every 6 hours during an active build phase: the build-cycle cron.
+- Build runs: only when the operator asks, through the `planner` (section 8). No crons of this project's own; portfolio routines live in the root `ROUTINES.md`.
 - Daily, once community accounts exist and the operator has approved them: draft, not post, replies in Indonesian developer communities, ten link-free for every one with a link.
 - Weekly: pull Workers analytics and directory star counts into `PLAN.md`'s KPI table (section 8).
 - September or October each year: re-run the holiday ingestion script against that year's SKB 3 Menteri decree.
@@ -60,9 +60,13 @@ By day 30: the Worker serves all six v1 datasets over REST and MCP on `api.refnu
 
 ## 8. Agents and models
 
-- `reviewer` (Fable, main session): plans, orchestrates, reviews before anything ships.
-- `scout` (Sonnet): gathers data for the ingestion scripts (decree text, star counts, directory listings), capped at 25 web calls per run.
-- `fixer` (Opus): maintenance and bug fixing once the Worker is live.
-- `planner` (Opus): expands and revises the plan documents, as this session did.
-- `scripter` (Fable or Opus, by weekly budget): writes the Worker, the MCP tool handlers and the data-pipeline scripts.
+Since 2026-09-23 builds follow the Superpowers method (https://github.com/obra/superpowers), copied in part to `.claude/superpowers/`. Full roster and the mapping to Superpowers in `.claude/NOTES.md`.
+
+- `planner` (Fable 5.1): writes the design delta and the plan, then runs subagent-driven development as the controller and reports its rulings.
+- `implementer` (Sonnet, Opus for fix rounds 4 and 5): one plan task at a time, test first, commits, never pushes.
+- `task-reviewer` (Sonnet): spec and quality verdict after every task, scoped re-review after every fix.
+- `final-reviewer` (Opus): whole-branch review before the push.
+- `scout` (Sonnet): source decrees and datasets for the data files, documents saved to `_local_state`.
+- `reviewer` (Sonnet): page, copy and design review with renders.
+- `fixer` (Sonnet): maintenance and bug fixing once live.
 - Mandatory in every build session: the ponytail plugin (`/ponytail`, `/ponytail-review`) for the simplest workable solution on every decision, and the UI/UX Pro Max skill for the docs site and any other visual surface, queried with `python .claude/skills/ui-ux-pro-max/scripts/search.py "<terms>" --domain <ux|style|typography|color|landing|icons|motion|chart|product>`.
