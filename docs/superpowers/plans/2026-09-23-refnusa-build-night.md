@@ -2634,7 +2634,8 @@ export function load(db) {
   for (const r of doc.rows) {
     for (const k of FIELDS) if (r[k] === undefined || r[k] === '') throw new Error(`data/ump-2026.json: ${r.province_code} lacks ${k}`);
     if (!provinces.has(r.province_code)) throw new Error(`data/ump-2026.json: unknown province ${r.province_code}`);
-    if (!Number.isInteger(r.amount_idr) || r.amount_idr < 1000000 || r.amount_idr > 20000000) throw new Error(`data/ump-2026.json: implausible amount for ${r.province_code}`);
+    // Amounts keep the sen when the decree states them (for example 2827250.9 for Rp2.827.250,90).
+    if (!/^\d+(\.\d{1,2})?$/.test(String(r.amount_idr)) || r.amount_idr < 1000000 || r.amount_idr > 20000000) throw new Error(`data/ump-2026.json: implausible amount for ${r.province_code}`);
     ins.run(r.province_code, r.province_name, doc.year, r.amount_idr, r.source_instrument, r.effective_date, r.source_url);
   }
   const missing = [...provinces.keys()].filter((c) => !doc.rows.some((r) => r.province_code === c));
@@ -2646,7 +2647,7 @@ export function load(db) {
 }
 ```
 
-`scripts/load/wages_umk.mjs`: the same pattern for `data/umk-2026.json` into `wages_umk`, checking each `regency_code` exists in `data/wilayah.tsv` with 5 characters and `province_code` equals its first two digits; status `partial` always (a starter set by design), note `Starter set: <names>. ${doc.scope}`.
+`scripts/load/wages_umk.mjs`: the same pattern (amounts may keep two decimals of sen) for `data/umk-2026.json` into `wages_umk`, checking each `regency_code` exists in `data/wilayah.tsv` with 5 characters and `province_code` equals its first two digits; status `partial` always (a starter set by design), note `Starter set: <names>. ${doc.scope}`.
 
 - [ ] **Step 3: handlers**
 
