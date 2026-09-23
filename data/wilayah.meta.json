@@ -1,0 +1,18 @@
+{
+  "wilayah": {
+    "source_instrument": "Kepmendagri No 300.2.2-2138 Tahun 2025 as stated in the header of cahyadsn/wilayah db/wilayah.sql (the repository README cites No 300.2.2-2430 Tahun 2025), commit 55a496d, MIT",
+    "effective_date": "2026-02-13",
+    "effective_date_note": "Snapshot date: the file's own last-edit date. The decree's signing date is not in the source.",
+    "source_url": "https://github.com/cahyadsn/wilayah/blob/55a496d3662bf173a65d6860f75ed6be625f2430/db/wilayah.sql"
+  },
+  "coordinates": {
+    "source_instrument": "cahyadsn/wilayah db/wilayah_level_1_2.sql, header: sesuai Kepmendagri No 300.2.2-2138 Tahun 2025, commit 55a496d, MIT",
+    "effective_date": "2026-05-11",
+    "source_url": "https://github.com/cahyadsn/wilayah/blob/55a496d3662bf173a65d6860f75ed6be625f2430/db/wilayah_level_1_2.sql"
+  },
+  "postal_codes": {
+    "source_instrument": "cahyadsn/wilayah_kodepos json/wilayah_kodepos.json, commit ba84971, MIT",
+    "effective_date": "2026-07-17",
+    "source_url": "https://github.com/cahyadsn/wilayah_kodepos/blob/ba8497156c5cc9bcbfc527f7b8875d403eda2354/json/wilayah_kodepos.json"
+  }
+}

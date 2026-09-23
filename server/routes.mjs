@@ -1,6 +1,8 @@
 // One table drives REST and MCP: each entry is one route and, when `tool` is set, one MCP tool.
 import { ApiError, requireLoaded } from './core.mjs';
 import * as holidays from './handlers/holidays.mjs';
+import * as wilayah from './handlers/wilayah.mjs';
+import * as postal from './handlers/postal.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -59,19 +61,19 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/wilayah', tool: 'get_wilayah', description: 'Administrative regions: the 38 provinces, the children of one parent code, or one region by code.',
     params: { level: { type: 'string', enum: ['provinsi', 'kabupaten', 'kecamatan', 'kelurahan'], description: 'Level to list; anything below provinsi needs parent_code' },
       parent_code: { ...WCODE, description: 'List the children of this code' }, code: { ...WCODE, description: 'Return this one region' } },
-    handler: (db) => requireLoaded(db, 'wilayah') },
+    handler: wilayah.list },
   { method: 'GET', path: '/v1/wilayah/:code', tool: null, description: 'One administrative region by code.',
     params: { code: { ...WCODE, required: true } },
-    handler: (db) => requireLoaded(db, 'wilayah') },
+    handler: wilayah.one },
   { method: 'GET', path: '/v1/postal-codes/reverse', tool: null, description: 'Regions that carry one postal code.',
     params: { code: { type: 'string', pattern: /^\d{5}$/, format: 'five digits', required: true, description: 'Postal code' } },
-    handler: (db) => requireLoaded(db, 'postal_codes') },
+    handler: postal.reverse },
   { method: 'GET', path: '/v1/postal-codes/:wilayah_code', tool: 'get_postal_code', description: 'Postal codes of one kelurahan or desa by its wilayah code.',
     params: { wilayah_code: { ...WCODE, required: true } },
-    handler: (db) => requireLoaded(db, 'postal_codes') },
+    handler: postal.forRegion },
   { method: null, path: null, tool: 'reverse_postal_code', description: 'Regions (kelurahan or desa) that carry one postal code.',
     params: { postal_code: { type: 'string', required: true, pattern: /^\d{5}$/, format: 'five digits', description: 'Postal code' } },
-    handler: (db) => requireLoaded(db, 'postal_codes') },
+    handler: postal.reverse },
   { method: 'GET', path: '/v1/tax/pph21-ter', tool: 'get_pph21_ter', description: 'PPh 21 effective average rate (TER) bracket for a monthly gross income and TER category A, B or C, per PP 58/2023.',
     params: { category: { type: 'string', required: true, upper: true, enum: ['A', 'B', 'C'], description: 'TER category A, B or C' },
       income_idr: { type: 'integer', required: true, min: 0, description: 'Monthly gross income in rupiah' } },

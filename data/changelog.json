@@ -12,5 +12,19 @@
     "effective_date": "2026-09-15",
     "summary": "Loaded the 2027 national holidays and cuti bersama from the decree.",
     "recorded_at": "2026-09-23"
+  },
+  {
+    "dataset": "wilayah",
+    "source_instrument": "Kepmendagri No 300.2.2-2138 Tahun 2025 as stated in the header of cahyadsn/wilayah db/wilayah.sql (the repository README cites No 300.2.2-2430 Tahun 2025), commit 55a496d, MIT",
+    "effective_date": "2026-02-13",
+    "summary": "Loaded the Kemendagri administrative region codes: 91,599 regions (38 provinces, 514 kabupaten/kota, 7,285 kecamatan, 83,762 kelurahan/desa), with coordinates and UTC offsets for provinces and kabupaten/kota from cahyadsn/wilayah db/wilayah_level_1_2.sql.",
+    "recorded_at": "2026-09-24"
+  },
+  {
+    "dataset": "postal_codes",
+    "source_instrument": "cahyadsn/wilayah_kodepos json/wilayah_kodepos.json, commit ba84971, MIT",
+    "effective_date": "2026-07-17",
+    "summary": "Loaded postal codes for all 83,762 kelurahan and desa, matched to the wilayah table by code.",
+    "recorded_at": "2026-09-24"
   }
 ]

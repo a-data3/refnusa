@@ -6,3 +6,6 @@
 # would ship a stray \r into nginx configs and the systemd unit.
 deploy/vps/nginx/* text eol=lf
 deploy/vps/systemd/* text eol=lf
+
+# Large imported TSV data files: keep LF so loaders and diffs are stable across OSes.
+data/*.tsv text eol=lf
