@@ -4,6 +4,7 @@ import * as holidays from './handlers/holidays.mjs';
 import * as wilayah from './handlers/wilayah.mjs';
 import * as postal from './handlers/postal.mjs';
 import * as validators from './handlers/validate.mjs';
+import * as prayer from './handlers/prayer.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -85,7 +86,7 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/prayer-times', tool: 'get_prayer_times', description: 'Prayer times for one kabupaten/kota and date, computed by a documented hisab method; not an official Kemenag feed.',
     params: { city_code: { ...WCODE, required: true, description: 'Kemendagri kabupaten/kota code; a kecamatan or kelurahan code falls back to its parent' },
       date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
-    handler: (db) => requireLoaded(db, 'prayer_times') },
+    handler: prayer.times },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
     handler: validators.nik },

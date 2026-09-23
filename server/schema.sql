@@ -96,6 +96,8 @@ CREATE TABLE prayer_method (
   fajr_angle REAL NOT NULL,
   isha_angle REAL NOT NULL,
   asr_factor INTEGER NOT NULL,
+  ihtiyat_minutes INTEGER NOT NULL,
+  dhuhr_offset_minutes INTEGER NOT NULL,
   source_instrument TEXT NOT NULL,
   effective_date TEXT NOT NULL,
   notes TEXT NOT NULL
