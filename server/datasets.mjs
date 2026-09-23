@@ -1,0 +1,12 @@
+// One row per dataset in the datasets table; the order is the load order (prayer_times needs wilayah).
+export const DATASETS = [
+  ['holidays', 'Hari libur nasional dan cuti bersama (SKB 3 Menteri)'],
+  ['wages_ump', 'Upah minimum provinsi (Kepgub per provinsi)'],
+  ['wages_umk', 'Upah minimum kabupaten/kota, starter set'],
+  ['wilayah', 'Kode wilayah administrasi (Kepmendagri, via cahyadsn/wilayah)'],
+  ['postal_codes', 'Kode pos per kelurahan/desa (cahyadsn/wilayah_kodepos)'],
+  ['tax_pph21_ter', 'Tarif efektif rata-rata PPh 21 (PP 58/2023)'],
+  ['tax_ptkp', 'Penghasilan tidak kena pajak (PMK 101/PMK.010/2016)'],
+  ['prayer_times', 'Jadwal salat, dihitung (hisab), bukan feed resmi Kemenag'],
+  ['plate_prefixes', 'Kode wilayah plat nomor kendaraan']
+];

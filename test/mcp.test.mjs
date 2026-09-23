@@ -1,0 +1,65 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { startServer, api, rpc } from './helpers.mjs';
+
+const TOOLS = ['get_holidays', 'check_holiday', 'get_ump', 'get_umk', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
+  'get_pph21_ter', 'get_ptkp', 'get_prayer_times', 'validate_nik', 'validate_plate'];
+let s;
+before(async () => { s = await startServer(); });
+after(() => s.stop());
+
+test('initialize echoes the protocol version and names the server', async () => {
+  const r = await rpc(s.base, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '0' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.result.protocolVersion, '2025-06-18');
+  assert.equal(r.body.result.serverInfo.name, 'Refnusa');
+  assert.deepEqual(r.body.result.capabilities, { tools: {} });
+  assert.match(r.body.result.instructions, /source_instrument/);
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+});
+
+test('a notification is accepted with 202 and no body', async () => {
+  const r = await api(s.base, '/mcp', { method: 'POST', body: { jsonrpc: '2.0', method: 'notifications/initialized' } });
+  assert.equal(r.status, 202);
+  assert.equal(r.body, '');
+});
+
+test('tools/list names the twelve tools with object schemas', async () => {
+  const r = await rpc(s.base, 'tools/list', {});
+  assert.deepEqual(r.body.result.tools.map((t) => t.name), TOOLS);
+  for (const t of r.body.result.tools) {
+    assert.equal(t.inputSchema.type, 'object', t.name);
+    assert.ok(t.description.length > 20, t.name);
+  }
+});
+
+test('tools/call on an unloaded dataset is a tool error, not a JSON-RPC error', async () => {
+  const r = await rpc(s.base, 'tools/call', { name: 'get_umk', arguments: { year: 2026, regency_code: '32.73' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.result.isError, true);
+  assert.match(r.body.result.content[0].text, /dataset_not_loaded/);
+});
+
+test('tools/call with a missing argument is a tool error that names the argument only', async () => {
+  const r = await rpc(s.base, 'tools/call', { name: 'get_holidays', arguments: {} });
+  assert.equal(r.body.result.isError, true);
+  assert.match(r.body.result.content[0].text, /year is required/);
+});
+
+test('protocol errors: unknown tool, unknown method, batch, bad JSON, GET', async () => {
+  assert.equal((await rpc(s.base, 'tools/call', { name: 'nope', arguments: {} })).body.error.code, -32602);
+  assert.equal((await rpc(s.base, 'resources/list', {})).body.error.code, -32601);
+  const batch = await api(s.base, '/mcp', { method: 'POST', body: [{ jsonrpc: '2.0', id: 1, method: 'ping' }] });
+  assert.equal(batch.status, 400);
+  assert.equal(batch.body.error.code, -32600);
+  const bad = await api(s.base, '/mcp', { method: 'POST', body: '{not json' });
+  assert.equal(bad.status, 400);
+  assert.equal(bad.body.error.code, -32700);
+  const get = await api(s.base, '/mcp');
+  assert.equal(get.status, 405);
+  assert.match(get.headers.get('allow'), /POST/);
+});
+
+test('ping answers an empty result', async () => {
+  assert.deepEqual((await rpc(s.base, 'ping', {})).body.result, {});
+});

@@ -1,0 +1,91 @@
+// One table drives REST and MCP: each entry is one route and, when `tool` is set, one MCP tool.
+import { ApiError, requireLoaded } from './core.mjs';
+export { ApiError, requireLoaded };
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const isRealDate = (s) => DATE_RE.test(s) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+
+// Validates and converts the arguments named in `params`; unknown arguments are ignored; messages never repeat a value.
+export function validate(params, args) {
+  const out = {};
+  for (const [name, p] of Object.entries(params)) {
+    let v = args[name];
+    if (v === undefined || v === null || v === '') {
+      if (p.required) throw new ApiError(400, 'invalid_parameter', `${name} is required`);
+      continue;
+    }
+    if (p.type === 'integer') {
+      if (!/^-?\d{1,15}$/.test(String(v))) throw new ApiError(400, 'invalid_parameter', `${name} must be an integer`);
+      v = Number(v);
+      if (p.min !== undefined && v < p.min) throw new ApiError(400, 'invalid_parameter', `${name} must be at least ${p.min}`);
+      if (p.max !== undefined && v > p.max) throw new ApiError(400, 'invalid_parameter', `${name} must be at most ${p.max}`);
+    } else {
+      if (typeof v !== 'string') throw new ApiError(400, 'invalid_parameter', `${name} must be a string`);
+      if (v.length > (p.maxLength ?? 64)) throw new ApiError(400, 'invalid_parameter', `${name} is too long`);
+      if (p.upper) v = v.toUpperCase();
+      if (p.type === 'date' && !isRealDate(v)) throw new ApiError(400, 'invalid_parameter', `${name} must be a real date in YYYY-MM-DD form`);
+      if (p.pattern && !p.pattern.test(v)) throw new ApiError(400, 'invalid_parameter', `${name} is not in the expected format (${p.format})`);
+      if (p.enum && !p.enum.includes(v)) throw new ApiError(400, 'invalid_parameter', `${name} must be one of ${p.enum.join(', ')}`);
+    }
+    out[name] = v;
+  }
+  return out;
+}
+
+export async function runTool(db, route, args) {
+  return route.handler(db, validate(route.params, args));
+}
+
+const YEAR = { type: 'integer', required: true, min: 2000, max: 2100, description: 'Calendar year, for example 2026' };
+const WCODE = { type: 'string', pattern: /^\d{2}(\.\d{2}){0,2}(\.\d{4})?$/, format: '2, 5, 8 or 13 characters like 31, 31.71, 31.71.01, 31.71.01.1001', description: 'Kemendagri wilayah code' };
+
+export const ROUTES = [
+  { method: 'GET', path: '/v1/datasets', tool: null, description: 'Coverage of every dataset: status, row count, source instrument, effective date.',
+    params: {},
+    handler: (db) => ({ datasets: db.prepare('SELECT dataset, status, row_count, source_instrument, effective_date, note FROM datasets').all() }) },
+  { method: 'GET', path: '/v1/holidays', tool: 'get_holidays', description: 'Public holidays (libur nasional) and joint leave days (cuti bersama) for one year, from that year\'s SKB 3 Menteri decree.',
+    params: { year: YEAR },
+    handler: (db) => requireLoaded(db, 'holidays') },
+  { method: 'GET', path: '/v1/holidays/:date', tool: 'check_holiday', description: 'Whether one date is a public holiday or cuti bersama, with the decree it was checked against.',
+    params: { date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
+    handler: (db) => requireLoaded(db, 'holidays') },
+  { method: 'GET', path: '/v1/wages/ump', tool: 'get_ump', description: 'Provincial minimum wage (UMP) for one year, all provinces or one province, with the governor decree behind each figure.',
+    params: { year: YEAR, province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional' } },
+    handler: (db) => requireLoaded(db, 'wages_ump') },
+  { method: 'GET', path: '/v1/wages/umk', tool: 'get_umk', description: 'Regency or city minimum wage (UMK) for one year, starter set of the largest regencies only.',
+    params: { year: YEAR, regency_code: { type: 'string', required: true, pattern: /^\d{2}\.\d{2}$/, format: 'like 32.73', description: 'Kemendagri kabupaten/kota code' } },
+    handler: (db) => requireLoaded(db, 'wages_umk') },
+  { method: 'GET', path: '/v1/wilayah', tool: 'get_wilayah', description: 'Administrative regions: the 38 provinces, the children of one parent code, or one region by code.',
+    params: { level: { type: 'string', enum: ['provinsi', 'kabupaten', 'kecamatan', 'kelurahan'], description: 'Level to list; anything below provinsi needs parent_code' },
+      parent_code: { ...WCODE, description: 'List the children of this code' }, code: { ...WCODE, description: 'Return this one region' } },
+    handler: (db) => requireLoaded(db, 'wilayah') },
+  { method: 'GET', path: '/v1/wilayah/:code', tool: null, description: 'One administrative region by code.',
+    params: { code: { ...WCODE, required: true } },
+    handler: (db) => requireLoaded(db, 'wilayah') },
+  { method: 'GET', path: '/v1/postal-codes/reverse', tool: null, description: 'Regions that carry one postal code.',
+    params: { code: { type: 'string', pattern: /^\d{5}$/, format: 'five digits', required: true, description: 'Postal code' } },
+    handler: (db) => requireLoaded(db, 'postal_codes') },
+  { method: 'GET', path: '/v1/postal-codes/:wilayah_code', tool: 'get_postal_code', description: 'Postal codes of one kelurahan or desa by its wilayah code.',
+    params: { wilayah_code: { ...WCODE, required: true } },
+    handler: (db) => requireLoaded(db, 'postal_codes') },
+  { method: null, path: null, tool: 'reverse_postal_code', description: 'Regions (kelurahan or desa) that carry one postal code.',
+    params: { postal_code: { type: 'string', required: true, pattern: /^\d{5}$/, format: 'five digits', description: 'Postal code' } },
+    handler: (db) => requireLoaded(db, 'postal_codes') },
+  { method: 'GET', path: '/v1/tax/pph21-ter', tool: 'get_pph21_ter', description: 'PPh 21 effective average rate (TER) bracket for a monthly gross income and TER category A, B or C, per PP 58/2023.',
+    params: { category: { type: 'string', required: true, upper: true, enum: ['A', 'B', 'C'], description: 'TER category A, B or C' },
+      income_idr: { type: 'integer', required: true, min: 0, description: 'Monthly gross income in rupiah' } },
+    handler: (db) => requireLoaded(db, 'tax_pph21_ter') },
+  { method: 'GET', path: '/v1/tax/ptkp', tool: 'get_ptkp', description: 'Annual non-taxable income (PTKP) for a taxpayer status such as TK/0 or K/1.',
+    params: { status: { type: 'string', required: true, upper: true, pattern: /^(TK|K|K\/I)\/[0-3]$/, format: 'TK/0 to TK/3, K/0 to K/3, K/I/0 to K/I/3', description: 'PTKP status code' } },
+    handler: (db) => requireLoaded(db, 'tax_ptkp') },
+  { method: 'GET', path: '/v1/prayer-times', tool: 'get_prayer_times', description: 'Prayer times for one kabupaten/kota and date, computed by a documented hisab method; not an official Kemenag feed.',
+    params: { city_code: { ...WCODE, required: true, description: 'Kemendagri kabupaten/kota code; a kecamatan or kelurahan code falls back to its parent' },
+      date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
+    handler: (db) => requireLoaded(db, 'prayer_times') },
+  { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
+    params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
+    handler: (db) => requireLoaded(db, 'wilayah') },
+  { method: 'GET', path: '/v1/validate/plate', tool: 'validate_plate', description: 'Checks the format of an Indonesian vehicle plate and names the region of its prefix when the prefix table is loaded.',
+    params: { plate: { type: 'string', required: true, maxLength: 16, description: 'Plate such as B 1234 XYZ' } },
+    handler: (db, { plate }) => ({ plate, valid: false, reason: 'plate validator not implemented yet' }) }
+];

@@ -1,0 +1,97 @@
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { startServer, api, ip, ROOT } from './helpers.mjs';
+import { ROUTES } from '../server/routes.mjs';
+import { DATASETS } from '../server/datasets.mjs';
+
+const pkg = JSON.parse(readFileSync(`${ROOT}package.json`, 'utf8'));
+let s;
+before(async () => { s = await startServer(); });
+after(() => s.stop());
+
+test('health answers status ok with the package version and CORS', async () => {
+  const r = await api(s.base, '/health');
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body, { status: 'ok', version: pkg.version });
+  assert.equal(r.headers.get('access-control-allow-origin'), '*');
+  assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('unknown path is a JSON 404', async () => {
+  const r = await api(s.base, '/nope');
+  assert.equal(r.status, 404);
+  assert.equal(r.body.error, 'not_found');
+});
+
+test('/v1/datasets lists every dataset with its coverage fields', async () => {
+  const r = await api(s.base, '/v1/datasets');
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.datasets.map((d) => d.dataset), DATASETS.map(([name]) => name));
+  for (const d of r.body.datasets) {
+    assert.ok(['loaded', 'partial', 'not_loaded'].includes(d.status), d.dataset);
+    assert.equal(typeof d.row_count, 'number');
+    assert.equal(typeof d.note, 'string');
+  }
+});
+
+test('a route whose dataset is not loaded answers 404 dataset_not_loaded, never a figure', async () => {
+  const r = await api(s.base, '/v1/wages/umk?year=2026&regency_code=32.73');
+  assert.equal(r.status, 404);
+  assert.equal(r.body.error, 'dataset_not_loaded');
+  assert.match(r.body.message, /wages_umk/);
+});
+
+test('invalid parameters answer 400 without echoing the value', async () => {
+  for (const path of ['/v1/holidays?year=2026abc', '/v1/holidays?year=', '/v1/holidays', '/v1/tax/pph21-ter?category=A&income_idr=-1', '/v1/wilayah/' + 'x'.repeat(400)]) {
+    const r = await api(s.base, path);
+    assert.equal(r.status, 400, path);
+    assert.equal(r.body.error, 'invalid_parameter', path);
+    assert.doesNotMatch(r.body.message, /2026abc|xxxx/, path);
+  }
+});
+
+test('61st request in a minute from one address is 429 with Retry-After; another address is unaffected', async () => {
+  const addr = ip();
+  for (let i = 0; i < 60; i++) assert.equal((await api(s.base, '/v1/datasets', { ip: addr })).status, 200, `request ${i + 1}`);
+  const r = await api(s.base, '/v1/datasets', { ip: addr });
+  assert.equal(r.status, 429);
+  assert.equal(r.body.error, 'rate_limited');
+  const retry = Number(r.headers.get('retry-after'));
+  assert.ok(retry >= 1 && retry <= 60, `retry-after ${retry}`);
+  assert.equal((await api(s.base, '/v1/datasets')).status, 200);
+});
+
+test('log lines carry the path only, never the query string', async () => {
+  await api(s.base, '/v1/datasets?secret=zq7abc123');
+  await new Promise((ok) => setTimeout(ok, 100));
+  assert.match(s.logs(), /GET \/v1\/datasets 200/);
+  assert.doesNotMatch(s.logs(), /zq7abc123/);
+});
+
+test('POST bodies over 64 KB are refused', async () => {
+  const r = await api(s.base, '/v1/validate/nik', { method: 'POST', body: JSON.stringify({ nik: 'x'.repeat(70000) }) });
+  assert.equal(r.status, 413);
+  assert.equal(r.body.error, 'body_too_large');
+});
+
+test('/sse points at /mcp', async () => {
+  const r = await api(s.base, '/sse');
+  assert.equal(r.status, 404);
+  assert.match(r.body.message, /\/mcp/);
+});
+
+test('/changelog.json returns an entries array', async () => {
+  const r = await api(s.base, '/changelog.json');
+  assert.equal(r.status, 200);
+  assert.ok(Array.isArray(r.body.entries));
+});
+
+test('/openapi.json lists exactly the REST routes, with this server as the origin', async () => {
+  const r = await api(s.base, '/openapi.json');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.servers[0].url, s.base);
+  const fromRoutes = ROUTES.filter((x) => x.method).map((x) => `${x.method.toLowerCase()} ${x.path.replace(/:(\w+)/g, '{$1}')}`).sort();
+  const fromSpec = Object.entries(r.body.paths).flatMap(([p, ops]) => Object.keys(ops).map((m) => `${m} ${p}`)).sort();
+  assert.deepEqual(fromSpec, fromRoutes);
+});

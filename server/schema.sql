@@ -1,0 +1,109 @@
+CREATE TABLE datasets (
+  dataset TEXT PRIMARY KEY,
+  status TEXT NOT NULL CHECK (status IN ('loaded','partial','not_loaded')),
+  row_count INTEGER NOT NULL,
+  source_instrument TEXT,
+  effective_date TEXT,
+  note TEXT NOT NULL
+);
+CREATE TABLE changelog (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  dataset TEXT NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  recorded_at TEXT NOT NULL
+);
+CREATE TABLE holidays (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT NOT NULL,
+  name TEXT NOT NULL,
+  type TEXT NOT NULL CHECK (type IN ('libur_nasional','cuti_bersama')),
+  year INTEGER NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE INDEX idx_holidays_year ON holidays(year);
+CREATE INDEX idx_holidays_date ON holidays(date);
+CREATE TABLE wages_ump (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  province_code TEXT NOT NULL,
+  province_name TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  amount_idr INTEGER NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  UNIQUE(province_code, year)
+);
+CREATE TABLE wages_umk (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  regency_code TEXT NOT NULL,
+  regency_name TEXT NOT NULL,
+  province_code TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  amount_idr INTEGER NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  UNIQUE(regency_code, year)
+);
+CREATE TABLE wilayah (
+  code TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  level TEXT NOT NULL CHECK (level IN ('provinsi','kabupaten','kecamatan','kelurahan')),
+  parent_code TEXT,
+  latitude REAL,
+  longitude REAL,
+  elevation_m REAL,
+  utc_offset INTEGER,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL
+);
+CREATE INDEX idx_wilayah_parent ON wilayah(parent_code);
+CREATE TABLE postal_codes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  wilayah_code TEXT NOT NULL,
+  postal_code TEXT NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL
+);
+CREATE INDEX idx_postal_wilayah ON postal_codes(wilayah_code);
+CREATE INDEX idx_postal_code ON postal_codes(postal_code);
+CREATE TABLE tax_pph21_ter (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ter_category TEXT NOT NULL CHECK (ter_category IN ('A','B','C')),
+  income_lower_idr INTEGER NOT NULL,
+  income_upper_idr INTEGER,
+  rate_percent REAL NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE TABLE tax_ptkp (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  status_code TEXT NOT NULL,
+  amount_idr INTEGER NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  UNIQUE(status_code, effective_date)
+);
+CREATE TABLE prayer_method (
+  id INTEGER PRIMARY KEY,
+  method_name TEXT NOT NULL,
+  fajr_angle REAL NOT NULL,
+  isha_angle REAL NOT NULL,
+  asr_factor INTEGER NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  notes TEXT NOT NULL
+);
+CREATE TABLE plate_prefixes (
+  prefix TEXT PRIMARY KEY,
+  region_name TEXT NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);

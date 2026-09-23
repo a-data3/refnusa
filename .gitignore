@@ -3,3 +3,5 @@ _local_state/
 .DS_Store
 *.log
 __pycache__/
+build/
+.superpowers/
