@@ -29,6 +29,13 @@ test('one province; a year with no figures names the loaded years', async () => 
   assert.match(none.body.message, /2026/);
 });
 
+test('a province_code that is not a real province is 404 not_found, not "not sourced yet"', async () => {
+  const r = await api(s.base, '/v1/wages/ump?year=2026&province_code=99');
+  assert.equal(r.status, 404);
+  assert.equal(r.body.error, 'not_found');
+  assert.match(r.body.message, /no province has that code/);
+});
+
 test('coverage says loaded for 38 provinces, partial otherwise', async () => {
   const d = (await api(s.base, '/v1/datasets')).body.datasets.find((x) => x.dataset === 'wages_ump');
   assert.equal(d.status, ump.rows.length === 38 ? 'loaded' : 'partial');

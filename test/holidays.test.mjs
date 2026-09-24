@@ -51,6 +51,15 @@ test('impossible dates are 400; years without a decree are 404 naming the loaded
   assert.equal((await api(s.base, '/v1/holidays/2031-01-01')).status, 404);
 });
 
+test('the dataset row names a generic instrument when more than one year is loaded; each holiday row keeps its own decree', async () => {
+  const doc2027 = JSON.parse(readFileSync(`${ROOT}data/holidays-2027.json`, 'utf8'));
+  const d = (await api(s.base, '/v1/datasets')).body.datasets.find((x) => x.dataset === 'holidays');
+  assert.equal(d.source_instrument, 'SKB 3 Menteri, one decree per year; each row names its own');
+  assert.equal(d.effective_date, doc2027.effective_date);
+  const row2026 = await api(s.base, '/v1/holidays/2026-01-01');
+  assert.equal(row2026.body.source_instrument, doc.source_instrument);
+});
+
 test('MCP get_holidays and check_holiday mirror the REST answers', async () => {
   const list = await rpc(s.base, 'tools/call', { name: 'get_holidays', arguments: { year: 2026 } });
   assert.equal(list.body.result.structuredContent.holidays.length, doc.rows.length);

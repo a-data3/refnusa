@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const FILE = fileURLToPath(new URL('../../data/tax-ptkp.json', import.meta.url));
 
 export function load(db) {
-  if (!existsSync(FILE)) return { status: 'not_loaded', row_count: 0, note: 'not loaded yet' };
+  if (!existsSync(FILE)) return { status: 'not_loaded', row_count: 0, note: '' };
   const doc = JSON.parse(readFileSync(FILE, 'utf8'));
   for (const k of ['source_instrument', 'effective_date', 'source_url']) if (!doc[k]) throw new Error(`data/tax-ptkp.json: missing ${k}`);
   const ins = db.prepare('INSERT INTO tax_ptkp (status_code, amount_idr, source_instrument, effective_date, source_url) VALUES (?, ?, ?, ?, ?)');

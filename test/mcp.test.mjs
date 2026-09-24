@@ -1,6 +1,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startServer, api, rpc } from './helpers.mjs';
+import { ROUTES } from '../server/routes.mjs';
 
 const TOOLS = ['get_holidays', 'check_holiday', 'get_ump', 'get_umk', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
   'get_pph21_ter', 'get_ptkp', 'get_prayer_times', 'validate_nik', 'validate_plate'];
@@ -18,6 +19,15 @@ test('initialize echoes the protocol version and names the server', async () => 
   assert.equal(r.headers.get('cache-control'), 'no-store');
 });
 
+test('initialize and tools/call with params: null answer a JSON-RPC result or error, never 500', async () => {
+  const init = await rpc(s.base, 'initialize', null);
+  assert.equal(init.status, 200);
+  assert.equal(init.body.result.protocolVersion, '2025-06-18');
+  const call = await rpc(s.base, 'tools/call', null);
+  assert.equal(call.status, 200);
+  assert.equal(call.body.error.code, -32602);
+});
+
 test('a notification is accepted with 202 and no body', async () => {
   const r = await api(s.base, '/mcp', { method: 'POST', body: { jsonrpc: '2.0', method: 'notifications/initialized' } });
   assert.equal(r.status, 202);
@@ -31,6 +41,15 @@ test('tools/list names the twelve tools with object schemas', async () => {
     assert.equal(t.inputSchema.type, 'object', t.name);
     assert.ok(t.description.length > 20, t.name);
   }
+});
+
+test('tools/list passes the route\'s parameter constraints into the JSON Schema', async () => {
+  const r = await rpc(s.base, 'tools/list', {});
+  const props = (name) => r.body.result.tools.find((t) => t.name === name).inputSchema.properties;
+  assert.deepEqual(props('get_wilayah').level.enum, ['provinsi', 'kabupaten', 'kecamatan', 'kelurahan']);
+  const statusPattern = ROUTES.find((x) => x.tool === 'get_ptkp').params.status.pattern.source;
+  assert.equal(props('get_ptkp').status.pattern, statusPattern);
+  assert.equal(props('check_holiday').date.format, 'date');
 });
 
 test('tools/call on an unloaded dataset is a tool error, not a JSON-RPC error', async () => {

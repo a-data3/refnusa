@@ -32,7 +32,7 @@ export function buildSite(origin, out = join(ROOT, 'build/site'), dbPath = join(
   // stacked rows instead of columns and each value needs its column name shown inline.
   const cell = (s, label) => `<td data-label="${esc(label)}">${s}</td>`;
   const blocks = {
-    '<!--DATASETS-->': datasets.map((d) => `<tr>${cell(`<code>${esc(d.dataset)}</code>`, 'Dataset')}${cell(`${esc(LABEL[d.dataset] ?? d.dataset)}<span class="note">${esc(d.note)}</span>`, 'What it holds')}${cell(d.source_instrument ? esc(d.source_instrument) : 'Not sourced yet', 'Source instrument')}${cell(d.row_count.toLocaleString('en-US'), 'Rows')}${cell(`<span class="status">${STATUS[d.status]}</span>`, 'Status')}</tr>`).join('\n'),
+    '<!--DATASETS-->': datasets.map((d) => `<tr>${cell(`<code>${esc(d.dataset)}</code>`, 'Dataset')}${cell(`${esc(LABEL[d.dataset] ?? d.dataset)}${d.note ? `<span class="note">${esc(d.note)}</span>` : ''}`, 'What it holds')}${cell(d.source_instrument ? esc(d.source_instrument) : 'Not sourced yet', 'Source instrument')}${cell(d.row_count.toLocaleString('en-US'), 'Rows')}${cell(`<span class="status">${STATUS[d.status]}</span>`, 'Status')}</tr>`).join('\n'),
     '<!--ROUTES-->': ROUTES.filter((r) => r.method).map((r) => `<tr>${cell(`<code>${r.method} ${esc(r.path)}</code>`, 'Route')}${cell(Object.entries(r.params).map(([k, p]) => `<code>${esc(k)}</code>${p.required ? '' : ' (optional)'}`).join(', ') || 'None', 'Parameters')}${cell(esc(r.description), 'Returns')}</tr>`).join('\n'),
     '<!--TOOLS-->': ROUTES.filter((r) => r.tool).map((r) => `<dt><code>${esc(r.tool)}</code></dt><dd>${esc(r.description)}</dd>`).join('\n')
   };

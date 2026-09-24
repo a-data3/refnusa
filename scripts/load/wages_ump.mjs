@@ -5,7 +5,7 @@ const DATA = fileURLToPath(new URL('../../data/', import.meta.url));
 const FIELDS = ['province_code', 'province_name', 'amount_idr', 'source_instrument', 'effective_date', 'source_url'];
 
 export function load(db) {
-  if (!existsSync(`${DATA}ump-2026.json`)) return { status: 'not_loaded', row_count: 0, note: 'not loaded yet' };
+  if (!existsSync(`${DATA}ump-2026.json`)) return { status: 'not_loaded', row_count: 0, note: '' };
   const doc = JSON.parse(readFileSync(`${DATA}ump-2026.json`, 'utf8'));
   const provinces = new Map(readFileSync(`${DATA}wilayah.tsv`, 'utf8').split('\n').map((l) => l.replace(/\r$/, '').split('\t')).filter(([c]) => /^\d{2}$/.test(c)));
   const ins = db.prepare('INSERT INTO wages_ump (province_code, province_name, year, amount_idr, source_instrument, effective_date, source_url) VALUES (?, ?, ?, ?, ?, ?, ?)');

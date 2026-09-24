@@ -15,15 +15,15 @@ const db = new DatabaseSync(OUT);
 db.exec(readFileSync(`${ROOT}server/schema.sql`, 'utf8'));
 
 const record = db.prepare('INSERT INTO datasets (dataset, status, row_count, source_instrument, effective_date, note) VALUES (?, ?, ?, ?, ?, ?)');
-for (const [dataset, what] of DATASETS) {
+for (const [dataset] of DATASETS) {
   const loader = `${ROOT}scripts/load/${dataset}.mjs`;
-  let r = { status: 'not_loaded', row_count: 0, note: 'not loaded yet' };
+  let r = { status: 'not_loaded', row_count: 0, note: '' };
   if (existsSync(loader)) {
     const { load } = await import(pathToFileURL(loader).href);
     db.exec('BEGIN');
     try { r = load(db); db.exec('COMMIT'); } catch (err) { db.exec('ROLLBACK'); throw err; }
   }
-  record.run(dataset, r.status, r.row_count, r.source_instrument ?? null, r.effective_date ?? null, `${what}. ${r.note}`);
+  record.run(dataset, r.status, r.row_count, r.source_instrument ?? null, r.effective_date ?? null, r.note);
   console.log(`${dataset}: ${r.status} (${r.row_count} rows)`);
 }
 

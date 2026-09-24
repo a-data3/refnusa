@@ -6,13 +6,26 @@ import { json, send } from './http.mjs';
 const PROTOCOL_DEFAULT = '2025-06-18';
 const jsonType = (p) => (p.type === 'integer' ? 'integer' : 'string');
 
+// Carries the route table's own validation constraints (routes.mjs `validate()`) into the tool's
+// JSON Schema, so a client can check its arguments before calling instead of guessing the format.
+function propertySchema(p) {
+  const schema = { type: jsonType(p), description: p.description };
+  if (p.enum) schema.enum = p.enum;
+  if (p.pattern) schema.pattern = p.pattern.source;
+  if (p.type === 'date') schema.format = 'date';
+  if (p.type === 'integer' && p.min !== undefined) schema.minimum = p.min;
+  if (p.type === 'integer' && p.max !== undefined) schema.maximum = p.max;
+  if (p.maxLength !== undefined) schema.maxLength = p.maxLength;
+  return schema;
+}
+
 export function toolList() {
   return ROUTES.filter((r) => r.tool).map((r) => ({
     name: r.tool,
     description: r.description,
     inputSchema: {
       type: 'object',
-      properties: Object.fromEntries(Object.entries(r.params).map(([k, p]) => [k, { type: jsonType(p), description: p.description }])),
+      properties: Object.fromEntries(Object.entries(r.params).map(([k, p]) => [k, propertySchema(p)])),
       required: Object.entries(r.params).filter(([, p]) => p.required).map(([k]) => k)
     }
   }));
@@ -28,7 +41,8 @@ export async function handleMcp(req, res, body, { db, brand, version, instructio
     return json(res, 400, rpcError(msg && !Array.isArray(msg) ? msg.id : null, -32600, 'invalid request: one JSON-RPC 2.0 object expected'));
   }
   if (msg.id === undefined) return send(res, 202, '');
-  const { id, method, params = {} } = msg;
+  const { id, method } = msg;
+  const params = msg.params && typeof msg.params === 'object' && !Array.isArray(msg.params) ? msg.params : {};
   const result = (r) => json(res, 200, { jsonrpc: '2.0', id, result: r }, { 'cache-control': 'no-store' });
   switch (method) {
     case 'initialize':

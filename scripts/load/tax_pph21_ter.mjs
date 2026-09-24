@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const FILE = fileURLToPath(new URL('../../data/tax-ter.json', import.meta.url));
 
 export function load(db) {
-  if (!existsSync(FILE)) return { status: 'not_loaded', row_count: 0, note: 'not loaded yet' };
+  if (!existsSync(FILE)) return { status: 'not_loaded', row_count: 0, note: '' };
   const doc = JSON.parse(readFileSync(FILE, 'utf8'));
   for (const k of ['source_instrument', 'effective_date', 'source_url']) if (!doc[k]) throw new Error(`data/tax-ter.json: missing ${k}`);
   for (const cat of ['A', 'B', 'C']) {

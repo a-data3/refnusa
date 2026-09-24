@@ -84,7 +84,8 @@ function instructions() {
 }
 
 async function handle(req, res) {
-  const url = new URL(req.url, 'http://localhost');
+  let url;
+  try { url = new URL(`http://localhost${req.url}`); } catch { throw new ApiError(400, 'invalid_parameter', 'the request path is not a valid URL path'); }
   const { pathname } = url;
   if (req.method === 'OPTIONS') return send(res, 204, '');
   if (pathname === '/health') return json(res, 200, { status: 'ok', version: PKG.version });
@@ -118,7 +119,7 @@ async function handle(req, res) {
 
 const server = http.createServer(async (req, res) => {
   const started = Date.now();
-  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const pathname = req.url.split('?', 1)[0];
   let status;
   try {
     status = await handle(req, res);

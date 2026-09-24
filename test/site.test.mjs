@@ -52,6 +52,11 @@ test('every in-page link has a target; the datasets table has one row per datase
   assert.equal((tbody.match(/<tr>/g) || []).length, DATASETS.length);
 });
 
+test('an unloaded dataset with no note of its own has no note span in its row', () => {
+  const row = /<tr><td[^>]*><code>wages_umk<\/code>[\s\S]*?<\/tr>/.exec(html)[0];
+  assert.doesNotMatch(row, /<span class="note">/);
+});
+
 for (const [width, height] of [[375, 812], [1440, 900]]) {
   test(`renders at ${width} px: no sideways scroll, the three families load, one h1`, async () => {
     const page = await browser.newPage();

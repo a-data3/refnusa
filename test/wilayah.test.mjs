@@ -37,8 +37,26 @@ test('the whole kelurahan list is refused; unknown codes are 404', async () => {
   const all = await api(s.base, '/v1/wilayah?level=kelurahan');
   assert.equal(all.status, 400);
   assert.match(all.body.message, /parent_code/);
+  assert.doesNotMatch(all.body.message, /kelurahan/);
   assert.equal((await api(s.base, '/v1/wilayah/99.99')).status, 404);
   assert.equal((await api(s.base, '/v1/wilayah?parent_code=99')).status, 404);
+});
+
+test('level must match the parent code\'s own child level', async () => {
+  const mismatch = await api(s.base, '/v1/wilayah?level=kecamatan&parent_code=31');
+  assert.equal(mismatch.status, 400);
+  assert.equal(mismatch.body.error, 'invalid_parameter');
+  assert.match(mismatch.body.message, /with a 2-character parent_code, level must be kabupaten/);
+  const ok = await api(s.base, '/v1/wilayah?level=kabupaten&parent_code=31');
+  assert.equal(ok.status, 200);
+  assert.ok(ok.body.items.some((i) => i.name === 'Kota Administrasi Jakarta Pusat'));
+});
+
+test('a kelurahan-length parent_code has no children: 400, not an empty list', async () => {
+  const r = await api(s.base, '/v1/wilayah?parent_code=31.71.01.1001');
+  assert.equal(r.status, 400);
+  assert.equal(r.body.error, 'invalid_parameter');
+  assert.match(r.body.message, /no children/);
 });
 
 test('postal codes both ways', async () => {

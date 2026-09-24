@@ -26,7 +26,9 @@ export function load(db) {
     }
     latest = doc;
   }
-  if (!latest) return { status: 'not_loaded', row_count: 0, note: 'not loaded yet' };
+  if (!latest) return { status: 'not_loaded', row_count: 0, note: '' };
   const years = files.map((f) => f.slice(9, 13)).join(', ');
-  return { status: 'loaded', row_count: rows, source_instrument: latest.source_instrument, effective_date: latest.effective_date, note: `Years loaded: ${years}.` };
+  // With one file its own decree is the whole story; with more, no single decree covers every row.
+  const source_instrument = files.length > 1 ? 'SKB 3 Menteri, one decree per year; each row names its own' : latest.source_instrument;
+  return { status: 'loaded', row_count: rows, source_instrument, effective_date: latest.effective_date, note: `Years loaded: ${years}.` };
 }

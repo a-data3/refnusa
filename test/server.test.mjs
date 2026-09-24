@@ -1,6 +1,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import http from 'node:http';
 import { startServer, api, ip, ROOT } from './helpers.mjs';
 import { ROUTES } from '../server/routes.mjs';
 import { DATASETS } from '../server/datasets.mjs';
@@ -41,11 +42,27 @@ test('a path with malformed percent-encoding answers 400 invalid_parameter, not 
   assert.equal(r.body.error, 'invalid_parameter');
 });
 
-test('a route whose dataset is not loaded answers 404 dataset_not_loaded, never a figure', async () => {
+test('a doubled leading slash with an encoded slash (C1 repro) does not crash the server; /health still answers', async () => {
+  const s2 = await startServer();
+  const res = await new Promise((resolve, reject) => {
+    const req = http.request({ hostname: '127.0.0.1', port: Number(new URL(s2.base).port), path: '//v1%2F', method: 'GET' }, resolve);
+    req.on('error', reject);
+    req.end();
+  });
+  const chunks = [];
+  for await (const chunk of res) chunks.push(chunk);
+  assert.ok([400, 404].includes(res.statusCode), `status was ${res.statusCode}`);
+  const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  assert.ok(body.error);
+  assert.equal((await api(s2.base, '/health')).status, 200);
+  await s2.stop();
+});
+
+test('a route whose dataset is not loaded answers 404 dataset_not_loaded, with a clean message and no Indonesian description leaking in', async () => {
   const r = await api(s.base, '/v1/wages/umk?year=2026&regency_code=32.73');
   assert.equal(r.status, 404);
   assert.equal(r.body.error, 'dataset_not_loaded');
-  assert.match(r.body.message, /wages_umk/);
+  assert.equal(r.body.message, 'wages_umk: not loaded yet.');
 });
 
 test('invalid parameters answer 400 without echoing the value', async () => {
