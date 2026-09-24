@@ -58,11 +58,13 @@ This is the handoff for the next session, or for after a context compaction. Rea
 
 - **One agent at a time on Refnusa.** KitAjar and Cellfolk run 2 each; the operator told them so
   through this session at 22:35.
+- **Hard stop: all progress stops at 08:15 WIB on 2026-09-25** (operator, 2026-09-24 23:15; relayed
+  to KitAjar and Cellfolk). Start nothing that cannot finish by then.
 - **Timers** (session-only, set at the operator's request):
-  - a one-shot at 03:33 on 2026-09-25 wakes Cellfolk and KitAjar and resumes Refnusa;
-  - an hourly watchdog at :23 resumes after a usage-limit stop.
-
-  Delete the watchdog when the operator is back.
+  - 03:33: a one-shot wakes Cellfolk and KitAjar and resumes Refnusa;
+  - :23 every hour: a watchdog resumes after a usage-limit stop, and deletes itself from 08:15;
+  - 07:47: wrap-up (commit, docs, push);
+  - 08:15: hard stop (stop agents, delete the crons, tell the two sessions to stop, final status).
 - **Models:** agents run on Sonnet with the model passed explicitly, and the planner on Fable 5.1.
 - **Deploys:** only with a green harness and from a clean export. Never touch TiadaKesan. Take the
   shared lock `/var/lock/playgroundserver-deploy.lock`; the nginx link is `zz-refnusa`.
