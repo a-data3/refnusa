@@ -49,10 +49,10 @@ smaller findings are fixed too.
 ## What needs your hand
 
 1. Look at the site on your phone and desktop.
-2. Decide the brand name. "Refnusa" appears in six files (listed in the design delta, section 6),
-   so a rename is quick.
-3. Buy the domain once the name is settled. After that I point the site at it and turn the sslip
-   address into a redirect.
+2. Brand: decided on 2026-09-24, Refnusa. The audit that day found no mark in PDKI or TMview, no
+   company or product using the name, and refnusa.com, refnusa.dev and refnusa.id all free.
+3. Buy refnusa.com (refnusa.dev optional) once the data gaps are filled. After that I point the site
+   at it and turn the sslip address into a redirect.
 4. Say when to list it. Listing means a public code repo with fresh history under the persona, the
    official MCP registry, then Smithery and Glama. That day starts the 90-day test in `PLAN.md`.
 5. Later, per `OPERATOR-ACTIONS.md`: the mailbox on the new domain, then the Polar.sh product at

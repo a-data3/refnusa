@@ -134,7 +134,8 @@ Newest first.
 
 ## 11. Next actions
 
-- Operator: review the live page and API; decide the brand name; then buy the domain (refnusa.dev or the new name's) and say so. No Cloudflare account is needed for hosting any more.
+- Brand decided 2026-09-24: Refnusa. The audit that day found no mark in PDKI or TMview, no company or product using the name, and refnusa.com, refnusa.dev and refnusa.id all unregistered. Operator: buy refnusa.com (refnusa.dev optional) once the data gaps below are filled, and say so. No Cloudflare account is needed for hosting.
+- Before the purchase (operator's order 2026-09-24): the `dataset-scout` agent fills the partial and not-loaded datasets one run at a time (UMP 2026 missing provinces, then the UMK starter set); the main session verifies each run and redeploys.
 - After the domain: point it at 43.156.92.70, then deploy with the old sslip name in `REDIRECT_HOSTS` and the new `PUBLIC_ORIGIN` (`deploy/vps/README.md`); rename the brand in the six places listed in the design delta section 6 if the name changes.
 - After the operator approves the listing: create the public code repo with fresh history under the persona, publish `server.json` to the MCP registry, submit to Smithery and Glama. That day is day 0 of `PLAN.md` section 1.
 - Data, next build: UMP 2026 for the 19 missing provinces (named in `/v1/datasets`), the starter UMK set (scout task D6), the Isya angle and ihtiyat from an official Kemenag document.

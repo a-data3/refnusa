@@ -2731,3 +2731,43 @@ primary source is left out and named as missing, never estimated.
 - After Task 4 the site is live; later tasks redeploy only in Task 10, unless a finished dataset task leaves slot A idle while scouts still run, in which case the controller may redeploy early with the same command.
 - Task 7's reference test may skip only if D4 found no Kemenag schedule; the controller then records a ruling and the report says the prayer times are unverified against Kemenag.
 - Final review: `final-reviewer` on opus over the whole branch from `d8e78ea`, then one fix wave and one scoped re-review. Then Task 10, then the controller writes `REPORT.md`, adds the dated `PLAN.md` status line and next actions, pushes, and deletes this plan's SDD workspace.
+
+---
+
+### Task 11: Rework the docs page into a reference manual (operator, 2026-09-24)
+
+**Agent:** implementer (sonnet); review by the controller on renders in light and dark at 375, 1024 and 1440
+
+The operator judged the gazette page as looking AI-built and named three references: UI/UX Pro Max,
+21st.dev and Material Design 3 components. The binding design is the decision block at the top of
+`design-system/refnusa/MASTER.md` (2026-09-24 rework); read it in full before writing any markup.
+
+**Files:**
+- Rewrite: `site/index.html` (template with markers), `site/site.css`, `site/404.html`
+- Create: `site/app.js` (progressive enhancement only)
+- Rewrite: `scripts/build-site.mjs` (keeps its exported `buildSite(origin, outDir, dbPath)` signature)
+- Remove: `site/fonts/newsreader-latin-wght-normal.woff2` and `site/fonts/LICENSE-newsreader.txt`
+- Modify: `test/site.test.mjs`, `deploy/vps/nginx/refnusa-https.conf` (CSP gains `script-src 'self'`), and the deploy selftest only if it asserts the CSP text
+
+**Interfaces:**
+- Consumes: `ROUTES`, `runTool` (`server/routes.mjs`), `ApiError` (`server/core.mjs`), `build/refnusa.db`.
+- Produces: `buildSite(origin, outDir, dbPath)` writing `index.html`, `404.html`, `site.css`, `app.js` and `fonts/` into `outDir`; Task 10's deploy uploads that folder unchanged.
+
+**Page structure** (in this order; ids are the anchors the navigation uses):
+1. `#overview`: h1 "Indonesian reference data API"; one paragraph: "Public holidays, minimum wages, region and postal codes, income tax tables, prayer times, and NIK and plate checks for Indonesia, over REST and MCP. Every record names the regulation it comes from and the date that regulation took effect."; a "Base URL" code panel holding the origin; a quick-start example: `GET /v1/holidays/2026-08-17` with its real response.
+2. `#datasets`: h2 "Datasets"; one row per dataset from the database: the English label, the code name in mono, the source instrument (clamped to two lines with the full text in a `title` attribute and a `<details>` "Full source"), coverage as a linear progress meter with a text label, the status in plain text. Coverage: UMP is `row_count` of 38 provinces; every other loaded dataset is complete; not loaded is empty.
+3. `#rest`: h2 "REST reference"; a short paragraph (JSON, no key, 60 requests a minute, errors in `#errors`); then one `<section id="route-<slug>">` per REST route in `ROUTES` order: h3 with the method (mono, `--primary`) and the path (mono); the description; a parameter table (Name, Type, Required, Description; from the route's `params`); then the example column: request tabs (cURL, JavaScript, Python) and a response panel with the HTTP status line.
+4. `#mcp`: h2 "MCP server"; the endpoint URL; connection tabs (Claude Code: `claude mcp add --transport http refnusa ORIGIN/mcp`; Claude.ai: the steps "Settings, Connectors, Add custom connector, paste ORIGIN/mcp" as a short ordered list; JSON config: the `mcpServers` object); one example exchange: a `tools/call` request for `get_ump` with `{ "year": 2026, "province_code": "31" }` and its real result; then the tools list (Material 3 two-line list: name, arguments, description) from `ROUTES`.
+5. `#sources`: h2 "Sources and changelog"; the sources paragraph from the current page (keep its wording, drop "working name"); the ten newest changelog entries from the database as a list (date, dataset, summary).
+6. `#errors`: h2 "Limits and errors"; the rate limit sentence; a table of error codes (`invalid_parameter` 400, `bad_json` 400, `not_found` 404, `dataset_not_loaded` 404, `body_too_large` 413, `rate_limited` 429, `server_error` 500) with one line each.
+7. Footer: "Refnusa. Built and run with AI assistance. Data from Indonesian government instruments and the open datasets named in Sources." and links to `/openapi.json`, `/changelog.json`, `/v1/datasets`.
+
+**Real examples, generated at build time.** `build-site.mjs` opens the database read-only and runs each example through `runTool`; an `ApiError` becomes its JSON error body with its status. Example arguments per route: `/v1/datasets` none; `/v1/holidays` `year=2026`; `/v1/holidays/:date` `2026-08-17`; `/v1/wages/ump` `year=2026&province_code=31`; `/v1/wages/umk` `year=2026&regency_code=32.73` (shows whatever the data says, a 404 while UMK is not loaded); `/v1/wilayah` `parent_code=31`; `/v1/wilayah/:code` `31.71.01.1002`; `/v1/postal-codes/reverse` `code=10150`; `/v1/postal-codes/:wilayah_code` `31.71.01.1001`; `/v1/tax/pph21-ter` `category=A&income_idr=10000000`; `/v1/tax/ptkp` `status=K/1`; `/v1/prayer-times` `city_code=31.71&date=2026-10-01`; `POST /v1/validate/nik` body `{"nik":"3171010101900001"}`, captioned "made-up example number"; `/v1/validate/plate` `plate=B 1234 XYZ`. Arrays longer than three items show the first three, then a muted comment line `// 22 more` inside the panel. JSON highlighting: escape HTML first, then wrap keys, strings, numbers and punctuation in spans; no library.
+
+**`site/app.js`** (no dependencies, runs after `DOMContentLoaded`): turns each `.tabs` block into an ARIA tablist (buttons with `role="tab"`, `aria-selected`, `aria-controls`; panels with `role="tabpanel"`; Left and Right arrows, Home and End); adds a "Copy" button to each code panel header that copies the panel's text with `navigator.clipboard.writeText` and shows the snackbar "Copied" for 2 seconds in a `role="status"` element; marks the navigation row of the section in view with `aria-current="true"` using `IntersectionObserver`. Without JavaScript all tab panels show, each under a visible label, and no copy buttons render.
+
+- [ ] **Step 1: tests first.** Rewrite `test/site.test.mjs` to keep the marker, copy-rule, anchor, no-sideways-scroll and one-h1 checks, and add: no element with class `num` and no h2 that starts with two digits; the loaded font families are "IBM Plex Sans" and "IBM Plex Mono" and not "Newsreader"; one `section[id^="route-"]` per REST route, each with a response panel containing `source_instrument` or `"error"`; with JavaScript disabled every `[role="tabpanel"], .tab-panel` is visible; with JavaScript on, clicking the second tab of the first tab set hides the first panel and shows the second; the measured contrast of body text, secondary text and links against their backgrounds is at least 4.5 in light and in dark (`page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }])`); renders saved to `build/renders/` as `index-375.png`, `index-1024.png`, `index-1440.png` and `index-1440-dark.png`. Run it and watch it fail.
+- [ ] **Step 2: build script, template, stylesheet, script** as above. Query UI/UX Pro Max once more before the CSS: `python .claude/skills/ui-ux-pro-max/scripts/search.py "documentation navigation drawer tabs" --domain ux -n 3`.
+- [ ] **Step 3: CSP.** In `deploy/vps/nginx/refnusa-https.conf` change the policy to `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`. Run the selftest.
+- [ ] **Step 4: look.** `npm test` green; open every render and fix what looks cramped, misaligned or generic before reporting; describe the renders in the report.
+- [ ] **Step 5: commit** with explicit paths; never deploy (the controller deploys from a clean export).

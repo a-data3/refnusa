@@ -12,57 +12,97 @@
 
 ---
 
-## Decision (planner, 2026-09-23): the rules the site follows
+## Decision (2026-09-24 rework): the rules the site follows
 
-This block overrides the generated sections below. Queries run: `--design-system` (result: Minimalism
-and Swiss Style, FAQ/Documentation Landing, JetBrains Mono + IBM Plex Sans, a dark code palette),
-`--domain typography` ("News Editorial": Newsreader; "Developer Mono": IBM Plex Sans),
-`--domain color` ("Knowledge Base/Documentation": neutral grey, one accent, light), `--domain ux`
-(table overflow, line height 1.5 to 1.75, body contrast, visible focus, keyboard order),
-`--domain style` (Minimalism and Swiss Style; Editorial Grid). The generated dark palette, shadows,
-8 to 12 px radii, hover lifts and cursor-pointer cards are rejected: the portfolio rules want a light,
-hairline, one-accent page, and the subject (decrees, gazettes, reference tables) wants paper, ink and
-ruled tables.
+This block overrides everything below it. The 2026-09-23 "gazette" decision is withdrawn: the operator
+judged that page as looking AI-built (editorial serif headline, mono kicker, numbered sections, a
+decorative accent rule, a single long column). The rework follows three references the operator
+named: UI/UX Pro Max (this repo's skill: Minimalism and Swiss style for documentation, IBM Plex Sans
+with a monospace for code, keyboard and contrast rules, card layout for tables on phones), Material
+Design 3 components (https://m3.material.io/components: top app bar, navigation drawer, secondary
+tabs, lists, outlined containers, linear progress, snackbar, state layers), and 21st.dev (crafted
+developer components such as Vercel's code block and package-installer tabs: a file-name header, a
+copy action, calm dark code panels).
 
-**Point of view.** A government gazette page turned into developer documentation: paper background,
-ink text, hairline rules, numbered sections, ruled tables, monospace codes, one red accent taken from
-the seal stamped on an Indonesian decree. Restrained, not plain.
+**Point of view: a reference manual, not a landing page.** The page is the product's documentation.
+It opens with what the product does and a real request with its real response, then a navigable
+reference of datasets, endpoints and MCP tools, every example generated from the live database at
+build time. Nothing decorative: no hero art, no gradients, no glow, no numbered sections, no kicker,
+no marketing lines.
 
-**Type.** Display: `Newsreader Variable` (opsz and wght axes, weight 500) for the wordmark, the H1 and
-section headings. Body and UI: `IBM Plex Sans` 400/500/600. Codes, tables of codes, kickers and status
-labels: `IBM Plex Mono` 400. All three self-hosted from `site/fonts/` (fontsource packages, OFL),
-`font-display: swap`, no Google Fonts request. Body 16 px, line height 1.6, measure 68ch. H1
-`clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)`, line height 1.05, letter spacing -0.01em. H2 1.75rem with a
-two-digit section number in mono and accent before it ("01 Datasets"). Labels sentence case, never
-uppercase.
+**Layout.**
+- Top app bar, sticky, 56 px, `--surface` with a 1 px `--outline-variant` bottom line: the wordmark
+  "Refnusa" (IBM Plex Sans 600, 18 px) and a muted "API reference" label on the left; the base URL in
+  mono 13 px on the right from 1024 px. Below 1024 px a native `<details>` "Menu" disclosure opens the
+  navigation list (works without JavaScript).
+- From 1024 px: a navigation drawer, 248 px, sticky under the app bar, scrolling on its own, on
+  `--surface-container-low`; then the main column, max 1040 px, 40 px side padding.
+- Endpoint entries from 1280 px: two columns, the description, parameters and errors on the left, the
+  request tabs and the response panel on the right (the Stripe reference pattern). Below 1280 px they
+  stack.
+- Phones: 16 px side gutters, tables become labelled stacked rows, nothing scrolls sideways except
+  inside a code panel.
 
-**Colour tokens** (light only, no dark mode tonight):
+**Type.** IBM Plex Sans 400, 500 and 600 for all text; IBM Plex Mono 400 for code, paths, parameter
+names and the base URL. No serif, no display face. Scale: h1 32/40 (28/36 on phones), 600, -0.01em;
+h2 24/32 600; h3 18/26 600; body 16/26; small and labels 14/20 500; code 13.5/22. Sentence case
+everywhere, no uppercase labels.
 
-| Token | Hex | Use |
-|---|---|---|
-| `--paper` | `#FAF9F6` | page background |
-| `--surface` | `#FFFFFF` | table and code surfaces |
-| `--ink` | `#1C1917` | text, 15.9:1 on paper |
-| `--ink-muted` | `#57534E` | secondary text, 6.6:1 on paper |
-| `--rule` | `#E7E5E4` | hairline borders, 1 px everywhere |
-| `--rule-strong` | `#D6D3D1` | table header rule |
-| `--accent` | `#A31621` | the one accent: hero rule, section numbers, link underline, focus ring; 7.4:1 on paper |
-| `--accent-ink` | `#7F1019` | link hover |
-| `--code-bg` | `#F4F3EF` | code block background |
+**Colour roles** (Material 3 naming; one accent, the Refnusa red; light and dark):
 
-**Rules.** One accent. Hairline 1 px borders, never a one-side accent bar. Radius 2 px. No shadows,
-no gradients, no hover lifts. No emoji, no icon fonts; if an icon is ever needed it is inline SVG from
-Lucide. No pill badges: dataset status is plain mono text ("Loaded", "Partial", "Not loaded yet").
-Links are ink with a 1 px accent underline (`text-decoration-color`), accent on hover, 150 ms colour
-transition only, `prefers-reduced-motion` removes it. Focus: `outline: 2px solid var(--accent);
-outline-offset: 2px` on every interactive element. Tables wrap in `overflow-x: auto` so 375 px never
-scrolls sideways. Code blocks: mono 0.875rem, `--code-bg`, 1 px rule, `overflow-x: auto`.
+| Role | Light | Dark | Use |
+|---|---|---|---|
+| `--surface` | `#FFFFFF` | `#121316` | page |
+| `--surface-container-low` | `#F7F7F8` | `#17191D` | navigation drawer, table headers |
+| `--surface-container` | `#F1F2F4` | `#1D2025` | inline code |
+| `--outline-variant` | `#E4E6EA` | `#2B2F36` | every hairline |
+| `--outline` | `#C9CDD3` | `#3A3F47` | stronger rules, the coverage track |
+| `--on-surface` | `#16181C` | `#E7E9EC` | text |
+| `--on-surface-variant` | `#545A63` | `#A9B0BA` | secondary text |
+| `--primary` | `#A31621` | `#F2B8B5` | links, the active tab indicator, focus ring, method label |
+| `--primary-container` | `#FBEAEA` | `#3B1418` | the active navigation item |
+| `--on-primary-container` | `#7F1019` | `#FFDAD6` | text on the active navigation item |
+| `--code-surface` | `#16181C` | `#0C0D0F` | code panels in both themes |
+| `--on-code` | `#E7E9EC` | `#E7E9EC` | code text |
+| `--code-muted` | `#9AA1AB` | `#9AA1AB` | punctuation, comments, the panel header |
+| `--code-key` | `#F2B8B5` | `#F2B8B5` | JSON keys |
 
-**The one bold moment.** The hero: a 2 px accent rule, a mono kicker, then the H1 statement set large
-in Newsreader with two code blocks (REST and MCP) under it. Everything after the hero is quiet.
+Every text pair meets 4.5:1; the render test measures the main ones in both themes.
 
-**Spacing.** The `--space-*` table below (4 to 64 px), standard density. Page width 1120 px centred,
-20 px side gutter at 375.
+**Components.**
+- Code panel (after Vercel's code block on 21st.dev): a header row with the language or file label in
+  mono 12 px `--code-muted` and a "Copy" text button with a 16 px Lucide clipboard icon; the body a
+  `pre` on `--code-surface`, 16 px padding, horizontal scroll inside; 1 px `--outline-variant`
+  border, radius 6 px. JSON gets two-tone highlighting (keys in `--code-key`, the rest `--on-code`,
+  punctuation `--code-muted`), produced at build time with no library.
+- Tabs (Material 3 secondary tabs): a tab list over each set of examples (cURL, JavaScript, Python;
+  Claude Code, Claude.ai, JSON config), labels 14 px 500, a 2 px `--primary` active indicator under
+  the active label, a 1 px `--outline-variant` line under the list, hover and focus state layers.
+  Arrow keys move between tabs. Without JavaScript every panel shows, stacked, each under its label.
+- Navigation drawer (Material 3): 36 px rows, radius 4 px (never a pill), hover state layer, the
+  active section on `--primary-container` with `--on-primary-container` text, set by a small
+  scroll observer. Groups: Overview, Datasets, REST reference (one row per endpoint, the method in
+  mono), MCP, Sources and changelog, Limits and errors.
+- Coverage (Material 3 linear progress, determinate): a 4 px track in `--outline-variant` with an
+  `--on-surface-variant` fill, beside a text label such as "19 of 38 provinces"; status as plain text
+  ("Loaded", "Partial", "Not loaded yet"), never colour alone.
+- Lists (Material 3 two-line list items) for the MCP tools: the tool name in mono, its arguments, one
+  line of description; 1 px dividers.
+- Snackbar (Material 3): "Copied" on `--on-surface` with `--surface` text, bottom left, 2 seconds,
+  `role="status"`.
+- State layers (Material 3): hover 6 percent, pressed 10 percent of `--on-surface`; a visible 2 px
+  `--primary` focus outline with 2 px offset on every interactive element.
+
+**Rules kept from the portfolio.** One accent; 1 px hairlines; never a one-side accent bar (the active
+navigation item is a filled row, the tab indicator sits under the label inside the tab); radius 4 px
+on controls and 6 px on panels, nothing rounder; no shadows or gradients; no pill badges; no emoji;
+Lucide inline SVG icons only where they label an action (copy, external link); no em dashes as clause
+glue in copy; motion only 150 ms colour and background transitions, removed under
+`prefers-reduced-motion`.
+
+**JavaScript.** One self-hosted file, `site/app.js`, as progressive enhancement: tabs, copy with
+snackbar, the navigation scroll observer. The page reads completely without it. The nginx
+Content-Security-Policy gains `script-src 'self'`.
 
 ---
 
