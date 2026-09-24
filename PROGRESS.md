@@ -38,21 +38,25 @@ This is the handoff for the next session, or for after a context compaction. Rea
   | 9, listing itself | Only on the operator's yes |
   | 10 to 12 | Gated on search data |
 
-## Overnight work queue (one agent at a time; the operator said "Push the project further!")
+## Overnight work queue (the operator said "Push the project further!")
 
-1. **Task 4 scout.** It writes `seo/queries.md` and commits.
-2. **Task 9 drafts.** An implementer rewrites `GTM.md` sections 3 and 4, with the canonical
-   descriptions from `seo/brief.md`, the real coverage figures, and the live refnusa.dev address.
-   These are drafts only.
-3. **Items deferred from the final review.** An implementer covers:
-   - parameter schemas in `server/openapi.json`;
-   - HEAD answers;
-   - source fields on invalid-plate answers;
-   - a supported-versions list for the MCP `protocolVersion`.
+Done overnight:
+- Search plan Tasks 4 (`seo/queries.md`) and 9 (drafts in `GTM.md`).
+- The four items deferred from the final review, live in build `2df001d`.
+- Search Console verified, with indexing requested for the home page.
+- `README.md` rewritten for developers (`aa42636`).
 
-   Test first, then deploy.
-4. **Finish:** update `WORKBOOK.md`, `PLAN.md`, `REPORT.md` and this file, then push to
-   `a-data3/refnusa` (private).
+Open:
+1. `dataset-scout`, UMP group A (13, 15, 61, 71, 75, 76). Started 03:35, one agent.
+2. From the 06:01 parallel window:
+   - UMP group B (81, 82, 93, 95, 96);
+   - the decree number for Makassar's UMK (73.71);
+   - an official Kemenag source for the Isya angle and ihtiyat;
+   - a `server.json` draft for the MCP registry. It is a draft only; publishing waits for the
+     operator's yes.
+3. Bing Webmaster Tools: waits for the operator to accept Microsoft's updated terms on the
+   persona account (the prompt is open in the operator's Chrome).
+4. The 07:47 wrap-up and the 08:15 hard stop.
 
 ## Operator constraints in force (2026-09-24)
 
