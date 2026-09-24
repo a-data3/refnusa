@@ -3,3 +3,7 @@
 Append-only. Newest entry at the bottom. One line per entry.
 
 2026-09-24 plan adopted; Phase A Tasks 1 to 4 begin; the temporary host stays noindex.
+2026-09-24 22:40 the operator bought refnusa.dev at Sav.com; DNS set to Sav custom records, A @ and A www to 43.156.92.70, no proxy.
+2026-09-24 22:47 Task 5 done: domain switch deployed (1b4e9d5), certificate for refnusa.dev, www.refnusa.dev and the sslip name; www and the sslip name answer 301 to https://refnusa.dev.
+2026-09-24 23:02 Tasks 2, 3 and 6 deployed (9e01588): noindex removed on refnusa.dev, robots.txt live, the connect line at the top of the page, the MCP method and tool in the app log. PUBLIC_ORIGIN fixed to https://refnusa.dev by the kit.
+2026-09-24 23:02 manual test calls against production by the main session: one MCP ping (the deploy check) and one tools/call check_holiday for 2026-12-25; not real traffic.
