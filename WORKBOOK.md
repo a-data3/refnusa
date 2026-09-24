@@ -4,7 +4,7 @@ Session-start map. Read this file first, then `PLAN.md`'s status log (newest ent
 
 ## 1. The product
 
-Refnusa is a Cloudflare Worker that serves Indonesian reference data (public holidays and cuti bersama, provincial and starter regency minimum wages, administrative region and postal codes, income tax tables, computed prayer times, and NIK and plate validators) to two audiences from one D1 database: AI agents over the Model Context Protocol at `/mcp` and `/sse`, and human developers over a REST API twin. Every record carries the decree or regulation it comes from and the date it took effect, so freshness, not feature count, is what separates it from the two Indonesian incumbents (apiindonesia.id, api.co.id) and the loose set of single-purpose GitHub repos developers currently combine. The product carries no fixed revenue target. The memo (`memos/06-refnusa.md` in the portfolio repo) sets a 90-day pass or fail instrumentation plan instead (`PLAN.md` section 1). It graduates to a funded, targeted effort only if real MCP traffic, a paying Polar.sh key, or an x402 payment shows up by day 90.
+Refnusa is a Node service on the shared VPS `playgroundserver` (moved from the planned Cloudflare Worker on 2026-09-23 at the operator's word) that serves Indonesian reference data (public holidays and cuti bersama, provincial and starter regency minimum wages, administrative region and postal codes, income tax tables, computed prayer times, and NIK and plate validators) to two audiences from one SQLite database: AI agents over the Model Context Protocol at `/mcp`, and human developers over a REST API twin. Every record carries the decree or regulation it comes from and the date it took effect, so freshness, not feature count, is what separates it from the two Indonesian incumbents (apiindonesia.id, api.co.id) and the loose set of single-purpose GitHub repos developers currently combine. The product carries no fixed revenue target. The memo (`memos/06-refnusa.md` in the portfolio repo) sets a 90-day pass or fail instrumentation plan instead (`PLAN.md` section 1). It graduates to a funded, targeted effort only if real MCP traffic, a paying Polar.sh key, or an x402 payment shows up by day 90.
 
 ## 2. Shared rules
 
@@ -26,25 +26,26 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 ## 3. Where everything lives
 
 - Repo: `D:\!! Claude\MONEY MAKING\06 - Refnusa\refnusa` (private GitHub repo `a-data3/refnusa`, created by the operator).
-- Local state: `D:\!! Claude\MONEY MAKING\06 - Refnusa\_local_state` for the wrangler token, Polar token, RapidAPI and Zyla keys, and the exchange API key if x402 runs. Never committed.
-- Live URL: none yet. Planned: `api.refnusa.dev` (Worker custom domain, REST plus `/mcp` and `/sse`) and `refnusa.dev` (Cloudflare Pages docs site).
-- Deploy command: `wrangler deploy` from the repo root once `wrangler.toml`, the D1 binding and the domain exist (`PRODUCT-SPEC.md` section 3).
-- Domain: refnusa.dev, Cloudflare Registrar (`OPERATOR-ACTIONS.md` item 1). Mailbox: bayu@refnusa.dev, Zoho Mail free org, plus a hello@ alias.
-- Analytics: Cloudflare Web Analytics on the docs site; Workers analytics for REST and MCP call counts, the primary source for the day 15 to 45 instrument.
-- Accounts: Cloudflare (Workers, D1, Pages, Registrar, one account), Polar.sh (shared with project 03 ChatNook), RapidAPI provider, Zyla provider, Zoho Mail, GitHub (`a-data3`), the MCP registry namespace (`io.github.a-data3` or a DNS TXT record on refnusa.dev), and, only if the x402 window is reached, a Bappebti-licensed exchange account (Indodax or Tokocrypto) for the off-ramp.
-- Docs: `WORKBOOK.md` (this file), `PLAN.md`, `RESEARCH.md`, `PRODUCT-SPEC.md`, `GTM.md`, `FINANCIALS.md`, `OPERATOR-ACTIONS.md`, `.claude/NOTES.md`.
+- Local state: `D:\!! Claude\MONEY MAKING\06 - Refnusa\_local_state`, holding `sources/` (every decree, dataset dump and page the data files cite) and any future keys. Never committed.
+- Live URL: `https://refnusa.43-156-92-70.sslip.io` since 2026-09-24, a temporary host on the shared VPS `playgroundserver` (noindex, brand provisional). REST under `/v1/`, MCP at `/mcp` (Streamable HTTP, 12 tools), plus `/health`, `/v1/datasets`, `/openapi.json`, `/changelog.json`.
+- Hosting: Node 24 service `refnusa-api` on 127.0.0.1:8788 (user `refnusa`, `/opt/refnusa`, env `/etc/refnusa/env`), static page in `/var/www/refnusa/site`, nginx site `/etc/nginx/sites-available/refnusa` enabled as `zz-refnusa`. TiadaKesan runs on the same box and is never touched. Every nginx or certbot step takes `/var/lock/playgroundserver-deploy.lock`, shared with the KitAjar and Cellfolk kits.
+- Deploy command: `bash deploy/vps/deploy.sh deploy refnusa.43-156-92-70.sslip.io` from a clean tree or a `git archive HEAD` export (the kit refuses a dirty tree). `check`, `rollback` and the domain switch are in `deploy/vps/README.md`. SSH key `~/.ssh/playgroundserver_ed25519`.
+- Domain: none bought. The operator decides the brand name first (2026-09-24); refnusa.dev is the candidate. Buying and pointing it is the last step.
+- Analytics: the nginx access log `/var/log/nginx/refnusa-access.log` (paths without query strings) until a counter exists; the day 15 to 45 instrument counts `POST /mcp` lines a week, excluding the operator's own address.
+- Accounts: none needed for hosting since the 2026-09-23 build moved to the VPS. Later, per `OPERATOR-ACTIONS.md`: Zoho Mail on the domain, Polar.sh (shared with ChatNook), RapidAPI and Zyla providers, the MCP registry namespace, and only if the x402 window is reached, a Bappebti-licensed exchange account.
+- Docs: `WORKBOOK.md` (this file), `PLAN.md`, `REPORT.md`, `RESEARCH.md`, `PRODUCT-SPEC.md` (with the VPS delta in `docs/superpowers/specs/2026-09-23-vps-build-design.md`), `GTM.md`, `FINANCIALS.md`, `OPERATOR-ACTIONS.md`, `.claude/NOTES.md`.
 
 ## 4. Session checklist
 
-- Start: read this file, then `PLAN.md`'s status log, and work out which instrumentation window (`PLAN.md` section 1) applies by calendar day.
-- After any change: run `npm test` (`PRODUCT-SPEC.md` section 12); if a dataset file changed, confirm the freshness check passes and the source and effective-date columns are filled in; if the docs site changed, query UI/UX Pro Max before styling it.
-- Before ending: deploy with `wrangler deploy`, check `api.refnusa.dev/health`, add a dated line to `PLAN.md`'s status log, and record the current instrumentation numbers if the window is active.
+- Start: read this file, then `PLAN.md`'s status log and `REPORT.md`, and work out which instrumentation window (`PLAN.md` section 1) applies by calendar day.
+- After any change: run `npm test` (73 tests: REST and MCP contracts, rate limit, freshness, renders of the page at 375 and 1440 in the installed Chrome, the deploy kit selftest). If a data file changed, confirm its rows carry `source_instrument`, `effective_date` and `source_url`. If the page changed, query UI/UX Pro Max first and look at `build/renders/`.
+- Before ending: commit, deploy with the kit from a clean tree, check `https://refnusa.43-156-92-70.sslip.io/health` and TiadaKesan's `/api/health`, add a dated line to `PLAN.md`'s status log, and record the instrumentation numbers if a window is active.
 
 ## 5. Recurring routines
 
 - Build runs: only when the operator asks, through the `planner` (section 8). No crons of this project's own; portfolio routines live in the root `ROUTINES.md`.
 - Daily, once community accounts exist and the operator has approved them: draft, not post, replies in Indonesian developer communities, ten link-free for every one with a link.
-- Weekly: pull Workers analytics and directory star counts into `PLAN.md`'s KPI table (section 8).
+- Weekly, once the listing is live: count `POST /mcp` and REST lines in the nginx access log and pull directory star counts into `PLAN.md`'s KPI table (section 8).
 - September or October each year: re-run the holiday ingestion script against that year's SKB 3 Menteri decree.
 - December each year: re-run the UMP ingestion script against Kemnaker's guidance and the provincial Kepgub figures.
 - On every Kemendagri wilayah reissue (three happened in 2025 alone): re-run the wilayah and postal ingestion script and bump the effective-date column.
@@ -52,7 +53,7 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 
 ## 6. Current state, dated
 
-2026-09-06: planning stage. This document set is being written by the planner agent from the CEO memo and the wave 1 and wave 2 research. No code, no D1 database, no domain, no accounts exist yet. The 90-day instrumentation clock has not started. Day 0 is the day the free MCP and REST tier goes live and is listed in the official MCP registry.
+2026-09-24: live at `https://refnusa.43-156-92-70.sslip.io` (build feda0be). Loaded: holidays 2026 and 2027 (SKB 3 Menteri), 91,599 wilayah codes and 83,762 postal codes (cahyadsn, MIT), PPh 21 TER and PTKP (PP 58/2023, PMK 101/PMK.010/2016), computed prayer times for 514 kabupaten/kota (within 1 minute of Kemenag's Jakarta schedule), 57 plate prefixes (Perpol 7/2021), the NIK validator (PP 40/2019 Pasal 31 ayat 1). Partial: UMP 2026, 19 of 38 provinces. Not loaded: UMK. Nothing listed or published; day 0 of the 90-day clock waits for the operator's brand, domain and listing decisions (`REPORT.md`).
 
 ## 7. What done looks like for the next month
 

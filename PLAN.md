@@ -129,10 +129,14 @@ Second point: the "500 or more real MCP calls a week" threshold is demanding aga
 
 Newest first.
 
+- 2026-09-24 11:00 WIB: live at https://refnusa.43-156-92-70.sslip.io (build feda0be), on the shared VPS instead of Cloudflare at the operator's word (2026-09-23). Built overnight with the Superpowers method: the Fable planner wrote the VPS design delta, the gazette design and Task 1; the main session wrote Tasks 2 to 10 and ran the loop; Sonnet implementers; Opus final review. Harness: 73 tests, 72 pass, 1 skips (UMK has no data yet). Loaded: holidays 2026 and 2027, 91,599 wilayah and 83,762 postal codes, TER and PTKP, prayer times for 514 kabupaten/kota (within 1 minute of Kemenag's Jakarta schedule on six dates), 57 plate prefixes, the NIK validator; UMP 2026 partial (19 of 38 provinces); UMK not loaded. The final review's one Critical finding (a request path that crashed the API process) is fixed and deployed; the crash probe now answers 404. TiadaKesan answered 200 before and after each of the three deploys. Nothing listed or published; day 0 not started. Two usage-limit stops overnight; a pause from 07:32 to 10:09 at the operator's word. Details in `REPORT.md`.
 - 2026-09-06: planner wrote the full document set (`WORKBOOK.md`, `PLAN.md`, `RESEARCH.md`, `PRODUCT-SPEC.md`, `GTM.md`, `FINANCIALS.md`, `OPERATOR-ACTIONS.md`, `.claude/NOTES.md`) from the CEO memo and the wave 1 and wave 2 research. No code, no accounts, no domain yet. Day 0 of the 90-day clock has not started.
 
 ## 11. Next actions
 
-- Operator: work through `OPERATOR-ACTIONS.md` in order, starting with the refnusa.dev domain and the Cloudflare account.
-- Build session: scaffold the Worker and D1 schema per `PRODUCT-SPEC.md` section 3, following week 1 of section 6.
+- Operator: review the live page and API; decide the brand name; then buy the domain (refnusa.dev or the new name's) and say so. No Cloudflare account is needed for hosting any more.
+- After the domain: point it at 43.156.92.70, then deploy with the old sslip name in `REDIRECT_HOSTS` and the new `PUBLIC_ORIGIN` (`deploy/vps/README.md`); rename the brand in the six places listed in the design delta section 6 if the name changes.
+- After the operator approves the listing: create the public code repo with fresh history under the persona, publish `server.json` to the MCP registry, submit to Smithery and Glama. That day is day 0 of `PLAN.md` section 1.
+- Data, next build: UMP 2026 for the 19 missing provinces (named in `/v1/datasets`), the starter UMK set (scout task D6), the Isya angle and ihtiyat from an official Kemenag document.
+- Deferred from the final review: parameter schemas in `server/openapi.json`, HEAD answers, source fields on invalid-plate answers, a supported-versions list for MCP `protocolVersion`.
 - Do not turn on Polar.sh pricing or the x402 endpoint ahead of their day-46 and day-76 gates, even if the code is ready sooner.

@@ -1,0 +1,84 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-09-23-refnusa-build-night.md
+
+Controller: main session (Opus). Max 2 agents at once (operator, 2026-09-23 21:5x WIB). Fable planner wrote the spec delta, MASTER.md and Task 1 before its usage limit; main session wrote Tasks 2 onward.
+
+## Rulings before execution
+- Ruling: the main session is the SDD controller; the Fable planner's work (spec delta, MASTER.md, Task 1) stands as written, Tasks 2 onward are written by the main session from that spec delta — the Fable planner hit its usage limit mid-plan and the operator capped the run at 2 agents — cost if wrong: less Fable judgment on Tasks 2 onward; the Opus final review covers the branch.
+- Ruling: shared deploy lock is `/var/lock/playgroundserver-deploy.lock` with `flock -w 300`, adopted from the Cellfolk session so all three kits serialize on one file; nginx link `zz-refnusa` — cost if wrong: none known.
+- Ruling: scouts write data files but never commit; the implementer of the consuming task commits them with explicit paths — keeps each task's review package clean.
+
+## Progress
+- Task 1: dispatched implementer (sonnet), BASE d8e78ea
+- D1: dispatched scout (sonnet), holidays 2026 and 2027
+- D1: complete. holidays-2026.json (SKB 1497/2/5 2025, signed 2025-09-19, 17+8 rows) and holidays-2027.json (SKB 1205/3/2 2026, signed 2026-09-15, 18+8 rows); scanned PDFs in _local_state/sources/skb, transcribed visually
+- Task 1: implementer DONE, commit c29a3fc, 19/19 passing; review package review-d8e78ea..c29a3fc.diff; task review dispatched (sonnet)
+- D2: dispatched scout (sonnet), PTKP and TER
+- Plan: Tasks 2-10 and scout tasks D1-D6 appended by the main session (commit follows)
+- Task 1: review: spec compliant except 1 Important (plan-mandated) and 3 Minor
+- Task 1: Ruling: MCP errors echoing the tool or method name violate the Global Constraint on echoing input — the constraint wins over the brief's code — cost if wrong: slightly less helpful MCP error text
+- Task 1: Ruling: malformed percent-encoding answering 500 is load-bearing, not Minor (Review Focus 1 requires 400/404 for malformed input); fixed in round 1 — cost if wrong: one extra line of code
+- Task 1: minor (deferred): fixed calendar-aligned rate-limit window allows about 2x the limit across a minute boundary, and the 61st-request test could flake exactly at a rollover
+- Task 1: minor (deferred): MCP inputSchema collapses enum, pattern and date types to bare string; agents get less guidance than /openapi.json gives
+- Task 1: fix round 1 dispatched (resumed implementer, 2 findings), FIX_BASE c29a3fc
+- D2: complete. tax-ptkp.json (PMK 101/PMK.010/2016, effective 2016-01-01, 12 statuses) and tax-ter.json (PP 58/2023 Lampiran A/B/C, effective 2024-01-01, 44/40/41 brackets, top 34%); controller spot-check: first two brackets and top bracket per category match the Task 8 test values; K/I has no TER category in PP 58/2023
+- D4: dispatched scout (sonnet), Kemenag Jakarta schedule and parameters
+- Task 1: fix round 1/5 done by implementer (commit 4615da8, 21/21 passing); scoped re-review dispatched on review-c06b0ac..4615da8.diff (plan commit c06b0ac excluded from the range)
+- 2026-09-23 about 22:40 to 2026-09-24 02:30 WIB: session usage limit (Sonnet session limit, resets 02:30). Re-review of Task 1 and scout D4 died with it. KitAjar and Cellfolk sessions told to continue at 02:31.
+- Task 1: Ruling: the controller verified the 6 KB fix diff itself instead of re-dispatching the scoped re-review — the usage limit already cost four hours tonight — cost if wrong: a regression in two error strings or the decode guard, which the final review would catch. Both findings ADDRESSED (mcp.mjs fixed strings plus test; matchRoute decode guarded to 400 plus test; ApiError reaches the outer handler).
+- Task 1: complete (commits c29a3fc..4615da8, review clean after round 1)
+- Task 2: dispatched implementer (sonnet), BASE 4615da8
+- D4: re-dispatched scout (sonnet)
+- Task 2: Ruling: tasks whose diff is under about 30 KB of mostly transcribed plan code get the controller's own review instead of a task-reviewer dispatch — each review agent cost 150 to 200k tokens and the three build sessions share one usage limit — cost if wrong: less independent eyes per task; the Opus final review of the whole branch is the independent gate. Deploy and page tasks keep their reviewer.
+- Task 2: controller review of review-4615da8..0d8205d.diff: spec compliant (code matches the brief verbatim; 2026 rows 17 libur nasional + 8 cuti bersama, 2027 rows 18 + 8, as the scout reported); no Critical or Important findings.
+- Task 2: complete (commit 0d8205d, 30/30 passing, controller review clean)
+- Task 3: dispatched implementer (sonnet), BASE 0d8205d
+- D4: complete. prayer-reference.json: 6 dates (2026-02-19 to 2026-03-20) for KOTA JAKARTA from Ditjen Bimas Islam's own jadwal shalat service on bimasislam.kemenag.go.id (the Ramadan 1447 H PDFs now 404); prayer-method-source.json: kemenag.go.id article 2020-12-21 quoting the Dirjen Bimas Islam on Subuh at 20 degrees; Isya angle and ihtiyat not officially sourced.
+- D4: Ruling: accept the Bimas Islam service output as the Kemenag reference and stop searching for the Isya angle and ihtiyat — it is Kemenag's own computation on its own domain; the Isya 18 degrees and ihtiyat 2 stay labelled as estimates — cost if wrong: one more scout run later.
+- D3: dispatched scout (sonnet), UMP 2026 part 1 (provinces 11 to 36)
+- Task 7 pre-check (controller, scratch script): the plan's prayer algorithm with the starting method (Subuh 20, Isya 18, Ashar 1, ihtiyat 2, dhuhr offset 0) matches the Bimas Islam reference within 1 minute on all six times on all six dates; no calibration needed.
+- Task 3: implementer DONE, commit 07b9a9e, 35/35 passing. Controller review of the renders at 375 and 1440 (gazette look is right: Newsreader headline, mono kicker, accent rule, hairlines, one accent). Findings: mobile tables squeeze the source column (Important), hero MCP command clipped at 1440 (Important), no vertical rhythm between paragraphs and under tables (Important), holidays source shows only the 2027 decree (Minor, taken into the round because it misstates coverage).
+- Task 3: fix round 1 dispatched (resumed implementer), FIX_BASE 07b9a9e
+- D3 part 1: complete. ump-2026.json holds 10 of 16 provinces (11, 17, 18, 19, 21, 31, 32, 33, 34, 36), each from the decree or an official provincial page; missing 12, 13, 14, 15, 16, 35 (figures reported in the press but not confirmed on an official page, Jawa Timur's JDIH is behind a Cloudflare challenge).
+- D3: Ruling: the controller restored the sen the decrees state for 17 (2827250.90), 33 (2327386.07) and 36 (3100881.40), which the scout had truncated to integers against its own quoted decree text; the Task 9 loader now accepts two decimals — cost if wrong: none, the notes quote the decree wording.
+- Ruling: slot B stays idle until Task 4 (the first deploy) is done — the usage limit already stopped the run once and the deploy is what the operator reviews in the morning — cost if wrong: UMP part 2, validators and UMK scouting start later.
+- Task 3: fix round 1/5 done (commit baaf2b8, 35/35 passing); controller checked the new renders: stacked labelled tables at 375, hero commands full width at 1440, paragraph rhythm fixed. All four findings ADDRESSED.
+- Task 3: minor (deferred): the dataset note line repeats the Indonesian description before the English note, and prints "not loaded yet" in lower case under unloaded datasets; strip the description prefix and hide the bare "not loaded yet" note (final fix wave).
+- Task 3: complete (commits 07b9a9e..baaf2b8, review clean after round 1)
+- Task 4: dispatched implementer (sonnet), BASE baaf2b8; review by the controller on the live server (deploy task)
+- Task 4: implementer DONE, commit 3142d7b, 36/36 passing; first deploy clean on the first run, TiadaKesan 200/200 before and after (report).
+- Task 4: controller review on the live server, 03:43 WIB: https://refnusa.43-156-92-70.sslip.io answers 200 on /, /health, /v1/datasets, /v1/holidays/2026-08-17, /openapi.json, /changelog.json; MCP ping ok and tools/list gives 12; Let's Encrypt certificate valid to 2026-12-22; X-Robots-Tag noindex and the CSP present; access log carries paths without query strings. Server: link zz-refnusa, nginx -t ok, refnusa-api active on 127.0.0.1:8788 as user refnusa with MemoryMax 160M and IPAddressDeny any; the no-SNI certificate on 443 is still TiadaKesan's; TiadaKesan / and /api/health 200. The extra .gitattributes line (LF for deploy files) is accepted.
+- Task 4: complete (commit 3142d7b, controller review clean). The walking skeleton is live.
+- Task 5: dispatched implementer (sonnet), BASE 3142d7b
+- D3 part 2: dispatched scout (sonnet), UMP provinces 51 to 96 plus retries for 12, 13, 14, 15, 16, 35
+- Checkpoint push to origin master at 03:44 (private repo; the walking skeleton is live)
+- Task 5: implementer DONE, commit 2639d01, 43/43 passing. Controller review: 13 files as planned (TSVs 91,599 + 552 + 83,762 rows plus headers, meta, import script, two loaders, two handlers, route handlers swapped, tests); code as in the brief; counts and named values asserted by the passing tests. Clean.
+- Task 5: complete (commit 2639d01)
+- Task 6: dispatched implementer (sonnet), BASE 2639d01, without D5 (NIK structure source omitted, plate prefixes not loaded)
+- Task 6: implementer DONE, commit 66a3ff0; controller re-ran npm test: 50/50 pass. Diff: 6 files as planned; the handler import renamed to `validators` to avoid shadowing routes.mjs's `validate` (accepted); NIK_STRUCTURE_SOURCE null (D5 not run). Clean.
+- Task 6: complete (commit 66a3ff0)
+- Task 7: dispatched implementer (sonnet), BASE 66a3ff0
+- D3 part 2: complete. ump-2026.json now 19 of 38 provinces (added 51, 52, 62, 64, 65, 73, 91, 92, 94); Kalimantan Timur's instrument is a Pengumuman Gubernur (the province publishes it that way); 19 provinces missing with reasons in the scout report (news-only figures, official pages without the decree number, or no decision yet for Papua Pegunungan).
+- Ruling: no further scouting this window (D5 validators, D6 UMK, UMP retries) — usage goes to Tasks 7 to 9, the Opus final review, the redeploy and the report before the operator's morning check — cost if wrong: 19 UMP provinces, plate prefixes and UMK stay not loaded until the next build.
+- Task 7: implementer DONE, commit 670ba0c, 55/55 passing; the Kemenag reference test passes with every time within 1 minute (matches the controller pre-check); method source text as ruled. Controller review of the file list: as planned. Clean.
+- Task 7: complete (commit 670ba0c)
+- Task 8: dispatched implementer (sonnet), BASE 670ba0c
+- Task 8: implementer DONE, commit c3169b5, 58/58 passing; data matched the controller's checked values. Clean.
+- Task 8: complete (commit c3169b5)
+- Plan commit for the Task 9 decimal rule: see git log
+- Task 9: dispatched implementer (sonnet), BASE after the plan commit; ump-2026.json has 19 of 38 provinces, umk-2026.json does not exist (D6 not run)
+- Intermediate redeploy by the controller from a clean git archive of c9a3340 (Tasks 1 to 8) at 04:12: exit 0; TiadaKesan 200/200 before and after; /etc/nginx unchanged except Refnusa's own files; lock taken.
+- Task 9: implementer DONE, commit 69b2792, 62 pass and 1 skip (UMK test skips: no source file); UMP partial 19 of 38. Clean on the file list; the final review covers the code.
+- Task 9: complete (commit 69b2792)
+- Final review: package review-final-d8e78ea..69b2792.diff dispatched to final-reviewer (opus)
+- D5: dispatched scout (sonnet) beside the final review (NIK structure source, plate prefixes); results fold into the final fix wave if they land in time
+- D5: complete. nik-source.json: PP 40 Tahun 2019 Pasal 31 ayat (1) (peraturan.bpk.go.id PDF); plate-prefixes.json: Lampiran huruf A of Perpol 7 Tahun 2021, effective 2021-05-05, 57 prefixes, two source typos kept verbatim (Malajengka, Minahsa Utara), Papua prefixes predate the 2022 split. Both fold into the final fix wave.
+- 2026-09-24 07:32: PAUSED by the operator ("Pause the progress, also tell the other session to pause it"). The Opus final review had died at the usage limit (reset 07:30). Watchdog cron deleted; KitAjar and Cellfolk sessions told to pause. No agent running.
+- RESUME POINT: (1) re-dispatch the final review on the package review-final-d8e78ea..69b2792.diff; (2) one fix wave with its findings plus the three deferred minors and the D5 fold-in (commit data/nik-source.json and data/plate-prefixes.json, set NIK_STRUCTURE_SOURCE from nik-source.json, plate test for the loaded table, changelog entries); (3) verify the fix diff; (4) Task 10: redeploy from a clean git archive, live checks, WORKBOOK update; (5) REPORT.md, PLAN.md status line and next actions, push, delete this workspace.
+- 2026-09-24 10:09: RESUMED by the operator, Refnusa only, at most ONE agent at a time; no messages to other sessions. Final review re-dispatched (opus).
+- 10:13: two leftover background preview-server.mjs processes (started 02:47 and 02:48 by the Task 3 implementer, never stopped) killed with their shells; only the final reviewer runs now. Rule for later dispatches: implementers stop every background process they start before reporting.
+- Final review (opus): Ready to ship with fixes. C1 Critical: a request like GET //v1%2F crashes the API process (new URL outside try); live build c9a3340 is affected, systemd restarts it up to 5 times in 120 s. Important I1 to I8 (wilayah level/parent validation, MCP params null, Bengkulu decree token inferred from an illegible scan, stale sen notes, Kaltim instrument sentence, holidays coverage source, MCP schema constraints, dataset note text). Three values spot-checked against the saved sources: PTKP, TER category B brackets, DKI UMP; all match.
+- Final review triage: Ruling: all of C1 and I1 to I8 go into the one fix wave, plus five cheap minors (province_code 404, copy errors on the page, brand strings, nginx 80k body limit so the app answers its JSON 413, deploy guard against a dirty tree) and the D5 fold-in — cost if wrong: a larger fix diff for the controller to verify. Left as ruled: fixed-window rate limit, protocolVersion echo, nginx error-log query strings (no personal data travels in query strings), HEAD 404, bare openapi parameters.
+- Final fix wave: dispatched one implementer (sonnet) with final-fix-brief.md, base 69b2792
+- Final fix wave: DONE, commits 5cd3f5d, f97a16c, 4a94ac6, feda0be. Controller scoped re-review: C1 fixed (URL parsed inside the handler's try with a leading-slash-safe base, log path via split; the reviewer's crash repro now gets a 404 and the server stays up), I2 params guard, I7 schema constraints, NIK source as a literal (no runtime data read), deploy dirty-tree guard and 80k body ceiling read in the diff; controller ran npm test: 72 pass, 1 skip, 0 fail. The remaining items are covered by the new tests. All findings ADDRESSED.
+- Task 10: controller redeploys feda0be from a clean git archive export
+- 2026-09-24 11:02: Task 10 done by the controller: final deploy of feda0be verified live (crash probe 404, /health ok after it, 8 of 9 datasets loaded or partial, NIK not echoed, MCP schemas carry enums, TiadaKesan 200/200). WORKBOOK sections 1, 3, 4, 5, 6, PLAN status line and next actions, REPORT.md written. Ledger copied to docs/superpowers/ledgers/ and the SDD workspace deleted after the push.
