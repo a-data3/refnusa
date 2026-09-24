@@ -58,11 +58,13 @@ This is the handoff for the next session, or for after a context compaction. Rea
 
 - **One agent at a time on Refnusa.** KitAjar and Cellfolk run 2 each; the operator told them so
   through this session at 22:35.
+- **From 06:00 to 08:15 WIB on 2026-09-25, as many agents as needed** (operator, 2026-09-24 23:50, applies once, relayed to KitAjar and Cellfolk, each told to note it in memory and delete it after 08:15). Before 06:00, one agent at a time on Refnusa.
 - **Hard stop: all progress stops at 08:15 WIB on 2026-09-25** (operator, 2026-09-24 23:15; relayed
   to KitAjar and Cellfolk). Start nothing that cannot finish by then.
 - **Timers** (session-only, set at the operator's request):
   - 03:33: a one-shot wakes Cellfolk and KitAjar and resumes Refnusa;
   - :23 every hour: a watchdog resumes after a usage-limit stop, and deletes itself from 08:15;
+  - 06:01: the parallel window opens (dispatch parallel agents for what remains);
   - 07:47: wrap-up (commit, docs, push);
   - 08:15: hard stop (stop agents, delete the crons, tell the two sessions to stop, final status).
 - **Models:** agents run on Sonnet with the model passed explicitly, and the planner on Fable 5.1.
