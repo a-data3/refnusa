@@ -42,18 +42,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "year",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "Calendar year, for example 2026"
-          }
-        ]
+        }
       }
     },
     "/v1/holidays/{date}": {
@@ -72,18 +61,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "date",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Date in YYYY-MM-DD form"
-          }
-        ]
+        }
       }
     },
     "/v1/wages/ump": {
@@ -102,27 +80,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "year",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "Calendar year, for example 2026"
-          },
-          {
-            "name": "province_code",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Kemendagri province code, optional"
-          }
-        ]
+        }
       }
     },
     "/v1/wages/umk": {
@@ -141,27 +99,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "year",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "Calendar year, for example 2026"
-          },
-          {
-            "name": "regency_code",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Kemendagri kabupaten/kota code"
-          }
-        ]
+        }
       }
     },
     "/v1/wilayah": {
@@ -180,36 +118,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "level",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Level to list; anything below provinsi needs parent_code"
-          },
-          {
-            "name": "parent_code",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "List the children of this code"
-          },
-          {
-            "name": "code",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Return this one region"
-          }
-        ]
+        }
       }
     },
     "/v1/wilayah/{code}": {
@@ -228,18 +137,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "code",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Kemendagri wilayah code"
-          }
-        ]
+        }
       }
     },
     "/v1/postal-codes/reverse": {
@@ -258,18 +156,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "code",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Postal code"
-          }
-        ]
+        }
       }
     },
     "/v1/postal-codes/{wilayah_code}": {
@@ -288,18 +175,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "wilayah_code",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Kemendagri wilayah code"
-          }
-        ]
+        }
       }
     },
     "/v1/tax/pph21-ter": {
@@ -318,27 +194,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "category",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "TER category A, B or C"
-          },
-          {
-            "name": "income_idr",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "Monthly gross income in rupiah"
-          }
-        ]
+        }
       }
     },
     "/v1/tax/ptkp": {
@@ -357,18 +213,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "status",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "PTKP status code"
-          }
-        ]
+        }
       }
     },
     "/v1/prayer-times": {
@@ -387,27 +232,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "city_code",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Kemendagri kabupaten/kota code; a kecamatan or kelurahan code falls back to its parent"
-          },
-          {
-            "name": "date",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Date in YYYY-MM-DD form"
-          }
-        ]
+        }
       }
     },
     "/v1/validate/nik": {
@@ -425,24 +250,6 @@
           },
           "429": {
             "$ref": "#/components/responses/Error"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "nik"
-                ],
-                "properties": {
-                  "nik": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
           }
         }
       }
@@ -463,18 +270,7 @@
           "429": {
             "$ref": "#/components/responses/Error"
           }
-        },
-        "parameters": [
-          {
-            "name": "plate",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Plate such as B 1234 XYZ"
-          }
-        ]
+        }
       }
     }
   },

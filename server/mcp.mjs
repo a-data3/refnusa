@@ -9,7 +9,8 @@ const jsonType = (p) => (p.type === 'integer' ? 'integer' : 'string');
 
 // Carries the route table's own validation constraints (routes.mjs `validate()`) into the tool's
 // JSON Schema, so a client can check its arguments before calling instead of guessing the format.
-function propertySchema(p) {
+// Exported so server.mjs can build the same shape for OpenAPI parameters and request bodies.
+export function propertySchema(p) {
   const schema = { type: jsonType(p), description: p.description };
   if (p.enum) schema.enum = p.enum;
   if (p.pattern) schema.pattern = p.pattern.source;

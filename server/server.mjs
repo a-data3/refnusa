@@ -7,7 +7,7 @@ import { openDb } from './db.mjs';
 import { ROUTES, runTool } from './routes.mjs';
 import { ApiError } from './core.mjs';
 import { send, json } from './http.mjs';
-import { handleMcp } from './mcp.mjs';
+import { handleMcp, propertySchema } from './mcp.mjs';
 
 export const BRAND = 'Refnusa';
 const PKG = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -73,6 +73,27 @@ function matchRoute(method, pathname) {
 
 const openapi = JSON.parse(readFileSync(new URL('./openapi.json', import.meta.url), 'utf8'));
 openapi.info.version = PKG.version;
+// Parameters and request bodies are built from ROUTES once at startup, the same source (and the
+// same propertySchema helper) the MCP tool schemas come from, so the two can never drift apart.
+for (const route of ROUTES.filter((r) => r.method)) {
+  const op = openapi.paths[route.path.replace(/:(\w+)/g, '{$1}')][route.method.toLowerCase()];
+  const pathNames = new Set([...route.path.matchAll(/:(\w+)/g)].map((m) => m[1]));
+  const entries = Object.entries(route.params);
+  const params = entries.filter(([name]) => pathNames.has(name) || route.method !== 'POST');
+  if (params.length) {
+    op.parameters = params.map(([name, p]) => ({
+      name, in: pathNames.has(name) ? 'path' : 'query', required: pathNames.has(name) || Boolean(p.required), schema: propertySchema(p)
+    }));
+  }
+  const body = entries.filter(([name]) => !pathNames.has(name) && route.method === 'POST');
+  if (body.length) {
+    op.requestBody = { required: true, content: { 'application/json': { schema: {
+      type: 'object',
+      required: body.filter(([, p]) => p.required).map(([name]) => name),
+      properties: Object.fromEntries(body.map(([name, p]) => [name, propertySchema(p)]))
+    } } } };
+  }
+}
 let publicOrigin = process.env.PUBLIC_ORIGIN ? process.env.PUBLIC_ORIGIN.replace(/\/+$/, '') : null;
 
 function instructions() {

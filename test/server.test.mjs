@@ -120,3 +120,39 @@ test('/openapi.json lists exactly the REST routes, with this server as the origi
   const fromSpec = Object.entries(r.body.paths).flatMap(([p, ops]) => Object.keys(ops).map((m) => `${m} ${p}`)).sort();
   assert.deepEqual(fromSpec, fromRoutes);
 });
+
+test('/openapi.json carries every route\'s params from ROUTES, with the same names, required flags and types', async () => {
+  const r = await api(s.base, '/openapi.json');
+  assert.equal(r.body.servers[0].url, s.base);
+  for (const route of ROUTES.filter((x) => x.method)) {
+    const opPath = route.path.replace(/:(\w+)/g, '{$1}');
+    const op = r.body.paths[opPath][route.method.toLowerCase()];
+    const pathNames = new Set([...route.path.matchAll(/:(\w+)/g)].map((m) => m[1]));
+    const byName = new Map((op.parameters ?? []).map((p) => [p.name, p]));
+    const bodySchema = op.requestBody?.content?.['application/json']?.schema;
+    const bodyProps = bodySchema?.properties ?? {};
+    const bodyRequired = new Set(bodySchema?.required ?? []);
+    for (const [name, p] of Object.entries(route.params)) {
+      const label = `${route.method} ${route.path} ${name}`;
+      const wantType = p.type === 'integer' ? 'integer' : 'string';
+      const schema = pathNames.has(name) || route.method !== 'POST'
+        ? (() => {
+            const found = byName.get(name);
+            assert.ok(found, `${label}: missing from parameters`);
+            assert.equal(found.in, pathNames.has(name) ? 'path' : 'query', label);
+            assert.equal(found.required, pathNames.has(name) || Boolean(p.required), label);
+            return found.schema;
+          })()
+        : (() => {
+            assert.ok(name in bodyProps, `${label}: missing from requestBody`);
+            assert.equal(bodyRequired.has(name), Boolean(p.required), label);
+            return bodyProps[name];
+          })();
+      assert.equal(schema.type, wantType, label);
+      if (p.enum) assert.deepEqual(schema.enum, p.enum, label);
+      if (p.pattern) assert.equal(schema.pattern, p.pattern.source, label);
+      if (p.type === 'integer' && p.min !== undefined) assert.equal(schema.minimum, p.min, label);
+      if (p.type === 'integer' && p.max !== undefined) assert.equal(schema.maximum, p.max, label);
+    }
+  }
+});
