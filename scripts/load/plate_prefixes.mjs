@@ -13,5 +13,5 @@ export function load(db) {
     if (!/^[A-Z]{1,2}$/.test(r.prefix) || !r.region_name) throw new Error(`data/plate-prefixes.json: bad row ${JSON.stringify(r)}`);
     ins.run(r.prefix, r.region_name, doc.source_instrument, doc.effective_date, doc.source_url);
   }
-  return { status: 'loaded', row_count: doc.rows.length, source_instrument: doc.source_instrument, effective_date: doc.effective_date, note: `${doc.rows.length} prefixes.` };
+  return { status: 'loaded', row_count: doc.rows.length, source_instrument: doc.source_instrument, effective_date: doc.effective_date, note: `${doc.rows.length} prefixes. Papua prefixes predate the 2022 province split.` };
 }

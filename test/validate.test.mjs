@@ -1,9 +1,12 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { parseNik } from '../server/nik.mjs';
 import { parsePlate } from '../server/plate.mjs';
-import { startServer, api, rpc } from './helpers.mjs';
+import { startServer, api, rpc, ROOT } from './helpers.mjs';
 
+const nikSource = JSON.parse(readFileSync(`${ROOT}data/nik-source.json`, 'utf8'));
+const plateSource = JSON.parse(readFileSync(`${ROOT}data/plate-prefixes.json`, 'utf8'));
 let s;
 before(async () => { s = await startServer(); });
 after(() => s.stop());
@@ -31,6 +34,7 @@ test('POST /v1/validate/nik names the region and never returns the NIK', async (
   assert.equal(r.body.kecamatan, 'Gambir');
   assert.equal(r.body.kabupaten_kota, 'Kota Administrasi Jakarta Pusat');
   assert.match(r.body.source_instrument, /Kepmendagri/);
+  assert.equal(r.body.structure_source, `${nikSource.source_instrument}, ${nikSource.article} (${nikSource.source_url})`);
   assert.doesNotMatch(JSON.stringify(r.body), /3171010101900001/);
 });
 
@@ -60,6 +64,18 @@ test('plates: format first, region when the prefix table is loaded', async () =>
   const bad = await api(s.base, '/v1/validate/plate?plate=12345');
   assert.equal(bad.body.valid, false);
   assert.doesNotMatch(JSON.stringify(bad.body), /12345/);
+});
+
+test('a loaded plate prefix names its region and the Perpol source', async () => {
+  const r = await api(s.base, '/v1/validate/plate?plate=B%201234%20XYZ');
+  assert.equal(r.status, 200);
+  assert.match(r.body.region_name, /Daerah Khusus Ibukota Jakarta/);
+  assert.equal(r.body.source_instrument, plateSource.source_instrument);
+});
+
+test('the plate_prefixes dataset note flags the pre-2022 Papua prefixes', async () => {
+  const d = (await api(s.base, '/v1/datasets')).body.datasets.find((x) => x.dataset === 'plate_prefixes');
+  assert.match(d.note, /Papua prefixes predate the 2022 province split/);
 });
 
 test('MCP validate_nik and validate_plate', async () => {

@@ -2,9 +2,10 @@ import { requireLoaded } from '../core.mjs';
 import { parseNik } from '../nik.mjs';
 import { parsePlate } from '../plate.mjs';
 
-// Set from data/nik-source.json when scout task D5 verified the instrument that defines the NIK
-// structure; null leaves the field out rather than naming an unchecked source.
-const NIK_STRUCTURE_SOURCE = null;
+// Literal built from data/nik-source.json (source_instrument, article, source_url): scout task D5's
+// verified instrument for the NIK digit layout. A literal, not a data/ read, because the deploy
+// ships server/ and build/ only; the server must never read data/ at runtime.
+const NIK_STRUCTURE_SOURCE = 'Peraturan Pemerintah Republik Indonesia Nomor 40 Tahun 2019 tentang Pelaksanaan Undang-Undang Nomor 23 Tahun 2006 tentang Administrasi Kependudukan sebagaimana telah diubah dengan Undang-Undang Nomor 24 Tahun 2013 tentang Perubahan atas Undang-Undang Nomor 23 Tahun 2006 tentang Administrasi Kependudukan, Pasal 31 ayat (1) (https://peraturan.bpk.go.id/Details/108801/pp-no-40-tahun-2019)';
 
 export function nik(db, { nik: value }) {
   requireLoaded(db, 'wilayah');
