@@ -192,6 +192,15 @@
       "note": "Official Diskominfo Kaltara (provincial government) article: 'UMP Kaltara 2026 sebesar Rp3.755.243', naming SK Gubernur Kaltara Nomor 100.3.3.1/698/2025, signed Friday 26 Desember 2025 by Gubernur Zainal A. Paliwang following the Dewan Pengupahan plenary of 20 Desember 2025. Effective date taken as 1 Januari 2026, the uniform start date this article and every other 2026 Kepgub in this dataset use; not itself quoted as a separate diktum on this page. Some secondary outlets round the figure to 'Rp3,77 juta' or misprint 'Rp3.775.243'; the official page's precise Rp3.755.243 is used here."
     },
     {
+      "province_code": "72",
+      "province_name": "Sulawesi Tengah",
+      "amount_idr": 3179565,
+      "source_instrument": "Keputusan Gubernur Sulawesi Tengah Nomor 500.15.14.1/485/DIS.NAKERTRANS-G.ST/2025 tentang Upah Minimum Provinsi dan Upah Minimum Sektoral Provinsi Sulawesi Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.sultengprov.go.id/produk-hukum/detailperaturan/1161",
+      "note": "KESATU of the decree PDF (scanned, saved locally): 'Upah Minimum Provinsi Tahun 2026 ditetapkan sebesar Rp3.179.565,00 (tiga juta seratus tujuh puluh sembilan ribu lima ratus enam puluh lima rupiah) per bulan'; KETUJUH sets effect from 1 Januari 2026 sampai dengan 31 Desember 2026. Ditetapkan di Palu pada tanggal 22 Desember 2025, signed Gubernur Anwar Hafid. The JDIH Sulteng detail page names the title, number and date but not the amount; the PDF itself was reached via the 'Download via Google Drive' link (drive.google.com/file/d/1WuVAk3IV8Rd4B2DYIW7IQf-vd5psLFVl) that this official JDIH detail page gives as an alternative to its own unduh/1161 download."
+    },
+    {
       "province_code": "73",
       "province_name": "Sulawesi Selatan",
       "amount_idr": 3921088.79,
@@ -199,6 +208,15 @@
       "effective_date": "2026-01-01",
       "source_url": "https://saoraja.sulselprov.go.id/storage/dokumen-publikasi/4qgbikHQgnZzEjm2dUh61wm3936gX8GydWdboYDb.pdf",
       "note": "KESATU of the decree PDF (saved locally): Upah Minimum Provinsi Sulawesi Selatan Tahun 2026 sebesar Rp3.921.088,79 (tiga juta sembilan ratus dua puluh satu ribu delapan puluh delapan koma tujuh sembilan rupiah) per bulan yang terdiri atas upah pokok dan tunjangan tetap; amount_idr keeps the 79 sen. KESEPULUH sets effect from 1 Januari 2026. Ditetapkan di Makassar pada tanggal 22 Desember 2025, signed by Gubernur Andi Sudirman Sulaiman. Downloaded from the provincial government's own document store (saoraja.sulselprov.go.id)."
+    },
+    {
+      "province_code": "74",
+      "province_name": "Sulawesi Tenggara",
+      "amount_idr": 3306496.18,
+      "source_instrument": "Keputusan Gubernur Sulawesi Tenggara Nomor 110.3.3.1/581 tentang Upah Minimum Provinsi Sulawesi Tenggara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.sultraprov.go.id/berita/detail/ump-sultra-2026-naik-758-persen-gubernur-tetapkan-rp-33-juta",
+      "note": "Official provincial government article (www.sultraprov.go.id, saved locally): 'Penetapan ini dilakukan melalui Keputusan Gubernur Sulawesi Tenggara Nomor 110.3.3.1/581 tanggal 24 Desember 2025... Dalam keputusan tersebut, UMP Sultra ditetapkan sebesar Rp 3.306.496,18', naik Rp232.944,48 dari Rp3.073.551,70 di 2025; 'UMP Sultra Tahun 2026 mulai berlaku pada 1 Januari hingga 31 Desember 2026'. Ditandatangani di Kendari oleh Gubernur Andi Sumangerukka. The article does not reprint the decree's own 'tentang' clause; that title text follows the standard wording used by every other 2026 UMP Kepgub found in this research and was not independently read off the decree itself."
     },
     {
       "province_code": "91",
