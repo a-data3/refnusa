@@ -1,0 +1,97 @@
+{
+  "year": 2026,
+  "retrieved": "2026-09-24",
+  "scope": "Ten large industrial regencies and cities; the full national UMK set is out of scope for version 1.",
+  "rows": [
+    {
+      "regency_code": "12.71",
+      "regency_name": "Kota Medan",
+      "province_code": "12",
+      "amount_idr": 4335198,
+      "source_instrument": "Keputusan Gubernur Sumatera Utara Nomor 188.44/908/KPTS/2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Sumatera Utara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://drive.google.com/file/d/1HYTssag9FQPdqTQmbaAhAqREe42vjuhL/view",
+      "note": "Lampiran table (column 'UPAH MINIMUM KABUPATEN (UMK) TAHUN 2026'), row 20: Kota Medan Rp. 4.335.198,-; read off a rendered PNG of the scanned decree page at high zoom (saved locally), every digit legible. Diktum KEDUA sets effect from 1 Januari 2026; Ditetapkan di Medan 24 Desember 2025, signed Gubernur Muhammad Bobby Afif Nasution. File 'UMK TAHUN 2026 STP.pdf' from the official Disnaker Sumut Google Drive folder ('UMK/UMSK se - SUMUT TAHUN 2026' inside 'Upah Minimum Tahun 2026'), reached via bit.ly/upahminimumsesumut2026, the shortlink the official article disnaker.sumutprov.go.id/artikel/upah-minimum-se-sumatera-utara-tahun-2026 gives as its own download link (the same official article the UMP Sumut row in data/ump-2026.json cites)."
+    },
+    {
+      "regency_code": "32.01",
+      "regency_name": "Kabupaten Bogor",
+      "province_code": "32",
+      "amount_idr": 5161769,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 8: Kabupaten Bogor 5.161.769. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Diktum KEDUA sets effect from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota inline in Diktum KESATU (no separate Lampiran); this note applies to all six Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "32.15",
+      "regency_name": "Kabupaten Karawang",
+      "province_code": "32",
+      "amount_idr": 5886853,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 2: Kabupaten Karawang 5.886.853. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "32.16",
+      "regency_name": "Kabupaten Bekasi",
+      "province_code": "32",
+      "amount_idr": 5938885,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 3: Kabupaten Bekasi 5.938.885. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "32.73",
+      "regency_name": "Kota Bandung",
+      "province_code": "32",
+      "amount_idr": 4737678,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 12: Kota Bandung 4.737.678. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "32.75",
+      "regency_name": "Kota Bekasi",
+      "province_code": "32",
+      "amount_idr": 5999443,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 1: Kota Bekasi 5.999.443, the highest of the 27 Jawa Barat rows. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "32.76",
+      "regency_name": "Kota Depok",
+      "province_code": "32",
+      "amount_idr": 5522662,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 6: Kota Depok 5.522.662. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "33.74",
+      "regency_name": "Kota Semarang",
+      "province_code": "33",
+      "amount_idr": 3701709,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_100.3.3.1-505_th_2025_auten.pdf",
+      "note": "Lampiran I (the plain UMK list; Lampiran II is a separate UMSK sectoral list this row does not use), row 33: Kota Semarang Rp3.701.709,00, the highest of the 35 Jawa Tengah UMK rows. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Diktum KESEPULUH sets effect from 1 Januari 2026; Ditetapkan di Semarang 24 Desember 2025, signed Gubernur Ahmad Luthfi. Not to be confused with Kota Semarang's own UMSK sector figures in Lampiran II of the same decree (e.g. Rp3.721.126,00 for one construction sector), which are higher and apply only to named sectors."
+    },
+    {
+      "regency_code": "35.78",
+      "regency_name": "Kota Surabaya",
+      "province_code": "35",
+      "amount_idr": 5288796,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'), row 1: Kota Surabaya 5.288.796, the highest of the 38 Jawa Timur UMK rows. Read directly off the digitally-signed PDF's text layer (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025, signed electronically by Gubernur Khofifah Indar Parawansa. Fetched from files.jdih.jatimprov.go.id (the JDIH's own file host, since the public jdih.jatimprov.go.id site sits behind a Cloudflare check, as already noted for the UMP Jatim row in data/ump-2026.json); verified byte-identical to the mirror at lamongankab.go.id/beranda/documents/disnaker/UMK_JATIM_2026_bc9d907c6ebccd3ff835087242cbb0e6.pdf, hosted by the Lamongan kabupaten government's own Disnaker page."
+    }
+  ]
+}
