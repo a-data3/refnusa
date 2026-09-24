@@ -1,7 +1,22 @@
 import { spawn } from 'node:child_process';
+import { copyFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+// A copy of build/refnusa.db with wages_umk forced back to not_loaded, for tests that exercise the
+// "dataset not loaded yet" path now that the UMK starter set means no dataset is unloaded for real.
+export function notLoadedDb() {
+  const path = join(mkdtempSync(join(tmpdir(), 'refnusa-fixture-')), 'refnusa.db');
+  copyFileSync(join(ROOT, 'build/refnusa.db'), path);
+  const db = new DatabaseSync(path);
+  db.exec("UPDATE datasets SET status = 'not_loaded', row_count = 0, note = '' WHERE dataset = 'wages_umk'");
+  db.close();
+  return path;
+}
 
 // Boots the real server on an ephemeral port against build/refnusa.db (built by npm pretest).
 // Returns { base, child, logs() } where logs() is everything the server printed so far.

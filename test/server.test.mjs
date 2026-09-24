@@ -2,7 +2,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import http from 'node:http';
-import { startServer, api, ip, ROOT } from './helpers.mjs';
+import { startServer, api, ip, ROOT, notLoadedDb } from './helpers.mjs';
 import { ROUTES } from '../server/routes.mjs';
 import { DATASETS } from '../server/datasets.mjs';
 
@@ -59,10 +59,12 @@ test('a doubled leading slash with an encoded slash (C1 repro) does not crash th
 });
 
 test('a route whose dataset is not loaded answers 404 dataset_not_loaded, with a clean message and no Indonesian description leaking in', async () => {
-  const r = await api(s.base, '/v1/wages/umk?year=2026&regency_code=32.73');
+  const s2 = await startServer({ DB_PATH: notLoadedDb() });
+  const r = await api(s2.base, '/v1/wages/umk?year=2026&regency_code=32.73');
   assert.equal(r.status, 404);
   assert.equal(r.body.error, 'dataset_not_loaded');
   assert.equal(r.body.message, 'wages_umk: not loaded yet.');
+  await s2.stop();
 });
 
 test('invalid parameters answer 400 without echoing the value', async () => {

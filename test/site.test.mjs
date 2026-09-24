@@ -9,7 +9,7 @@ import { extname, join, normalize } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { buildSite } from '../scripts/build-site.mjs';
 import { DATASETS } from '../server/datasets.mjs';
-import { ROOT } from './helpers.mjs';
+import { ROOT, notLoadedDb } from './helpers.mjs';
 
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.txt': 'text/plain' };
@@ -53,7 +53,10 @@ test('every in-page link has a target; the datasets table has one row per datase
 });
 
 test('an unloaded dataset with no note of its own has no note span in its row', () => {
-  const row = /<tr><td[^>]*><code>wages_umk<\/code>[\s\S]*?<\/tr>/.exec(html)[0];
+  const dir = mkdtempSync(join(tmpdir(), 'refnusa-site-'));
+  buildSite('https://example.test', dir, notLoadedDb());
+  const notLoadedHtml = readFileSync(join(dir, 'index.html'), 'utf8');
+  const row = /<tr><td[^>]*><code>wages_umk<\/code>[\s\S]*?<\/tr>/.exec(notLoadedHtml)[0];
   assert.doesNotMatch(row, /<span class="note">/);
 });
 

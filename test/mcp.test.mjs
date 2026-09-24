@@ -1,6 +1,6 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startServer, api, rpc } from './helpers.mjs';
+import { startServer, api, rpc, notLoadedDb } from './helpers.mjs';
 import { ROUTES } from '../server/routes.mjs';
 
 const TOOLS = ['get_holidays', 'check_holiday', 'get_ump', 'get_umk', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
@@ -53,10 +53,12 @@ test('tools/list passes the route\'s parameter constraints into the JSON Schema'
 });
 
 test('tools/call on an unloaded dataset is a tool error, not a JSON-RPC error', async () => {
-  const r = await rpc(s.base, 'tools/call', { name: 'get_umk', arguments: { year: 2026, regency_code: '32.73' } });
+  const s2 = await startServer({ DB_PATH: notLoadedDb() });
+  const r = await rpc(s2.base, 'tools/call', { name: 'get_umk', arguments: { year: 2026, regency_code: '32.73' } });
   assert.equal(r.status, 200);
   assert.equal(r.body.result.isError, true);
   assert.match(r.body.result.content[0].text, /dataset_not_loaded/);
+  await s2.stop();
 });
 
 test('tools/call with a missing argument is a tool error that names the argument only', async () => {
