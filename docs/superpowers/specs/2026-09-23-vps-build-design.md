@@ -95,7 +95,8 @@ ruling, repeated in the SDD ledger and in the planner's final message.
 
 Ruling: internal names (`refnusa` user, paths, unit, repo, package) stay whatever the brand becomes.
 The visible brand is `Refnusa` in exactly: `site/index.html`, `site/404.html`, the `BRAND` constant in
-`server/server.mjs`, `server.json`. A rename is a grep of those four.
+`server/server.mjs`, `server.json`, the `info.title` of `server/openapi.json`, and the copyright line
+of `LICENSE`. A rename is a grep of those six.
 
 ## 7. Deferred, with dates
 

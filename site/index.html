@@ -65,12 +65,12 @@
       </table>
     </div>
     <p>A NIK goes to <code>POST /v1/validate/nik</code> in the body, as <code>{"nik": "..."}</code>. It is never logged and never returned.</p>
-    <p>Errors look like <code>{"error": "not_found", "message": "..."}</code>. The codes are <code>invalid_parameter</code>, <code>not_found</code>, <code>dataset_not_loaded</code>, <code>rate_limited</code>, <code>bad_json</code> and <code>body_too_large</code>.</p>
+    <p>Errors look like <code>{"error": "not_found", "message": "..."}</code>. The codes are <code>invalid_parameter</code>, <code>not_found</code>, <code>dataset_not_loaded</code>, <code>rate_limited</code>, <code>bad_json</code>, <code>body_too_large</code> and <code>server_error</code>.</p>
   </section>
 
   <section id="mcp" class="wrap">
     <h2><span class="num">03</span> MCP server</h2>
-    <p>Refnusa is a remote MCP server at <code>__ORIGIN__/mcp</code> over Streamable HTTP. It needs no login and exposes the same data as the REST API, one tool per route.</p>
+    <p>Refnusa is a remote MCP server at <code>__ORIGIN__/mcp</code> over Streamable HTTP. It needs no login and exposes the same data as the REST API through twelve tools.</p>
     <figure>
       <figcaption>Claude Code</figcaption>
       <pre><code>claude mcp add --transport http refnusa __ORIGIN__/mcp</code></pre>
@@ -91,7 +91,7 @@
 
   <section id="sources" class="wrap">
     <h2><span class="num">04</span> Sources and freshness</h2>
-    <p>Each dataset follows the instrument that sets it. Holidays and cuti bersama come from the yearly joint decree of three ministers (SKB 3 Menteri). Minimum wages come from each governor's decree. Region codes follow the Kepmendagri wilayah decree through the <a href="https://github.com/cahyadsn/wilayah">cahyadsn/wilayah</a> dataset, and postal codes come from <a href="https://github.com/cahyadsn/wilayah_kodepos">cahyadsn/wilayah_kodepos</a>, both under the MIT licence. The PPh 21 effective rates follow PP 58/2023 and the PTKP amounts follow PMK 101/PMK.010/2016. Prayer times are computed with a documented hisab method and are not an official Kemenag feed.</p>
+    <p>Each dataset follows the instrument that sets it. Holidays and cuti bersama come from the yearly joint decree of three ministers (SKB 3 Menteri). Minimum wages come from each governor's decree. Kalimantan Timur publishes its 2026 figure as a governor's announcement (Pengumuman Gubernur), and that row cites it. Region codes follow the Kepmendagri wilayah decree through the <a href="https://github.com/cahyadsn/wilayah">cahyadsn/wilayah</a> dataset, and postal codes come from <a href="https://github.com/cahyadsn/wilayah_kodepos">cahyadsn/wilayah_kodepos</a>, both under the MIT licence. The PPh 21 effective rates follow PP 58/2023 and the PTKP amounts follow PMK 101/PMK.010/2016. Prayer times are computed with a documented hisab method and are not an official Kemenag feed.</p>
     <p>These instruments change on a known calendar: the holiday decree each September or October, minimum wages each December, region codes whenever Kemendagri reissues its decree. Changes are listed in <a href="__ORIGIN__/changelog.json"><code>/changelog.json</code></a> and current coverage in <a href="__ORIGIN__/v1/datasets"><code>/v1/datasets</code></a>.</p>
   </section>
 
