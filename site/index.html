@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Refnusa: Indonesian reference data over REST and MCP</title>
-<meta name="description" content="Public holidays, minimum wages, region and postal codes, tax tables and prayer times for Indonesia, over a REST API and an MCP server. Every record names the instrument it comes from.">
+<meta name="description" content="Public holidays, minimum wages, region and postal codes, tax tables, prayer times, and NIK and plate checks for Indonesia, over REST and MCP, every record sourced.">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
@@ -40,6 +40,7 @@
     <section id="overview">
       <h1>Indonesian reference data API</h1>
       <p>Public holidays, minimum wages, region and postal codes, income tax tables, prayer times, and NIK and plate checks for Indonesia, over REST and MCP. Every record names the regulation it comes from and the date that regulation took effect.</p>
+      <div class="code-panel"><div class="code-panel-header"><span class="code-label">Connect from Claude Code</span></div><pre><code>claude mcp add --transport http refnusa __ORIGIN__/mcp</code></pre></div>
       <div class="code-panel"><div class="code-panel-header"><span class="code-label">Base URL</span></div><pre><code>__ORIGIN__</code></pre></div>
 <!--QUICKSTART-->
     </section>

@@ -44,6 +44,14 @@ test('every marker and placeholder is filled; the page is noindex', () => {
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
 });
 
+test('the overview offers the MCP connect line as the first next step', () => {
+  const overview = /<section id="overview">([\s\S]*?)<\/section>/.exec(html)[1];
+  const connect = overview.indexOf('claude mcp add --transport http refnusa https://example.test/mcp');
+  assert.ok(connect > -1, 'connect line missing from #overview');
+  assert.ok(connect < overview.indexOf('GET /v1/holidays/2026-08-17'), 'connect line must come before the example request');
+  assert.ok(html.indexOf('claude mcp add') < html.indexOf('<h2'), 'connect line must come before the first h2');
+});
+
 test('copy rules: no em dash, no emoji, sentence-case headings', () => {
   const text = html.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\u2014/);
