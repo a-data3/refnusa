@@ -31,7 +31,10 @@ export function nik(db, { nik: value }) {
 
 export function plate(db, { plate: value }) {
   const p = parsePlate(value);
-  if (!p.valid) return p;
+  if (!p.valid) {
+    const src = db.prepare("SELECT source_instrument, effective_date FROM datasets WHERE dataset = 'plate_prefixes'").get();
+    return { ...p, ...src };
+  }
   const table = db.prepare("SELECT status FROM datasets WHERE dataset = 'plate_prefixes'").get();
   if (!table || table.status === 'not_loaded') return { ...p, note: 'plate_prefixes: not loaded yet, so only the format was checked' };
   const row = db.prepare('SELECT region_name, source_instrument, effective_date FROM plate_prefixes WHERE prefix = ?').get(p.prefix);

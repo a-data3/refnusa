@@ -73,6 +73,15 @@ test('a loaded plate prefix names its region and the Perpol source', async () =>
   assert.equal(r.body.source_instrument, plateSource.source_instrument);
 });
 
+test('an invalid plate still names the plate_prefixes source; a valid one is unchanged', async () => {
+  const bad = await api(s.base, '/v1/validate/plate?plate=12345');
+  assert.equal(bad.body.valid, false);
+  assert.equal(bad.body.source_instrument, plateSource.source_instrument);
+  assert.equal(bad.body.effective_date, plateSource.effective_date);
+  const good = await api(s.base, '/v1/validate/plate?plate=B%201234%20XYZ');
+  assert.deepEqual(Object.keys(good.body).sort(), ['effective_date', 'plate', 'prefix', 'region_name', 'source_instrument', 'valid'].sort());
+});
+
 test('the plate_prefixes dataset note flags the pre-2022 Papua prefixes', async () => {
   const d = (await api(s.base, '/v1/datasets')).body.datasets.find((x) => x.dataset === 'plate_prefixes');
   assert.match(d.note, /Papua prefixes predate the 2022 province split/);
@@ -83,4 +92,11 @@ test('MCP validate_nik and validate_plate', async () => {
   assert.equal(n.body.result.structuredContent.region_found, true);
   const p = await rpc(s.base, 'tools/call', { name: 'validate_plate', arguments: { plate: 'B 1234 XYZ' } });
   assert.equal(p.body.result.structuredContent.valid, true);
+});
+
+test('MCP validate_plate on an invalid plate also names the plate_prefixes source', async () => {
+  const r = await rpc(s.base, 'tools/call', { name: 'validate_plate', arguments: { plate: '12345' } });
+  assert.equal(r.body.result.structuredContent.valid, false);
+  assert.equal(r.body.result.structuredContent.source_instrument, plateSource.source_instrument);
+  assert.equal(r.body.result.structuredContent.effective_date, plateSource.effective_date);
 });
