@@ -19,6 +19,21 @@ test('initialize echoes the protocol version and names the server', async () => 
   assert.equal(r.headers.get('cache-control'), 'no-store');
 });
 
+test('initialize negotiates protocolVersion: a supported older version is echoed back', async () => {
+  const r = await rpc(s.base, 'initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '0' } });
+  assert.equal(r.body.result.protocolVersion, '2025-03-26');
+});
+
+test('initialize negotiates protocolVersion: an unsupported version gets the server\'s latest, not an echo', async () => {
+  const r = await rpc(s.base, 'initialize', { protocolVersion: '1999-01-01', capabilities: {}, clientInfo: { name: 't', version: '0' } });
+  assert.equal(r.body.result.protocolVersion, '2025-06-18');
+});
+
+test('initialize negotiates protocolVersion: a missing version gets the server\'s latest', async () => {
+  const r = await rpc(s.base, 'initialize', { capabilities: {}, clientInfo: { name: 't', version: '0' } });
+  assert.equal(r.body.result.protocolVersion, '2025-06-18');
+});
+
 test('initialize and tools/call with params: null answer a JSON-RPC result or error, never 500', async () => {
   const init = await rpc(s.base, 'initialize', null);
   assert.equal(init.status, 200);

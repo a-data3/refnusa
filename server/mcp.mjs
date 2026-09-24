@@ -3,7 +3,10 @@ import { ROUTES, runTool } from './routes.mjs';
 import { ApiError } from './core.mjs';
 import { json, send } from './http.mjs';
 
-const PROTOCOL_DEFAULT = '2025-06-18';
+// Per the MCP lifecycle spec: echo the client's version when we support it, otherwise answer with
+// our latest rather than a version we may not actually speak.
+const SUPPORTED = ['2025-06-18', '2025-03-26', '2024-11-05'];
+const [PROTOCOL_DEFAULT] = SUPPORTED;
 const LOGGED_METHODS = new Set(['initialize', 'ping', 'tools/list', 'tools/call']);
 const jsonType = (p) => (p.type === 'integer' ? 'integer' : 'string');
 
@@ -50,7 +53,7 @@ export async function handleMcp(req, res, body, { db, brand, version, instructio
   switch (method) {
     case 'initialize':
       return result({
-        protocolVersion: typeof params.protocolVersion === 'string' ? params.protocolVersion : PROTOCOL_DEFAULT,
+        protocolVersion: SUPPORTED.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOL_DEFAULT,
         capabilities: { tools: {} },
         serverInfo: { name: brand, version },
         instructions: instructions()
