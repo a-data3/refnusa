@@ -118,3 +118,7 @@ ignored.
 
 Every entry in `seo/log.md` records: date, page, exact change, commit hash, deploy time, who
 asked.
+
+## Target queries
+
+Six target queries, who ranks for each today, and what Refnusa covers better or lacks: `seo/queries.md`.
