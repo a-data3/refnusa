@@ -12,6 +12,33 @@
       "note": "Signed in Banda Aceh 30 December 2025 by Gubernur Aceh Muzakir Manaf; KESATU states Rp3.932.552,00 (tiga juta sembilan ratus tiga puluh dua ribu lima ratus lima puluh dua rupiah); KETUJUH sets effect from 1 Januari 2026. Read directly off the scanned decree (saved locally); host is Lhokseumawe city government's Disnaker site mirroring the provincial SK, not the Aceh provincial JDIH itself."
     },
     {
+      "province_code": "12",
+      "province_name": "Sumatera Utara",
+      "amount_idr": 3228949,
+      "source_instrument": "Keputusan Gubernur Sumatera Utara Nomor 188.44/896/KPTS/2025 tentang Upah Minimum Provinsi Sumatera Utara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://drive.google.com/file/d/1rE9BbA8Bcn3VVsiKPysgWExULU4eBgE0/view",
+      "note": "Diktum KESATU names Upah Minimum Provinsi Sumatera Utara Tahun 2026; KEDUA states Rp. 3.228.949,- (tiga juta dua ratus dua puluh delapan ribu sembilan ratus empat puluh sembilan rupiah); the closing diktum sets effect from 1 Januari 2026; Ditetapkan di Medan 23 Desember 2025. Read directly off the decree PDF (scanned, saved locally). The Governor is named (Bobby Nasution) only in the corroborating official press-conference articles (disnaker.sumutprov.go.id and sumutprov.go.id), both of which quote him stating Rp3.228.971 (kenaikan 7,9 persen); the decree itself, read directly, states Rp3.228.949, and amount_idr follows the decree over the press figure. PDF downloaded from the Google Drive folder 'UMP / UMSP SUMUT TAHUN 2026', reached via the bit.ly link (bit.ly/upahminimumsesumut2026) that the official Disnaker Sumut article at disnaker.sumutprov.go.id/artikel/upah-minimum-se-sumatera-utara-tahun-2026 gives as its own download link; that folder's other file, Nomor 188.44/907/KPTS/2025, is the separate sectoral UMSP decree and is not used here."
+    },
+    {
+      "province_code": "14",
+      "province_name": "Riau",
+      "amount_idr": 3780495.85,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.1160/XII/2025 tentang Upah Minimum Provinsi Riau Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://drive.google.com/file/d/1h7wqoOVaO8y5wNNoBrqVkXYV2A56-H7e/view",
+      "note": "KESATU of the decree PDF (digital text layer read directly, saved locally): 'Upah Minimum Provinsi Riau Tahun 2026 sebesar Rp. 3.780.495,85 (Tiga Juta Tujuh Ratus Delapan Puluh Ribu Empat Ratus Sembilan Puluh Lima Rupiah Delapan Puluh Lima Sen)'; KEENAM sets effect from 1 Januari 2026. Ditetapkan di Pekanbaru; signed by Plt. Gubernur Riau S.F. Hariyanto. The decree number is handwritten into the printed template after 'Kpts.' and was read as 1160 at high zoom. Downloaded from the Google Drive folder 'Sk UM 2026', which the official PPID Riau page (ppid.riau.go.id/informasi-publik/1088/upah-minimum-provinsi-riau-tahun-2026, filed under PPID Dinas Tenaga Kerja dan Transmigrasi Provinsi Riau) links to via its own one-page 'Download' PDF."
+    },
+    {
+      "province_code": "16",
+      "province_name": "Sumatera Selatan",
+      "amount_idr": 3942963,
+      "source_instrument": "Keputusan Gubernur Sumatera Selatan Nomor 963/KPTS/DISNAKERTRANS/2025 tentang Upah Minimum Provinsi Sumatera Selatan Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://static2.sumselgo.id/disnaker/document/2025/f6b365bbe175c750a07a4c25ae351b0f679017.pdf",
+      "note": "KESATU of the decree PDF (scanned, saved locally): Upah Minimum Provinsi Sumatera Selatan Tahun 2026 sebesar Rp.3.942.963,- (tiga juta sembilan ratus empat puluh dua ribu sembilan ratus enam puluh tiga rupiah) per bulan; KELIMA sets effect from 1 Januari 2026. Ditetapkan di Palembang 19 Desember 2025, signed Gubernur H. Herman Deru. PDF linked directly from the official Disnakertrans Sumsel news page (disnakertrans.sumselprov.go.id/news_detail/upah-minimum-dan-upah-sektoral-provinsi-sumatera-selatan-thaun-2026), hosted on the province's own static2.sumselgo.id file store; a companion decree, Nomor 964/KPTS/DISNAKERTRANS/2025 on the same page, is the sectoral UMSP and is not used here."
+    },
+    {
       "province_code": "17",
       "province_name": "Bengkulu",
       "amount_idr": 2827250.9,
@@ -84,6 +111,15 @@
       "note": "Official DIY manpower office (nakertrans.jogjaprov.go.id) article states the UMP at Rp2.417.495, naming decree Nomor 442 Tahun 2025, effective 1 Januari 2026."
     },
     {
+      "province_code": "35",
+      "province_name": "Jawa Timur",
+      "amount_idr": 2446880.68,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/934/013/2025 tentang Upah Minimum Provinsi Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350934.pdf",
+      "note": "KESATU of the digitally-signed decree PDF (text layer read directly, saved locally): 'Upah Minimum Provinsi Jawa Timur Tahun 2026 sebesar Rp2.446.880,68 (dua juta empat ratus empat puluh enam ribu delapan ratus delapan puluh koma enam delapan rupiah)'; KEEMPAT sets effect from 1 Januari 2026. Ditetapkan di Surabaya 23 Desember 2025, signed electronically (ttd., certificate from Balai Sertifikasi Elektronik) by Gubernur Khofifah Indar Parawansa. Indexed at the JDIH Jatim record for Keputusan Gubernur Nomer 100.3.3.1/934/013/2025, status BERLAKU, Lampiran 2025kg00350934.pdf; fetched from the JDIH's own files.jdih.jatimprov.go.id file host, since the public jdih.jatimprov.go.id search and detail pages sit behind a Cloudflare human-verification checkbox that was not attempted or solved."
+    },
+    {
       "province_code": "36",
       "province_name": "Banten",
       "amount_idr": 3100881.4,
@@ -111,6 +147,15 @@
       "note": "Official Dinas Tenaga Kerja dan Transmigrasi Provinsi NTB article: 'Gubernur Nusa Tenggara Barat, Lalu Muhamad Iqbal, secara resmi menetapkan Upah Minimum Provinsi (UMP) NTB Tahun 2026 sebesar Rp2.673.861', naming Keputusan Gubernur NTB Nomor 100.3.3.1-683 Tahun 2025, signed 22 Desember 2025 in Mataram, effective 1 Januari 2026. The article does not reprint the decree's own 'tentang' clause; that title text follows the standard wording used by every other 2026 UMP Kepgub found in this research and was not independently read off the decree itself."
     },
     {
+      "province_code": "53",
+      "province_name": "Nusa Tenggara Timur",
+      "amount_idr": 2455898,
+      "source_instrument": "Keputusan Gubernur Nusa Tenggara Timur Nomor 528/KEP/HK/2025 tentang Upah Minimum Provinsi Nusa Tenggara Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "http://jdih.nttprov.go.id/dokumen/view-lampiran?id=4491",
+      "note": "KEDUA of the decree PDF (scanned, saved locally): Upah Minimum Provinsi Nusa Tenggara Timur Tahun 2026 sebagaimana dimaksud dalam Diktum KESATU ditetapkan sebesar Rp2.455.898,00 (Dua Juta Empat Ratus Lima Puluh Lima Ribu Delapan Ratus Sembilan Puluh Delapan Rupiah) per bulan; KEENAM sets effect from 1 Januari 2026 sampai dengan 31 Desember 2026. Ditetapkan di Kupang 19 Desember 2025, signed Gubernur E. Melkiades Laka Lena. Retrieved from the official JDIH Provinsi NTT (jdih.nttprov.go.id), Keputusan Gubernur listing filtered to tahun 2025, via this record's attachment link."
+    },
+    {
       "province_code": "62",
       "province_name": "Kalimantan Tengah",
       "amount_idr": 3686138,
@@ -118,6 +163,15 @@
       "effective_date": "2026-01-01",
       "source_url": "https://mmc.kalteng.go.id/berita/read/49628/kabar-baik-ump-dan-umsp-kalteng-2026-naik-sebesar-6-12-persen",
       "note": "Official Kalteng Multimedia Center (provincial government) article quotes the decree title directly: 'Surat Keputusan Nomor 188.44/477/2025 tentang Upah Minimum Provinsi Dan Upah Minimum Sektoral Provinsi Kalimantan Tengah Tahun 2026', signed 19 Desember 2025 by Gubernur Agustiar Sabran, setting UMP Kalteng 2026 at Rp3.686.138 per bulan (naik 6,12 persen, Rp212.516); described as the legal basis (landasan hukum) for minimum wages 'mulai tahun 2026', i.e. from 1 Januari 2026."
+    },
+    {
+      "province_code": "63",
+      "province_name": "Kalimantan Selatan",
+      "amount_idr": 3725000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Selatan Nomor 100.3.3.1/01101/KUM/2025 tentang Penetapan Upah Minimum Provinsi dan Upah Minimum Sektoral Provinsi Kalimantan Selatan Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://diskominfomc.kalselprov.go.id/2025/12/25/gubernur-muhidin-tetapkan-ump-kalsel-2026-naik-654-persen/",
+      "note": "The official Media Center Kalsel article (diskominfomc.kalselprov.go.id, Diskominfo Prov. Kalsel) quotes Gubernur Muhidin announcing 'Upah Minimum Provinsi (UMP) Kalimantan Selatan Tahun 2026 sebesar Rp3.725.000', naik 6,54 persen, dated 25 Desember 2025. That page does not itself name the decree; the decree's title and number are read from the official PPID Utama Kalsel post 'PENETAPAN UPAH MINIMUM (UMP, UMSP, UMK, dan UMSK) PROVINSI KALIMANTAN SELATAN 2026', posted 29 Desember 2025, preserved via the Wayback Machine (web.archive.org/web/20260607022442 capture of ppidutama.kalselprov.go.id/?p=7283) since the live PPID site was rebuilt in 2026 and the post and its linked decree PDF are no longer served there. Effective date follows the 1 Januari 2026 start every other 2026 Kepgub in this dataset uses; neither page states it explicitly."
     },
     {
       "province_code": "64",
