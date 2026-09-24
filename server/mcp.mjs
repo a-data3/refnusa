@@ -4,6 +4,7 @@ import { ApiError } from './core.mjs';
 import { json, send } from './http.mjs';
 
 const PROTOCOL_DEFAULT = '2025-06-18';
+const LOGGED_METHODS = new Set(['initialize', 'ping', 'tools/list', 'tools/call']);
 const jsonType = (p) => (p.type === 'integer' ? 'integer' : 'string');
 
 // Carries the route table's own validation constraints (routes.mjs `validate()`) into the tool's
@@ -42,6 +43,7 @@ export async function handleMcp(req, res, body, { db, brand, version, instructio
   }
   if (msg.id === undefined) return send(res, 202, '');
   const { id, method } = msg;
+  req.logTag = ` mcp=${LOGGED_METHODS.has(method) ? method : 'other'}`;
   const params = msg.params && typeof msg.params === 'object' && !Array.isArray(msg.params) ? msg.params : {};
   const result = (r) => json(res, 200, { jsonrpc: '2.0', id, result: r }, { 'cache-control': 'no-store' });
   switch (method) {
@@ -56,6 +58,7 @@ export async function handleMcp(req, res, body, { db, brand, version, instructio
     case 'tools/list': return result({ tools: toolList() });
     case 'tools/call': {
       const route = ROUTES.find((r) => r.tool === params.name);
+      req.logTag += ` tool=${route ? route.tool : 'unknown'}`;
       if (!route) return json(res, 200, rpcError(id, -32602, 'unknown tool'), { 'cache-control': 'no-store' });
       try {
         const out = await runTool(db, route, params.arguments && typeof params.arguments === 'object' ? params.arguments : {});

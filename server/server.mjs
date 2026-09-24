@@ -127,7 +127,7 @@ const server = http.createServer(async (req, res) => {
     if (err instanceof ApiError) status = json(res, err.status, { error: err.code, message: err.message });
     else { console.error(`error ${req.method} ${pathname} ${err && err.message}`); status = res.headersSent ? res.statusCode : json(res, 500, { error: 'server_error', message: 'unexpected error' }); }
   }
-  console.log(`${new Date().toISOString()} ${req.method} ${pathname} ${status} ${Date.now() - started}ms`);
+  console.log(`${new Date().toISOString()} ${req.method} ${pathname} ${status} ${Date.now() - started}ms${req.logTag ?? ''}`);
 });
 
 server.listen(PORT, BIND, () => {

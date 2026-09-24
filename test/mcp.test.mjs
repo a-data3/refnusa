@@ -93,3 +93,18 @@ test('unknown tool and unknown method errors never echo the caller value', async
 test('ping answers an empty result', async () => {
   assert.deepEqual((await rpc(s.base, 'ping', {})).body.result, {});
 });
+
+test('the log names the MCP method and the tool, never the arguments or a hostile name', async () => {
+  await rpc(s.base, 'tools/call', { name: 'validate_nik', arguments: { nik: '3171010101901234' } });
+  await rpc(s.base, 'tools/call', { name: `no_such_tool_${'z'.repeat(300)}\nGET /evil`, arguments: {} });
+  await rpc(s.base, 'tools/list', {});
+  await rpc(s.base, 'resources/list', {});
+  await new Promise((ok) => setTimeout(ok, 100));
+  const logs = s.logs();
+  assert.match(logs, /POST \/mcp 200 \d+ms mcp=tools\/call tool=validate_nik$/m);
+  assert.match(logs, /POST \/mcp 200 \d+ms mcp=tools\/call tool=unknown$/m);
+  assert.match(logs, /POST \/mcp 200 \d+ms mcp=tools\/list$/m);
+  assert.match(logs, /POST \/mcp 200 \d+ms mcp=other$/m);
+  assert.doesNotMatch(logs, /3171010101901234/);
+  assert.doesNotMatch(logs, /zzzz|evil/);
+});

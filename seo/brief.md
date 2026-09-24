@@ -89,8 +89,17 @@ current one (it adds NIK and plate checks, missing from the current text).
 
 ## Weekly count commands
 
-Task 2 fills this in with the exact commands, once the app log carries the MCP method and tool
-name.
+Run from Git Bash on the operator's machine.
+
+```bash
+ssh -i ~/.ssh/playgroundserver_ed25519 ubuntu@43.156.92.70 'sudo journalctl -u refnusa-api --since "7 days ago" -o cat | grep -c "mcp=tools/call"'
+ssh -i ~/.ssh/playgroundserver_ed25519 ubuntu@43.156.92.70 'sudo journalctl -u refnusa-api --since "7 days ago" -o cat | grep -o "tool=[a-z_]*" | sort | uniq -c | sort -rn'
+ssh -i ~/.ssh/playgroundserver_ed25519 ubuntu@43.156.92.70 'sudo sh -c "zcat -f /var/log/nginx/refnusa-access.log* | grep -c \"POST /mcp \""'
+```
+
+The third is the cross-check over the rotated nginx files, not an exact seven days. To exclude
+the operator's own calls, pipe it through `grep -v "^<address> "` with the address the operator
+gives in chat; the address is never written into the repo.
 
 ## Search Console caveats
 
