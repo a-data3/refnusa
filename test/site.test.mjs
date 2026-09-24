@@ -38,10 +38,10 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-test('every marker and placeholder is filled; the page is noindex', () => {
+test('every marker and placeholder is filled; the page is indexable', () => {
   for (const s of MARKERS) assert.ok(!html.includes(s), s);
   assert.match(html, /https:\/\/example\.test\/mcp/);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(html, /noindex/);
 });
 
 test('the overview offers the MCP connect line as the first next step', () => {
