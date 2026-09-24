@@ -649,6 +649,9 @@ verify_200() { # $1 url, $2 label
 
 cmd_deploy() {
   local token got probe_ok=0 r code mcp_code
+  if [[ -d $REPO/.git ]] && [[ -n $(git -C "$REPO" status --porcelain) ]]; then
+    die "the working tree has uncommitted or untracked files; deploy from a clean tree or a git archive export"
+  fi
   step "local: TiadaKesan healthy before touching anything"
   verify_200 "https://tiadakesantanpakehadiranmu.com/" "TiadaKesan home, before"
   verify_200 "https://tiadakesantanpakehadiranmu.com/api/health" "TiadaKesan API, before"
