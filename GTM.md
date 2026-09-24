@@ -77,7 +77,7 @@ nothing here is rounded up.
 ### How do I get Indonesia's 2026 public holidays as JSON?
 
 ```
-curl https://refnusa.dev/v1/holidays?year=2026
+curl "https://refnusa.dev/v1/holidays?year=2026"
 ```
 
 That returns every libur nasional and cuti bersama date for 2026, each with the SKB 3 Menteri
@@ -98,7 +98,7 @@ HTTP can add the same URL; the command above is Claude Code's version of it.
 ### How do I call Refnusa without MCP, over plain REST?
 
 ```
-curl https://refnusa.dev/v1/wilayah?level=provinsi
+curl "https://refnusa.dev/v1/wilayah?level=provinsi"
 ```
 
 Every MCP tool has a matching REST route under `/v1/`, documented at `/openapi.json`. Responses
@@ -127,7 +127,7 @@ changelog is where that shows up first.
 It does not verify identity, does not cover the full national UMK table yet, and does not claim an
 official Kemenag feed for prayer times. The first 90 days are an honest instrumentation window,
 not a funded roadmap: the project only grows into one if real MCP traffic, a paying key or an x402
-payment shows up by day 90. Until then, file an issue at https://github.com/a-data3/refnusa or
+payment shows up by day 90. Until then, file an issue at <public repo URL, created on listing day> or
 reply in the comments; every report gets read.
 
 ---
@@ -172,7 +172,7 @@ and 83,762 postal codes; PPh 21 TER and PTKP tax tables; prayer times for 514 ka
 computed and disclosed as such, not an official Kemenag feed; and vehicle plate prefixes for 57
 codes.
 
-Docs and source: https://refnusa.dev and https://github.com/a-data3/refnusa. Built and run with AI
+Docs and source: https://refnusa.dev and <public repo URL, created on listing day>. Built and run with AI
 assistance under my direction; happy to answer anything about the sourcing or the design in the
 comments.
 
