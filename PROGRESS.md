@@ -1,45 +1,53 @@
-# Refnusa progress, 2026-09-24 evening
+# Refnusa progress, 2026-09-24 18:50 WIB
 
-Handoff for the next session or after a context compaction. Read this first, then `WORKBOOK.md`,
-then `REPORT.md`. The full build history and every ruling are in
-`docs/superpowers/ledgers/2026-09-23-refnusa-build-night.md`.
+This is the handoff for the next session, or for after a context compaction. Read it first, then
+`WORKBOOK.md`, then `REPORT.md`. The build history and every ruling are in two ledgers:
+
+- `docs/superpowers/ledgers/2026-09-23-refnusa-build-night.md`
+- `docs/superpowers/ledgers/2026-09-24-refnusa-ui-rework.md`
 
 ## Where things stand
 
-- **Live:** https://refnusa.43-156-92-70.sslip.io on the shared VPS `playgroundserver` (noindex,
-  temporary host). The deployed build is `ee40ad9` (UMP 25 of 38). TiadaKesan answered 200 before and
-  after every deploy.
-- **Repo:** `a-data3/refnusa`, `master`, pushed to `3a17ebe`. Committed since the last deploy:
-  UMP now 27 of 38 (`3db0656`) and the UMK starter set, 9 of 10 (`3a17ebe`).
-- **Brand:** decided on 2026-09-24, Refnusa. The audit that day was clean: no mark in PDKI or
-  TMview, nobody using the name, and refnusa.com, .dev and .id all free. The operator buys the
-  domain (refnusa.com first) after the UI rework; nothing is listed or published yet.
+- **Live:** https://refnusa.43-156-92-70.sslip.io runs on the shared VPS `playgroundserver`. It is
+  noindex and on a temporary host. The live build is `93e935d`, deployed at 18:45. It carries the
+  reworked reference-manual page, UMP 2026 for 27 of 38 provinces and the UMK starter set for 9 of 10
+  kabupaten/kota. TiadaKesan answered 200 before and after the deploy.
+- **Repo:** `a-data3/refnusa`, branch `master`, pushed. The harness has 81 tests, all passing.
+- **Brand:** decided on 2026-09-24, Refnusa. That day's audit was clean:
+  - no trademark filing in PDKI or TMview;
+  - nobody using the name;
+  - refnusa.com, .dev and .id all free.
+- **Done today:**
+  - the three `dataset-scout` runs;
+  - Task 11, the UI rework (commits `feca6f5`, `da69c3b`, and `93e935d` for the controller's review
+    fixes).
 
-## In progress: Task 11, the UI rework
+  The design is in the decision block at the top of `design-system/refnusa/MASTER.md`. It follows
+  UI/UX Pro Max, 21st.dev (as a visual reference only; never sign in there) and Material 3.
 
-- The operator judged the current page as looking AI-built and named three references: the
-  UI/UX Pro Max skill in this repo, 21st.dev (visual reference only; its component source needs a
-  login, so never sign in) and Material 3 components (https://m3.material.io/components).
-- The design is fixed in the decision block at the top of `design-system/refnusa/MASTER.md`, a
-  reference manual with a top app bar, a navigation drawer, Stripe-style endpoint rows, dark code
-  panels with copy, Material 3 tabs, coverage meters, real examples built from the database, and
-  light and dark themes. The task text is Task 11 at the end of
-  `docs/superpowers/plans/2026-09-23-refnusa-build-night.md`.
-- One implementer (Sonnet) is running it. Its brief, report and ledger are in
-  `.superpowers/sdd/2026-09-24-ui-rework/` (git-ignored). Its step 0 fixes three tests that fail by
-  design at `3a17ebe`: they used `wages_umk` as the example of a not-loaded dataset, and none is left.
-  They move to a fixture database.
-- **Next, controller:**
-  1. Read `task-11-report.md`.
-  2. Review the renders in `build/renders/` (375, 1024 and 1440 in light, 1440 in dark) against the
-     MASTER.md decision block.
-  3. Run fix rounds by resuming the implementer.
-  4. Get `npm test` fully green.
-  5. Deploy from a clean export: in Git Bash, `git archive HEAD | tar -x -C <scratch dir>`, then run
-     `bash deploy/vps/deploy.sh deploy refnusa.43-156-92-70.sslip.io` inside that directory. The new
-     CSP with `script-src 'self'` ships with it.
-  6. Check the live URL and TiadaKesan.
-  7. Update `WORKBOOK.md` section 6, `PLAN.md` and `REPORT.md`, then push.
+## Next, waiting on the operator
+
+1. **The operator buys refnusa.com** (refnusa.dev optional) and says so. Then:
+   1. Point the domain at 43.156.92.70.
+   2. Deploy with the sslip name in `REDIRECT_HOSTS` and the new `PUBLIC_ORIGIN`
+      (`deploy/vps/README.md`).
+   3. Check the site live and check TiadaKesan.
+   4. Update `WORKBOOK.md` sections 3 and 6, `PLAN.md` and `REPORT.md`.
+2. **Listing, only on the operator's word:**
+   1. A public code repo with fresh history under the persona.
+   2. The official MCP registry (`server.json`).
+   3. Smithery, then Glama.
+
+   The listing day is day 0 of the 90-day clock in `PLAN.md` section 1.
+3. **Data gaps**, run with `.claude/agents/dataset-scout.md`, one run at a time:
+   - UMP: 13, 15, 61, 71, 75, 76, 81, 82, 93, 95, 96.
+   - UMK: the decree number for 73.71 Kota Makassar.
+   - Prayer times: the Isya angle and ihtiyat from an official Kemenag document.
+4. **Deferred from the final review:**
+   - parameter schemas in `server/openapi.json`;
+   - HEAD answers;
+   - source fields on invalid-plate answers;
+   - an MCP `protocolVersion` list.
 
 ## Data coverage and gaps
 
@@ -53,15 +61,21 @@ then `REPORT.md`. The full build history and every ruling are in
 | UMP 2026 | 27 of 38 | 13, 15, 61, 71, 75, 76, 81, 82, 93, 95, 96 |
 | UMK 2026 starter set | 9 of 10 | 73.71 Kota Makassar |
 
-For every UMP and UMK gap the figure is in the press, but no official page confirms it with its
-decree number. Papua Pegunungan may not have set a 2026 UMP at all. The details are in the
-`dataset-scout` reports (summarised in the ledger).
+For every UMP and UMK gap, the figure is in the press, but no official page confirms it with its
+decree number. Papua Pegunungan may not have set a 2026 UMP at all.
+
+## Deploy recipe
+
+1. In Git Bash, from the repo, export a clean tree: `git archive HEAD | tar -x -C <scratch dir>`.
+2. Inside that directory, run `bash deploy/vps/deploy.sh deploy refnusa.43-156-92-70.sslip.io`.
+   The kit refuses a dirty tree, takes the shared lock, and checks TiadaKesan before and after.
 
 ## Operator constraints in force (2026-09-24)
 
-- One agent at a time. Refnusa only; message the KitAjar or Cellfolk sessions only when the
-  operator asks. The three UI references were passed to both at the operator's request.
-- Agents run on Sonnet (the final review ran on Opus). The data-gap agent is
-  `.claude/agents/dataset-scout.md`.
-- Deploy only with a green harness, from a clean export. Never touch TiadaKesan. Take the shared
-  lock `/var/lock/playgroundserver-deploy.lock`; the nginx link is `zz-refnusa`.
+- **One agent at a time, and Refnusa only.** Message the KitAjar or Cellfolk sessions only when the
+  operator asks.
+- **Models:** agents run on Sonnet, with the model passed explicitly. The final review ran on Opus.
+- **Deploys:** only with a green harness and from a clean export. Never touch TiadaKesan. Take the
+  shared lock `/var/lock/playgroundserver-deploy.lock`; the nginx link is `zz-refnusa`.
+- **Operator-only actions:** no accounts, passwords, payments, listings or publishing without the
+  operator's word. The repo stays private.

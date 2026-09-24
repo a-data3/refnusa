@@ -38,7 +38,7 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 ## 4. Session checklist
 
 - Start: read this file, then `PLAN.md`'s status log and `REPORT.md`, and work out which instrumentation window (`PLAN.md` section 1) applies by calendar day.
-- After any change: run `npm test` (73 tests: REST and MCP contracts, rate limit, freshness, renders of the page at 375 and 1440 in the installed Chrome, the deploy kit selftest). If a data file changed, confirm its rows carry `source_instrument`, `effective_date` and `source_url`. If the page changed, query UI/UX Pro Max first and look at `build/renders/`.
+- After any change: run `npm test` (81 tests: REST and MCP contracts, rate limit, freshness, renders of the page at 375, 1024 and 1440 plus 1440 dark in the installed Chrome, contrast in both themes, the deploy kit selftest). If a data file changed, confirm its rows carry `source_instrument`, `effective_date` and `source_url`. If the page changed, query UI/UX Pro Max first and look at `build/renders/`.
 - Before ending: commit, deploy with the kit from a clean tree, check `https://refnusa.43-156-92-70.sslip.io/health` and TiadaKesan's `/api/health`, add a dated line to `PLAN.md`'s status log, and record the instrumentation numbers if a window is active.
 
 ## 5. Recurring routines
@@ -53,7 +53,7 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 
 ## 6. Current state, dated
 
-2026-09-24 evening: see `PROGRESS.md` (handoff: UI rework Task 11 in progress, UMP 27 of 38 and UMK 9 of 10 committed but not yet deployed, brand decided, domain pending).
+2026-09-24 18:50: live build 93e935d, the reworked reference-manual page, UMP 27 of 38 and UMK 9 of 10. Brand decided, domain pending. Handoff and next steps in `PROGRESS.md`.
 
 2026-09-24: live at `https://refnusa.43-156-92-70.sslip.io` (build feda0be). Loaded: holidays 2026 and 2027 (SKB 3 Menteri), 91,599 wilayah codes and 83,762 postal codes (cahyadsn, MIT), PPh 21 TER and PTKP (PP 58/2023, PMK 101/PMK.010/2016), computed prayer times for 514 kabupaten/kota (within 1 minute of Kemenag's Jakarta schedule), 57 plate prefixes (Perpol 7/2021), the NIK validator (PP 40/2019 Pasal 31 ayat 1). Partial: UMP 2026, 19 of 38 provinces. Not loaded: UMK. Nothing listed or published; day 0 of the 90-day clock waits for the operator's brand, domain and listing decisions (`REPORT.md`).
 

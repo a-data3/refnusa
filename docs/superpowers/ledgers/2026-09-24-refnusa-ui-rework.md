@@ -1,0 +1,12 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-09-23-refnusa-build-night.md (Task 11, UI rework)
+
+Controller: main session (Opus). One agent at a time (operator, 2026-09-24).
+- Data rounds before the rework: UMP 2026 now 27 of 38 (3db0656), UMK starter set 9 of 10 (3a17ebe, Makassar missing: decree number not on an official page).
+- 3a17ebe leaves 3 tests failing by design: they used wages_umk as the example of a not-loaded dataset, and no dataset is not loaded any more. Ruling: the Task 11 implementer fixes them first with a fixture database that marks one dataset not loaded, because Task 11 rewrites test/site.test.mjs anyway — cost if wrong: one mixed commit; no deploy happens while tests fail.
+- Task 11: dispatched implementer (sonnet), BASE 3a17ebe
+- 18:29: PROGRESS.md handoff written and committed by the controller (operator asked before a compaction).
+- Task 11: implementer DONE, commits feca6f5 (fixture database for the not-loaded tests) and da69c3b (the rework), npm test 81/81.
+- Controller review of renders at 375, 1024 and 1440 light and 1440 dark: matches the MASTER.md decision block. Six findings, fixed by the controller in 93e935d because each was a line or two, cheaper than resuming the implementer: the UMK meter said Complete while the dataset is partial (now 9 of 10 kabupaten/kota); the changelog had no entry for UMP 27 of 38 or the UMK starter set; a double rule between endpoint rows (main section matched the nested route sections); the sticky drawer was cut off by the full-width footer (footer moved into main); the 1040 px main column squeezed the two endpoint columns from 1280 px (now 1280 px there, MASTER.md amended); a nav path broke at a hyphen (a wbr after each slash). npm test 81/81.
+- Ruling: no dedicated tests for arrow-key tab moves or the mobile menu closing on a link tap; the tab-click test drives the same selectTab code — cost if wrong: a keyboard regression goes unseen until a manual check.
+- 18:45: deploy of 93e935d from a clean git archive export: exit 0, TiadaKesan 200 before and after, /etc/nginx changed only in the Refnusa site file (CSP now carries script-src 'self'). Live check in headless Chrome: no console or CSP errors, IBM Plex only, 62 copy buttons, tabs switch, meters 71 and 90 percent; /v1/datasets shows UMP 27 and UMK 9; the crash probe still answers 404.
+- Task 11: complete (commits feca6f5, da69c3b, 93e935d).
