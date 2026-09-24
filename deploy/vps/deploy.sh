@@ -348,15 +348,19 @@ sync_dir() { # $1 staged dir, $2 live dir
   say "updated: $2"
 }
 
-write_env() { # sets ENV_CREATED
+write_env() { # sets ENV_CHANGED
   local env=/etc/refnusa/env
-  ENV_CREATED=0
+  ENV_CHANGED=0
   if [[ -e $env ]]; then
     chown root:root "$env"
     chmod 600 "$env"
     say "$env exists, left as is (mode 600)"
     if ! grep -qx "PUBLIC_ORIGIN=https://$HOST" "$env"; then
-      say "WARNING: PUBLIC_ORIGIN in $env is not https://$HOST. If the hostname changed, edit it, then: sudo systemctl restart refnusa-api"
+      # A domain switch: the API builds absolute links (the /openapi.json server) from it.
+      sed -i '/^PUBLIC_ORIGIN=/d' "$env"
+      echo "PUBLIC_ORIGIN=https://$HOST" >>"$env"
+      ENV_CHANGED=1
+      say "PUBLIC_ORIGIN in $env set to https://$HOST"
     fi
     return 0
   fi
@@ -367,7 +371,7 @@ BIND=127.0.0.1
 DB_PATH=/opt/refnusa/app/build/refnusa.db
 PUBLIC_ORIGIN=https://$HOST
 EOF
-  ENV_CREATED=1
+  ENV_CHANGED=1
   say "$env written, mode 600"
 }
 
@@ -479,7 +483,7 @@ r_install() { # $1 allow apt upgrades (0|1)
   step "API service"
   install_units
   systemctl enable refnusa-api.service
-  if (( app_changed || ENV_CREATED || UNITS_CHANGED )) || ! systemctl is-active --quiet refnusa-api; then
+  if (( app_changed || ENV_CHANGED || UNITS_CHANGED )) || ! systemctl is-active --quiet refnusa-api; then
     systemctl reset-failed refnusa-api 2>/dev/null || true
     systemctl restart refnusa-api
     say "refnusa-api (re)started"
@@ -684,6 +688,9 @@ cmd_deploy() {
   mcp_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST -H 'content-type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"ping"}' "https://$HOST/mcp")
   say "https://$HOST/mcp (MCP ping) -> $mcp_code"
   [[ $mcp_code == 200 ]] || die "https://$HOST/mcp did not answer 200 to an MCP ping"
+  got=$(curl -s --max-time 10 "https://$HOST/openapi.json" || true)
+  [[ $got == *"\"url\":\"https://$HOST\""* ]] || die "https://$HOST/openapi.json does not name https://$HOST as its server; check PUBLIC_ORIGIN in /etc/refnusa/env"
+  say "https://$HOST/openapi.json names https://$HOST"
   for r in $(redirect_hosts "$REDIRECTS"); do
     verify_301 "https://$r/v1/datasets?x=y" "https://$HOST/v1/datasets?x=y"
     verify_301 "http://$r/" "https://$HOST/"
