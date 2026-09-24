@@ -25,6 +25,50 @@ test('unknown path is a JSON 404', async () => {
   assert.equal(r.body.error, 'not_found');
 });
 
+test('HEAD on a GET route answers like GET, same status and headers, no body', async () => {
+  const get = await api(s.base, '/v1/holidays?year=2026');
+  const head = await api(s.base, '/v1/holidays?year=2026', { method: 'HEAD' });
+  assert.equal(head.status, 200);
+  assert.equal(head.status, get.status);
+  assert.equal(head.headers.get('content-type'), 'application/json; charset=utf-8');
+  assert.equal(head.headers.get('content-type'), get.headers.get('content-type'));
+  assert.equal(head.body, '');
+});
+
+test('HEAD /health, /openapi.json, /changelog.json and /v1/datasets all answer 200', async () => {
+  for (const path of ['/health', '/openapi.json', '/changelog.json', '/v1/datasets']) {
+    const r = await api(s.base, path, { method: 'HEAD' });
+    assert.equal(r.status, 200, path);
+    assert.equal(r.body, '', path);
+  }
+});
+
+test('HEAD on an unknown path answers 404, like GET', async () => {
+  const r = await api(s.base, '/nope', { method: 'HEAD' });
+  assert.equal(r.status, 404);
+  assert.equal(r.body, '');
+});
+
+test('HEAD with a malformed query answers the same 400 status a GET would', async () => {
+  const get = await api(s.base, '/v1/holidays?year=2026abc');
+  const head = await api(s.base, '/v1/holidays?year=2026abc', { method: 'HEAD' });
+  assert.equal(get.status, 400);
+  assert.equal(head.status, 400);
+});
+
+test('HEAD on a POST-only route is not treated as its GET sibling: still 404', async () => {
+  const r = await api(s.base, '/v1/validate/nik', { method: 'HEAD' });
+  assert.equal(r.status, 404);
+});
+
+test('the rate limit counts HEAD requests the same as GET', async () => {
+  const addr = ip();
+  for (let i = 0; i < 30; i++) assert.equal((await api(s.base, '/v1/datasets', { ip: addr })).status, 200, `GET ${i + 1}`);
+  for (let i = 0; i < 30; i++) assert.equal((await api(s.base, '/v1/datasets', { ip: addr, method: 'HEAD' })).status, 200, `HEAD ${i + 1}`);
+  const r = await api(s.base, '/v1/datasets', { ip: addr });
+  assert.equal(r.status, 429);
+});
+
 test('/v1/datasets lists every dataset with its coverage fields', async () => {
   const r = await api(s.base, '/v1/datasets');
   assert.equal(r.status, 200);

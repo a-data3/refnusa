@@ -60,9 +60,10 @@ const compiled = ROUTES.filter((r) => r.method).map((r) => ({
   re: new RegExp(`^${r.path.replace(/:(\w+)/g, '([^/]+)')}$`)
 }));
 function matchRoute(method, pathname) {
+  const wanted = method === 'HEAD' ? 'GET' : method;
   for (const c of compiled) {
     const m = c.re.exec(pathname);
-    if (m && c.route.method === method) {
+    if (m && c.route.method === wanted) {
       let pathParams;
       try { pathParams = Object.fromEntries(c.names.map((n, i) => [n, decodeURIComponent(m[i + 1])])); } catch { throw new ApiError(400, 'invalid_parameter', 'the path contains a malformed percent-encoding'); }
       return { route: c.route, pathParams };
