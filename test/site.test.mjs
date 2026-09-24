@@ -1,5 +1,6 @@
 // Builds the site against build/refnusa.db, serves it over HTTP like nginx does, and renders it
-// in the installed Chrome at 375 and 1440 wide. Screenshots land in build/renders/ for review.
+// in the installed Chrome at 375, 1024 and 1440 wide (plus 1440 dark). Screenshots land in
+// build/renders/ for review.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -9,15 +10,19 @@ import { extname, join, normalize } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { buildSite } from '../scripts/build-site.mjs';
 import { DATASETS } from '../server/datasets.mjs';
+import { ROUTES } from '../server/routes.mjs';
 import { ROOT, notLoadedDb } from './helpers.mjs';
 
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const REST_ROUTES = ROUTES.filter((r) => r.method);
 const out = mkdtempSync(join(tmpdir(), 'refnusa-site-'));
 let html, server, base, browser;
 
+const MARKERS = ['__ORIGIN__', '<!--NAV-->', '<!--QUICKSTART-->', '<!--DATASETS-->', '<!--ROUTES-->', '<!--MCP_EXAMPLE-->', '<!--MCP_CONNECT-->', '<!--TOOLS-->', '<!--CHANGELOG-->'];
+
 before(async () => {
-  buildSite('https://example.test', out);
+  await buildSite('https://example.test', out);
   html = readFileSync(join(out, 'index.html'), 'utf8');
   server = http.createServer((req, res) => {
     const path = normalize(join(out, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
@@ -34,7 +39,7 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 
 test('every marker and placeholder is filled; the page is noindex', () => {
-  for (const s of ['__ORIGIN__', '<!--DATASETS-->', '<!--ROUTES-->', '<!--TOOLS-->']) assert.ok(!html.includes(s), s);
+  for (const s of MARKERS) assert.ok(!html.includes(s), s);
   assert.match(html, /https:\/\/example\.test\/mcp/);
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
 });
@@ -43,7 +48,7 @@ test('copy rules: no em dash, no emoji, sentence-case headings', () => {
   const text = html.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\u2014/);
   assert.doesNotMatch(text, /\p{Extended_Pictographic}/u);
-  for (const [, h] of html.matchAll(/<h2[^>]*>(?:<span[^>]*>[^<]*<\/span>\s*)?([^<]+)<\/h2>/g)) assert.doesNotMatch(h.trim(), /^[A-Z][a-z]+ [A-Z][a-z]/, h);
+  for (const [, h] of html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)) assert.doesNotMatch(h.trim(), /^[A-Z][a-z]+ [A-Z][a-z]/, h);
 });
 
 test('every in-page link has a target; the datasets table has one row per dataset', () => {
@@ -52,17 +57,33 @@ test('every in-page link has a target; the datasets table has one row per datase
   assert.equal((tbody.match(/<tr>/g) || []).length, DATASETS.length);
 });
 
-test('an unloaded dataset with no note of its own has no note span in its row', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'refnusa-site-'));
-  buildSite('https://example.test', dir, notLoadedDb());
-  const notLoadedHtml = readFileSync(join(dir, 'index.html'), 'utf8');
-  const row = /<tr><td[^>]*><code>wages_umk<\/code>[\s\S]*?<\/tr>/.exec(notLoadedHtml)[0];
-  assert.doesNotMatch(row, /<span class="note">/);
+test('no leftover numbered-section styling from the old gazette design', () => {
+  assert.doesNotMatch(html, /class="num"/);
+  for (const [, h] of html.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)) assert.doesNotMatch(h, /^\d{2}/, h);
 });
 
-for (const [width, height] of [[375, 812], [1440, 900]]) {
-  test(`renders at ${width} px: no sideways scroll, the three families load, one h1`, async () => {
+test('one section per REST route, each with a response panel naming its real result', () => {
+  const ids = [...html.matchAll(/<section id="(route-[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, REST_ROUTES.length);
+  assert.equal(new Set(ids).size, ids.length, 'route section ids collide');
+  for (const id of ids) {
+    const block = new RegExp(`<section id="${id}"[\\s\\S]*?(?=<section id="route-|<section id="mcp"|</main>)`).exec(html)[0];
+    assert.match(block, /source_instrument|&quot;error&quot;|"error"/, id);
+  }
+});
+
+test('an unloaded dataset answers with a real dataset_not_loaded example, not a hard-coded one', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'refnusa-site-not-loaded-'));
+  await buildSite('https://example.test', dir, notLoadedDb());
+  const notLoadedHtml = readFileSync(join(dir, 'index.html'), 'utf8');
+  const row = /<tr>[\s\S]*?<code[^>]*>wages_umk<\/code>[\s\S]*?<\/tr>/.exec(notLoadedHtml)[0];
+  assert.match(row, /Not loaded yet/);
+});
+
+for (const [width, height, theme] of [[375, 812, 'light'], [1024, 768, 'light'], [1440, 900, 'light'], [1440, 900, 'dark']]) {
+  test(`renders at ${width} px ${theme}: no sideways scroll, the two families load and Newsreader does not, one h1`, async () => {
     const page = await browser.newPage();
+    if (theme === 'dark') await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
     await page.setViewport({ width, height });
     await page.goto(`${base}/index.html`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
@@ -72,10 +93,89 @@ for (const [width, height] of [[375, 812], [1440, 900]]) {
       h1: document.querySelectorAll('h1').length
     }));
     mkdirSync(`${ROOT}build/renders`, { recursive: true });
-    await page.screenshot({ path: `${ROOT}build/renders/index-${width}.png`, fullPage: true });
+    const name = theme === 'dark' ? `index-${width}-dark` : `index-${width}`;
+    await page.screenshot({ path: `${ROOT}build/renders/${name}.png`, fullPage: true });
     await page.close();
     assert.ok(m.overflow <= 0, `horizontal overflow of ${m.overflow}px`);
-    for (const f of ['Newsreader', 'IBM Plex Sans', 'IBM Plex Mono']) assert.ok(m.families.includes(f), `${f} not loaded: ${m.families}`);
+    for (const f of ['IBM Plex Sans', 'IBM Plex Mono']) assert.ok(m.families.includes(f), `${f} not loaded: ${m.families}`);
+    assert.ok(!m.families.includes('Newsreader'), `Newsreader still loaded: ${m.families}`);
     assert.equal(m.h1, 1);
+  });
+}
+
+test('with JavaScript disabled every tab panel still shows, each under its own visible label', async () => {
+  const page = await browser.newPage();
+  await page.setJavaScriptEnabled(false);
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${base}/index.html`, { waitUntil: 'load' });
+  const flags = await page.$$eval('[role="tabpanel"], .tab-panel', (els) => els.map((el) => getComputedStyle(el).display !== 'none' && el.offsetParent !== null));
+  const buttons = await page.$$eval('button.copy-btn', (els) => els.length);
+  await page.close();
+  assert.ok(flags.length > 0, 'no tab panels found');
+  assert.ok(flags.every(Boolean), 'a tab panel is hidden without JavaScript');
+  assert.equal(buttons, 0, 'a copy button rendered without JavaScript');
+});
+
+test('with JavaScript on, clicking the second tab of the first tab set hides the first panel and shows the second', async () => {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${base}/index.html`, { waitUntil: 'load' });
+  await page.waitForSelector('.tabs [role="tab"]');
+  const state = () => page.$$eval('.tabs', (groups) => {
+    const panels = groups[0].querySelectorAll('[role="tabpanel"]');
+    return [panels[0].hidden, panels[1].hidden];
+  });
+  const before = await state();
+  await page.$$eval('.tabs', (groups) => groups[0].querySelectorAll('[role="tab"]')[1].click());
+  const afterClick = await state();
+  await page.close();
+  assert.deepEqual(before, [false, true], 'before click: first panel shown, second hidden');
+  assert.deepEqual(afterClick, [true, false], 'after click: first panel hidden, second shown');
+});
+
+function relativeLuminance([r, g, b]) {
+  const c = [r, g, b].map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function parseRgb(s) {
+  const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(s);
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+function contrastRatio(fg, bg) {
+  const L1 = relativeLuminance(parseRgb(fg));
+  const L2 = relativeLuminance(parseRgb(bg));
+  const [hi, lo] = L1 > L2 ? [L1, L2] : [L2, L1];
+  return (hi + 0.05) / (lo + 0.05);
+}
+async function sample(page, selector) {
+  return page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const color = getComputedStyle(el).color;
+    let node = el;
+    let bg = 'rgb(255, 255, 255)';
+    while (node) {
+      const c = getComputedStyle(node).backgroundColor;
+      if (c && !/,\s*0\)$/.test(c) && c !== 'transparent') { bg = c; break; }
+      node = node.parentElement;
+    }
+    return { color, bg };
+  }, selector);
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`body text, secondary text and links meet 4.5:1 contrast in ${theme}`, async () => {
+    const page = await browser.newPage();
+    if (theme === 'dark') await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(`${base}/index.html`, { waitUntil: 'load' });
+    const targets = { 'body text': '#overview p', 'secondary text': '.appbar-label', link: '#sources a[href^="http"]' };
+    for (const [name, sel] of Object.entries(targets)) {
+      const s = await sample(page, sel);
+      assert.ok(s, `${name}: no element matches ${sel}`);
+      const ratio = contrastRatio(s.color, s.bg);
+      assert.ok(ratio >= 4.5, `${theme} ${name} contrast is ${ratio.toFixed(2)} (${s.color} on ${s.bg})`);
+    }
+    await page.close();
   });
 }

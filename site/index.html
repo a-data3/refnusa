@@ -6,102 +6,114 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Refnusa: Indonesian reference data over REST and MCP</title>
 <meta name="description" content="Public holidays, minimum wages, region and postal codes, tax tables and prayer times for Indonesia, over a REST API and an MCP server. Every record names the instrument it comes from.">
-<link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="wrap">
-    <a class="wordmark" href="/">Refnusa</a>
-    <nav aria-label="Sections">
-      <a href="#datasets">Datasets</a>
-      <a href="#rest">REST</a>
-      <a href="#mcp">MCP</a>
-      <a href="#sources">Sources</a>
-    </nav>
+<header class="appbar">
+  <div class="appbar-row">
+    <div class="appbar-left">
+      <a class="wordmark" href="/">Refnusa</a>
+      <span class="appbar-label">API reference</span>
+    </div>
+    <div class="appbar-right">
+      <span class="appbar-baseurl"><code>__ORIGIN__</code></span>
+      <details class="nav-disclosure">
+        <summary>Menu</summary>
+        <nav aria-label="Sections">
+<!--NAV-->
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
-<main id="main">
-  <section class="hero wrap">
-    <span class="rule" aria-hidden="true"></span>
-    <p class="kicker">Reference data for Indonesia, over REST and MCP</p>
-    <h1>Indonesian reference data, with the decree behind every figure.</h1>
-    <p class="lede">Refnusa serves public holidays, minimum wages, administrative regions and postal codes, income tax tables and prayer times for Indonesia. The same data answers over a REST API and over the Model Context Protocol, so an AI agent can call it directly. Every record carries the instrument it comes from and the date that instrument took effect.</p>
-    <div class="examples">
-      <figure>
-        <figcaption>REST</figcaption>
-        <pre><code>curl __ORIGIN__/v1/holidays?year=2026</code></pre>
-      </figure>
-      <figure>
-        <figcaption>MCP in Claude Code</figcaption>
-        <pre><code>claude mcp add --transport http refnusa __ORIGIN__/mcp</code></pre>
-      </figure>
-    </div>
-  </section>
+<div class="shell">
+  <aside class="drawer">
+    <nav aria-label="Sections">
+<!--NAV-->
+    </nav>
+  </aside>
+  <main id="main">
 
-  <section id="datasets" class="wrap">
-    <h2><span class="num">01</span> Datasets</h2>
-    <p>Coverage of this build. A dataset that is not loaded yet answers with a plain 404 that says so, never with a guessed figure.</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th scope="col">Dataset</th><th scope="col">What it holds</th><th scope="col">Source instrument</th><th scope="col">Rows</th><th scope="col">Status</th></tr></thead>
-        <tbody>
+    <section id="overview">
+      <h1>Indonesian reference data API</h1>
+      <p>Public holidays, minimum wages, region and postal codes, income tax tables, prayer times, and NIK and plate checks for Indonesia, over REST and MCP. Every record names the regulation it comes from and the date that regulation took effect.</p>
+      <div class="code-panel"><div class="code-panel-header"><span class="code-label">Base URL</span></div><pre><code>__ORIGIN__</code></pre></div>
+<!--QUICKSTART-->
+    </section>
+
+    <section id="datasets">
+      <h2>Datasets</h2>
+      <p>Coverage of this build. A dataset that is not loaded yet answers with a plain 404 that says so, never with a guessed figure.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Source</th><th scope="col">Coverage</th><th scope="col">Status</th></tr></thead>
+          <tbody>
 <!--DATASETS-->
-        </tbody>
-      </table>
-    </div>
-  </section>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section id="rest" class="wrap">
-    <h2><span class="num">02</span> REST API</h2>
-    <p>Base URL <code>__ORIGIN__</code>. Responses are JSON, and every record carries <code>source_instrument</code> and <code>effective_date</code>. The free tier needs no key. The machine-readable description is at <a href="__ORIGIN__/openapi.json"><code>/openapi.json</code></a>.</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th scope="col">Route</th><th scope="col">Parameters</th><th scope="col">Returns</th></tr></thead>
-        <tbody>
+    <section id="rest">
+      <h2>REST reference</h2>
+      <p>Responses are JSON and need no key. Each client may send 60 requests a minute; past that the API answers 429, see <a href="#errors">Limits and errors</a>.</p>
 <!--ROUTES-->
-        </tbody>
-      </table>
-    </div>
-    <p>A NIK goes to <code>POST /v1/validate/nik</code> in the body, as <code>{"nik": "..."}</code>. It is never logged and never returned.</p>
-    <p>Errors look like <code>{"error": "not_found", "message": "..."}</code>. The codes are <code>invalid_parameter</code>, <code>not_found</code>, <code>dataset_not_loaded</code>, <code>rate_limited</code>, <code>bad_json</code>, <code>body_too_large</code> and <code>server_error</code>.</p>
-  </section>
+    </section>
 
-  <section id="mcp" class="wrap">
-    <h2><span class="num">03</span> MCP server</h2>
-    <p>Refnusa is a remote MCP server at <code>__ORIGIN__/mcp</code> over Streamable HTTP. It needs no login and exposes the same data as the REST API through twelve tools.</p>
-    <figure>
-      <figcaption>Claude Code</figcaption>
-      <pre><code>claude mcp add --transport http refnusa __ORIGIN__/mcp</code></pre>
-    </figure>
-    <figure>
-      <figcaption>Clients that read an mcpServers file</figcaption>
-      <pre><code>{
-  "mcpServers": {
-    "refnusa": { "type": "http", "url": "__ORIGIN__/mcp" }
-  }
-}</code></pre>
-    </figure>
-    <p>In Claude on the web or the desktop app, add it as a custom connector with the same URL.</p>
-    <dl class="tools">
+    <section id="mcp">
+      <h2>MCP server</h2>
+      <p>Refnusa is a remote MCP server at <code>__ORIGIN__/mcp</code> over Streamable HTTP, with the same data as the REST API.</p>
+<!--MCP_CONNECT-->
+      <h3>Example call</h3>
+      <p>A <code>tools/call</code> request for <code>get_ump</code>, and its real result.</p>
+<!--MCP_EXAMPLE-->
+      <h3>Tools</h3>
+      <ul class="tool-list">
 <!--TOOLS-->
-    </dl>
-  </section>
+      </ul>
+    </section>
 
-  <section id="sources" class="wrap">
-    <h2><span class="num">04</span> Sources and freshness</h2>
-    <p>Each dataset follows the instrument that sets it. Holidays and cuti bersama come from the yearly joint decree of three ministers (SKB 3 Menteri). Minimum wages come from each governor's decree. Kalimantan Timur publishes its 2026 figure as a governor's announcement (Pengumuman Gubernur), and that row cites it. Region codes follow the Kepmendagri wilayah decree through the <a href="https://github.com/cahyadsn/wilayah">cahyadsn/wilayah</a> dataset, and postal codes come from <a href="https://github.com/cahyadsn/wilayah_kodepos">cahyadsn/wilayah_kodepos</a>, both under the MIT licence. The PPh 21 effective rates follow PP 58/2023 and the PTKP amounts follow PMK 101/PMK.010/2016. Prayer times are computed with a documented hisab method and are not an official Kemenag feed.</p>
-    <p>These instruments change on a known calendar: the holiday decree each September or October, minimum wages each December, region codes whenever Kemendagri reissues its decree. Changes are listed in <a href="__ORIGIN__/changelog.json"><code>/changelog.json</code></a> and current coverage in <a href="__ORIGIN__/v1/datasets"><code>/v1/datasets</code></a>.</p>
-  </section>
+    <section id="sources">
+      <h2>Sources and changelog</h2>
+      <p>Each dataset follows the instrument that sets it. Holidays and cuti bersama come from the yearly joint decree of three ministers (SKB 3 Menteri). Minimum wages come from each governor's decree. Kalimantan Timur publishes its 2026 figure as a governor's announcement (Pengumuman Gubernur), and that row cites it. Region codes follow the Kepmendagri wilayah decree through the <a href="https://github.com/cahyadsn/wilayah">cahyadsn/wilayah</a> dataset, and postal codes come from <a href="https://github.com/cahyadsn/wilayah_kodepos">cahyadsn/wilayah_kodepos</a>, both under the MIT licence. The PPh 21 effective rates follow PP 58/2023 and the PTKP amounts follow PMK 101/PMK.010/2016. Prayer times are computed with a documented hisab method and are not an official Kemenag feed.</p>
+      <ul class="changelog-list">
+<!--CHANGELOG-->
+      </ul>
+    </section>
 
-  <section id="limits" class="wrap">
-    <h2><span class="num">05</span> Limits</h2>
-    <p>The free tier has no monthly cap. Each client may send 60 requests a minute; past that the API answers 429 with a <code>Retry-After</code> header.</p>
-  </section>
-</main>
-<footer class="wrap">
-  <p>Refnusa is a working name. The service is built and run with AI assistance. Data comes from Indonesian government instruments and the open datasets named above.</p>
+    <section id="errors">
+      <h2>Limits and errors</h2>
+      <p>The free tier has no monthly cap. Each client may send 60 requests a minute; past that the API answers 429 with a <code>Retry-After</code> header.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Code</th><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Code"><code>invalid_parameter</code></td><td data-label="Status">400</td><td data-label="Meaning">A parameter is missing or fails validation.</td></tr>
+            <tr><td data-label="Code"><code>bad_json</code></td><td data-label="Status">400</td><td data-label="Meaning">The request body is not valid JSON.</td></tr>
+            <tr><td data-label="Code"><code>not_found</code></td><td data-label="Status">404</td><td data-label="Meaning">No record matches the request.</td></tr>
+            <tr><td data-label="Code"><code>dataset_not_loaded</code></td><td data-label="Status">404</td><td data-label="Meaning">The dataset behind this route is not loaded yet.</td></tr>
+            <tr><td data-label="Code"><code>body_too_large</code></td><td data-label="Status">413</td><td data-label="Meaning">The request body is over 64 KB.</td></tr>
+            <tr><td data-label="Code"><code>rate_limited</code></td><td data-label="Status">429</td><td data-label="Meaning">The client has passed 60 requests in the last minute.</td></tr>
+            <tr><td data-label="Code"><code>server_error</code></td><td data-label="Status">500</td><td data-label="Meaning">An unexpected error; nothing about the request caused it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+<footer>
+  <p>Refnusa. Built and run with AI assistance. Data from Indonesian government instruments and the open datasets named in Sources.</p>
+  <ul class="footer-links">
+    <li><a href="__ORIGIN__/openapi.json"><code>/openapi.json</code></a></li>
+    <li><a href="__ORIGIN__/changelog.json"><code>/changelog.json</code></a></li>
+    <li><a href="__ORIGIN__/v1/datasets"><code>/v1/datasets</code></a></li>
+  </ul>
 </footer>
+<div class="snackbar" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
 </body>
 </html>
