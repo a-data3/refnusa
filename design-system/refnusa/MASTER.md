@@ -36,7 +36,7 @@ no marketing lines.
   mono 13 px on the right from 1024 px. Below 1024 px a native `<details>` "Menu" disclosure opens the
   navigation list (works without JavaScript).
 - From 1024 px: a navigation drawer, 248 px, sticky under the app bar, scrolling on its own, on
-  `--surface-container-low`; then the main column, max 1040 px, 40 px side padding.
+  `--surface-container-low`; then the main column, max 1040 px (1280 px from a 1280 px viewport, so both endpoint columns have room), 40 px side padding.
 - Endpoint entries from 1280 px: two columns, the description, parameters and errors on the left, the
   request tabs and the response panel on the right (the Stripe reference pattern). Below 1280 px they
   stack.

@@ -68,5 +68,19 @@
     "effective_date": "2019-05-24",
     "summary": "The NIK validator now cites PP 40/2019 Pasal 31 ayat (1) for the digit layout.",
     "recorded_at": "2026-09-24"
+  },
+  {
+    "dataset": "wages_ump",
+    "source_instrument": "Keputusan Gubernur per province for 2026; data/ump-2026.json names each province's own decree.",
+    "effective_date": "2026-01-01",
+    "summary": "Added the 2026 UMP for eight more provinces (12, 14, 16, 35, 53, 63, 72, 74), each from its own governor's decree: 27 of 38 provinces are now loaded. The other 11 are not yet sourced.",
+    "recorded_at": "2026-09-24"
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Keputusan Gubernur per province on the 2026 UMK; data/umk-2026.json names each kabupaten/kota's own decree.",
+    "effective_date": "2026-01-01",
+    "summary": "Loaded the 2026 UMK starter set for 9 of 10 large industrial kabupaten/kota (Medan, Kabupaten Bogor, Karawang, Kabupaten Bekasi, Bandung, Kota Bekasi, Depok, Semarang, Surabaya), each from the governor's decree. Kota Makassar is not yet sourced.",
+    "recorded_at": "2026-09-24"
   }
 ]

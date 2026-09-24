@@ -140,6 +140,7 @@ async function routeSection(db, origin, route) {
 
 function coverageFor(d) {
   if (d.dataset === 'wages_ump') return { pct: Math.round((d.row_count / 38) * 100), label: `${d.row_count} of 38 provinces` };
+  if (d.dataset === 'wages_umk') return { pct: Math.round((d.row_count / 10) * 100), label: `${d.row_count} of 10 kabupaten/kota` };
   if (d.status === 'not_loaded') return { pct: 0, label: 'Not loaded yet' };
   return { pct: 100, label: 'Complete' };
 }
@@ -155,7 +156,7 @@ function datasetsRows(datasets) {
 }
 
 function navHtml() {
-  const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path)}</a>`; }).join('');
+  const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path).replaceAll('/', '/<wbr>')}</a>`; }).join('');
   const item = (id, text) => `<a class="nav-link" href="#${id}" data-nav-target="${id}">${text}</a>`;
   return `<div class="nav-group">${item('overview', 'Overview')}</div><div class="nav-group">${item('datasets', 'Datasets')}</div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
 }
