@@ -1,81 +1,71 @@
-# Refnusa progress, 2026-09-24 18:50 WIB
+# Refnusa progress, 2026-09-24 23:10 WIB (overnight run)
 
 This is the handoff for the next session, or for after a context compaction. Read it first, then
-`WORKBOOK.md`, then `REPORT.md`. The build history and every ruling are in two ledgers:
+`WORKBOOK.md`, then `REPORT.md`. The build history and every ruling are in three places:
 
 - `docs/superpowers/ledgers/2026-09-23-refnusa-build-night.md`
 - `docs/superpowers/ledgers/2026-09-24-refnusa-ui-rework.md`
+- `.superpowers/sdd/2026-09-24-seo-aeo/` (git-ignored)
 
 ## Where things stand
 
-- **Live:** https://refnusa.43-156-92-70.sslip.io runs on the shared VPS `playgroundserver`. It is
-  noindex and on a temporary host. The live build is `93e935d`, deployed at 18:45. It carries the
-  reworked reference-manual page, UMP 2026 for 27 of 38 provinces and the UMK starter set for 9 of 10
-  kabupaten/kota. TiadaKesan answered 200 before and after the deploy.
-- **Repo:** `a-data3/refnusa`, branch `master`, pushed. The harness has 81 tests, all passing.
-- **Brand:** decided on 2026-09-24, Refnusa. That day's audit was clean:
-  - no trademark filing in PDKI or TMview;
-  - nobody using the name;
-  - refnusa.com, .dev and .id all free.
-- **Done today:**
-  - the three `dataset-scout` runs;
-  - Task 11, the UI rework (commits `feca6f5`, `da69c3b`, and `93e935d` for the controller's review
-    fixes).
+- **Live:** https://refnusa.dev, build `9e01588`, indexable since 23:02 WIB. `www.refnusa.dev` and
+  `refnusa.43-156-92-70.sslip.io` answer 301 to it. The Let's Encrypt certificate covers all three
+  names and runs to 2026-12-23. TiadaKesan answered 200 before and after every deploy.
+- **Domain:** the operator bought refnusa.dev at Sav.com on 2026-09-24. DNS at Sav: A `@` and A
+  `www` to 43.156.92.70, with the proxy off (`OPERATOR-ACTIONS.md` step 1).
+- **Deploy:** run this from a `git archive HEAD` export:
 
-  The design is in the decision block at the top of `design-system/refnusa/MASTER.md`. It follows
-  UI/UX Pro Max, 21st.dev (as a visual reference only; never sign in there) and Material 3.
+  ```bash
+  REDIRECT_HOSTS=www.refnusa.dev,refnusa.43-156-92-70.sslip.io bash deploy/vps/deploy.sh deploy refnusa.dev
+  ```
 
-## Next, waiting on the operator
+  Pass the same `REDIRECT_HOSTS` every time.
+- **Search plan** (`docs/superpowers/plans/2026-09-24-refnusa-seo-aeo.md`, operator's words: "run
+  it partially, and execute it whole after domain purchased"):
 
-1. **The operator buys refnusa.com** (refnusa.dev optional) and says so. Then:
-   1. Point the domain at 43.156.92.70.
-   2. Deploy with the sslip name in `REDIRECT_HOSTS` and the new `PUBLIC_ORIGIN`
-      (`deploy/vps/README.md`).
-   3. Check the site live and check TiadaKesan.
-   4. Update `WORKBOOK.md` sections 3 and 6, `PLAN.md` and `REPORT.md`.
-2. **Listing, only on the operator's word:**
-   1. A public code repo with fresh history under the persona.
-   2. The official MCP registry (`server.json`).
-   3. Smithery, then Glama.
+  | Task | State |
+  |---|---|
+  | 1, brief and log (`seo/`) | Done |
+  | 2, MCP method and tool in the app log | Done |
+  | 3, connect line at the top of the page | Done |
+  | 5, domain switch | Done |
+  | 6, domain indexable, `robots.txt` | Done |
+  | 4, target queries (`seo/queries.md`) | Scout running at 23:10 |
+  | 7, Search Console and Bing | Waiting on the operator, `OPERATOR-ACTIONS.md` step 2a |
+  | 8, baseline | After Task 7 shows data |
+  | 9, listing drafts in `GTM.md` | Next implementer run |
+  | 9, listing itself | Only on the operator's yes |
+  | 10 to 12 | Gated on search data |
 
-   The listing day is day 0 of the 90-day clock in `PLAN.md` section 1.
-3. **Data gaps**, run with `.claude/agents/dataset-scout.md`, one run at a time:
-   - UMP: 13, 15, 61, 71, 75, 76, 81, 82, 93, 95, 96.
-   - UMK: the decree number for 73.71 Kota Makassar.
-   - Prayer times: the Isya angle and ihtiyat from an official Kemenag document.
-4. **Deferred from the final review:**
+## Overnight work queue (one agent at a time; the operator said "Push the project further!")
+
+1. **Task 4 scout.** It writes `seo/queries.md` and commits.
+2. **Task 9 drafts.** An implementer rewrites `GTM.md` sections 3 and 4, with the canonical
+   descriptions from `seo/brief.md`, the real coverage figures, and the live refnusa.dev address.
+   These are drafts only.
+3. **Items deferred from the final review.** An implementer covers:
    - parameter schemas in `server/openapi.json`;
    - HEAD answers;
    - source fields on invalid-plate answers;
-   - an MCP `protocolVersion` list.
+   - a supported-versions list for the MCP `protocolVersion`.
 
-## Data coverage and gaps
-
-| Dataset | State | Gap |
-|---|---|---|
-| Holidays 2026, 2027 | Loaded | none |
-| Wilayah and postal codes | Loaded | none |
-| TER, PTKP | Loaded | none |
-| Prayer times, 514 kab/kota | Loaded | Isya angle and ihtiyat are labelled estimates, not a Kemenag document |
-| Plate prefixes, NIK validator | Loaded | Papua prefixes predate the 2022 split |
-| UMP 2026 | 27 of 38 | 13, 15, 61, 71, 75, 76, 81, 82, 93, 95, 96 |
-| UMK 2026 starter set | 9 of 10 | 73.71 Kota Makassar |
-
-For every UMP and UMK gap, the figure is in the press, but no official page confirms it with its
-decree number. Papua Pegunungan may not have set a 2026 UMP at all.
-
-## Deploy recipe
-
-1. In Git Bash, from the repo, export a clean tree: `git archive HEAD | tar -x -C <scratch dir>`.
-2. Inside that directory, run `bash deploy/vps/deploy.sh deploy refnusa.43-156-92-70.sslip.io`.
-   The kit refuses a dirty tree, takes the shared lock, and checks TiadaKesan before and after.
+   Test first, then deploy.
+4. **Finish:** update `WORKBOOK.md`, `PLAN.md`, `REPORT.md` and this file, then push to
+   `a-data3/refnusa` (private).
 
 ## Operator constraints in force (2026-09-24)
 
-- **One agent at a time, and Refnusa only.** Message the KitAjar or Cellfolk sessions only when the
-  operator asks.
-- **Models:** agents run on Sonnet, with the model passed explicitly. The final review ran on Opus.
+- **One agent at a time on Refnusa.** KitAjar and Cellfolk run 2 each; the operator told them so
+  through this session at 22:35.
+- **Timers** (session-only, set at the operator's request):
+  - a one-shot at 03:33 on 2026-09-25 wakes Cellfolk and KitAjar and resumes Refnusa;
+  - an hourly watchdog at :23 resumes after a usage-limit stop.
+
+  Delete the watchdog when the operator is back.
+- **Models:** agents run on Sonnet with the model passed explicitly, and the planner on Fable 5.1.
 - **Deploys:** only with a green harness and from a clean export. Never touch TiadaKesan. Take the
   shared lock `/var/lock/playgroundserver-deploy.lock`; the nginx link is `zz-refnusa`.
 - **Operator-only actions:** no accounts, passwords, payments, listings or publishing without the
-  operator's word. The repo stays private.
+  operator's word. The repo stays private. Remote shell writes outside the deploy kit need the
+  operator's approval, so config fixes go through the kit.

@@ -27,10 +27,10 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 
 - Repo: `D:\!! Claude\MONEY MAKING\06 - Refnusa\refnusa` (private GitHub repo `a-data3/refnusa`, created by the operator).
 - Local state: `D:\!! Claude\MONEY MAKING\06 - Refnusa\_local_state`, holding `sources/` (every decree, dataset dump and page the data files cite) and any future keys. Never committed.
-- Live URL: `https://refnusa.43-156-92-70.sslip.io` since 2026-09-24, a temporary host on the shared VPS `playgroundserver` (noindex, brand provisional). REST under `/v1/`, MCP at `/mcp` (Streamable HTTP, 12 tools), plus `/health`, `/v1/datasets`, `/openapi.json`, `/changelog.json`.
+- Live URL: `https://refnusa.dev` since 2026-09-24 22:47 WIB, indexable since 23:02 (`robots.txt` allows all; the 404 page stays noindex). `www.refnusa.dev` and the old temporary host `refnusa.43-156-92-70.sslip.io` answer 301 to it. REST under `/v1/`, MCP at `/mcp` (Streamable HTTP, 12 tools), plus `/health`, `/v1/datasets`, `/openapi.json`, `/changelog.json`, `/robots.txt`.
 - Hosting: Node 24 service `refnusa-api` on 127.0.0.1:8788 (user `refnusa`, `/opt/refnusa`, env `/etc/refnusa/env`), static page in `/var/www/refnusa/site`, nginx site `/etc/nginx/sites-available/refnusa` enabled as `zz-refnusa`. TiadaKesan runs on the same box and is never touched. Every nginx or certbot step takes `/var/lock/playgroundserver-deploy.lock`, shared with the KitAjar and Cellfolk kits.
-- Deploy command: `bash deploy/vps/deploy.sh deploy refnusa.43-156-92-70.sslip.io` from a clean tree or a `git archive HEAD` export (the kit refuses a dirty tree). `check`, `rollback` and the domain switch are in `deploy/vps/README.md`. SSH key `~/.ssh/playgroundserver_ed25519`.
-- Domain: none bought. The operator decides the brand name first (2026-09-24); refnusa.dev is the candidate. Buying and pointing it is the last step.
+- Deploy command: `REDIRECT_HOSTS=www.refnusa.dev,refnusa.43-156-92-70.sslip.io bash deploy/vps/deploy.sh deploy refnusa.dev` from a `git archive HEAD` export (the kit refuses a dirty tree). Pass the same `REDIRECT_HOSTS` every time: a name left out stops being served. `check`, `rollback` and the settings are in `deploy/vps/README.md`. SSH key `~/.ssh/playgroundserver_ed25519`.
+- Domain: `refnusa.dev`, bought by the operator at Sav.com on 2026-09-24 (renews USD 12.68 a year, auto-renew on, WHOIS privacy on). DNS at Sav: A `@` and A `www` to 43.156.92.70, proxy off. Certificate from Let's Encrypt for refnusa.dev, www and the sslip name, to 2026-12-23, renewed by certbot. Details in `OPERATOR-ACTIONS.md` step 1.
 - Analytics: the nginx access log `/var/log/nginx/refnusa-access.log` (paths without query strings) until a counter exists; the day 15 to 45 instrument counts `POST /mcp` lines a week, excluding the operator's own address.
 - Accounts: none needed for hosting since the 2026-09-23 build moved to the VPS. Later, per `OPERATOR-ACTIONS.md`: Zoho Mail on the domain, Polar.sh (shared with ChatNook), RapidAPI and Zyla providers, the MCP registry namespace, and only if the x402 window is reached, a Bappebti-licensed exchange account.
 - Docs: `WORKBOOK.md` (this file), `PLAN.md`, `REPORT.md`, `RESEARCH.md`, `PRODUCT-SPEC.md` (with the VPS delta in `docs/superpowers/specs/2026-09-23-vps-build-design.md`), `GTM.md`, `FINANCIALS.md`, `OPERATOR-ACTIONS.md`, `.claude/NOTES.md`.
@@ -38,8 +38,8 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 ## 4. Session checklist
 
 - Start: read this file, then `PLAN.md`'s status log and `REPORT.md`, and work out which instrumentation window (`PLAN.md` section 1) applies by calendar day.
-- After any change: run `npm test` (81 tests: REST and MCP contracts, rate limit, freshness, renders of the page at 375, 1024 and 1440 plus 1440 dark in the installed Chrome, contrast in both themes, the deploy kit selftest). If a data file changed, confirm its rows carry `source_instrument`, `effective_date` and `source_url`. If the page changed, query UI/UX Pro Max first and look at `build/renders/`.
-- Before ending: commit, deploy with the kit from a clean tree, check `https://refnusa.43-156-92-70.sslip.io/health` and TiadaKesan's `/api/health`, add a dated line to `PLAN.md`'s status log, and record the instrumentation numbers if a window is active.
+- After any change: run `npm test` (83 tests: REST and MCP contracts, rate limit, freshness, renders of the page at 375, 1024 and 1440 plus 1440 dark in the installed Chrome, contrast in both themes, the deploy kit selftest). If a data file changed, confirm its rows carry `source_instrument`, `effective_date` and `source_url`. If the page changed, query UI/UX Pro Max first and look at `build/renders/`.
+- Before ending: commit, deploy with the kit from a clean tree, check `https://refnusa.dev/health` and TiadaKesan's `/api/health`, add a dated line to `PLAN.md`'s status log, and record the instrumentation numbers if a window is active.
 
 ## 5. Recurring routines
 
@@ -52,6 +52,8 @@ Project-specific: never state a figure not traceable to a named decree, regulati
 - On every new PMK covering PPh 21 or PTKP: re-run the tax-table ingestion script.
 
 ## 6. Current state, dated
+
+2026-09-24 23:05: live at `https://refnusa.dev` (build 9e01588), indexable, sslip and www redirecting. The search plan's Phase A is deployed (brief and log in `seo/`, the MCP method and tool in the app log, the connect line at the top of the page); Phase B runs from here, with Search Console and Bing waiting on the operator (`OPERATOR-ACTIONS.md` step 2a). Handoff and next steps in `PROGRESS.md`.
 
 2026-09-24 18:50: live build 93e935d, the reworked reference-manual page, UMP 27 of 38 and UMK 9 of 10. Brand decided, domain pending. Handoff and next steps in `PROGRESS.md`.
 

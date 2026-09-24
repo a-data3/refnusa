@@ -2,9 +2,13 @@
 
 ## What is live
 
-https://refnusa.43-156-92-70.sslip.io is a temporary address on the shared VPS `playgroundserver`.
-It is hidden from search engines (noindex) until the domain is bought. The live build is `93e935d`,
-deployed at 18:45 WIB.
+**https://refnusa.dev** is live on the shared VPS `playgroundserver`, open to search engines since
+23:02 WIB. The live build is `9e01588`. `www.refnusa.dev` and the old temporary address
+`refnusa.43-156-92-70.sslip.io` both redirect to it.
+
+- **The domain:** you bought refnusa.dev at Sav.com, and I set its DNS in your Chrome. Two A records
+  (the bare name and www) point to 43.156.92.70, with Sav's proxy off.
+- **The certificate:** Let's Encrypt, valid to 2026-12-23, renewed automatically.
 
 - **The docs page is now a reference manual.** It was reworked on 2026-09-24 against the three
   references you named: UI/UX Pro Max, 21st.dev and Material 3. The page has:
@@ -76,14 +80,13 @@ The server setup copies TiadaKesan's kit, with Refnusa's own user, paths, port 8
 
 ## What needs your hand
 
-1. Look at the new page on your phone and desktop.
-2. **Buy the domain.** The brand was decided on 2026-09-24 as Refnusa. That day's audit found:
-   - no trademark filing in PDKI or TMview;
-   - no company or product using the name;
-   - refnusa.com, refnusa.dev and refnusa.id all free.
+1. Look at https://refnusa.dev on your phone and desktop.
+2. **Search Console and Bing** (`OPERATOR-ACTIONS.md` step 2a). Use the project Google account:
+   1. Add a Domain property for refnusa.dev.
+   2. Paste the TXT value it shows into chat. I add it at Sav.
+   3. Click Verify.
 
-   Buy refnusa.com (refnusa.dev optional) and tell me. I then point the site at it and turn the
-   sslip address into a redirect.
+   Bing then imports the property from Search Console.
 3. **Say when to list it.** Listing means a public code repo with fresh history under the persona,
    the official MCP registry, then Smithery and Glama. That day starts the 90-day test in `PLAN.md`.
 4. **Later, per `OPERATOR-ACTIONS.md`:** the mailbox on the new domain, then the Polar.sh product at

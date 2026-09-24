@@ -2,11 +2,13 @@
 
 Everything below is the operator's job; the assistant never creates accounts, enters passwords, or spends money. Order matters: later steps depend on earlier ones.
 
-1. **Register refnusa.dev.** Cloudflare dashboard, Domain Registration, https://dash.cloudflare.com/ then Register Domain. About USD 12 to 15 a year at Cloudflare's at-cost .dev pricing, consistent with the portfolio's USD 10 to 15 per domain estimate (`PORTFOLIO-PLAN.md` section 5). This is the one paid item approved for this project. Right after: the assistant sets DNS, adds the custom domain to the Worker, and configures Pages for the docs site.
+1. **Register refnusa.dev.** Done 2026-09-24 at Sav.com (https://v2.sav.com/domains/list), not Cloudflare: about Rp 88,800 for the first year, renewal USD 12.68 a year, auto-renew on, WHOIS privacy on, transfer lock until 2026-11-23. The assistant set the DNS the same night in the operator's Chrome: Sav custom records, A `@` and A `www` to 43.156.92.70, proxy off. Sav's account-wide "SSL" and "DDoS Protection" switches still read True after saving; they have no effect while each record's proxy is off, and the A records resolve straight to the VPS.
 
-2. **Open or reuse the Cloudflare account for Workers, D1 and Pages.** https://dash.cloudflare.com/sign-up. No card needed for Workers or D1 (`payout-feasibility.md` source [44]); a card is only asked for the separate Zero Trust free tier, not used here. Right after: the assistant runs `wrangler login`, creates the D1 database (`wrangler d1 create refnusa-db`), and scaffolds the repo per `PRODUCT-SPEC.md` section 3.
+2. **Cloudflare account for Workers, D1 and Pages.** Not needed: hosting moved to the shared VPS on 2026-09-23 at the operator's word.
 
-3. **Open a Zoho Mail free organisation for bayu@refnusa.dev.** https://www.zoho.com/mail/zohomail-pricing.html, free plan, using the refnusa.dev domain from step 1. Right after: the assistant sets MX, SPF, DKIM and DMARC at Cloudflare DNS, then verifies the mailbox with a self-test email.
+2a. **Google Search Console and Bing Webmaster Tools** (search plan Task 7, `docs/superpowers/plans/2026-09-24-refnusa-seo-aeo.md`). Under the project Google account, never the personal one: add a Domain property for `refnusa.dev` at https://search.google.com/search-console and copy the TXT value it shows into chat. The assistant adds that TXT record at Sav in the operator's Chrome, then the operator clicks Verify. Then Bing Webmaster Tools (https://www.bing.com/webmasters) imports the property from Search Console. After both, on the operator's yes, the assistant requests indexing of `https://refnusa.dev/` once in each.
+
+3. **Open a Zoho Mail free organisation for bayu@refnusa.dev.** https://www.zoho.com/mail/zohomail-pricing.html, free plan, using the refnusa.dev domain from step 1. Right after: the assistant sets MX, SPF, DKIM and DMARC at Sav's DNS in the operator's Chrome, then verifies the mailbox with a self-test email.
 
 4. **Open or reuse the Polar.sh account** (shared with project 03, ChatNook, per `PORTFOLIO-PLAN.md` section 5). https://polar.sh/, connect Stripe Connect Express, Indonesia is explicitly supported (`payout-feasibility.md` source [11]). Right after: the assistant creates the "Refnusa Pro" product and licence-key benefit in week 5, kept unpublished until day 46 (`PRODUCT-SPEC.md` section 11).
 
