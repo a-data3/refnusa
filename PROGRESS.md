@@ -47,8 +47,25 @@ Done overnight:
 - `README.md` rewritten for developers (`aa42636`).
 
 Open:
-1. `dataset-scout`, UMP group A (13, 15, 61, 71, 75, 76). Started 03:35, one agent.
-2. From the 06:01 parallel window:
+1. `dataset-scout`, UMP group A (13, 15, 61, 71, 75, 76), ran 03:35 to 03:45. It added no rows,
+   and `npm test` passed 95 of 95. Leads for the window:
+   - **75 Gorontalo:** "SK Gubernur No.434/34/XII/2025" and Rp3.405.144 are each confirmed, but on
+     two separate berita.gorontaloprov.go.id pages.
+
+     Ruling: add the row only if the decree page itself says the decree sets the 2026 UMP. Cite
+     both URLs in `note` and the decree page in `source_url`. Why: both are official statements
+     about the same instrument, and a province issues one UMP decree a year. Cost if wrong: a
+     figure paired with the wrong decree number.
+   - **61 Kalimantan Barat:** try sudahi.nakertrans.kalbarprov.go.id/upah-minimum and
+     data.kalbarprov.go.id.
+   - **71 Sulawesi Utara:** try data.sulutprov.go.id, satudata.sulutprov.go.id and
+     opendata.sulutprov.go.id; they timed out.
+   - **13 Sumatera Barat:** the press cites Kepgub 562-851-2025 at Rp3.182.955, but no official page
+     confirms it yet.
+   - **15 Jambi and 76 Sulawesi Barat:** nothing new.
+   - **Kemnaker:** satudata.kemnaker.go.id has no UMP table.
+2. From the 06:01 parallel window. Refnusa pauses agents from 03:45 until then to spare the usage
+   limit it shares with KitAjar and Cellfolk.
    - UMP group B (81, 82, 93, 95, 96);
    - the decree number for Makassar's UMK (73.71);
    - an official Kemenag source for the Isya angle and ihtiyat;
