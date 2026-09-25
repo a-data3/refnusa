@@ -30,6 +30,8 @@ UNITS="refnusa-api.service"
 STAGE="/var/tmp/refnusa-stage"
 STATE="/var/backups/refnusa"
 ACME="/var/www/refnusa/acme"
+# IndexNow key: public by design, served as https://HOST/<key>.txt from site/<key>.txt.
+INDEXNOW_KEY="b47cb41bdceefa41d1212d515ea837c4"
 SITE_AVAIL="/etc/nginx/sites-available/refnusa"
 SITE_LINK="/etc/nginx/sites-enabled/zz-refnusa"
 API_PORT=8788
@@ -651,6 +653,26 @@ verify_200() { # $1 url, $2 label
   [[ $code == 200 ]] || die "$1 answered $code. To take Refnusa offline: deploy/vps/deploy.sh rollback $HOST"
 }
 
+# IndexNow (the KettleHour pattern): tell Bing and its partners which URLs the sitemap lists. Wait
+# until the key file is served first: Bing caches a failed key fetch and answers 403 for that key.
+indexnow_ping() {
+  local key_url="https://$HOST/$INDEXNOW_KEY.txt" sitemap="$REPO/build/site/sitemap.xml" urls i
+  for i in $(seq 1 24); do
+    [[ $(curl -s --max-time 10 "$key_url" || true) == "$INDEXNOW_KEY" ]] && break
+    sleep 5
+  done
+  if [[ $(curl -s --max-time 10 "$key_url" || true) != "$INDEXNOW_KEY" ]]; then
+    say "indexnow: $key_url is not live yet, ping skipped"
+    return 0
+  fi
+  urls=$(grep -o '<loc>[^<]*</loc>' "$sitemap" | sed -e 's#</*loc>##g' -e 's/.*/"&"/' | paste -sd, -)
+  local body="{\"host\":\"$HOST\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"$key_url\",\"urlList\":[$urls]}"
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.indexnow.org/indexnow \
+    -H 'Content-Type: application/json; charset=utf-8' -d "$body" || true)
+  say "indexnow: HTTP $code for [$urls]"
+}
+
 cmd_deploy() {
   local token got probe_ok=0 r code mcp_code
   if [[ -d $REPO/.git ]] && [[ -n $(git -C "$REPO" status --porcelain) ]]; then
@@ -705,6 +727,9 @@ cmd_deploy() {
       die "TiadaKesan answered $code after the Refnusa deploy; Refnusa was taken out of nginx"
     fi
   done
+
+  step "local: IndexNow"
+  indexnow_ping
   step "deploy finished: https://$HOST/"
 }
 
@@ -784,6 +809,13 @@ cmd_selftest() {
     say "ok redirect list validation"
   else
     say "valid_redirects accepts or refuses the wrong lists"
+    bad=1
+  fi
+
+  if [[ $INDEXNOW_KEY =~ ^[0-9a-f]{32}$ && -f $REPO/site/$INDEXNOW_KEY.txt && $(<"$REPO/site/$INDEXNOW_KEY.txt") == "$INDEXNOW_KEY" ]]; then
+    say "ok site/$INDEXNOW_KEY.txt holds the IndexNow key"
+  else
+    say "the IndexNow key file site/<INDEXNOW_KEY>.txt is missing or does not hold exactly the key"
     bad=1
   fi
 
