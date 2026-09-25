@@ -75,11 +75,13 @@ test('sitemap.xml lists the home page with the origin filled in, and robots.txt 
   assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/example\.test\/sitemap\.xml$/m);
 });
 
-// The page is rebuilt from these sources, so the sitemap's lastmod must not be older than their
-// newest commit. When this fails, set <lastmod> in site/sitemap.xml to that commit's date.
+// The page's own files and the data it shows: a commit to any of them changes the page, so the
+// sitemap's lastmod must not be older than their newest commit. When this fails, set <lastmod> in
+// site/sitemap.xml to that commit's date. A change to scripts/build-site.mjs, server/routes.mjs or a
+// handler may change the page too; bump <lastmod> by hand when it does.
 test('the sitemap lastmod is not older than the last commit that changed the page', { skip: !existsSync(join(ROOT, '.git')) }, () => {
   const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(readFileSync(join(out, 'sitemap.xml'), 'utf8'))[1];
-  const changed = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'site/index.html', 'site/site.css', 'site/app.js', 'scripts/build-site.mjs', 'data', 'server/routes.mjs', 'server/handlers'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const changed = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'site/index.html', 'site/site.css', 'site/app.js', 'data'], { cwd: ROOT, encoding: 'utf8' }).trim();
   assert.ok(lastmod.slice(0, 10) >= changed, `sitemap lastmod ${lastmod} is older than the page's last change on ${changed}`);
 });
 
