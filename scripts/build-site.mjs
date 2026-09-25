@@ -1,5 +1,5 @@
 // node scripts/build-site.mjs <origin> [outDir]
-// Copies site/ to outDir (default build/site), replaces __ORIGIN__ with <origin>, and fills the
+// Copies site/ to outDir (default build/site), replaces __ORIGIN__ with <origin> in the .html, .txt and .xml files, and fills the
 // page's markers from build/refnusa.db and the route table: nav, dataset coverage, one section per
 // REST route with a real request/response example, the MCP tools/call example, the tools list and
 // the changelog. Every example runs through the real runTool at build time, so the page never
@@ -218,7 +218,7 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
   db.close();
   rmSync(out, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), out, { recursive: true });
-  for (const f of readdirSync(out).filter((n) => n.endsWith('.html'))) {
+  for (const f of readdirSync(out).filter((n) => /\.(html|txt|xml)$/.test(n))) {
     let text = readFileSync(join(out, f), 'utf8').replaceAll('__ORIGIN__', origin);
     for (const [marker, value] of Object.entries(blocks)) text = text.replaceAll(marker, value);
     writeFileSync(join(out, f), text);

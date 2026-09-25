@@ -4,6 +4,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
@@ -14,7 +15,7 @@ import { ROUTES } from '../server/routes.mjs';
 import { ROOT, notLoadedDb } from './helpers.mjs';
 
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml' };
 const REST_ROUTES = ROUTES.filter((r) => r.method);
 const out = mkdtempSync(join(tmpdir(), 'refnusa-site-'));
 let html, server, base, browser;
@@ -63,6 +64,23 @@ test('every in-page link has a target; the datasets table has one row per datase
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${id}"`), id);
   const tbody = /id="datasets"[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/.exec(html)[1];
   assert.equal((tbody.match(/<tr>/g) || []).length, DATASETS.length);
+});
+
+test('sitemap.xml lists the home page with the origin filled in, and robots.txt points at it', async () => {
+  const res = await fetch(`${base}/sitemap.xml`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /xml/);
+  const locs = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, ['https://example.test/']);
+  assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/example\.test\/sitemap\.xml$/m);
+});
+
+// The page is rebuilt from these sources, so the sitemap's lastmod must not be older than their
+// newest commit. When this fails, set <lastmod> in site/sitemap.xml to that commit's date.
+test('the sitemap lastmod is not older than the last commit that changed the page', { skip: !existsSync(join(ROOT, '.git')) }, () => {
+  const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(readFileSync(join(out, 'sitemap.xml'), 'utf8'))[1];
+  const changed = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'site/index.html', 'site/site.css', 'site/app.js', 'scripts/build-site.mjs', 'data', 'server/routes.mjs', 'server/handlers'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  assert.ok(lastmod.slice(0, 10) >= changed, `sitemap lastmod ${lastmod} is older than the page's last change on ${changed}`);
 });
 
 test('no leftover numbered-section styling from the old gazette design', () => {
