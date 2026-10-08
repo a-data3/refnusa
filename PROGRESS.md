@@ -94,3 +94,10 @@ Open:
 - **Operator-only actions:** no accounts, passwords, payments, listings or publishing without the
   operator's word. The repo stays private. Remote shell writes outside the deploy kit need the
   operator's approval, so config fixes go through the kit.
+
+## 2026-10-09 build cycle (no build)
+
+- Live check: https://refnusa.dev/ and /health answered 200; `npm test` 97 of 97 pass.
+- Referer field in the nginx log: not added. `deploy/vps/deploy.sh` refuses any `log_format refnusa` that logs the referer (privacy design), so it needs the operator's ruling first.
+- UMP Gorontalo (75): berita.gorontaloprov.go.id returned 502 and no search engine was reachable from the shell, so the decree page could not be read; no row added.
+- Everything left needs the operator (listing yes, Bing terms) or a working source page. Nothing invented.
