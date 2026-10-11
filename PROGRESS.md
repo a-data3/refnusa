@@ -108,3 +108,18 @@ Open:
 - Referer field in the nginx log: not added. `deploy/vps/deploy.sh` refuses any `log_format refnusa` that logs the referer (privacy design), so it needs the operator's ruling first.
 - UMP Gorontalo (75): berita.gorontaloprov.go.id returned 502 and no search engine was reachable from the shell, so the decree page could not be read; no row added.
 - Everything left needs the operator (listing yes, Bing terms) or a working source page. Nothing invented.
+
+## 2026-10-12 night gather (Haiku only, the operator's rule)
+
+Scouts now gather on Haiku and hand over; Sonnet `dataset-scout` verifies (commit 4905572).
+Nothing reached the data files or the live site tonight. The results sit in `_local_state/sources/HANDOVER/`:
+- `INDEX.md`: wages for Sonnet to verify. 142 UMK candidate rows (129 with the decree number and
+  amount on one official document; Jabar 27, Jateng 35, Jatim 38, Banten 8, Kaltim 9, Sultra 3 and
+  more) and 17 UMP rows. It also flags existing repo rows to recheck: Medan's decree source, the
+  Babel decree number (684 vs 654), and NTB 683.
+- `DATASET-PLAN.md`: 20 candidate new datasets, ranked, with 17 operator decisions. Confirmed from
+  official text: BPJS rates, bea meterai, passport and visa fees, subsidised BBM, PPN 12%, cukai
+  2025, ojol zones (KP 667/2022), zakat 2026, bank codes (OJK XLSX), beras HET (Perbadan 5/2024).
+- Waiting on the operator: running Sonnet verification, the national UMK scope (PLAN.md section 2
+  says no full national UMK in v1), which new datasets to build, and the licence questions
+  (PIHPS, KBLI).
