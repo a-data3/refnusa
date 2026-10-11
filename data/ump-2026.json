@@ -219,6 +219,15 @@
       "note": "Official provincial government article (www.sultraprov.go.id, saved locally): 'Penetapan ini dilakukan melalui Keputusan Gubernur Sulawesi Tenggara Nomor 110.3.3.1/581 tanggal 24 Desember 2025... Dalam keputusan tersebut, UMP Sultra ditetapkan sebesar Rp 3.306.496,18', naik Rp232.944,48 dari Rp3.073.551,70 di 2025; 'UMP Sultra Tahun 2026 mulai berlaku pada 1 Januari hingga 31 Desember 2026'. Ditandatangani di Kendari oleh Gubernur Andi Sumangerukka. The article does not reprint the decree's own 'tentang' clause; that title text follows the standard wording used by every other 2026 UMP Kepgub found in this research and was not independently read off the decree itself."
     },
     {
+      "province_code": "75",
+      "province_name": "Gorontalo",
+      "amount_idr": 3405144,
+      "source_instrument": "SK Gubernur No.434/34/XII/2025 tentang penetapan Upah Minimum Provinsi Gorontalo Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://berita.gorontaloprov.go.id/2025/12/24/disnakertrans-gorontalo-gelar-sosialisasi-ump-tahun-2026/",
+      "note": "Two official Pemprov Gorontalo news pages (berita.gorontaloprov.go.id, Kominfotik), both saved locally. The decree page (24 Dec 2025, source_url) names 'SK Gubernur No.434/34/XII/2025 tentang penetapan Upah Minimum Provinsi Gorontalo Tahun 2026' as the basis of the Disnakertrans socialization of 23 Dec 2025 but states no amount. The amount page (22 Dec 2025, https://berita.gorontaloprov.go.id/2025/12/22/pemprov-tetapkan-besaran-ump-tahun-2026-di-provinsi-gorontalo/) quotes 'menetapkan besaran Upah Minimum Provinsi (UMP) Gorontalo untuk tahun 2026 di angka Rp3.405.144' but gives no decree number. The pairing rests on the two pages describing the same single annual UMP decision; the decree PDF itself was not found. Neither page states an effective date; 2026-01-01 follows the 2026 year of the instrument and the other rows."
+    },
+    {
       "province_code": "91",
       "province_name": "Papua",
       "amount_idr": 4436283,
