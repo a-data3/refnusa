@@ -1,0 +1,32 @@
+{
+ "retrieved": "2026-10-12",
+ "source_instrument": "Keputusan Menteri ESDM Nomor 218.K/MG.01/MEM.M/2022 tentang Harga Jual Eceran Jenis Bahan Bakar Minyak Tertentu dan Jenis Bahan Bakar Minyak Khusus Penugasan",
+ "effective_date": "2022-09-03",
+ "source_url": "https://migas.esdm.go.id/post/kepmen-esdm-tentang-harga-jual-eceran-bbm-jenis-tertentu-dan-khusus-penugasan",
+ "rows": [
+  {
+   "fuel_code": "kerosene",
+   "fuel_name": "Minyak tanah (kerosene)",
+   "category": "bbm_tertentu",
+   "price_idr_per_litre": 2500,
+   "taxes_included": "PPN",
+   "note": "Diktum KESATU angka 1; price at the delivery point (titik serah), per litre."
+  },
+  {
+   "fuel_code": "gas_oil",
+   "fuel_name": "Minyak solar (gas oil)",
+   "category": "bbm_tertentu",
+   "price_idr_per_litre": 6800,
+   "taxes_included": "PPN and PBBKB",
+   "note": "Diktum KESATU angka 2; price at the delivery point (titik serah), per litre."
+  },
+  {
+   "fuel_code": "ron90",
+   "fuel_name": "Bensin (gasoline) RON 90",
+   "category": "bbm_khusus_penugasan",
+   "price_idr_per_litre": 10000,
+   "taxes_included": "PPN and PBBKB",
+   "note": "Diktum KEDUA; in force from 3 September 2022 at 14.30 WIB (Diktum KETIGA). The decree text on the source page does not name a brand; RON 90 gasoline is the grade sold as Pertalite."
+  }
+ ]
+}

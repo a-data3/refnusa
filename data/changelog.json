@@ -103,5 +103,12 @@
     "effective_date": "2026-06",
     "summary": "Added 105 bank codes (Sandi Bank) from sheet 1 of the OJK head-office workbook. Sheet 2 of the same file lists code 213 under another name; sheet 1 is served and the row says so.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "fuel_prices",
+    "source_instrument": "Keputusan Menteri ESDM Nomor 218.K/MG.01/MEM.M/2022 (as printed on the ESDM Migas page)",
+    "effective_date": "2022-09-03",
+    "summary": "Added the subsidised and special-assignment fuel prices: Solar Rp6.800, RON 90 Rp10.000 and minyak tanah Rp2.500 per litre. Non-subsidised prices are left out because the published table has an unreliable validity date.",
+    "recorded_at": "2026-10-12"
   }
 ]

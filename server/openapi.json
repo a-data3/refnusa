@@ -247,6 +247,12 @@
         "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
       }
     },
+    "/v1/fuel-prices": {
+      "get": {
+        "summary": "Retail price per litre of the subsidised and special-assignment fuels, from Kepmen ESDM 218.K/2022.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
     "/v1/validate/nik": {
       "post": {
         "summary": "Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.",

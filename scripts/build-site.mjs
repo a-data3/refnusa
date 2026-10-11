@@ -24,10 +24,11 @@ const LABEL = {
   prayer_times: 'Prayer times, computed',
   plate_prefixes: 'Vehicle plate prefixes',
   bpjs_rates: 'BPJS contribution rates (JHT, JP, JKK, JKM, JKP, JKN)',
-  bank_codes: 'Bank codes (Sandi Bank), OJK list'
+  bank_codes: 'Bank codes (Sandi Bank), OJK list',
+  fuel_prices: 'Subsidised and assigned fuel prices (BBM)'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
-const PARTIAL_LABEL = { bpjs_rates: 'All rates; JP wage cap not sourced' };
+const PARTIAL_LABEL = { bpjs_rates: 'All rates; JP wage cap not sourced', fuel_prices: 'Subsidised and assigned fuels only' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 
@@ -48,6 +49,7 @@ const EXAMPLES = {
   '/v1/prayer-times': { city_code: '31.71', date: '2026-10-01' },
   '/v1/bpjs-rates': { program: 'JKK' },
   '/v1/bank-codes': { code: '014' },
+  '/v1/fuel-prices': { fuel: 'gas_oil' },
   '/v1/validate/nik': { nik: '3171010101900001' },
   '/v1/validate/plate': { plate: 'B 1234 XYZ' }
 };

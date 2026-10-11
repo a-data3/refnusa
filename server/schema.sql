@@ -132,3 +132,15 @@ CREATE TABLE bank_codes (
   effective_date TEXT NOT NULL,
   source_url TEXT NOT NULL
 );
+CREATE TABLE fuel_prices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fuel_code TEXT NOT NULL UNIQUE,
+  fuel_name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  price_idr_per_litre INTEGER NOT NULL,
+  taxes_included TEXT NOT NULL,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);

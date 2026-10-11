@@ -9,6 +9,7 @@ import * as tax from './handlers/tax.mjs';
 import * as wages from './handlers/wages.mjs';
 import * as bpjs from './handlers/bpjs.mjs';
 import * as banks from './handlers/banks.mjs';
+import * as fuel from './handlers/fuel.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -99,6 +100,9 @@ export const ROUTES = [
     params: { code: { type: 'string', pattern: /^\d{3}$/, format: 'three digits like 014', description: 'Sandi Bank, optional' },
       name: { type: 'string', description: 'Part of the bank name, optional' } },
     handler: banks.codes },
+  { method: 'GET', path: '/v1/fuel-prices', tool: 'get_fuel_prices', description: 'Retail price per litre of the subsidised and special-assignment fuels (Solar, minyak tanah, RON 90) from Kepmen ESDM 218.K/MG.01/MEM.M/2022. Non-subsidised fuels are not included.',
+    params: { fuel: { type: 'string', enum: ['kerosene', 'gas_oil', 'ron90'], description: 'kerosene, gas_oil (Solar) or ron90; omit for all three' } },
+    handler: fuel.prices },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
     handler: validators.nik },
