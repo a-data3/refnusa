@@ -110,5 +110,12 @@
     "effective_date": "2022-09-03",
     "summary": "Added the subsidised and special-assignment fuel prices: Solar Rp6.800, RON 90 Rp10.000 and minyak tanah Rp2.500 per litre. Non-subsidised prices are left out because the published table has an unreliable validity date.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "passport_fees",
+    "source_instrument": "Peraturan Pemerintah Nomor 45 Tahun 2024, Lampiran III (Pelayanan Keimigrasian)",
+    "effective_date": "2024-12-17",
+    "summary": "Added the Imigrasi PNBP fees for passports (biasa 5 and 10 years, electronic and non-electronic, SPLP, same-day service) and visa kunjungan (single and multiple trip), read from the BPK PDF.",
+    "recorded_at": "2026-10-12"
   }
 ]

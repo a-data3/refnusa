@@ -1,0 +1,168 @@
+{
+ "retrieved": "2026-10-12",
+ "source_instrument": "Peraturan Pemerintah Nomor 45 Tahun 2024 tentang Jenis dan Tarif atas Jenis Penerimaan Negara Bukan Pajak yang Berlaku pada Kementerian Hukum dan Hak Asasi Manusia, Lampiran III (Pelayanan Keimigrasian)",
+ "effective_date": "2024-12-17",
+ "source_url": "https://peraturan.bpk.go.id/Download/365416/PP%20Nomor%2045%20Tahun%202024.pdf",
+ "rows": [
+  {
+   "fee_code": "passport_biasa_nonelektronik_5y",
+   "category": "passport",
+   "item": "Paspor Biasa Nonelektronik, masa berlaku paling lama 5 tahun",
+   "unit": "per permohonan",
+   "amount_idr": 350000,
+   "location": "Lampiran III huruf A (Dokumen Perjalanan Republik Indonesia) angka 1"
+  },
+  {
+   "fee_code": "passport_biasa_nonelektronik_10y",
+   "category": "passport",
+   "item": "Paspor Biasa Nonelektronik, masa berlaku paling lama 10 tahun",
+   "unit": "per permohonan",
+   "amount_idr": 650000,
+   "location": "Lampiran III huruf A (Dokumen Perjalanan Republik Indonesia) angka 2"
+  },
+  {
+   "fee_code": "passport_biasa_elektronik_5y",
+   "category": "passport",
+   "item": "Paspor Biasa Elektronik, masa berlaku paling lama 5 tahun",
+   "unit": "per permohonan",
+   "amount_idr": 650000,
+   "location": "Lampiran III huruf A (Dokumen Perjalanan Republik Indonesia) angka 3"
+  },
+  {
+   "fee_code": "passport_biasa_elektronik_10y",
+   "category": "passport",
+   "item": "Paspor Biasa Elektronik, masa berlaku paling lama 10 tahun",
+   "unit": "per permohonan",
+   "amount_idr": 950000,
+   "location": "Lampiran III huruf A (Dokumen Perjalanan Republik Indonesia) angka 4"
+  },
+  {
+   "fee_code": "splp_wni",
+   "category": "passport",
+   "item": "Surat Perjalanan Laksana Paspor untuk Warga Negara Indonesia",
+   "unit": "per permohonan",
+   "amount_idr": 100000,
+   "location": "Lampiran III huruf A (Dokumen Perjalanan Republik Indonesia) angka 5"
+  },
+  {
+   "fee_code": "splp_asing",
+   "category": "passport",
+   "item": "Surat Perjalanan Laksana Paspor untuk Orang Asing",
+   "unit": "per permohonan",
+   "amount_idr": 150000,
+   "location": "Lampiran III huruf A (Dokumen Perjalanan Republik Indonesia) angka 6"
+  },
+  {
+   "fee_code": "passport_percepatan_hari_sama",
+   "category": "passport",
+   "item": "Layanan Percepatan Paspor Selesai pada Hari yang Sama",
+   "unit": "per permohonan",
+   "amount_idr": 1000000,
+   "location": "Lampiran III huruf A (Dokumen Perjalanan Republik Indonesia) angka 7"
+  },
+  {
+   "fee_code": "visa_kunjungan_7d",
+   "category": "visa",
+   "item": "Visa Kunjungan paling lama 7 Hari",
+   "unit": "per orang",
+   "amount_idr": 250000,
+   "location": "Lampiran III huruf B (Visa) angka 1 huruf a"
+  },
+  {
+   "fee_code": "visa_kunjungan_14d",
+   "category": "visa",
+   "item": "Visa Kunjungan paling lama 14 Hari",
+   "unit": "per orang",
+   "amount_idr": 350000,
+   "location": "Lampiran III huruf B (Visa) angka 1 huruf b"
+  },
+  {
+   "fee_code": "visa_kunjungan_30d",
+   "category": "visa",
+   "item": "Visa Kunjungan paling lama 30 Hari",
+   "unit": "per orang",
+   "amount_idr": 500000,
+   "location": "Lampiran III huruf B (Visa) angka 1 huruf c"
+  },
+  {
+   "fee_code": "visa_kunjungan_60d",
+   "category": "visa",
+   "item": "Visa Kunjungan paling lama 60 Hari",
+   "unit": "per orang",
+   "amount_idr": 1000000,
+   "location": "Lampiran III huruf B (Visa) angka 1 huruf d"
+  },
+  {
+   "fee_code": "visa_kunjungan_90d",
+   "category": "visa",
+   "item": "Visa Kunjungan paling lama 90 Hari",
+   "unit": "per orang",
+   "amount_idr": 1500000,
+   "location": "Lampiran III huruf B (Visa) angka 1 huruf e"
+  },
+  {
+   "fee_code": "visa_kunjungan_180d",
+   "category": "visa",
+   "item": "Visa Kunjungan paling lama 180 Hari",
+   "unit": "per orang",
+   "amount_idr": 2000000,
+   "location": "Lampiran III huruf B (Visa) angka 1 huruf f"
+  },
+  {
+   "fee_code": "visa_kunjungan_multi_60d",
+   "category": "visa",
+   "item": "Visa Kunjungan Beberapa Kali Perjalanan paling lama 60 Hari",
+   "unit": "per orang",
+   "amount_idr": 1500000,
+   "location": "Lampiran III huruf B (Visa) angka 2 huruf a"
+  },
+  {
+   "fee_code": "visa_kunjungan_multi_90d",
+   "category": "visa",
+   "item": "Visa Kunjungan Beberapa Kali Perjalanan paling lama 90 Hari",
+   "unit": "per orang",
+   "amount_idr": 2000000,
+   "location": "Lampiran III huruf B (Visa) angka 2 huruf b"
+  },
+  {
+   "fee_code": "visa_kunjungan_multi_180d",
+   "category": "visa",
+   "item": "Visa Kunjungan Beberapa Kali Perjalanan paling lama 180 Hari",
+   "unit": "per orang",
+   "amount_idr": 2500000,
+   "location": "Lampiran III huruf B (Visa) angka 2 huruf c"
+  },
+  {
+   "fee_code": "visa_kunjungan_multi_1y",
+   "category": "visa",
+   "item": "Visa Kunjungan Beberapa Kali Perjalanan paling lama 1 Tahun",
+   "unit": "per orang",
+   "amount_idr": 3000000,
+   "location": "Lampiran III huruf B (Visa) angka 2 huruf d"
+  },
+  {
+   "fee_code": "visa_kunjungan_multi_2y",
+   "category": "visa",
+   "item": "Visa Kunjungan Beberapa Kali Perjalanan paling lama 2 Tahun",
+   "unit": "per orang",
+   "amount_idr": 5000000,
+   "location": "Lampiran III huruf B (Visa) angka 2 huruf e"
+  },
+  {
+   "fee_code": "visa_kunjungan_multi_5y",
+   "category": "visa",
+   "item": "Visa Kunjungan Beberapa Kali Perjalanan paling lama 5 Tahun",
+   "unit": "per orang",
+   "amount_idr": 10000000,
+   "location": "Lampiran III huruf B (Visa) angka 2 huruf f"
+  },
+  {
+   "fee_code": "visa_kunjungan_multi_10y",
+   "category": "visa",
+   "item": "Visa Kunjungan Beberapa Kali Perjalanan paling lama 10 Tahun",
+   "unit": "per orang",
+   "amount_idr": 15000000,
+   "location": "Lampiran III huruf B (Visa) angka 2 huruf g"
+  }
+ ]
+}

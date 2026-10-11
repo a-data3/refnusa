@@ -144,3 +144,15 @@ CREATE TABLE fuel_prices (
   effective_date TEXT NOT NULL,
   source_url TEXT NOT NULL
 );
+CREATE TABLE passport_fees (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fee_code TEXT NOT NULL UNIQUE,
+  category TEXT NOT NULL CHECK (category IN ('passport','visa')),
+  item TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  amount_idr INTEGER NOT NULL,
+  location TEXT NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);

@@ -253,6 +253,12 @@
         "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
       }
     },
+    "/v1/passport-fees": {
+      "get": {
+        "summary": "Imigrasi PNBP fees for passports and visa kunjungan, from PP 45/2024.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
     "/v1/validate/nik": {
       "post": {
         "summary": "Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.",
