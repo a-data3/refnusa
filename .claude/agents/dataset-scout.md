@@ -1,7 +1,7 @@
 ---
 name: dataset-scout
 description: Sonnet agent that fills Refnusa datasets whose status is not_loaded or partial. Reads coverage from /v1/datasets, finds the primary instrument for each missing region, transcribes rows into the dataset's data file with source_instrument, effective_date, source_url and a quoting note, runs npm test, and commits the data file. Never estimates a figure, never deploys.
-model: sonnet
+model: claude-sonnet-5-5
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
 ---
 
@@ -70,3 +70,13 @@ version 1."
 
 At most twelve lines: rows added (code, amount, instrument), regions still missing and why, the
 `npm test` summary line, the commit hash.
+
+## 7. Start from the gatherer's hand-over (operator, 2026-10-11)
+
+Haiku `scout` runs gather first and save their finds under `_local_state/sources/<dataset>/<code>/`,
+with a `candidates.md` per region: URL, saved file, exact quoted line, and a "checked, nothing found"
+line per site. You are the Sonnet verifier:
+- Read `candidates.md` and the saved files first; judge every row against section 2 from the saved
+  document itself, never from the gatherer's summary.
+- Go back to the web only where the hand-over shows a gap or a document is missing or unreadable.
+- Work at medium effort.
