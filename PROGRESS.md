@@ -95,6 +95,13 @@ Open:
   operator's word. The repo stays private. Remote shell writes outside the deploy kit need the
   operator's approval, so config fixes go through the kit.
 
+## 2026-10-11
+
+- UMP Gorontalo (75) added (1b8c748); changelog and sitemap 92028b5; deployed, `wages_ump` row_count 28.
+- Still missing, press sources only: UMP 61, 71, 13, 15, 76, 81, 82, 93, 95, 96; UMK Kota Makassar.
+- Kemenag Isya and ihtiyat values stay labelled estimates: no official document was found online.
+- `server.json` draft is at a06a2da; the steps are in `docs/listing/mcp-registry.md`.
+
 ## 2026-10-09 build cycle (no build)
 
 - Live check: https://refnusa.dev/ and /health answered 200; `npm test` 97 of 97 pass.
