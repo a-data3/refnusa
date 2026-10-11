@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "retrieved": "2026-09-24",
+  "retrieved": "2026-10-12",
   "rows": [
     {
       "province_code": "11",
@@ -226,6 +226,15 @@
       "effective_date": "2026-01-01",
       "source_url": "https://berita.gorontaloprov.go.id/2025/12/24/disnakertrans-gorontalo-gelar-sosialisasi-ump-tahun-2026/",
       "note": "Two official Pemprov Gorontalo news pages (berita.gorontaloprov.go.id, Kominfotik), both saved locally. The decree page (24 Dec 2025, source_url) names 'SK Gubernur No.434/34/XII/2025 tentang penetapan Upah Minimum Provinsi Gorontalo Tahun 2026' as the basis of the Disnakertrans socialization of 23 Dec 2025 but states no amount. The amount page (22 Dec 2025, https://berita.gorontaloprov.go.id/2025/12/22/pemprov-tetapkan-besaran-ump-tahun-2026-di-provinsi-gorontalo/) quotes 'menetapkan besaran Upah Minimum Provinsi (UMP) Gorontalo untuk tahun 2026 di angka Rp3.405.144' but gives no decree number. The pairing rests on the two pages describing the same single annual UMP decision; the decree PDF itself was not found. Neither page states an effective date; 2026-01-01 follows the 2026 year of the instrument and the other rows."
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "amount_idr": 3510240,
+      "source_instrument": "Keputusan Gubernur Maluku Utara Nomor 524/KPTS/MU/2025 tentang Penetapan Besaran Upah Minimum Provinsi (UMP) Provinsi Maluku Utara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://djpb.kemenkeu.go.id/kppn/ternate/id/data-publikasi/pengumuman/2943-penyesuaian-besaran-ump-umk-pada-aplikasi-gajikita-ppnpn.html",
+      "note": "Official Kemenkeu DJPB (KPPN Ternate) announcement page of 19 Januari 2026 names, under Dasar Hukum, 'Keputusan Gubernur Maluku Utara Nomor 524/KPTS/MU/2025 tentang Penetapan Besaran Upah Minimum Provinsi (UMP) Provinsi Maluku Utara Tahun 2026' and instructs entering 'nominal UMP Rp3.510.240' in the GajiKita application; decree number and amount are both read on this one .go.id page (raw HTML re-fetched 2026-10-12). The decree PDF itself was not reachable (jdih.malutprov.go.id and malutprov.go.id failed), so the effective date follows the 2026 UMP year start."
     },
     {
       "province_code": "91",

@@ -89,5 +89,12 @@
     "effective_date": "2026-01-01",
     "summary": "Added the 2026 UMP for Gorontalo (75) from SK Gubernur No.434/34/XII/2025: 28 of 38 provinces are now loaded. The other 10 are not yet sourced.",
     "recorded_at": "2026-10-11"
+  },
+  {
+    "dataset": "wages_ump",
+    "source_instrument": "Keputusan Gubernur Maluku Utara Nomor 524/KPTS/MU/2025 tentang Penetapan Besaran Upah Minimum Provinsi (UMP) Provinsi Maluku Utara Tahun 2026",
+    "effective_date": "2026-01-01",
+    "summary": "Added Maluku Utara (82) UMP 2026 at Rp3.510.240 from a Kemenkeu KPPN Ternate page naming the decree. Rows 72, 73 and 74 re-checked against the saved decrees and left unchanged.",
+    "recorded_at": "2026-10-12"
   }
 ]
