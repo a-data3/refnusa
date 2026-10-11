@@ -59,7 +59,7 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/wages/ump', tool: 'get_ump', description: 'Provincial minimum wage (UMP) for one year, all provinces or one province, with the governor decree behind each figure.',
     params: { year: YEAR, province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional' } },
     handler: wages.ump },
-  { method: 'GET', path: '/v1/wages/umk', tool: 'get_umk', description: 'Regency or city minimum wage (UMK) for one year, starter set of the largest regencies only.',
+  { method: 'GET', path: '/v1/wages/umk', tool: 'get_umk', description: 'Regency or city minimum wage (UMK) for one year, for every kabupaten/kota whose 2026 UMK is confirmed.',
     params: { year: YEAR, regency_code: { type: 'string', required: true, pattern: /^\d{2}\.\d{2}$/, format: 'like 32.73', description: 'Kemendagri kabupaten/kota code' } },
     handler: wages.umk },
   { method: 'GET', path: '/v1/wilayah', tool: 'get_wilayah', description: 'Administrative regions: the 38 provinces, the children of one parent code, or one region by code.',

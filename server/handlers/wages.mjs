@@ -19,5 +19,5 @@ export function umk(db, { year, regency_code }) {
   const ds = requireLoaded(db, 'wages_umk');
   const rows = db.prepare('SELECT regency_code, regency_name, province_code, amount_idr, source_instrument, effective_date, source_url FROM wages_umk WHERE year = ? AND regency_code = ?').all(year, regency_code);
   if (rows.length) return { year, umk: rows };
-  throw new ApiError(404, 'not_found', `that kabupaten/kota is outside the UMK starter set. ${ds.note}`);
+  throw new ApiError(404, 'not_found', `that kabupaten/kota is not among the kabupaten/kota with a confirmed 2026 UMK. ${ds.note}`);
 }

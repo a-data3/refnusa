@@ -20,6 +20,6 @@ export function load(db) {
   return {
     status: 'partial', row_count: doc.rows.length,
     source_instrument: 'Keputusan Gubernur per regency/city; each row names its own', effective_date: `${doc.year}-01-01`,
-    note: `Starter set: ${doc.rows.map((r) => r.regency_name).join(', ')}. ${doc.scope}`
+    note: doc.scope
   };
 }

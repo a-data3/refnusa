@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "retrieved": "2026-09-24",
-  "scope": "Ten large industrial regencies and cities; the full national UMK set is out of scope for version 1.",
+  "retrieved": "2026-10-12",
+  "scope": "Every kabupaten/kota whose 2026 UMK is confirmed on an official document; regions without one are left out.",
   "rows": [
     {
       "regency_code": "12.71",
@@ -14,6 +14,46 @@
       "note": "Lampiran table (column 'UPAH MINIMUM KABUPATEN (UMK) TAHUN 2026'), row 20: Kota Medan Rp. 4.335.198,-; read off a rendered PNG of the scanned decree page at high zoom (saved locally), every digit legible. Diktum KEDUA sets effect from 1 Januari 2026; Ditetapkan di Medan 24 Desember 2025, signed Gubernur Muhammad Bobby Afif Nasution. File 'UMK TAHUN 2026 STP.pdf' from the official Disnaker Sumut Google Drive folder ('UMK/UMSK se - SUMUT TAHUN 2026' inside 'Upah Minimum Tahun 2026'), reached via bit.ly/upahminimumsesumut2026, the shortlink the official article disnaker.sumutprov.go.id/artikel/upah-minimum-se-sumatera-utara-tahun-2026 gives as its own download link (the same official article the UMP Sumut row in data/ump-2026.json cites)."
     },
     {
+      "regency_code": "18.01",
+      "regency_name": "Kabupaten Lampung Selatan",
+      "province_code": "18",
+      "amount_idr": 3219609,
+      "source_instrument": "Keputusan Gubernur Lampung Nomor G/878/V.08/HK/2025 tentang Penetapan Upah Minimum Kabupaten Lampung Selatan Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.lampungprov.go.id/product-hukum/provinsi/11564/pdf/penetapan-upah-minimum-kabupaten-lampung-selatan-tahun-2026?req-download=file",
+      "note": "Diktum KESATU: \"Rp3.219.609,- (Tiga juta dua ratus sembilan belas ribu enam ratus sembilan rupiah) perbulan\"; digits and words agree. Read from the scanned decree PDF on jdih.lampungprov.go.id at zoom (saved locally). Decree number G/878/V.08/HK/2025 printed in the header; Diktum KEENAM sets effect from 1 Januari 2026; Ditetapkan di Telukbetung 29-12-2025."
+    },
+    {
+      "regency_code": "18.71",
+      "regency_name": "Kota Bandar Lampung",
+      "province_code": "18",
+      "amount_idr": 3491889,
+      "source_instrument": "Keputusan Gubernur Lampung Nomor G/881/V.08/HK/2025 tentang Penetapan Upah Minimum Kota Bandar Lampung Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.lampungprov.go.id/product-hukum/provinsi/11562/pdf/penetapan-upah-minimum-kota-bandar-lampung-tahun-2026",
+      "note": "Diktum KESATU: \"Rp3.491.889,- (Tiga juta empat ratus sembilan puluh satu ribu delapan ratus delapan puluh sembilan rupiah) perbulan\"; digits and words agree. Read from the scanned decree PDF on jdih.lampungprov.go.id at zoom (saved locally). Decree number G/881/V.08/HK/2025 printed in the header; Diktum KEENAM sets effect from 1 Januari 2026; Ditetapkan di Telukbetung 29-12-2025."
+    },
+    {
+      "regency_code": "18.72",
+      "regency_name": "Kota Metro",
+      "province_code": "18",
+      "amount_idr": 3050498,
+      "source_instrument": "Keputusan Gubernur Lampung Nomor G/880/V.08/HK/2025 tentang Penetapan Upah Minimum Kota Metro Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.lampungprov.go.id/product-hukum/provinsi/11566/pdf/penetapan-upah-minimum-kota-metro-tahun-2026?req-download=file",
+      "note": "Diktum KESATU: \"Rp3.050.498,- (Tiga juta lima puluh ribu empat ratus sembilan puluh delapan rupiah) perbulan\"; digits and words agree. Read from the scanned decree PDF on jdih.lampungprov.go.id at zoom (saved locally). Decree number G/880/V.08/HK/2025 printed in the header; Diktum KEENAM sets effect from 1 Januari 2026; Ditetapkan di Telukbetung 29-12-2025."
+    },
+    {
+      "regency_code": "21.71",
+      "regency_name": "Kota Batam",
+      "province_code": "21",
+      "amount_idr": 5357982,
+      "source_instrument": "Keputusan Gubernur Kepulauan Riau Nomor 1331 Tahun 2025 tentang Upah Minimum Kota Batam Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://disnaker.batam.go.id/wp-content/uploads/sites/36/2025/12/SK-UMK-BATAM-TAHUN-2026.pdf",
+      "note": "Diktum KEDUA: \"sebesar Rp5.357.982,- (Lima Juta Tiga Ratus Lima Puluh Tujuh Ribu Sembilan Ratus Delapan Puluh Dua Rupiah) per bulan\". Read from the text layer of the decree PDF hosted on disnaker.batam.go.id (saved locally). Ditetapkan di Tanjungpinang 23 Desember 2025. Press and some sites call it no. 1332; the decree itself prints 1331."
+    },
+    {
       "regency_code": "32.01",
       "regency_name": "Kabupaten Bogor",
       "province_code": "32",
@@ -22,6 +62,136 @@
       "effective_date": "2026-01-01",
       "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
       "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 8: Kabupaten Bogor 5.161.769. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Diktum KEDUA sets effect from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota inline in Diktum KESATU (no separate Lampiran); this note applies to all six Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "32.02",
+      "regency_name": "Kabupaten Sukabumi",
+      "province_code": "32",
+      "amount_idr": 3831926,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Sukabumi 3.831.926. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.03",
+      "regency_name": "Kabupaten Cianjur",
+      "province_code": "32",
+      "amount_idr": 3316191,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Cianjur 3.316.191. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.04",
+      "regency_name": "Kabupaten Bandung",
+      "province_code": "32",
+      "amount_idr": 3972202,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Bandung 3.972.202. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.05",
+      "regency_name": "Kabupaten Garut",
+      "province_code": "32",
+      "amount_idr": 2472227,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Garut 2.472.227. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.06",
+      "regency_name": "Kabupaten Tasikmalaya",
+      "province_code": "32",
+      "amount_idr": 2871874,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Tasikmalaya 2.871.874. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.07",
+      "regency_name": "Kabupaten Ciamis",
+      "province_code": "32",
+      "amount_idr": 2373644,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Ciamis 2.373.644. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.08",
+      "regency_name": "Kabupaten Kuningan",
+      "province_code": "32",
+      "amount_idr": 2369380,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Kuningan 2.369.380. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.09",
+      "regency_name": "Kabupaten Cirebon",
+      "province_code": "32",
+      "amount_idr": 2880798,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Cirebon 2.880.798. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.10",
+      "regency_name": "Kabupaten Majalengka",
+      "province_code": "32",
+      "amount_idr": 2595368,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Majalengka 2.595.368. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.11",
+      "regency_name": "Kabupaten Sumedang",
+      "province_code": "32",
+      "amount_idr": 3949856,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Sumedang 3.949.856. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.12",
+      "regency_name": "Kabupaten Indramayu",
+      "province_code": "32",
+      "amount_idr": 2910254,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Indramayu 2.910.254. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.13",
+      "regency_name": "Kabupaten Subang",
+      "province_code": "32",
+      "amount_idr": 3737482,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Subang 3.737.482. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.14",
+      "regency_name": "Kabupaten Purwakarta",
+      "province_code": "32",
+      "amount_idr": 5052856,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Purwakarta 5.052.856. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
     },
     {
       "regency_code": "32.15",
@@ -44,6 +214,46 @@
       "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 3: Kabupaten Bekasi 5.938.885. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
     },
     {
+      "regency_code": "32.17",
+      "regency_name": "Kabupaten Bandung Barat",
+      "province_code": "32",
+      "amount_idr": 3984711,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Bandung Barat 3.984.711. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.18",
+      "regency_name": "Kabupaten Pangandaran",
+      "province_code": "32",
+      "amount_idr": 2351250,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kabupaten Pangandaran 2.351.250. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.71",
+      "regency_name": "Kota Bogor",
+      "province_code": "32",
+      "amount_idr": 5437203,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kota Bogor 5.437.203. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.72",
+      "regency_name": "Kota Sukabumi",
+      "province_code": "32",
+      "amount_idr": 3192807,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kota Sukabumi 3.192.807. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
       "regency_code": "32.73",
       "regency_name": "Kota Bandung",
       "province_code": "32",
@@ -52,6 +262,16 @@
       "effective_date": "2026-01-01",
       "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
       "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 12: Kota Bandung 4.737.678. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
+    },
+    {
+      "regency_code": "32.74",
+      "regency_name": "Kota Cirebon",
+      "province_code": "32",
+      "amount_idr": 2878646,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kota Cirebon 2.878.646. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
     },
     {
       "regency_code": "32.75",
@@ -74,6 +294,356 @@
       "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'), row 6: Kota Depok 5.522.662. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Same decree, signing details and effective date as the other five Jawa Barat rows in this file."
     },
     {
+      "regency_code": "32.77",
+      "regency_name": "Kota Cimahi",
+      "province_code": "32",
+      "amount_idr": 4090568,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kota Cimahi 4.090.568. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.78",
+      "regency_name": "Kota Tasikmalaya",
+      "province_code": "32",
+      "amount_idr": 2980336,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kota Tasikmalaya 2.980.336. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "32.79",
+      "regency_name": "Kota Banjar",
+      "province_code": "32",
+      "amount_idr": 2361241,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.862-Kesra/2025 tentang Upah Minimum Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://sidebar.jabarprov.go.id//FilesUploaded/naskah/KEPUTUSAN_GUBERNUR_Upah_Minimum_KabupatenKota_Tahun_2026_24122025_111611761_04568941_signed.pdf",
+      "note": "Diktum KESATU's table (column 'Besaran (Rp,00)'): Kota Banjar 2.361.241. Read from the digital text layer of the e-signed decree PDF on sidebar.jabarprov.go.id (saved locally). Diktum KEDUA sets payment from 1 Januari 2026; Ditetapkan di Bandung 24 Desember 2025. One decree covers all 27 Jawa Barat kabupaten/kota in Diktum KESATU."
+    },
+    {
+      "regency_code": "33.01",
+      "regency_name": "Kabupaten Cilacap",
+      "province_code": "33",
+      "amount_idr": 2773184,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Cilacap Rp2.773.184,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.02",
+      "regency_name": "Kabupaten Banyumas",
+      "province_code": "33",
+      "amount_idr": 2474598.99,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Banyumas Rp2.474.598,99 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.03",
+      "regency_name": "Kabupaten Purbalingga",
+      "province_code": "33",
+      "amount_idr": 2474721.94,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Purbalingga Rp2.474.721,94 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.04",
+      "regency_name": "Kabupaten Banjarnegara",
+      "province_code": "33",
+      "amount_idr": 2327813.08,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Banjarnegara Rp2.327.813,08 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "amount_idr": 2400000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Kebumen Rp2.400.000,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "amount_idr": 2401961.91,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Purworejo Rp2.401.961,91 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "amount_idr": 2455038.01,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Wonosobo Rp2.455.038,01 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "amount_idr": 2607790,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Magelang Rp2.607.790,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.09",
+      "regency_name": "Kabupaten Boyolali",
+      "province_code": "33",
+      "amount_idr": 2537949,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Boyolali Rp2.537.949,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.10",
+      "regency_name": "Kabupaten Klaten",
+      "province_code": "33",
+      "amount_idr": 2538691,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Klaten Rp2.538.691,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.11",
+      "regency_name": "Kabupaten Sukoharjo",
+      "province_code": "33",
+      "amount_idr": 2500000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Sukoharjo Rp2.500.000,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.12",
+      "regency_name": "Kabupaten Wonogiri",
+      "province_code": "33",
+      "amount_idr": 2335126,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Wonogiri Rp.2.335.126.00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.13",
+      "regency_name": "Kabupaten Karanganyar",
+      "province_code": "33",
+      "amount_idr": 2592154.06,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Karanganyar Rp2.592.154,06 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.14",
+      "regency_name": "Kabupaten Sragen",
+      "province_code": "33",
+      "amount_idr": 2337700,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Sragen Rp.2.337.700,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.15",
+      "regency_name": "Kabupaten Grobogan",
+      "province_code": "33",
+      "amount_idr": 2399186,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Grobogan Rp2.399.186,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.16",
+      "regency_name": "Kabupaten Blora",
+      "province_code": "33",
+      "amount_idr": 2345695,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Blora Rp2.345.695,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.17",
+      "regency_name": "Kabupaten Rembang",
+      "province_code": "33",
+      "amount_idr": 2386305,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Rembang Rp2.386.305,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.18",
+      "regency_name": "Kabupaten Pati",
+      "province_code": "33",
+      "amount_idr": 2485000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Pati Rp2.485.000,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.19",
+      "regency_name": "Kabupaten Kudus",
+      "province_code": "33",
+      "amount_idr": 2818585,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Kudus Rp2.818.585,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.20",
+      "regency_name": "Kabupaten Jepara",
+      "province_code": "33",
+      "amount_idr": 2756501,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Jepara Rp2.756.501,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.21",
+      "regency_name": "Kabupaten Demak",
+      "province_code": "33",
+      "amount_idr": 3122805,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Demak Rp3.122.805,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.22",
+      "regency_name": "Kabupaten Semarang",
+      "province_code": "33",
+      "amount_idr": 2940088,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Semarang Rp2.940.088,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "amount_idr": 2397000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Temanggung Rp2.397.000,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.24",
+      "regency_name": "Kabupaten Kendal",
+      "province_code": "33",
+      "amount_idr": 2992994,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Kendal Rp2.992.994,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.25",
+      "regency_name": "Kabupaten Batang",
+      "province_code": "33",
+      "amount_idr": 2708520,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Batang Rp2.708.520,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.26",
+      "regency_name": "Kabupaten Pekalongan",
+      "province_code": "33",
+      "amount_idr": 2633700,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Pekalongan Rp2.633.700,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.27",
+      "regency_name": "Kabupaten Pemalang",
+      "province_code": "33",
+      "amount_idr": 2433254,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Pemalang Rp.2.433.254,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.28",
+      "regency_name": "Kabupaten Tegal",
+      "province_code": "33",
+      "amount_idr": 2484162,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Tegal Rp2.484.162,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.29",
+      "regency_name": "Kabupaten Brebes",
+      "province_code": "33",
+      "amount_idr": 2400350.47,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kabupaten Brebes Rp.2.400.350,47 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "amount_idr": 2429285,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kota Magelang Rp2.429.285,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.72",
+      "regency_name": "Kota Surakarta",
+      "province_code": "33",
+      "amount_idr": 2570000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kota Surakarta Rp2.570.000,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.73",
+      "regency_name": "Kota Salatiga",
+      "province_code": "33",
+      "amount_idr": 2698273.24,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kota Salatiga Rp2.698.273,24 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
       "regency_code": "33.74",
       "regency_name": "Kota Semarang",
       "province_code": "33",
@@ -84,6 +654,386 @@
       "note": "Lampiran I (the plain UMK list; Lampiran II is a separate UMSK sectoral list this row does not use), row 33: Kota Semarang Rp3.701.709,00, the highest of the 35 Jawa Tengah UMK rows. Read directly off the JDIH-hosted PDF's digital text layer (saved locally). Diktum KESEPULUH sets effect from 1 Januari 2026; Ditetapkan di Semarang 24 Desember 2025, signed Gubernur Ahmad Luthfi. Not to be confused with Kota Semarang's own UMSK sector figures in Lampiran II of the same decree (e.g. Rp3.721.126,00 for one construction sector), which are higher and apply only to named sectors."
     },
     {
+      "regency_code": "33.75",
+      "regency_name": "Kota Pekalongan",
+      "province_code": "33",
+      "amount_idr": 2700926,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kota Pekalongan Rp.2.700.926.00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "33.76",
+      "regency_name": "Kota Tegal",
+      "province_code": "33",
+      "amount_idr": 2526510,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/505 Tahun 2025 tentang Upah Minimum Kabupaten/Kota Pada 35 (Tiga Puluh Lima) Kabupaten/Kota Dan Upah Minimum Sektoral Kabupaten/Kota Di Provinsi Jawa Tengah Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/inventarisasi-hukum/unduh/eyJpdiI6InIrVjFjNC9KQUoremp4bmUvUDVScnc9PSIsInZhbHVlIjoiSzhNNXRKVEpFTVMzMVFvQkxQM1ZQUT09IiwibWFjIjoiMDBlMTU1NzUyZjcxZTMyZjE1MTg5OWY2NDUwZjRhMzg2ZTg4MTZmMzUzZTgzZDFhODAzYjMxOGVjNzE5YTU5MCIsInRhZyI6IiJ9/KEPGUB",
+      "note": "Lampiran I (column 'Upah Minimum Tahun 2026'): Kota Tegal Rp2.526.510,00 as printed. Read from the text layer of the JDIH-hosted decree PDF (saved locally). Lampiran II is the separate UMSK sector list and is not used. Ditetapkan di Semarang 24 Desember 2025; effect from 1 Januari 2026."
+    },
+    {
+      "regency_code": "35.01",
+      "regency_name": "Kabupaten Pacitan",
+      "province_code": "35",
+      "amount_idr": 2514892,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Pacitan 2.514.892. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.02",
+      "regency_name": "Kabupaten Ponorogo",
+      "province_code": "35",
+      "amount_idr": 2549876,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Ponorogo 2.549.876. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.03",
+      "regency_name": "Kabupaten Trenggalek",
+      "province_code": "35",
+      "amount_idr": 2530313,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Trenggalek 2.530.313. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.04",
+      "regency_name": "Kabupaten Tulungagung",
+      "province_code": "35",
+      "amount_idr": 2628190,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Tulungagung 2.628.190. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.05",
+      "regency_name": "Kabupaten Blitar",
+      "province_code": "35",
+      "amount_idr": 2567744,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Blitar 2.567.744. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.06",
+      "regency_name": "Kabupaten Kediri",
+      "province_code": "35",
+      "amount_idr": 2651603,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Kediri 2.651.603. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.07",
+      "regency_name": "Kabupaten Malang",
+      "province_code": "35",
+      "amount_idr": 3802862,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Malang 3.802.862. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.08",
+      "regency_name": "Kabupaten Lumajang",
+      "province_code": "35",
+      "amount_idr": 2578320,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Lumajang 2.578.320. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.09",
+      "regency_name": "Kabupaten Jember",
+      "province_code": "35",
+      "amount_idr": 3012197,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Jember 3.012.197. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.10",
+      "regency_name": "Kabupaten Banyuwangi",
+      "province_code": "35",
+      "amount_idr": 2989145,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Banyuwangi 2.989.145. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.11",
+      "regency_name": "Kabupaten Bondowoso",
+      "province_code": "35",
+      "amount_idr": 2496886,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Bondowoso 2.496.886. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.12",
+      "regency_name": "Kabupaten Situbondo",
+      "province_code": "35",
+      "amount_idr": 2483962,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Situbondo 2.483.962. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.13",
+      "regency_name": "Kabupaten Probolinggo",
+      "province_code": "35",
+      "amount_idr": 3164526,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Probolinggo 3.164.526. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.14",
+      "regency_name": "Kabupaten Pasuruan",
+      "province_code": "35",
+      "amount_idr": 5187681,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Pasuruan 5.187.681. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.15",
+      "regency_name": "Kabupaten Sidoarjo",
+      "province_code": "35",
+      "amount_idr": 5191541,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Sidoarjo 5.191.541. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.16",
+      "regency_name": "Kabupaten Mojokerto",
+      "province_code": "35",
+      "amount_idr": 5176101,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Mojokerto 5.176.101. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.17",
+      "regency_name": "Kabupaten Jombang",
+      "province_code": "35",
+      "amount_idr": 3320770,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Jombang 3.320.770. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.18",
+      "regency_name": "Kabupaten Nganjuk",
+      "province_code": "35",
+      "amount_idr": 2564627,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Nganjuk 2.564.627. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.19",
+      "regency_name": "Kabupaten Madiun",
+      "province_code": "35",
+      "amount_idr": 2553221,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Madiun 2.553.221. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.20",
+      "regency_name": "Kabupaten Magetan",
+      "province_code": "35",
+      "amount_idr": 2553866,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Magetan 2.553.866. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.21",
+      "regency_name": "Kabupaten Ngawi",
+      "province_code": "35",
+      "amount_idr": 2556815,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Ngawi 2.556.815. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.22",
+      "regency_name": "Kabupaten Bojonegoro",
+      "province_code": "35",
+      "amount_idr": 2685983,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Bojonegoro 2.685.983. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.23",
+      "regency_name": "Kabupaten Tuban",
+      "province_code": "35",
+      "amount_idr": 3229092,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Tuban 3.229.092. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.24",
+      "regency_name": "Kabupaten Lamongan",
+      "province_code": "35",
+      "amount_idr": 3196328,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Lamongan 3.196.328. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.25",
+      "regency_name": "Kabupaten Gresik",
+      "province_code": "35",
+      "amount_idr": 5195401,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Gresik 5.195.401. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.26",
+      "regency_name": "Kabupaten Bangkalan",
+      "province_code": "35",
+      "amount_idr": 2550274,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Bangkalan 2.550.274. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.27",
+      "regency_name": "Kabupaten Sampang",
+      "province_code": "35",
+      "amount_idr": 2484443,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Sampang 2.484.443. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.28",
+      "regency_name": "Kabupaten Pamekasan",
+      "province_code": "35",
+      "amount_idr": 2528004,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Pamekasan 2.528.004. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.29",
+      "regency_name": "Kabupaten Sumenep",
+      "province_code": "35",
+      "amount_idr": 2553688,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kabupaten Sumenep 2.553.688. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.71",
+      "regency_name": "Kota Kediri",
+      "province_code": "35",
+      "amount_idr": 2742806,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Kediri 2.742.806. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.72",
+      "regency_name": "Kota Blitar",
+      "province_code": "35",
+      "amount_idr": 2639518,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Blitar 2.639.518. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.73",
+      "regency_name": "Kota Malang",
+      "province_code": "35",
+      "amount_idr": 3736101,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Malang 3.736.101. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.74",
+      "regency_name": "Kota Probolinggo",
+      "province_code": "35",
+      "amount_idr": 3045172,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Probolinggo 3.045.172. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.75",
+      "regency_name": "Kota Pasuruan",
+      "province_code": "35",
+      "amount_idr": 3555301,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Pasuruan 3.555.301. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.76",
+      "regency_name": "Kota Mojokerto",
+      "province_code": "35",
+      "amount_idr": 3208556,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Mojokerto 3.208.556. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "35.77",
+      "regency_name": "Kota Madiun",
+      "province_code": "35",
+      "amount_idr": 2588794,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Madiun 2.588.794. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
       "regency_code": "35.78",
       "regency_name": "Kota Surabaya",
       "province_code": "35",
@@ -92,6 +1042,196 @@
       "effective_date": "2026-01-01",
       "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
       "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'), row 1: Kota Surabaya 5.288.796, the highest of the 38 Jawa Timur UMK rows. Read directly off the digitally-signed PDF's text layer (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025, signed electronically by Gubernur Khofifah Indar Parawansa. Fetched from files.jdih.jatimprov.go.id (the JDIH's own file host, since the public jdih.jatimprov.go.id site sits behind a Cloudflare check, as already noted for the UMP Jatim row in data/ump-2026.json); verified byte-identical to the mirror at lamongankab.go.id/beranda/documents/disnaker/UMK_JATIM_2026_bc9d907c6ebccd3ff835087242cbb0e6.pdf, hosted by the Lamongan kabupaten government's own Disnaker page."
+    },
+    {
+      "regency_code": "35.79",
+      "regency_name": "Kota Batu",
+      "province_code": "35",
+      "amount_idr": 3562484,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/937/013/2025 tentang Upah Minimum Kabupaten/Kota di Jawa Timur Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+      "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Batu 3.562.484. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
+    },
+    {
+      "regency_code": "51.02",
+      "regency_name": "Kabupaten Tabanan",
+      "province_code": "51",
+      "amount_idr": 3287678.87,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 1021/03-M/HK/2025 tentang Upah Minimum Kota/Kabupaten dan Upah Minimum Sektoral Kota/Kabupaten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/disnakeresdm/2025/12/PENGUMUMAN-DAN-SK-UMK-UMSK-TAHUN-2026.pdf",
+      "note": "Lampiran A (column 'Upah Minimum Kota/Kabupaten (Rp/Bulan)'): Tabanan 3.287.678,87. Read from the scanned decree page (PDF p.6) at zoom; the same figure is in the Disnaker ESDM Bali Pengumuman on p.2 of the same PDF (saved locally). Effect from 1 Januari 2026 per the Pengumuman; the decree is dated 23 Desember 2025."
+    },
+    {
+      "regency_code": "51.03",
+      "regency_name": "Kabupaten Badung",
+      "province_code": "51",
+      "amount_idr": 3791002.57,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 1021/03-M/HK/2025 tentang Upah Minimum Kota/Kabupaten dan Upah Minimum Sektoral Kota/Kabupaten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/disnakeresdm/2025/12/PENGUMUMAN-DAN-SK-UMK-UMSK-TAHUN-2026.pdf",
+      "note": "Lampiran A (column 'Upah Minimum Kota/Kabupaten (Rp/Bulan)'): Badung 3.791.002,57. Read from the scanned decree page (PDF p.6) at zoom; the same figure is in the Disnaker ESDM Bali Pengumuman on p.2 of the same PDF (saved locally). Effect from 1 Januari 2026 per the Pengumuman; the decree is dated 23 Desember 2025."
+    },
+    {
+      "regency_code": "51.04",
+      "regency_name": "Kabupaten Gianyar",
+      "province_code": "51",
+      "amount_idr": 3316798.48,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 1021/03-M/HK/2025 tentang Upah Minimum Kota/Kabupaten dan Upah Minimum Sektoral Kota/Kabupaten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/disnakeresdm/2025/12/PENGUMUMAN-DAN-SK-UMK-UMSK-TAHUN-2026.pdf",
+      "note": "Lampiran A (column 'Upah Minimum Kota/Kabupaten (Rp/Bulan)'): Gianyar 3.316.798,48. Read from the scanned decree page (PDF p.6) at zoom; the same figure is in the Disnaker ESDM Bali Pengumuman on p.2 of the same PDF (saved locally). Effect from 1 Januari 2026 per the Pengumuman; the decree is dated 23 Desember 2025."
+    },
+    {
+      "regency_code": "51.71",
+      "regency_name": "Kota Denpasar",
+      "province_code": "51",
+      "amount_idr": 3499878.78,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 1021/03-M/HK/2025 tentang Upah Minimum Kota/Kabupaten dan Upah Minimum Sektoral Kota/Kabupaten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/disnakeresdm/2025/12/PENGUMUMAN-DAN-SK-UMK-UMSK-TAHUN-2026.pdf",
+      "note": "Lampiran A (column 'Upah Minimum Kota/Kabupaten (Rp/Bulan)'): Denpasar 3.499.878,78. Read from the scanned decree page (PDF p.6) at zoom; the same figure is in the Disnaker ESDM Bali Pengumuman on p.2 of the same PDF (saved locally). Effect from 1 Januari 2026 per the Pengumuman; the decree is dated 23 Desember 2025."
+    },
+    {
+      "regency_code": "61.11",
+      "regency_name": "Kabupaten Kayong Utara",
+      "province_code": "61",
+      "amount_idr": 3370586,
+      "source_instrument": "Surat Keputusan Gubernur Kalimantan Barat Nomor 1355/NAKERTRAN/2025 tanggal 23 Desember 2025 tentang Upah Minimum Kabupaten/Kota di Provinsi Kalimantan Barat Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://mediacenter.kayongutarakab.go.id/umk-kayong-utara-2026-ditetapkan-rp337-juta-naik-465-persen",
+      "note": "Official Kabupaten Kayong Utara media-center release (31 Desember 2025, Bupati Romi Wijaya) on a .go.id host: \"UMK Kayong Utara tahun 2026 ditetapkan sebesar Rp3.370.586\", \"disahkan melalui Surat Keputusan Gubernur Kalimantan Barat Nomor 1355/NAKERTRAN/2025 tanggal 23 Desember 2025\"; berlaku 1 Januari hingga 31 Desember 2026. The decree PDF itself could not be read (damaged copy on jdih.pontianak.go.id), so this row rests on the regency government's own statement of the decree."
+    },
+    {
+      "regency_code": "64.01",
+      "regency_name": "Kabupaten Paser",
+      "province_code": "64",
+      "amount_idr": 3776998.06,
+      "source_instrument": "Pengumuman Gubernur Kalimantan Timur Nomor 500.15.14.1/5096/DTKT.Srk-IV/2025 tentang Upah Minimum Kabupaten/Kota dan Upah Minimum Sektoral Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.kaltimprov.go.id/detailberita/gubernur-kaltim-tetapkan-umk-2026-berau-tertinggi-capai-rp-439-juta",
+      "note": "Rincian UMK list on the official Kaltim provincial page (Diskominfo Kaltim, 25 Desember 2025): \"Kabupaten Paser: Rp 3.776.998,06\". The same page names the Pengumuman number and says UMK berlaku efektif pada 1 Januari 2026. Kaltim publishes this as a Pengumuman Gubernur, not a Keputusan."
+    },
+    {
+      "regency_code": "64.02",
+      "regency_name": "Kabupaten Kutai Kartanegara",
+      "province_code": "64",
+      "amount_idr": 3991797,
+      "source_instrument": "Pengumuman Gubernur Kalimantan Timur Nomor 500.15.14.1/5096/DTKT.Srk-IV/2025 tentang Upah Minimum Kabupaten/Kota dan Upah Minimum Sektoral Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.kaltimprov.go.id/detailberita/gubernur-kaltim-tetapkan-umk-2026-berau-tertinggi-capai-rp-439-juta",
+      "note": "Rincian UMK list on the official Kaltim provincial page (Diskominfo Kaltim, 25 Desember 2025): \"Kabupaten Kutai Kartanegara: Rp 3.991.797,00\". The same page names the Pengumuman number and says UMK berlaku efektif pada 1 Januari 2026. Kaltim publishes this as a Pengumuman Gubernur, not a Keputusan."
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "amount_idr": 4391337.55,
+      "source_instrument": "Pengumuman Gubernur Kalimantan Timur Nomor 500.15.14.1/5096/DTKT.Srk-IV/2025 tentang Upah Minimum Kabupaten/Kota dan Upah Minimum Sektoral Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.kaltimprov.go.id/detailberita/gubernur-kaltim-tetapkan-umk-2026-berau-tertinggi-capai-rp-439-juta",
+      "note": "Rincian UMK list on the official Kaltim provincial page (Diskominfo Kaltim, 25 Desember 2025): \"Kabupaten Berau: Rp 4.391.337,55\". The same page names the Pengumuman number and says UMK berlaku efektif pada 1 Januari 2026. Kaltim publishes this as a Pengumuman Gubernur, not a Keputusan."
+    },
+    {
+      "regency_code": "64.07",
+      "regency_name": "Kabupaten Kutai Barat",
+      "province_code": "64",
+      "amount_idr": 4231617.4,
+      "source_instrument": "Pengumuman Gubernur Kalimantan Timur Nomor 500.15.14.1/5096/DTKT.Srk-IV/2025 tentang Upah Minimum Kabupaten/Kota dan Upah Minimum Sektoral Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.kaltimprov.go.id/detailberita/gubernur-kaltim-tetapkan-umk-2026-berau-tertinggi-capai-rp-439-juta",
+      "note": "Rincian UMK list on the official Kaltim provincial page (Diskominfo Kaltim, 25 Desember 2025): \"Kabupaten Kutai Barat: Rp 4.231.617,40\". The same page names the Pengumuman number and says UMK berlaku efektif pada 1 Januari 2026. Kaltim publishes this as a Pengumuman Gubernur, not a Keputusan."
+    },
+    {
+      "regency_code": "64.08",
+      "regency_name": "Kabupaten Kutai Timur",
+      "province_code": "64",
+      "amount_idr": 4067436,
+      "source_instrument": "Pengumuman Gubernur Kalimantan Timur Nomor 500.15.14.1/5096/DTKT.Srk-IV/2025 tentang Upah Minimum Kabupaten/Kota dan Upah Minimum Sektoral Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.kaltimprov.go.id/detailberita/gubernur-kaltim-tetapkan-umk-2026-berau-tertinggi-capai-rp-439-juta",
+      "note": "Rincian UMK list on the official Kaltim provincial page (Diskominfo Kaltim, 25 Desember 2025): \"Kabupaten Kutai Timur: Rp 4.067.436,00\". The same page names the Pengumuman number and says UMK berlaku efektif pada 1 Januari 2026. Kaltim publishes this as a Pengumuman Gubernur, not a Keputusan."
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "amount_idr": 4181134,
+      "source_instrument": "Keputusan Gubernur Kalimantan Timur Nomor 100.3.3.1/K.498/2025 tentang Upah Minimum Kabupaten Penajam Paser Utara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.kaltimprov.go.id/storage/dokumen/ZC5GlyyhAlx61vsNsjz2SAQub2hJM3i14VEszt07.pdf",
+      "note": "Diktum KESATU: \"Upah Minimum Kabupaten Penajam Paser Utara Tahun 2026 sebesar Rp4.181.134,00 (empat juta seratus delapan puluh satu ribu seratus tiga puluh empat rupiah) setiap bulan\"; digits and words agree. Read from the scanned decree PDF on jdih.kaltimprov.go.id at zoom (saved locally). Berlaku sejak 1 Januari 2026; Ditetapkan di Samarinda 24 Desember 2025. Same figure as in Pengumuman 500.15.14.1/5096/DTKT.Srk-IV/2025."
+    },
+    {
+      "regency_code": "64.71",
+      "regency_name": "Kota Balikpapan",
+      "province_code": "64",
+      "amount_idr": 3856694.43,
+      "source_instrument": "Pengumuman Gubernur Kalimantan Timur Nomor 500.15.14.1/5096/DTKT.Srk-IV/2025 tentang Upah Minimum Kabupaten/Kota dan Upah Minimum Sektoral Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.kaltimprov.go.id/detailberita/gubernur-kaltim-tetapkan-umk-2026-berau-tertinggi-capai-rp-439-juta",
+      "note": "Rincian UMK list on the official Kaltim provincial page (Diskominfo Kaltim, 25 Desember 2025): \"Kota Balikpapan: Rp 3.856.694,43\". The same page names the Pengumuman number and says UMK berlaku efektif pada 1 Januari 2026. Kaltim publishes this as a Pengumuman Gubernur, not a Keputusan."
+    },
+    {
+      "regency_code": "64.72",
+      "regency_name": "Kota Samarinda",
+      "province_code": "64",
+      "amount_idr": 3983882,
+      "source_instrument": "Keputusan Gubernur Kalimantan Timur Nomor 100.3.3.1/K.500/2025 tentang Upah Minimum Kota Samarinda Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.kaltimprov.go.id/storage/dokumen/9h1zBQxjkPRkvJRjb6ICmzRltnoIgaoHcLM4Ke14.pdf",
+      "note": "Diktum KESATU: \"Upah Minimum Kota Samarinda Tahun 2026 sebesar Rp3.983.882,00 (tiga juta sembilan ratus delapan puluh tiga ribu delapan ratus delapan puluh dua rupiah) setiap bulan\"; digits and words agree. Read from the scanned decree PDF on jdih.kaltimprov.go.id at zoom (saved locally). Berlaku sejak 1 Januari 2026; Ditetapkan di Samarinda 24 Desember 2025. Same figure as in Pengumuman 500.15.14.1/5096/DTKT.Srk-IV/2025."
+    },
+    {
+      "regency_code": "64.74",
+      "regency_name": "Kota Bontang",
+      "province_code": "64",
+      "amount_idr": 3799480,
+      "source_instrument": "Pengumuman Gubernur Kalimantan Timur Nomor 500.15.14.1/5096/DTKT.Srk-IV/2025 tentang Upah Minimum Kabupaten/Kota dan Upah Minimum Sektoral Kabupaten/Kota Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://www.kaltimprov.go.id/detailberita/gubernur-kaltim-tetapkan-umk-2026-berau-tertinggi-capai-rp-439-juta",
+      "note": "Rincian UMK list on the official Kaltim provincial page (Diskominfo Kaltim, 25 Desember 2025): \"Kota Bontang: Rp 3.799.480,00\". The same page names the Pengumuman number and says UMK berlaku efektif pada 1 Januari 2026. Kaltim publishes this as a Pengumuman Gubernur, not a Keputusan."
+    },
+    {
+      "regency_code": "73.71",
+      "regency_name": "Kota Makassar",
+      "province_code": "73",
+      "amount_idr": 4148179,
+      "source_instrument": "Keputusan Gubernur Sulawesi Selatan Nomor 2142/XII/Tahun 2025 tentang Penetapan Upah Minimum Kota dan Upah Minimum Sektoral Kota Makassar Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://admin.ppid.makassarkota.go.id/uploads/file/1767325024_402174e1e1b2a2a9c0b9.pdf",
+      "note": "Diktum KESATU: \"Upah Minimum Kota Makassar Tahun 2026 sebesar Rp4.148.179 (empat juta seratus empat puluh delapan ribu seratus tujuh puluh sembilan rupiah) per bulan\"; digits and words agree. Read from the scanned decree PDF on the Makassar city PPID (admin.ppid.makassarkota.go.id) at zoom (saved locally). Diktum KESEPULUH sets effect from 1 Januari 2026; Ditetapkan di Makassar 24 Desember 2025. Press copies that print Rp4.148.719 are wrong."
+    },
+    {
+      "regency_code": "74.01",
+      "regency_name": "Kabupaten Kolaka",
+      "province_code": "74",
+      "amount_idr": 3688130.26,
+      "source_instrument": "Keputusan Gubernur Sulawesi Tenggara Nomor 100.3.3.1/583 Tahun 2025 tentang Upah Minimum dan Upah Minimum Sektoral Kabupaten Kolaka Provinsi Sulawesi Tenggara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.sultraprov.go.id/common/dokumen/2025kepgub00740583.pdf",
+      "note": "Diktum KESATU: \"ditetapkan sebesar Rp.3.688.130,26 (Tiga Juta Enam Ratus Delapan Puluh Delapan Ribu Seratus Tiga Puluh Rupiah Dua Puluh Enam Sen)\"; digits and words agree. Read from the scanned decree PDF on jdih.sultraprov.go.id at zoom (saved locally). The last Diktum sets effect from 1 Januari sampai dengan 31 Desember 2026; Ditetapkan di Kendari 24-12-2025. The same PDF also sets UMSK sector rates (not used here)."
+    },
+    {
+      "regency_code": "74.09",
+      "regency_name": "Kabupaten Konawe Utara",
+      "province_code": "74",
+      "amount_idr": 3510505.7,
+      "source_instrument": "Keputusan Gubernur Sulawesi Tenggara Nomor 100.3.3.1/582 Tahun 2025 tentang Upah Minimum Kabupaten Konawe Utara Provinsi Sulawesi Tenggara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.sultraprov.go.id/common/dokumen/2025kepgub00740582.pdf",
+      "note": "Diktum KESATU: \"ditetapkan sebesar Rp3.510.505,70.- (Tiga Juta Lima Ratus Sepuluh Ribu Lima Ratus Lima Ribu Rupiah Koma Tujuh Puluh Sen)\"; digits and words agree. Read from the scanned decree PDF on jdih.sultraprov.go.id at zoom (saved locally). The last Diktum sets effect from 1 Januari sampai dengan 31 Desember 2026; Ditetapkan di Kendari 24-12-2025."
+    },
+    {
+      "regency_code": "74.71",
+      "regency_name": "Kota Kendari",
+      "province_code": "74",
+      "amount_idr": 3516070.42,
+      "source_instrument": "Keputusan Gubernur Sulawesi Tenggara Nomor 100.3.3.1/584 Tahun 2025 tentang Upah Minimum Kota Kendari Provinsi Sulawesi Tenggara Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://jdih.sultraprov.go.id/common/dokumen/2025kepgub00740584.pdf",
+      "note": "Diktum KESATU: \"ditetapkan sebesar Rp 3.516.070,42 (Tiga Juta Lima Ratus Enam Belas Ribu Tujuh Puluh Rupiah Empat Puluh Dua Sen)\"; digits and words agree. Read from the scanned decree PDF on jdih.sultraprov.go.id at zoom (saved locally). The last Diktum sets effect from 1 Januari sampai dengan 31 Desember 2026; Ditetapkan di Kendari 24-12-2025."
     }
   ]
 }

@@ -2,7 +2,7 @@
 export const DATASETS = [
   ['holidays', 'Hari libur nasional dan cuti bersama (SKB 3 Menteri)'],
   ['wages_ump', 'Upah minimum provinsi (Kepgub per provinsi)'],
-  ['wages_umk', 'Upah minimum kabupaten/kota, starter set'],
+  ['wages_umk', 'Upah minimum kabupaten/kota'],
   ['wilayah', 'Kode wilayah administrasi (Kepmendagri, via cahyadsn/wilayah)'],
   ['postal_codes', 'Kode pos per kelurahan/desa (cahyadsn/wilayah_kodepos)'],
   ['tax_pph21_ter', 'Tarif efektif rata-rata PPh 21 (PP 58/2023)'],
