@@ -41,13 +41,13 @@ test('coverage says loaded for 38 provinces, partial otherwise', async () => {
   assert.equal(d.status, ump.rows.length === 38 ? 'loaded' : 'partial');
 });
 
-test('UMK: a regency outside the starter set is a 404 that names the scope', { skip: !existsSync(UMK) && 'scout task D6 found no UMK decrees' }, async () => {
+test('UMK: a regency without a confirmed UMK is a 404 that names the scope', { skip: !existsSync(UMK) && 'scout task D6 found no UMK decrees' }, async () => {
   const set = JSON.parse(readFileSync(UMK, 'utf8'));
   const inside = await api(s.base, `/v1/wages/umk?year=2026&regency_code=${set.rows[0].regency_code}`);
   assert.equal(inside.body.umk[0].amount_idr, set.rows[0].amount_idr);
   const outside = await api(s.base, '/v1/wages/umk?year=2026&regency_code=94.01');
   assert.equal(outside.status, 404);
-  assert.match(outside.body.message, /starter set/);
+  assert.match(outside.body.message, /confirmed 2026 UMK/);
 });
 
 test('MCP get_ump', async () => {

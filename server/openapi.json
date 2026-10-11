@@ -85,7 +85,7 @@
     },
     "/v1/wages/umk": {
       "get": {
-        "summary": "Regency or city minimum wage (UMK) for one year, starter set of the largest regencies only.",
+        "summary": "Regency or city minimum wage (UMK) for one year, for every kabupaten/kota whose 2026 UMK is confirmed.",
         "responses": {
           "200": {
             "description": "OK"

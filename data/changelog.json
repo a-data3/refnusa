@@ -117,5 +117,12 @@
     "effective_date": "2024-12-17",
     "summary": "Added the Imigrasi PNBP fees for passports (biasa 5 and 10 years, electronic and non-electronic, SPLP, same-day service) and visa kunjungan (single and multiple trip), read from the BPK PDF.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Keputusan Gubernur per province on the 2026 UMK (Pengumuman Gubernur for Kalimantan Timur); data/umk-2026.json names each kabupaten/kota's own instrument.",
+    "effective_date": "2026-01-01",
+    "summary": "National scope: added 114 kabupaten/kota for 2026 (123 rows in all) from the governors' decrees: Jawa Barat, Jawa Tengah, Jawa Timur, Banten, Bali, Lampung, Kepulauan Riau, Kalimantan Barat, Kalimantan Timur, Sulawesi Selatan, Sulawesi Tenggara, plus the existing Sumatera Utara row. Regions without a confirmed UMK on an official document are left out.",
+    "recorded_at": "2026-10-12"
   }
 ]

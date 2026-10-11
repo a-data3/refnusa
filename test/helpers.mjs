@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 // A copy of build/refnusa.db with wages_umk forced back to not_loaded, for tests that exercise the
-// "dataset not loaded yet" path now that the UMK starter set means no dataset is unloaded for real.
+// "dataset not loaded yet" path now that the UMK data means no dataset is unloaded for real.
 export function notLoadedDb() {
   const path = join(mkdtempSync(join(tmpdir(), 'refnusa-fixture-')), 'refnusa.db');
   copyFileSync(join(ROOT, 'build/refnusa.db'), path);

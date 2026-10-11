@@ -16,7 +16,7 @@ const REST_ROUTES = ROUTES.filter((r) => r.method);
 const LABEL = {
   holidays: 'Public holidays and cuti bersama',
   wages_ump: 'Provincial minimum wage (UMP)',
-  wages_umk: 'Regency and city minimum wage (UMK), starter set',
+  wages_umk: 'Regency and city minimum wage (UMK)',
   wilayah: 'Administrative region codes, province to kelurahan',
   postal_codes: 'Postal codes per kelurahan and desa',
   tax_pph21_ter: 'PPh 21 effective average rates (TER)',
@@ -150,7 +150,7 @@ async function routeSection(db, origin, route) {
 
 function coverageFor(d) {
   if (d.dataset === 'wages_ump') return { pct: Math.round((d.row_count / 38) * 100), label: `${d.row_count} of 38 provinces` };
-  if (d.dataset === 'wages_umk') return { pct: Math.round((d.row_count / 10) * 100), label: `${d.row_count} of 10 kabupaten/kota` };
+  if (d.dataset === 'wages_umk') return { pct: Math.round((d.row_count / 514) * 100), label: `${d.row_count} of 514 kabupaten/kota` };
   if (d.status === 'not_loaded') return { pct: 0, label: 'Not loaded yet' };
   if (PARTIAL_LABEL[d.dataset]) return { pct: 100, label: PARTIAL_LABEL[d.dataset] };
   return { pct: 100, label: 'Complete' };
