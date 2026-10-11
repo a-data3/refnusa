@@ -7,6 +7,7 @@ import * as validators from './handlers/validate.mjs';
 import * as prayer from './handlers/prayer.mjs';
 import * as tax from './handlers/tax.mjs';
 import * as wages from './handlers/wages.mjs';
+import * as bpjs from './handlers/bpjs.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -89,6 +90,10 @@ export const ROUTES = [
     params: { city_code: { ...WCODE, required: true, description: 'Kemendagri kabupaten/kota code; a kecamatan or kelurahan code falls back to its parent' },
       date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
     handler: prayer.times },
+  { method: 'GET', path: '/v1/bpjs-rates', tool: 'get_bpjs_rates', description: 'BPJS contribution rates as a percent of monthly wage, per program (JHT, JP, JKK, JKM, JKP, JKN), with the decree behind each rate. JKK serves the PP 6/2025 bands; the 2026 JP wage cap is not served.',
+    params: { program: { type: 'string', upper: true, enum: ['JHT', 'JP', 'JKK', 'JKM', 'JKP', 'JKN'], description: 'Program; omit for all' },
+      status: { type: 'string', enum: ['current', 'superseded', 'all'], description: 'current (default) or superseded rows, or all' } },
+    handler: bpjs.rates },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
     handler: validators.nik },

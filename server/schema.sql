@@ -109,3 +109,17 @@ CREATE TABLE plate_prefixes (
   effective_date TEXT NOT NULL,
   source_url TEXT NOT NULL
 );
+CREATE TABLE bpjs_rates (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  program TEXT NOT NULL CHECK (program IN ('JHT','JP','JKK','JKM','JKP','JKN')),
+  component TEXT NOT NULL,
+  payer TEXT NOT NULL,
+  risk_level TEXT,
+  rate_percent REAL NOT NULL,
+  wage_cap_idr INTEGER,
+  status TEXT NOT NULL CHECK (status IN ('current','superseded')),
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  note TEXT
+);
