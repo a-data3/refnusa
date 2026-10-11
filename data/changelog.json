@@ -124,5 +124,12 @@
     "effective_date": "2026-01-01",
     "summary": "National scope: added 114 kabupaten/kota for 2026 (123 rows in all) from the governors' decrees: Jawa Barat, Jawa Tengah, Jawa Timur, Banten, Bali, Lampung, Kepulauan Riau, Kalimantan Barat, Kalimantan Timur, Sulawesi Selatan, Sulawesi Tenggara, plus the existing Sumatera Utara row. Regions without a confirmed UMK on an official document are left out.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_ump",
+    "source_instrument": "Keputusan Gubernur Maluku Utara Nomor 524/KPTS/MU/2025 tentang Penetapan Besaran Upah Minimum Provinsi (UMP) Provinsi Maluku Utara Tahun 2026",
+    "effective_date": "2026-01-01",
+    "summary": "Added Maluku Utara (82) UMP 2026 at Rp3.510.240 from a Kemenkeu KPPN Ternate page naming the decree. Rows 72, 73 and 74 re-checked against the saved decrees and left unchanged.",
+    "recorded_at": "2026-10-12"
   }
 ]
