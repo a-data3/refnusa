@@ -95,6 +95,14 @@ Open:
   operator's word. The repo stays private. Remote shell writes outside the deploy kit need the
   operator's approval, so config fixes go through the kit.
 
+## 2026-10-12 deploy
+
+- Shipped abe2951 to https://refnusa.dev (clean `git archive` export, kit ended "deploy finished", IndexNow 200, TiadaKesan 200 after).
+- New datasets, each with a REST route and an MCP tool: `bpjs_rates` (`/v1/bpjs-rates`, 20 rows, 15 current), `bank_codes` (`/v1/bank-codes`, 105, OJK head-office list June 2026), `fuel_prices` (`/v1/fuel-prices`, 3), `passport_fees` (`/v1/passport-fees`, 20, PP 45/2024).
+- `wages_umk` now national: 123 of 514 kabupaten/kota; `wages_ump` 29 of 38 with Maluku Utara (82). The "starter set" wording is gone; PLAN section 3 records the operator lifting the full-national-UMK limit.
+- Open gaps: Kota Medan UMK has no primary source yet; NTB UMK (52, the 683 decree) not loaded; the 2026 JP wage cap is not served (BPJS pages disagree, no decree); non-subsidised fuel (Pertamax and others) left out; PP 45/2024 has no 48-page or 24-page passport split, so none is served.
+- Review notes, not blockers: the bank_codes loader does not check the effective_date format; the 1440 render shows a repeat from 16384 px, a full-page capture limit, not a layout fault.
+
 ## 2026-10-11
 
 - UMP Gorontalo (75) added (1b8c748); changelog and sitemap 92028b5; deployed, `wages_ump` row_count 28.
