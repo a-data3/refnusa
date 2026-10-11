@@ -22,8 +22,14 @@ const LABEL = {
   tax_pph21_ter: 'PPh 21 effective average rates (TER)',
   tax_ptkp: 'Non-taxable income (PTKP)',
   prayer_times: 'Prayer times, computed',
-  plate_prefixes: 'Vehicle plate prefixes'
+  plate_prefixes: 'Vehicle plate prefixes',
+  bpjs_rates: 'BPJS contribution rates (JHT, JP, JKK, JKM, JKP, JKN)',
+  bank_codes: 'Bank codes (Sandi Bank), OJK list',
+  fuel_prices: 'Subsidised and assigned fuel prices (BBM)',
+  passport_fees: 'Passport and visa kunjungan fees (Imigrasi PNBP)'
 };
+// Partial datasets that are not counted against a fixed total say in words what is left out.
+const PARTIAL_LABEL = { bpjs_rates: 'All rates; JP wage cap not sourced', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 
@@ -42,6 +48,10 @@ const EXAMPLES = {
   '/v1/tax/pph21-ter': { category: 'A', income_idr: 10000000 },
   '/v1/tax/ptkp': { status: 'K/1' },
   '/v1/prayer-times': { city_code: '31.71', date: '2026-10-01' },
+  '/v1/bpjs-rates': { program: 'JKK' },
+  '/v1/bank-codes': { code: '014' },
+  '/v1/fuel-prices': { fuel: 'gas_oil' },
+  '/v1/passport-fees': { category: 'passport' },
   '/v1/validate/nik': { nik: '3171010101900001' },
   '/v1/validate/plate': { plate: 'B 1234 XYZ' }
 };
@@ -142,6 +152,7 @@ function coverageFor(d) {
   if (d.dataset === 'wages_ump') return { pct: Math.round((d.row_count / 38) * 100), label: `${d.row_count} of 38 provinces` };
   if (d.dataset === 'wages_umk') return { pct: Math.round((d.row_count / 10) * 100), label: `${d.row_count} of 10 kabupaten/kota` };
   if (d.status === 'not_loaded') return { pct: 0, label: 'Not loaded yet' };
+  if (PARTIAL_LABEL[d.dataset]) return { pct: 100, label: PARTIAL_LABEL[d.dataset] };
   return { pct: 100, label: 'Complete' };
 }
 function datasetsRows(datasets) {

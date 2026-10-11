@@ -89,5 +89,33 @@
     "effective_date": "2026-01-01",
     "summary": "Added the 2026 UMP for Gorontalo (75) from SK Gubernur No.434/34/XII/2025: 28 of 38 provinces are now loaded. The other 10 are not yet sourced.",
     "recorded_at": "2026-10-11"
+  },
+  {
+    "dataset": "bpjs_rates",
+    "source_instrument": "PP 46/2015, PP 45/2015, PP 44/2015, PP 6/2025, Perpres 64/2020 (cap restated by Perpres 59/2024)",
+    "effective_date": "2025-02-07",
+    "summary": "Added BPJS contribution rates: JHT, JP, JKK bands (PP 6/2025 recomposition, with the PP 44/2015 bands as history), JKM, JKP and BPJS Kesehatan 5% with the Rp12.000.000 cap. The 2026 JP wage cap is left out because no decree states it.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "bank_codes",
+    "source_instrument": "OJK, List of Commercial Banks and Sharia Banks Head Offices - June 2026 (sheet Daftar Bank Umum)",
+    "effective_date": "2026-06",
+    "summary": "Added 105 bank codes (Sandi Bank) from sheet 1 of the OJK head-office workbook. Sheet 2 of the same file lists code 213 under another name; sheet 1 is served and the row says so.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "fuel_prices",
+    "source_instrument": "Keputusan Menteri ESDM Nomor 218.K/MG.01/MEM.M/2022 (as printed on the ESDM Migas page)",
+    "effective_date": "2022-09-03",
+    "summary": "Added the subsidised and special-assignment fuel prices: Solar Rp6.800, RON 90 Rp10.000 and minyak tanah Rp2.500 per litre. Non-subsidised prices are left out because the published table has an unreliable validity date.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "passport_fees",
+    "source_instrument": "Peraturan Pemerintah Nomor 45 Tahun 2024, Lampiran III (Pelayanan Keimigrasian)",
+    "effective_date": "2024-12-17",
+    "summary": "Added the Imigrasi PNBP fees for passports (biasa 5 and 10 years, electronic and non-electronic, SPLP, same-day service) and visa kunjungan (single and multiple trip), read from the BPK PDF.",
+    "recorded_at": "2026-10-12"
   }
 ]

@@ -4,7 +4,7 @@ import { startServer, api, rpc, notLoadedDb } from './helpers.mjs';
 import { ROUTES } from '../server/routes.mjs';
 
 const TOOLS = ['get_holidays', 'check_holiday', 'get_ump', 'get_umk', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
-  'get_pph21_ter', 'get_ptkp', 'get_prayer_times', 'validate_nik', 'validate_plate'];
+  'get_pph21_ter', 'get_ptkp', 'get_prayer_times', 'get_bpjs_rates', 'get_bank_codes', 'get_fuel_prices', 'get_passport_fees', 'validate_nik', 'validate_plate'];
 let s;
 before(async () => { s = await startServer(); });
 after(() => s.stop());
@@ -49,7 +49,7 @@ test('a notification is accepted with 202 and no body', async () => {
   assert.equal(r.body, '');
 });
 
-test('tools/list names the twelve tools with object schemas', async () => {
+test('tools/list names every tool with object schemas', async () => {
   const r = await rpc(s.base, 'tools/list', {});
   assert.deepEqual(r.body.result.tools.map((t) => t.name), TOOLS);
   for (const t of r.body.result.tools) {

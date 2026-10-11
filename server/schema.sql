@@ -109,3 +109,50 @@ CREATE TABLE plate_prefixes (
   effective_date TEXT NOT NULL,
   source_url TEXT NOT NULL
 );
+CREATE TABLE bpjs_rates (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  program TEXT NOT NULL CHECK (program IN ('JHT','JP','JKK','JKM','JKP','JKN')),
+  component TEXT NOT NULL,
+  payer TEXT NOT NULL,
+  risk_level TEXT,
+  rate_percent REAL NOT NULL,
+  wage_cap_idr INTEGER,
+  status TEXT NOT NULL CHECK (status IN ('current','superseded')),
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  note TEXT
+);
+CREATE TABLE bank_codes (
+  bank_code TEXT PRIMARY KEY,
+  bank_name TEXT NOT NULL,
+  category TEXT,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE TABLE fuel_prices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fuel_code TEXT NOT NULL UNIQUE,
+  fuel_name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  price_idr_per_litre INTEGER NOT NULL,
+  taxes_included TEXT NOT NULL,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE TABLE passport_fees (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fee_code TEXT NOT NULL UNIQUE,
+  category TEXT NOT NULL CHECK (category IN ('passport','visa')),
+  item TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  amount_idr INTEGER NOT NULL,
+  location TEXT NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);

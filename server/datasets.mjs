@@ -8,5 +8,9 @@ export const DATASETS = [
   ['tax_pph21_ter', 'Tarif efektif rata-rata PPh 21 (PP 58/2023)'],
   ['tax_ptkp', 'Penghasilan tidak kena pajak (PMK 101/PMK.010/2016)'],
   ['prayer_times', 'Jadwal salat, dihitung (hisab), bukan feed resmi Kemenag'],
-  ['plate_prefixes', 'Kode wilayah plat nomor kendaraan']
+  ['plate_prefixes', 'Kode wilayah plat nomor kendaraan'],
+  ['bank_codes', 'Sandi bank (OJK, daftar kantor pusat bank umum dan syariah, Juni 2026)'],
+  ['fuel_prices', 'Harga jual eceran BBM bersubsidi dan penugasan (Kepmen ESDM 218.K/MG.01/MEM.M/2022)'],
+  ['passport_fees', 'Tarif PNBP paspor dan visa kunjungan (PP 45/2024)'],
+  ['bpjs_rates', 'Iuran BPJS Ketenagakerjaan dan BPJS Kesehatan (PP 44, 45, 46/2015; PP 6/2025; Perpres 64/2020)']
 ];

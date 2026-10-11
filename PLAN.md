@@ -22,7 +22,7 @@ Honest trajectory: on the evidence gathered, the most likely first paying key is
 - The free tier stays uncapped and rate-limited only, about 60 requests a minute, for as long as the project runs (memo).
 - No data value ships without its source decree or regulation and effective date in the same D1 row (memo; `PRODUCT-SPEC.md` section 3).
 - No Durable Objects and no OAuth in v1; bearer header only until an instrument justifies more (memo).
-- No scraping any site, no bank codes until a source is found, no full national UMK, in v1 (memo).
+- No scraping any site and no bank codes until a source is found, in v1 (memo). The operator lifted the old limit "no full national UMK" on 2026-10-12: a full national UMK dataset is now allowed. The other rules in this section stay.
 - The Polar.sh paid tier does not turn on before day 46; the x402 endpoint does not turn on before day 76 (memo).
 - No ad spend (memo).
 
