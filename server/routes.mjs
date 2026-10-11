@@ -8,6 +8,7 @@ import * as prayer from './handlers/prayer.mjs';
 import * as tax from './handlers/tax.mjs';
 import * as wages from './handlers/wages.mjs';
 import * as bpjs from './handlers/bpjs.mjs';
+import * as banks from './handlers/banks.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -94,6 +95,10 @@ export const ROUTES = [
     params: { program: { type: 'string', upper: true, enum: ['JHT', 'JP', 'JKK', 'JKM', 'JKP', 'JKN'], description: 'Program; omit for all' },
       status: { type: 'string', enum: ['current', 'superseded', 'all'], description: 'current (default) or superseded rows, or all' } },
     handler: bpjs.rates },
+  { method: 'GET', path: '/v1/bank-codes', tool: 'get_bank_codes', description: 'Three-digit bank codes (Sandi Bank) of the commercial and sharia banks on the OJK head-office list of June 2026, by code or by part of the bank name; no argument lists all 105.',
+    params: { code: { type: 'string', pattern: /^\d{3}$/, format: 'three digits like 014', description: 'Sandi Bank, optional' },
+      name: { type: 'string', description: 'Part of the bank name, optional' } },
+    handler: banks.codes },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
     handler: validators.nik },

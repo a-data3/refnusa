@@ -23,7 +23,8 @@ const LABEL = {
   tax_ptkp: 'Non-taxable income (PTKP)',
   prayer_times: 'Prayer times, computed',
   plate_prefixes: 'Vehicle plate prefixes',
-  bpjs_rates: 'BPJS contribution rates (JHT, JP, JKK, JKM, JKP, JKN)'
+  bpjs_rates: 'BPJS contribution rates (JHT, JP, JKK, JKM, JKP, JKN)',
+  bank_codes: 'Bank codes (Sandi Bank), OJK list'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
 const PARTIAL_LABEL = { bpjs_rates: 'All rates; JP wage cap not sourced' };
@@ -46,6 +47,7 @@ const EXAMPLES = {
   '/v1/tax/ptkp': { status: 'K/1' },
   '/v1/prayer-times': { city_code: '31.71', date: '2026-10-01' },
   '/v1/bpjs-rates': { program: 'JKK' },
+  '/v1/bank-codes': { code: '014' },
   '/v1/validate/nik': { nik: '3171010101900001' },
   '/v1/validate/plate': { plate: 'B 1234 XYZ' }
 };

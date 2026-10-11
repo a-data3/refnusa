@@ -123,3 +123,12 @@ CREATE TABLE bpjs_rates (
   source_url TEXT NOT NULL,
   note TEXT
 );
+CREATE TABLE bank_codes (
+  bank_code TEXT PRIMARY KEY,
+  bank_name TEXT NOT NULL,
+  category TEXT,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);

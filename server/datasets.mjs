@@ -9,5 +9,6 @@ export const DATASETS = [
   ['tax_ptkp', 'Penghasilan tidak kena pajak (PMK 101/PMK.010/2016)'],
   ['prayer_times', 'Jadwal salat, dihitung (hisab), bukan feed resmi Kemenag'],
   ['plate_prefixes', 'Kode wilayah plat nomor kendaraan'],
+  ['bank_codes', 'Sandi bank (OJK, daftar kantor pusat bank umum dan syariah, Juni 2026)'],
   ['bpjs_rates', 'Iuran BPJS Ketenagakerjaan dan BPJS Kesehatan (PP 44, 45, 46/2015; PP 6/2025; Perpres 64/2020)']
 ];

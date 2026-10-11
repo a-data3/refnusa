@@ -96,5 +96,12 @@
     "effective_date": "2025-02-07",
     "summary": "Added BPJS contribution rates: JHT, JP, JKK bands (PP 6/2025 recomposition, with the PP 44/2015 bands as history), JKM, JKP and BPJS Kesehatan 5% with the Rp12.000.000 cap. The 2026 JP wage cap is left out because no decree states it.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "bank_codes",
+    "source_instrument": "OJK, List of Commercial Banks and Sharia Banks Head Offices - June 2026 (sheet Daftar Bank Umum)",
+    "effective_date": "2026-06",
+    "summary": "Added 105 bank codes (Sandi Bank) from sheet 1 of the OJK head-office workbook. Sheet 2 of the same file lists code 213 under another name; sheet 1 is served and the row says so.",
+    "recorded_at": "2026-10-12"
   }
 ]
