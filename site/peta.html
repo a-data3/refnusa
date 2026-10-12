@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta upah minimum Indonesia | Refnusa</title>
+<meta name="description" content="Peta UMP per provinsi dan UMK per kabupaten/kota, dengan tabel, tahun dan sumber keputusan gubernur di setiap angka.">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/map.css">
+</head>
+<body class="map-page">
+<a class="skip" href="#stage">Lewati ke peta</a>
+<header class="appbar">
+  <div class="appbar-row">
+    <div class="appbar-left">
+      <a class="wordmark" href="/">Refnusa</a>
+      <span class="appbar-label">Peta</span>
+    </div>
+    <div class="appbar-right"><a href="/">Dokumentasi API</a></div>
+  </div>
+</header>
+
+<div class="toolbar" role="group" aria-label="Pengaturan peta">
+  <label class="field"><span>Data</span>
+    <select id="dataset">
+      <option value="ump">UMP provinsi</option>
+      <option value="umk">UMK kabupaten/kota</option>
+    </select>
+  </label>
+  <label class="field"><span>Tahun</span>
+    <select id="year"><option value="2026">2026</option></select>
+  </label>
+  <div class="seg" role="group" aria-label="Tampilan">
+    <button type="button" id="view-map" aria-pressed="true">Peta</button>
+    <button type="button" id="view-table" aria-pressed="false">Tabel</button>
+  </div>
+  <nav class="crumbs" aria-label="Wilayah">
+    <button type="button" id="back" hidden>Semua provinsi</button>
+    <span id="where">Seluruh Indonesia</span>
+  </nav>
+</div>
+
+<main id="stage" class="stage" tabindex="-1">
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <svg id="map" class="map" role="group" aria-label="Peta Indonesia" focusable="false"></svg>
+  <div id="table-wrap" class="table-wrap" hidden></div>
+  <div id="tip" class="tip" role="presentation" hidden></div>
+  <section id="sheet" class="sheet" aria-label="Rincian wilayah" hidden>
+    <div class="sheet-head"><h2 id="sheet-title"></h2><button type="button" id="sheet-close" aria-label="Tutup rincian">Tutup</button></div>
+    <div id="sheet-body"></div>
+  </section>
+</main>
+
+<footer class="legend-bar">
+  <ul id="legend" class="legend" aria-label="Legenda warna"></ul>
+  <p id="legend-note" class="legend-note"></p>
+</footer>
+<script src="/map.js" type="module"></script>
+</body>
+</html>
