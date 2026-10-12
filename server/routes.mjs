@@ -11,6 +11,8 @@ import * as bpjs from './handlers/bpjs.mjs';
 import * as banks from './handlers/banks.mjs';
 import * as fuel from './handlers/fuel.mjs';
 import * as passport from './handlers/passport.mjs';
+import * as kbli from './handlers/kbli.mjs';
+import * as tables from './handlers/tables.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -108,6 +110,29 @@ export const ROUTES = [
     params: { category: { type: 'string', enum: ['passport', 'visa'], description: 'passport or visa; omit for all' },
       fee_code: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'lowercase code like passport_biasa_elektronik_10y', description: 'One fee by code, optional' } },
     handler: passport.fees },
+  { method: 'GET', path: '/v1/kbli', tool: 'search_kbli', description: 'Search the KBLI 2020 business-field classification (Peraturan BPS 2/2020) by part of the title or a code prefix, optionally one of its five levels (kategori, golongan_pokok, golongan, subgolongan, kelompok). Returns code, level, parent and title; fetch one code for its description.',
+    params: { q: { type: 'string', description: 'Part of the title, or the start of a code, optional' },
+      level: { type: 'string', enum: ['kategori', 'golongan_pokok', 'golongan', 'subgolongan', 'kelompok'], description: 'Restrict to one level, optional' },
+      limit: { type: 'integer', min: 1, max: 200, description: 'Maximum items returned, default 50' } },
+    handler: kbli.search },
+  { method: 'GET', path: '/v1/kbli/:code', tool: 'get_kbli', description: 'One KBLI 2020 entry by code (a letter A to U, or 2, 3, 4 or 5 digits) with its description, its ancestors up to the kategori and its children.',
+    params: { code: { type: 'string', required: true, upper: true, pattern: /^([A-U]|\d{2,5})$/, format: 'a letter A-U or 2 to 5 digits like 62019', description: 'KBLI code' } },
+    handler: kbli.one },
+  { method: 'GET', path: '/v1/tax-rates', tool: 'get_tax_rates', description: 'Tax and duty rates, each with its decree: PPN 12% and the 11/12 DPP (PMK 131/2024), Bea Meterai tariff and threshold (UU 10/2020), and the domestic cukai hasil tembakau table (PMK 97/2024 Lampiran I).',
+    params: { category: { type: 'string', enum: ['ppn', 'bea_meterai', 'cukai_hasil_tembakau'], description: 'ppn, bea_meterai or cukai_hasil_tembakau; omit for all' },
+      rate_code: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'lowercase code like ppn_rate', description: 'One rate by code, optional' } },
+    handler: tables.taxRates },
+  { method: 'GET', path: '/v1/ojol-tariffs', tool: 'get_ojol_tariffs', description: 'Ride-hailing motorbike fare limits per zone (per-km lower and upper bound, minimum fare for the first 4 km) from KP 667/2022. A 2026 decision may supersede it; see the dataset note.',
+    params: { zone_code: { type: 'string', enum: ['zona_1', 'zona_2', 'zona_3'], description: 'zona_1, zona_2 or zona_3; omit for all' } },
+    handler: tables.ojolTariffs },
+  { method: 'GET', path: '/v1/zakat', tool: 'get_zakat', description: 'BAZNAS RI 2026 zakat figures: fitrah (SK 14/2026) and the nisab and rate of zakat penghasilan dan jasa (SK 15/2026).',
+    params: { category: { type: 'string', enum: ['fitrah', 'penghasilan'], description: 'fitrah or penghasilan; omit for all' },
+      zakat_code: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'lowercase code like fitrah_uang', description: 'One figure by code, optional' } },
+    handler: tables.zakat },
+  { method: 'GET', path: '/v1/het-prices', tool: 'get_het_prices', description: 'Harga eceran tertinggi: beras medium and premium by wilayah (Perbadan Bapanas 5/2024) and LPG 3 kg in Jawa Timur (Kepgub 801/2024).',
+    params: { commodity: { type: 'string', enum: ['beras_medium', 'beras_premium', 'lpg_3kg'], description: 'Commodity; omit for all' },
+      region: { type: 'string', description: 'Part of the region name, for example Kalimantan, optional' } },
+    handler: tables.hetPrices },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
     handler: validators.nik },

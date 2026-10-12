@@ -131,5 +131,40 @@
     "effective_date": "2026-01-01",
     "summary": "Added Maluku Utara (82) UMP 2026 at Rp3.510.240 from a Kemenkeu KPPN Ternate page naming the decree. Rows 72, 73 and 74 re-checked against the saved decrees and left unchanged.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "kbli",
+    "source_instrument": "Peraturan Badan Pusat Statistik Nomor 2 Tahun 2020 tentang KBLI 2020",
+    "effective_date": "2020-09-24",
+    "summary": "Added KBLI 2020: 2,710 entries across the five levels (21 kategori, 88 golongan pokok, 245 golongan, 567 subgolongan, 1,789 kelompok), with description and parent, parsed from the BPS PDF and checked against it.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "tax_rates",
+    "source_instrument": "PMK 131/2024 (PPN), UU 10/2020 (Bea Meterai), PMK 97/2024 Lampiran I (cukai hasil tembakau)",
+    "effective_date": "2025-01-01",
+    "summary": "Added PPN 12% with the 11/12 DPP rule, the Bea Meterai tariff of Rp10.000 and its Rp5.000.000 threshold, and the 2025 domestic cukai hasil tembakau table (20 rows).",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "ojol_tariffs",
+    "source_instrument": "Keputusan Menteri Perhubungan Nomor KP 667 Tahun 2022, Lampiran II",
+    "effective_date": "2022-09-07",
+    "summary": "Added the three ride-hailing motorbike zone tariffs (per-km bounds and minimum fare). A 2026 Kemenhub decision was not found; the table may be superseded.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "zakat",
+    "source_instrument": "SK Ketua BAZNAS Nomor 14 Tahun 2026 dan Nomor 15 Tahun 2026",
+    "effective_date": "2026-02-21",
+    "summary": "Added the 2026 zakat fitrah (Rp50.000 per jiwa) and the nisab of zakat penghasilan dan jasa (Rp7.640.144 per month) with its 2.5 percent rate.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "het_prices",
+    "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024; Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/801/KPTS/013/2024",
+    "effective_date": "2024-12-24",
+    "summary": "Added rice HET (medium and premium, 8 wilayah) and the LPG 3 kg HET of Jawa Timur (Rp18.000).",
+    "recorded_at": "2026-10-12"
   }
 ]

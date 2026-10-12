@@ -156,3 +156,70 @@ CREATE TABLE passport_fees (
   effective_date TEXT NOT NULL,
   source_url TEXT NOT NULL
 );
+CREATE TABLE kbli (
+  code TEXT PRIMARY KEY,
+  level TEXT NOT NULL CHECK (level IN ('kategori','golongan_pokok','golongan','subgolongan','kelompok')),
+  parent TEXT,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE INDEX idx_kbli_parent ON kbli(parent);
+CREATE TABLE tax_rates (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  rate_code TEXT NOT NULL UNIQUE,
+  category TEXT NOT NULL CHECK (category IN ('ppn','bea_meterai','cukai_hasil_tembakau')),
+  item TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  value REAL NOT NULL,
+  conditions TEXT,
+  location TEXT NOT NULL,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE TABLE ojol_tariffs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  zone_code TEXT NOT NULL UNIQUE,
+  zone TEXT NOT NULL,
+  regions TEXT NOT NULL,
+  per_km_lower_idr INTEGER NOT NULL,
+  per_km_upper_idr INTEGER NOT NULL,
+  min_fare_lower_idr INTEGER NOT NULL,
+  min_fare_upper_idr INTEGER NOT NULL,
+  min_fare_covers_km INTEGER NOT NULL,
+  location TEXT NOT NULL,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE TABLE zakat (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  zakat_code TEXT NOT NULL UNIQUE,
+  category TEXT NOT NULL CHECK (category IN ('fitrah','penghasilan')),
+  item TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  value REAL NOT NULL,
+  conditions TEXT,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);
+CREATE TABLE het_prices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  het_code TEXT NOT NULL UNIQUE,
+  commodity TEXT NOT NULL CHECK (commodity IN ('beras_medium','beras_premium','lpg_3kg')),
+  region TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  amount_idr INTEGER NOT NULL,
+  location TEXT NOT NULL,
+  note TEXT,
+  source_instrument TEXT NOT NULL,
+  effective_date TEXT NOT NULL,
+  source_url TEXT NOT NULL
+);

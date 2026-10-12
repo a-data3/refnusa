@@ -259,6 +259,42 @@
         "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
       }
     },
+    "/v1/kbli": {
+      "get": {
+        "summary": "Search KBLI 2020 business fields by title or code prefix, optionally by level.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/kbli/{code}": {
+      "get": {
+        "summary": "One KBLI 2020 entry with its description, ancestors and children.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/tax-rates": {
+      "get": {
+        "summary": "PPN, bea meterai and domestic cukai hasil tembakau rates, each with its decree.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/ojol-tariffs": {
+      "get": {
+        "summary": "Ride-hailing motorbike fare limits per zone, from KP 667/2022.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/zakat": {
+      "get": {
+        "summary": "BAZNAS RI 2026 zakat fitrah and zakat penghasilan nisab and rate.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/het-prices": {
+      "get": {
+        "summary": "Harga eceran tertinggi for rice by wilayah and LPG 3 kg in Jawa Timur.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
     "/v1/validate/nik": {
       "post": {
         "summary": "Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.",
