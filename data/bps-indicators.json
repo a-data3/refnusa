@@ -1,0 +1,166 @@
+{
+ "retrieved": "2026-10-12",
+ "source": "Badan Pusat Statistik (BPS), statistics tables at bps.go.id, read in a browser on 2026-10-12 and saved as CSV; values as shown on the page",
+ "indicators": [
+  {
+   "id": "unemployment_rate",
+   "title": "Open unemployment rate (TPT)",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Tingkat Pengangguran Terbuka Menurut Provinsi (Persen)\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=520",
+   "source_files": "bps/tpt/tpt_<year>.csv",
+   "note": "One figure per region and year: the August survey where BPS offers it, otherwise the annual figure (1986-2004), otherwise February (2026 has February only). Period is YYYY for annual, YYYY-08 for August, YYYY-02 for February. 1995 is not offered by the BPS table. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "poverty_rate",
+   "title": "Share of population below the poverty line",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Jumlah dan Persentase Penduduk Miskin Menurut Provinsi\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=519",
+   "source_files": "bps/penduduk_miskin/penduduk_miskin_<year>.csv; 2025-09 from bps/penduduk_miskin_provinsi_2025.csv",
+   "note": "March survey (period YYYY-03) 2015-2025, plus September 2025. The other September surveys were not saved. National 2018-03 is dropped: the saved cell holds a wrong value (see the verification note). Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "poverty_count",
+   "title": "Number of people below the poverty line",
+   "unit": "thousand persons",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Jumlah dan Persentase Penduduk Miskin Menurut Provinsi\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=519",
+   "source_files": "bps/penduduk_miskin/penduduk_miskin_<year>.csv; 2025-09 from bps/penduduk_miskin_provinsi_2025.csv",
+   "note": "March survey (period YYYY-03) 2015-2025, plus September 2025. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "poverty_line_total",
+   "title": "Poverty line, urban and rural combined",
+   "unit": "rupiah per person per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Jumlah dan Persentase Penduduk Miskin Menurut Provinsi\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=519",
+   "source_files": "bps/penduduk_miskin_provinsi_2025.csv",
+   "note": "Only 2025-03 and 2025-09 are saved (the combined line comes from the single 2025 file)."
+  },
+  {
+   "id": "poverty_line_urban",
+   "title": "Poverty line, urban areas",
+   "unit": "rupiah per person per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Garis Kemiskinan (Rupiah/Kapita/Bulan) Menurut Provinsi dan Daerah\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=523",
+   "source_files": "bps/garis_kemiskinan/garis_kemiskinan_<year>.csv",
+   "note": "One semester per year as saved from the BPS table: September for 2013-2022, 2024 and 2025; March for 2023 and 2026 (the semester the BPS year selector showed). Period is YYYY-09 or YYYY-03. DKI Jakarta has no rural line. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "poverty_line_rural",
+   "title": "Poverty line, rural areas",
+   "unit": "rupiah per person per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Garis Kemiskinan (Rupiah/Kapita/Bulan) Menurut Provinsi dan Daerah\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=523",
+   "source_files": "bps/garis_kemiskinan/garis_kemiskinan_<year>.csv",
+   "note": "One semester per year as saved from the BPS table: September for 2013-2022, 2024 and 2025; March for 2023 and 2026 (the semester the BPS year selector showed). Period is YYYY-09 or YYYY-03. DKI Jakarta has no rural line. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "hdi_province",
+   "title": "Human Development Index (IPM), provinces",
+   "unit": "index points",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Indeks Pembangunan Manusia Menurut Provinsi\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=521",
+   "source_files": "bps/ipm_provinsi/ipm_prov_<year>.csv (2012-2020), bps/ipm_provinsi/ipm_provinsi_<year>.csv (2021-2025)",
+   "note": "Human Development Index, new method, annual. Series break at 2020: from 2020 the BPS province table gives higher values than the 2012-2019 trend and than the kabupaten/kota table (Aceh 2020: 73.29 here, 71.99 in the kab/kota table; 2012-2019 agree with it exactly). Both are as BPS shows them; the saved files do not say why, so do not chain 2019 to 2020 as one trend. Do not compare hdi_province with hdi_regency from 2020. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "hdi_regency",
+   "title": "Human Development Index (IPM), kabupaten and kota, new method",
+   "unit": "index points",
+   "level": "kabupaten",
+   "source_instrument": "Badan Pusat Statistik, tabel \"[Metode Baru] Indeks Pembangunan Manusia (IPM)\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table/2/NDEzIzI=/-metode-baru--indeks-pembangunan-manusia--ipm-.html",
+   "source_files": "bps/ipm_kabkota/ipm_kabkota_<year>.csv (2014-2024)",
+   "note": "Human Development Index, new method, annual. On the older basis: from 2020 its values are lower than the hdi_province series (see that indicator). Names in the BPS table are matched to Kemendagri codes inside their province block; a row that does not match exactly one code is dropped. The old-method 2013 file is not used. 2025 is not offered by this BPS table. Regions created after the BPS block layout (new Papua provinces) have values only where BPS shows them."
+  },
+  {
+   "id": "wage_employee_net",
+   "title": "Average net monthly wage of employees",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Provinsi dan Jenis Pekerjaan Utama\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=520",
+   "source_files": "bps/upah_bersih_buruh_provinsi/upah_bersih_buruh_provinsi_<year>.csv",
+   "note": "Total (\"Jumlah\") column across occupations, Sakernas. Saved years: 2016, 2024, 2025, 2026 only. Period YYYY-02 (February) or YYYY-08 (August); the annual column is empty in every saved file. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "income_informal_net",
+   "title": "Average net monthly income of informal workers",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Rata-Rata Pendapatan Bersih Sebulan Pekerja Informal Menurut Provinsi dan Lapangan Pekerjaan Utama\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=520",
+   "source_files": "bps/upah_bersih_informal_provinsi/upah_bersih_informal_provinsi_<year>.csv",
+   "note": "Total (\"Jumlah\") column across sectors, 2018-2025, annual (period YYYY). Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "population_census",
+   "title": "Population, census and intercensal survey",
+   "unit": "thousand persons",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Hasil SP dan SUPAS Menurut Provinsi 1971-2015\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=519",
+   "source_files": "bps/penduduk_provinsi/penduduk_provinsi_<year>.csv (1971, 1980, 1990, 1995, 2000, 2010)",
+   "note": "Persons in the BPS table, shown here in thousands (exact). Years 1971, 1980, 1990, 1995, 2000 and 2010. Provinces that did not yet exist show no value in the BPS table (26 provinces in 1971 to 1995, 30 in 2000, 33 in 2010). Period YYYY."
+  },
+  {
+   "id": "population_projection",
+   "title": "Population, BPS projection",
+   "unit": "thousand persons",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Jumlah Penduduk Hasil Proyeksi Menurut Provinsi dan Jenis Kelamin\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=519",
+   "source_files": "bps/penduduk_provinsi/penduduk_provinsi_<year>.csv (2015-2020)",
+   "note": "Both sexes (\"Jumlah\"), projection series, 2015-2020. Period YYYY. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "grdp_per_capita_current",
+   "title": "GRDP per capita, current prices",
+   "unit": "thousand rupiah per person per year",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"[Seri 2010] Produk Domestik Regional Bruto Per Kapita\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=531",
+   "source_files": "bps/pdrb_per_kapita_provinsi/pdrb_per_kapita_provinsi_<year>.csv",
+   "note": "Gross regional domestic product per capita, 2010 series. Harga Berlaku column, 2010-2025. Period YYYY. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "grdp_per_capita_constant",
+   "title": "GRDP per capita, constant 2010 prices",
+   "unit": "thousand rupiah per person per year",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"[Seri 2010] Produk Domestik Regional Bruto Per Kapita\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=531",
+   "source_files": "bps/pdrb_per_kapita_provinsi/pdrb_per_kapita_provinsi_<year>.csv",
+   "note": "Gross regional domestic product per capita, 2010 series. Harga Konstan 2010 column, 2010-2025. Period YYYY. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "life_expectancy_male",
+   "title": "Life expectancy at birth, male",
+   "unit": "years",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Angka Harapan Hidup (AHH) Menurut Provinsi dan Jenis Kelamin (Tahun)\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=522",
+   "source_files": "bps/angka_harapan_hidup_provinsi/angka_harapan_hidup_provinsi_<year>.csv",
+   "note": "Laki-laki column, 2010-2024. Period YYYY. Kalimantan Utara is empty for 2010-2012. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "life_expectancy_female",
+   "title": "Life expectancy at birth, female",
+   "unit": "years",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Angka Harapan Hidup (AHH) Menurut Provinsi dan Jenis Kelamin (Tahun)\"",
+   "source_url": "https://www.bps.go.id/id/statistics-table?subject=522",
+   "source_files": "bps/angka_harapan_hidup_provinsi/angka_harapan_hidup_provinsi_<year>.csv",
+   "note": "Perempuan column, 2010-2024. Period YYYY. Kalimantan Utara is empty for 2010-2012. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  }
+ ]
+}

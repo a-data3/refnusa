@@ -259,6 +259,24 @@
         "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
       }
     },
+    "/v1/stats/indicators": {
+      "get": {
+        "summary": "BPS regional statistics: indicator ids with unit, level, periods, source table and caveats.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/stats/values": {
+      "get": {
+        "summary": "One BPS indicator for one period across all regions in a single call, plus the national figure.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/stats/series": {
+      "get": {
+        "summary": "The time series of one BPS indicator for one region.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
     "/v1/validate/nik": {
       "post": {
         "summary": "Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.",

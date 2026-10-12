@@ -131,5 +131,12 @@
     "effective_date": "2026-01-01",
     "summary": "Added Maluku Utara (82) UMP 2026 at Rp3.510.240 from a Kemenkeu KPPN Ternate page naming the decree. Rows 72, 73 and 74 re-checked against the saved decrees and left unchanged.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "stats",
+    "source_instrument": "Badan Pusat Statistik, statistics tables (unemployment, poverty, poverty line, HDI, wages, population, GRDP per capita, life expectancy)",
+    "effective_date": "2026-10-12",
+    "summary": "Added 16 regional indicators from saved BPS tables (12,464 values): TPT 1986-2026, poverty rate and count 2015-2025, poverty lines 2013-2026, HDI by province 2012-2025 and by kabupaten/kota 2014-2024, employee wage, informal income, population, GRDP per capita 2010-2025 and life expectancy 2010-2024. Three routes: indicator list, all regions for one period, and one region over time.",
+    "recorded_at": "2026-10-12"
   }
 ]

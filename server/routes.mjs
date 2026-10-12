@@ -11,6 +11,7 @@ import * as bpjs from './handlers/bpjs.mjs';
 import * as banks from './handlers/banks.mjs';
 import * as fuel from './handlers/fuel.mjs';
 import * as passport from './handlers/passport.mjs';
+import * as stats from './handlers/stats.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -108,6 +109,17 @@ export const ROUTES = [
     params: { category: { type: 'string', enum: ['passport', 'visa'], description: 'passport or visa; omit for all' },
       fee_code: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'lowercase code like passport_biasa_elektronik_10y', description: 'One fee by code, optional' } },
     handler: passport.fees },
+  { method: 'GET', path: '/v1/stats/indicators', tool: 'list_stat_indicators', description: 'Regional statistics from BPS tables: the indicator ids with unit, level (province or kabupaten/kota), every period available, source table and caveats. Includes unemployment (TPT), poverty and poverty lines, HDI (IPM), wages, population, GRDP per capita and life expectancy. Start here, then call get_stat_values or get_stat_series.',
+    params: {},
+    handler: stats.indicators },
+  { method: 'GET', path: '/v1/stats/values', tool: 'get_stat_values', description: 'One BPS indicator for one period across all regions in a single call (for a map), plus the national figure. Period is YYYY or YYYY-MM as listed by list_stat_indicators; omit it for the latest. A bare year on a semester indicator resolves to the latest period in that year.',
+    params: { indicator: { type: 'string', required: true, pattern: /^[a-z0-9_]+$/, format: 'an id from list_stat_indicators, like unemployment_rate', description: 'Indicator id' },
+      period: { type: 'string', pattern: /^\d{4}(-\d{2})?$/, format: 'YYYY or YYYY-MM', description: 'Period, optional (default: latest)' } },
+    handler: stats.values },
+  { method: 'GET', path: '/v1/stats/series', tool: 'get_stat_series', description: 'The time series of one BPS indicator for one region: a province (2 digits), a kabupaten/kota (5 characters like 32.73, hdi_regency only) or 00 for Indonesia.',
+    params: { indicator: { type: 'string', required: true, pattern: /^[a-z0-9_]+$/, format: 'an id from list_stat_indicators, like unemployment_rate', description: 'Indicator id' },
+      region_code: { type: 'string', required: true, pattern: /^(00|\d{2}(\.\d{2})?)$/, format: '00, a two-digit province code like 31, or a kabupaten/kota code like 32.73', description: 'Kemendagri region code, or 00 for Indonesia' } },
+    handler: stats.series },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
     handler: validators.nik },
