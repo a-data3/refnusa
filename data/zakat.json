@@ -1,0 +1,77 @@
+{
+ "retrieved": "2026-10-12",
+ "rows": [
+  {
+   "zakat_code": "fitrah_uang",
+   "category": "fitrah",
+   "item": "Zakat fitrah dalam uang",
+   "unit": "IDR per jiwa",
+   "value": 50000,
+   "conditions": null,
+   "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 14 Tahun 2026 tentang Nilai Zakat Fitrah dan Fidyah BAZNAS Tahun 1447 H/2026 M",
+   "effective_date": "2026",
+   "source_url": "https://baznas.go.id/zakatfitrah",
+   "note": "Read from the BAZNAS web page; the SK text itself was not located and the page shows no SK date, so effective_date is the year. Other published figures (aggregator Rp35.000, a regional BAZNAS Rp40.000) are not served."
+  },
+  {
+   "zakat_code": "fitrah_beras_kg",
+   "category": "fitrah",
+   "item": "Zakat fitrah dalam beras atau makanan pokok",
+   "unit": "kg per jiwa",
+   "value": 2.5,
+   "conditions": "Ekuivalen 2,5 kg atau 3,5 liter beras atau makanan pokok",
+   "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 14 Tahun 2026 tentang Nilai Zakat Fitrah dan Fidyah BAZNAS Tahun 1447 H/2026 M",
+   "effective_date": "2026",
+   "source_url": "https://baznas.go.id/zakatfitrah",
+   "note": null
+  },
+  {
+   "zakat_code": "fitrah_beras_liter",
+   "category": "fitrah",
+   "item": "Zakat fitrah dalam beras atau makanan pokok",
+   "unit": "liter per jiwa",
+   "value": 3.5,
+   "conditions": "Ekuivalen 2,5 kg atau 3,5 liter beras atau makanan pokok",
+   "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 14 Tahun 2026 tentang Nilai Zakat Fitrah dan Fidyah BAZNAS Tahun 1447 H/2026 M",
+   "effective_date": "2026",
+   "source_url": "https://baznas.go.id/zakatfitrah",
+   "note": null
+  },
+  {
+   "zakat_code": "nisab_penghasilan_bulan",
+   "category": "penghasilan",
+   "item": "Nisab zakat penghasilan dan jasa",
+   "unit": "IDR per bulan",
+   "value": 7640144,
+   "conditions": "Setara 85 gram emas, harga emas 14 karat",
+   "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 15 Tahun 2026 tentang nisab zakat penghasilan dan jasa",
+   "effective_date": "2026-02-21",
+   "source_url": "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+   "note": "Read from the BAZNAS news item dated 24 Feb 2026 (SK dated 21 Feb 2026 on the page); the SK text itself was not located. Covers zakat penghasilan dan jasa only, not a zakat mal nisab."
+  },
+  {
+   "zakat_code": "nisab_penghasilan_tahun",
+   "category": "penghasilan",
+   "item": "Nisab zakat penghasilan dan jasa",
+   "unit": "IDR per tahun",
+   "value": 91681728,
+   "conditions": "Setara 85 gram emas, harga emas 14 karat",
+   "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 15 Tahun 2026 tentang nisab zakat penghasilan dan jasa",
+   "effective_date": "2026-02-21",
+   "source_url": "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+   "note": null
+  },
+  {
+   "zakat_code": "kadar_penghasilan",
+   "category": "penghasilan",
+   "item": "Kadar zakat penghasilan dan jasa",
+   "unit": "percent",
+   "value": 2.5,
+   "conditions": "Dikenakan atas penghasilan yang mencapai nisab",
+   "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 15 Tahun 2026 tentang nisab zakat penghasilan dan jasa",
+   "effective_date": "2026-02-21",
+   "source_url": "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+   "note": null
+  }
+ ]
+}

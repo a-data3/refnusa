@@ -12,5 +12,10 @@ export const DATASETS = [
   ['bank_codes', 'Sandi bank (OJK, daftar kantor pusat bank umum dan syariah, Juni 2026)'],
   ['fuel_prices', 'Harga jual eceran BBM bersubsidi dan penugasan (Kepmen ESDM 218.K/MG.01/MEM.M/2022)'],
   ['passport_fees', 'Tarif PNBP paspor dan visa kunjungan (PP 45/2024)'],
+  ['kbli', 'Klasifikasi Baku Lapangan Usaha Indonesia 2020 (Peraturan BPS 2/2020)'],
+  ['tax_rates', 'Tarif PPN, bea meterai dan cukai hasil tembakau (PMK 131/2024, UU 10/2020, PMK 97/2024)'],
+  ['ojol_tariffs', 'Tarif ojek online per zona (KP 667/2022)'],
+  ['zakat', 'Zakat fitrah dan nisab zakat penghasilan 2026 (SK BAZNAS 14 dan 15/2026)'],
+  ['het_prices', 'HET beras (Perbadan Bapanas 5/2024) dan LPG 3 kg Jawa Timur (Kepgub 801/2024)'],
   ['bpjs_rates', 'Iuran BPJS Ketenagakerjaan dan BPJS Kesehatan (PP 44, 45, 46/2015; PP 6/2025; Perpres 64/2020)']
 ];
