@@ -311,7 +311,7 @@ async function renderUmp(root) {
     years.map((y) => [String(y), ...series.map((x) => cell(x, x.pts.find((q) => q[0] === y))),
       (() => { const r = (series.length > 1 || codes.length ? byProv.get(codes[0]) ?? [] : []).find((q) => q.year === y) ?? all.history.find((q) => q.year === y); return r ? link(r.source_url, /^BPS/.test(r.source_instrument) ? 'Tabel BPS' : 'Keputusan gubernur') : '-'; })()]),
     growth ? 'Kenaikan UMP dari tahun sebelumnya, persen' : 'UMP per tahun, rupiah per bulan; kolom median menyebut jumlah provinsi yang punya data tahun itu');
-  const split = /(d+) from governor decrees, (d+) from BPS/.exec(ds?.datasets?.find((d) => d.dataset === 'wages_ump')?.note ?? '');
+  const split = /([0-9]+) from governor decrees, ([0-9]+) from BPS/.exec(ds?.datasets?.find((d) => d.dataset === 'wages_ump')?.note ?? '');
   const host = view(root, {
     title: 'Upah minimum provinsi (UMP), 1997 sampai 2026',
     desc: `Pilih sampai lima provinsi untuk membandingkan UMP dari tahun ke tahun. Garis putus-putus adalah median dari provinsi yang punya data pada tahun itu: ${nMin} provinsi pada ${years[ns.indexOf(nMin)]} sampai ${nMax} pada ${years[ns.indexOf(nMax)]}, rinciannya di tabel data. Data tahun 2017 belum dimuat; garis terputus di sana dan kenaikan tahun 2018 tidak dihitung.`,
