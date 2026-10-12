@@ -8,7 +8,7 @@ export function load(db) {
       for (const k of ['per_km_lower_idr', 'per_km_upper_idr', 'min_fare_lower_idr', 'min_fare_upper_idr', 'min_fare_covers_km']) positiveInt(row, k);
       if (row.per_km_lower_idr > row.per_km_upper_idr || row.min_fare_lower_idr > row.min_fare_upper_idr) throw new Error(`data/ojol-tariffs.json: ${row.zone_code} has a lower bound above its upper bound`);
     },
-    note: 'The three zone tariffs of KP 667/2022 (7 Sep 2022), the decree that replaced KP 564/2022. A 2026 Kemenhub decision following Perpres 27/2026 is reported in the press; its number and figures were not found, so these may be superseded.'
+    note: 'The three zone tariffs of KP 667/2022 (7 Sep 2022), the decree that replaced KP 564/2022. Permenhub PM 1/2026 (JDIH Kemenhub, saved in sources/fix-wave2/ojol-pm1-2026) was checked: it sets licensing standards for the transport sector and does not change these zones or fares.'
   });
   delete r.rows;
   return r;

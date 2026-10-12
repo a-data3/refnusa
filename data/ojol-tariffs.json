@@ -11,7 +11,7 @@
    "min_fare_upper_idr": 10000,
    "min_fare_covers_km": 4,
    "location": "Lampiran II angka 1; zona di Diktum KELIMA",
-   "note": "Ride-hailing motorbike fares of 2022. Diktum KEEMPAT: the minimum fare covers the first 4 km. A 2026 Kemenhub decision following Perpres 27/2026 is reported but its number and figures were not found; this zone table may be superseded.",
+   "note": "Ride-hailing motorbike fares of 2022. Diktum KEEMPAT: the minimum fare covers the first 4 km. Permenhub PM 1/2026 (JDIH Kemenhub, saved in sources/fix-wave2/ojol-pm1-2026) was checked: it sets licensing standards for the transport sector and does not change these zones or fares.",
    "source_instrument": "Keputusan Menteri Perhubungan Nomor KP 667 Tahun 2022 tentang Pedoman Perhitungan Biaya Jasa Penggunaan Sepeda Motor yang Digunakan untuk Kepentingan Masyarakat yang Dilakukan dengan Aplikasi, Lampiran II",
    "effective_date": "2022-09-07",
    "source_url": "https://jdih.kemenhub.go.id/api/media?data=Fho1967SU50KeVb6NRIJpK8Qie73hn1RX48Y95k6CcAp4p8JxYbTboQ48ZQxOhCLbC8W8rf5AHrkr4DsAcFFrTvw4uQoJe6rlGT8LTX0WiFEI9KwVh1owc3TJ95BkyO3sfI2BDS1bJu3pqd4lueqZfY74pKXlawH36Zsj73SV3tYveB83xCR3FYS4PFHPCgIwWnEs7BRh8iY4MWBnK5Mr9nlOB8S"
