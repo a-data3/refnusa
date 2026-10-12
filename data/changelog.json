@@ -187,5 +187,33 @@
     "effective_date": "2026-10",
     "summary": "Added staple food prices per province: 10 commodities, 34 provinces, monthly snapshots from May 2017 to October 2026 (33,210 rows). Each point is the price on the first day of the month with data, not a monthly average.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_ump",
+    "source_instrument": "BPS table 2824 (2026); SK Gubernur Kalimantan Utara 100.3.3.1/698/2025",
+    "effective_date": "2026-01-01",
+    "summary": "Kalimantan Utara UMP 2026 corrected to Rp3.775.243 (BPS); the provincial web page printed Rp3.755.243, taken as a typo.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Keputusan Gubernur Bali Nomor 999/03-M/HK/2023",
+    "effective_date": "2024-01-01",
+    "summary": "Bali UMK 2024 rows now cite the decree itself (ditetapkan 28 November 2023). get_umk without regency_code lists every kabupaten/kota of the year in one response.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "tax_rates",
+    "source_instrument": "Peraturan Menteri Keuangan Nomor 131 Tahun 2024 tentang Pajak Pertambahan Nilai",
+    "effective_date": "2025-01-01",
+    "summary": "PPN rows now cite the PMK PDF (Pasal 2 ayat 2, Pasal 3 ayat 2 dan 3) instead of the JDIH summary.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "food_prices",
+    "source_instrument": "PIHPS Nasional, Bank Indonesia",
+    "effective_date": "2026-10-01",
+    "summary": "get_food_prices_latest accepts month (YYYY-MM) to return that month for every province.",
+    "recorded_at": "2026-10-12"
   }
 ]

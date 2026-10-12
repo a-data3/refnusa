@@ -98,3 +98,11 @@ test('the TSV loader rejects a zero price, a duplicate, an unknown province and 
   assert.throws(() => parseRows(head + '2026-01\t2026-01-02\t99\t1\t15000\n', prov), /province/);
   assert.throws(() => parseRows(head + '2026-01\t2026-01-02\t31\t11\t15000\n', prov), /commodity/);
 });
+
+test('latest with month returns that month for the provinces that have it', async () => {
+  const r = await api(s.base, '/v1/food-prices/latest?commodity=beras&month=2024-03');
+  assert.equal(r.status, 200);
+  assert.ok(r.body.prices.length > 20 && r.body.prices.every((p) => p.period === '2024-03' && p.commodity === 'beras'));
+  assert.equal((await api(s.base, '/v1/food-prices/latest?commodity=beras&month=1999-01')).status, 404);
+  assert.equal((await api(s.base, '/v1/food-prices/latest?month=2024-13')).status, 400);
+});

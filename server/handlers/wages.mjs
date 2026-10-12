@@ -29,8 +29,20 @@ export function ump(db, { year, province_code }) {
   throw new ApiError(404, 'dataset_not_loaded', `wages_ump: that province is not sourced for ${year}. ${ds.note}`);
 }
 
-export function umk(db, { year, regency_code }) {
+// Without regency_code: every kabupaten/kota with a figure for the year (optionally one province), in one answer.
+function umkAll(db, { year, province_code }) {
+  const scope = province_code ? ' AND province_code = ?' : '';
+  const a = province_code ? [province_code] : [];
+  if (province_code) checkProvince(db, province_code);
+  if (year === undefined) year = db.prepare(`SELECT MAX(year) AS y FROM wages_umk WHERE 1 = 1${scope}`).get(...a).y;
+  const rows = year === null ? [] : db.prepare(`SELECT ${UMK_COLS} FROM wages_umk WHERE year = ?${scope} ORDER BY regency_code`).all(year, ...a);
+  if (rows.length) return { year, count: rows.length, umk: rows };
+  throw new ApiError(404, 'not_found', `no UMK figures are loaded for that year${province_code ? ' and province' : ''}; loaded years: ${years(db, 'wages_umk')}`);
+}
+
+export function umk(db, { year, regency_code, province_code }) {
   const ds = requireLoaded(db, 'wages_umk');
+  if (!regency_code) return umkAll(db, { year, province_code });
   if (year === undefined) year = db.prepare('SELECT MAX(year) AS y FROM wages_umk WHERE regency_code = ?').get(regency_code).y;
   const rows = year === null ? [] : db.prepare(`SELECT ${UMK_COLS} FROM wages_umk WHERE year = ? AND regency_code = ?`).all(year, regency_code);
   if (rows.length) return { year, umk: rows };

@@ -57,3 +57,18 @@ test('MCP get_ump', async () => {
   const r = await rpc(s.base, 'tools/call', { name: 'get_ump', arguments: { year: 2026, province_code: ump.rows[0].province_code } });
   assert.equal(r.body.result.structuredContent.ump[0].amount_idr, ump.rows[0].amount_idr);
 });
+
+test('UMK without regency_code lists every kabupaten/kota of the year in one answer, optionally by province', async () => {
+  const all = await api(s.base, '/v1/wages/umk?year=2026');
+  assert.equal(all.status, 200);
+  assert.equal(all.body.count, all.body.umk.length);
+  assert.ok(all.body.umk.length > 100);
+  const jabar = await api(s.base, '/v1/wages/umk?year=2026&province_code=32');
+  assert.ok(jabar.body.umk.length > 0 && jabar.body.umk.every((r) => r.province_code === '32'));
+  assert.ok(jabar.body.umk.length < all.body.umk.length);
+  assert.equal((await api(s.base, '/v1/wages/umk')).body.year, 2026);
+  assert.equal((await api(s.base, '/v1/wages/umk?province_code=99')).status, 404);
+  const none = await api(s.base, '/v1/wages/umk?year=2000');
+  assert.equal(none.status, 404);
+  assert.match(none.body.message, /loaded years: /);
+});

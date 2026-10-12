@@ -17,18 +17,20 @@ export function commodities(db) {
   };
 }
 
-export function latest(db, { commodity, province_code }) {
+export function latest(db, { commodity, province_code, month }) {
   requireLoaded(db, 'food_prices');
   checkProvince(db, province_code);
   const where = [];
   const args = [];
   if (commodity) { where.push('p.commodity = ?'); args.push(commodity); }
   if (province_code) { where.push('p.province_code = ?'); args.push(province_code); }
+  const pick = month ? 'p.month = ?' : 'p.month = (SELECT MAX(month) FROM food_prices q WHERE q.province_code = p.province_code AND q.commodity = p.commodity)';
+  const pre = month ? [month] : [];
   const rows = db.prepare(`SELECT p.province_code, w.name AS province_name, p.commodity, p.month AS period, p.observed_on, p.price_idr_per_kg, c.unit
     FROM food_prices p JOIN food_commodities c ON c.code = p.commodity JOIN wilayah w ON w.code = p.province_code
-    WHERE p.month = (SELECT MAX(month) FROM food_prices q WHERE q.province_code = p.province_code AND q.commodity = p.commodity)
-    ${where.length ? `AND ${where.join(' AND ')}` : ''} ORDER BY p.province_code, c.pihps_code`).all(...args);
-  if (!rows.length) throw new ApiError(404, 'not_found', 'PIHPS has no price for that province and commodity');
+    WHERE ${pick}
+    ${where.length ? `AND ${where.join(' AND ')}` : ''} ORDER BY p.province_code, c.pihps_code`).all(...pre, ...args);
+  if (!rows.length) throw new ApiError(404, 'not_found', 'PIHPS has no price for that province, commodity and month');
   return { ...STATED, prices: rows };
 }
 
