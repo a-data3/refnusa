@@ -209,6 +209,12 @@
         }
       }
     },
+    "/v1/tax/pph21-ter/brackets": {
+      "get": {
+        "summary": "Every PPh 21 TER bracket (lower and upper monthly income, rate) of category A, B or C, or all three when no category is given.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
     "/v1/tax/ptkp": {
       "get": {
         "summary": "Annual non-taxable income (PTKP) for a taxpayer status such as TK/0 or K/1.",

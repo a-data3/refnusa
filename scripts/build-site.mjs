@@ -54,6 +54,7 @@ const EXAMPLES = {
   '/v1/postal-codes/reverse': { code: '10150' },
   '/v1/postal-codes/:wilayah_code': { wilayah_code: '31.71.01.1001' },
   '/v1/tax/pph21-ter': { category: 'A', income_idr: 10000000 },
+  '/v1/tax/pph21-ter/brackets': { category: 'A' },
   '/v1/tax/ptkp': { status: 'K/1' },
   '/v1/prayer-times': { city_code: '31.71', date: '2026-10-01' },
   '/v1/bpjs-rates': { program: 'JKK' },
@@ -186,7 +187,7 @@ function datasetsRows(datasets) {
 function navHtml() {
   const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path).replaceAll('/', '/<wbr>')}</a>`; }).join('');
   const item = (id, text) => `<a class="nav-link" href="#${id}" data-nav-target="${id}">${text}</a>`;
-  return `<div class="nav-group">${item('overview', 'Overview')}</div><div class="nav-group">${item('datasets', 'Datasets')}</div><div class="nav-group"><a class="nav-link" href="/peta.html">Map of minimum wages</a></div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
+  return `<div class="nav-group">${item('overview', 'Overview')}</div><div class="nav-group">${item('datasets', 'Datasets')}</div><div class="nav-group"><a class="nav-link" href="/peta.html">Map of minimum wages</a></div><div class="nav-group"><a class="nav-link" href="/grafik.html">Grafik</a></div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
 }
 
 function toolsListHtml() {
