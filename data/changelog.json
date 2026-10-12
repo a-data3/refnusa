@@ -131,5 +131,19 @@
     "effective_date": "2026-01-01",
     "summary": "Added Maluku Utara (82) UMP 2026 at Rp3.510.240 from a Kemenkeu KPPN Ternate page naming the decree. Rows 72, 73 and 74 re-checked against the saved decrees and left unchanged.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_ump",
+    "source_instrument": "BPS table 220 (Upah Minimum Regional/Propinsi) for 1997 to 2020 and BPS table 2824 (Upah Minimum Provinsi per Bulan menurut Provinsi) for 2021 to 2026; the NTT 2022 to 2025 rows and the Jawa Tengah 2023 row agree with the provincial decrees checked.",
+    "effective_date": "2026-01-01",
+    "summary": "History: provincial minimum wage for every year from 1997 to 2026 except 2017, which no table covers (908 rows from BPS, plus the 2026 decree rows). get_ump and /v1/wages/ump take an optional year (default newest); new /v1/wages/ump/history and MCP get_ump_history list all years for one province. Nine provinces without a 2026 decree on file now carry the BPS 2026 figure. Rows BPS back-fills before a province existed are left out, as are Jawa Barat 2016 and Papua Barat Daya 2024, which fail the checks.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Keputusan Gubernur of Jawa Barat (Nomor 561.7/Kep.776-Kesra/2022, 804-Kesra/2023, 798-Kesra/2024), Jawa Tengah (561/39 Tahun 2021, 561/54 Tahun 2022, 561/57 Tahun 2023, 561/45 Tahun 2024), Jawa Timur (188/656/KPTS/013/2023, 100.3.3.1/775/KPTS/013/2024), Riau (Kpts.7618/XI/2023) and Bali (999/03-M/HK/2023 as quoted in a Disnaker notice)",
+    "effective_date": "2025-01-01",
+    "summary": "History: 311 kabupaten/kota minimum wage rows for earlier years (Jawa Barat 2023 to 2025, Jawa Tengah 2022 to 2025, Jawa Timur 2024 and 2025, Riau 2024, Bali 2024), each traced to a decree PDF on a .go.id host. get_umk and /v1/wages/umk take an optional year; new /v1/wages/umk/history and MCP get_umk_history list all years for one region.",
+    "recorded_at": "2026-10-12"
   }
 ]

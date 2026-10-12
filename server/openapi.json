@@ -66,7 +66,7 @@
     },
     "/v1/wages/ump": {
       "get": {
-        "summary": "Provincial minimum wage (UMP) for one year, all provinces or one province, with the governor decree behind each figure.",
+        "summary": "Provincial minimum wage (UMP) for one year (default: the newest loaded), all provinces or one province.",
         "responses": {
           "200": {
             "description": "OK"
@@ -83,9 +83,15 @@
         }
       }
     },
+    "/v1/wages/ump/history": {
+      "get": {
+        "summary": "Every loaded year of the provincial minimum wage (UMP) for one province, oldest first, each row with its source and URL.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
+      }
+    },
     "/v1/wages/umk": {
       "get": {
-        "summary": "Regency or city minimum wage (UMK) for one year, for every kabupaten/kota whose 2026 UMK is confirmed.",
+        "summary": "Regency or city minimum wage (UMK) for one year (default: the newest loaded for that region).",
         "responses": {
           "200": {
             "description": "OK"
@@ -100,6 +106,12 @@
             "$ref": "#/components/responses/Error"
           }
         }
+      }
+    },
+    "/v1/wages/umk/history": {
+      "get": {
+        "summary": "Every loaded year of the regency or city minimum wage (UMK) for one kabupaten/kota, oldest first, each row with the governor decree and URL.",
+        "responses": { "200": { "description": "OK" }, "400": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" }, "429": { "$ref": "#/components/responses/Error" } }
       }
     },
     "/v1/wilayah": {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { startServer, api, rpc, notLoadedDb } from './helpers.mjs';
 import { ROUTES } from '../server/routes.mjs';
 
-const TOOLS = ['get_holidays', 'check_holiday', 'get_ump', 'get_umk', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
+const TOOLS = ['get_holidays', 'check_holiday', 'get_ump', 'get_ump_history', 'get_umk', 'get_umk_history', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
   'get_pph21_ter', 'get_ptkp', 'get_prayer_times', 'get_bpjs_rates', 'get_bank_codes', 'get_fuel_prices', 'get_passport_fees', 'validate_nik', 'validate_plate'];
 let s;
 before(async () => { s = await startServer(); });

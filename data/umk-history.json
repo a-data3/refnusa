@@ -1,0 +1,3118 @@
+{
+  "retrieved": "2026-10-12",
+  "scope": "Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Regions not listed use the provincial figure or are not sourced yet.",
+  "rows": [
+    {
+      "regency_code": "14.01",
+      "regency_name": "Kabupaten Kampar",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3412764.06,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.02",
+      "regency_name": "Kabupaten Indragiri Hulu",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3477188.91,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.03",
+      "regency_name": "Kabupaten Bengkalis",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3693540.24,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.05",
+      "regency_name": "Kabupaten Pelalawan",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3395359.03,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.06",
+      "regency_name": "Kabupaten Rokan Hulu",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3360920.76,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.07",
+      "regency_name": "Kabupaten Rokan Hilir",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3332223.92,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.08",
+      "regency_name": "Kabupaten Siak",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3465930.75,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.09",
+      "regency_name": "Kabupaten Kuantan Singingi",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3467414.8,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.71",
+      "regency_name": "Kota Pekanbaru",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3451584.95,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "14.72",
+      "regency_name": "Kota Dumai",
+      "province_code": "14",
+      "year": 2024,
+      "amount_idr": 3867295.41,
+      "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "32.01",
+      "regency_name": "Kabupaten Bogor",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 4520212.25,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.01",
+      "regency_name": "Kabupaten Bogor",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 4579541,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.01",
+      "regency_name": "Kabupaten Bogor",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 4877211.17,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.02",
+      "regency_name": "Kabupaten Sukabumi",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 3351883.19,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.02",
+      "regency_name": "Kabupaten Sukabumi",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 3384491,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.02",
+      "regency_name": "Kabupaten Sukabumi",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3604482.92,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.03",
+      "regency_name": "Kabupaten Cianjur",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2893229.1,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.03",
+      "regency_name": "Kabupaten Cianjur",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2915102,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.03",
+      "regency_name": "Kabupaten Cianjur",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3104583.63,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.04",
+      "regency_name": "Kabupaten Bandung",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 3492465.99,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.04",
+      "regency_name": "Kabupaten Bandung",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 3527967,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.04",
+      "regency_name": "Kabupaten Bandung",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3757284.86,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.05",
+      "regency_name": "Kabupaten Garut",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2117318.31,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.05",
+      "regency_name": "Kabupaten Garut",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2186437,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.05",
+      "regency_name": "Kabupaten Garut",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2328555.41,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.06",
+      "regency_name": "Kabupaten Tasikmalaya",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2499954.13,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.06",
+      "regency_name": "Kabupaten Tasikmalaya",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2535204,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.06",
+      "regency_name": "Kabupaten Tasikmalaya",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2699992.26,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.07",
+      "regency_name": "Kabupaten Ciamis",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2021657.42,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.07",
+      "regency_name": "Kabupaten Ciamis",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2089464,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.07",
+      "regency_name": "Kabupaten Ciamis",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2225279.16,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.08",
+      "regency_name": "Kabupaten Kuningan",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2010734.3,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.08",
+      "regency_name": "Kabupaten Kuningan",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2074666,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.08",
+      "regency_name": "Kabupaten Kuningan",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2209519.29,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.09",
+      "regency_name": "Kabupaten Cirebon",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2430780.83,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.09",
+      "regency_name": "Kabupaten Cirebon",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2517730,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.09",
+      "regency_name": "Kabupaten Cirebon",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2681382.45,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.10",
+      "regency_name": "Kabupaten Majalengka",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2180602.9,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.10",
+      "regency_name": "Kabupaten Majalengka",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2257871,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.10",
+      "regency_name": "Kabupaten Majalengka",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2404632.62,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.11",
+      "regency_name": "Kabupaten Sumedang",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 3471134.1,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.11",
+      "regency_name": "Kabupaten Sumedang",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 3504308,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.11",
+      "regency_name": "Kabupaten Sumedang",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3732088.02,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.12",
+      "regency_name": "Kabupaten Indramayu",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2541996.72,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.12",
+      "regency_name": "Kabupaten Indramayu",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2623697,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.12",
+      "regency_name": "Kabupaten Indramayu",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2794237,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.13",
+      "regency_name": "Kabupaten Subang",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 3273810.6,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.13",
+      "regency_name": "Kabupaten Subang",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 3294485,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.13",
+      "regency_name": "Kabupaten Subang",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3508626.53,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.14",
+      "regency_name": "Kabupaten Purwakarta",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 4464675.02,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.14",
+      "regency_name": "Kabupaten Purwakarta",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 4499768,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.14",
+      "regency_name": "Kabupaten Purwakarta",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 4792252.92,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.15",
+      "regency_name": "Kabupaten Karawang",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 5176179.07,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.15",
+      "regency_name": "Kabupaten Karawang",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 5257834,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.15",
+      "regency_name": "Kabupaten Karawang",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 5599593.21,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.16",
+      "regency_name": "Kabupaten Bekasi",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 5137575.44,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.16",
+      "regency_name": "Kabupaten Bekasi",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 5219263,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.16",
+      "regency_name": "Kabupaten Bekasi",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 5558515.1,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.17",
+      "regency_name": "Kabupaten Bandung Barat",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 3480795.4,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.17",
+      "regency_name": "Kabupaten Bandung Barat",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 3508677,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.17",
+      "regency_name": "Kabupaten Bandung Barat",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3736741,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.18",
+      "regency_name": "Kabupaten Pangandaran",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2018389,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.18",
+      "regency_name": "Kabupaten Pangandaran",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2086126,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.18",
+      "regency_name": "Kabupaten Pangandaran",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2221724.19,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.71",
+      "regency_name": "Kota Bogor",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 4639429.39,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.71",
+      "regency_name": "Kota Bogor",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 4813988,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.71",
+      "regency_name": "Kota Bogor",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 5126897.22,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.72",
+      "regency_name": "Kota Sukabumi",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2747774.86,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.72",
+      "regency_name": "Kota Sukabumi",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2834399,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.72",
+      "regency_name": "Kota Sukabumi",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3018634.94,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.73",
+      "regency_name": "Kota Bandung",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 4048462.69,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.73",
+      "regency_name": "Kota Bandung",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 4209309,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.73",
+      "regency_name": "Kota Bandung",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 4482914.09,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.74",
+      "regency_name": "Kota Cirebon",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2456516.6,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.74",
+      "regency_name": "Kota Cirebon",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2533038,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.74",
+      "regency_name": "Kota Cirebon",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2697685.47,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.75",
+      "regency_name": "Kota Bekasi",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 5158248.2,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.75",
+      "regency_name": "Kota Bekasi",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 5343430,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.75",
+      "regency_name": "Kota Bekasi",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 5690752.95,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.76",
+      "regency_name": "Kota Depok",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 4694493.7,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.76",
+      "regency_name": "Kota Depok",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 4878612,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.76",
+      "regency_name": "Kota Depok",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 5195721.78,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.77",
+      "regency_name": "Kota Cimahi",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 3514093.25,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.77",
+      "regency_name": "Kota Cimahi",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 3627880,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.77",
+      "regency_name": "Kota Cimahi",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 3863692,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.78",
+      "regency_name": "Kota Tasikmalaya",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 2533341.02,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.78",
+      "regency_name": "Kota Tasikmalaya",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2630951,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.78",
+      "regency_name": "Kota Tasikmalaya",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2801962.82,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "32.79",
+      "regency_name": "Kota Banjar",
+      "province_code": "32",
+      "year": 2023,
+      "amount_idr": 1998119.05,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.776-Kesra/2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2022kg00320776.pdf"
+    },
+    {
+      "regency_code": "32.79",
+      "regency_name": "Kota Banjar",
+      "province_code": "32",
+      "year": 2024,
+      "amount_idr": 2070192,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.804-Kesra/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2023kg00320804.pdf"
+    },
+    {
+      "regency_code": "32.79",
+      "regency_name": "Kota Banjar",
+      "province_code": "32",
+      "year": 2025,
+      "amount_idr": 2204754.48,
+      "source_instrument": "Keputusan Gubernur Jawa Barat Nomor 561.7/Kep.798-Kesra/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2024kg00320798.pdf"
+    },
+    {
+      "regency_code": "33.01",
+      "regency_name": "Kabupaten Cilacap",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2230731.5,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.01",
+      "regency_name": "Kabupaten Cilacap",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2383090.46,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.01",
+      "regency_name": "Kabupaten Cilacap",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2479106,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.01",
+      "regency_name": "Kabupaten Cilacap",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2640248,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.02",
+      "regency_name": "Kabupaten Banyumas",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1983261.84,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.02",
+      "regency_name": "Kabupaten Banyumas",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2118123.64,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.02",
+      "regency_name": "Kabupaten Banyumas",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2195690,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.02",
+      "regency_name": "Kabupaten Banyumas",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2338410,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.03",
+      "regency_name": "Kabupaten Purbalingga",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1996814.94,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.03",
+      "regency_name": "Kabupaten Purbalingga",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2130980.94,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.03",
+      "regency_name": "Kabupaten Purbalingga",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2195571,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.03",
+      "regency_name": "Kabupaten Purbalingga",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2338283.12,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.04",
+      "regency_name": "Kabupaten Banjarnegara",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1819835.17,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.04",
+      "regency_name": "Kabupaten Banjarnegara",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 1958169.69,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.04",
+      "regency_name": "Kabupaten Banjarnegara",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2038005,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.04",
+      "regency_name": "Kabupaten Banjarnegara",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2170475.32,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1906781.84,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2035890.04,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2121947,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2259873.55,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1911850.8,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2043902.33,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2127641,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2265937.67,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1931285.33,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2076208.98,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2159175,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2299521.38,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2081807.18,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2236776.91,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2316890,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2467488,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.09",
+      "regency_name": "Kabupaten Boyolali",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2010299.3,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.09",
+      "regency_name": "Kabupaten Boyolali",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2155712.29,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.09",
+      "regency_name": "Kabupaten Boyolali",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2250327,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.09",
+      "regency_name": "Kabupaten Boyolali",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2396598,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.10",
+      "regency_name": "Kabupaten Klaten",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2015623.36,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.10",
+      "regency_name": "Kabupaten Klaten",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2152322.94,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.10",
+      "regency_name": "Kabupaten Klaten",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2244012,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.10",
+      "regency_name": "Kabupaten Klaten",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2389872.78,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.11",
+      "regency_name": "Kabupaten Sukoharjo",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1998153.18,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.11",
+      "regency_name": "Kabupaten Sukoharjo",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2138247.7,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.11",
+      "regency_name": "Kabupaten Sukoharjo",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2215482,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.11",
+      "regency_name": "Kabupaten Sukoharjo",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2359488,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.12",
+      "regency_name": "Kabupaten Wonogiri",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1839043.99,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.12",
+      "regency_name": "Kabupaten Wonogiri",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 1968448.32,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.12",
+      "regency_name": "Kabupaten Wonogiri",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2047500,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.12",
+      "regency_name": "Kabupaten Wonogiri",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2180587.5,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.13",
+      "regency_name": "Kabupaten Karanganyar",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2064313.2,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.13",
+      "regency_name": "Kabupaten Karanganyar",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2207483.64,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.13",
+      "regency_name": "Kabupaten Karanganyar",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2288366,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.13",
+      "regency_name": "Kabupaten Karanganyar",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2437110,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.14",
+      "regency_name": "Kabupaten Sragen",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1839429.56,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.14",
+      "regency_name": "Kabupaten Sragen",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 1969569,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.14",
+      "regency_name": "Kabupaten Sragen",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2049000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.14",
+      "regency_name": "Kabupaten Sragen",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2182200,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.15",
+      "regency_name": "Kabupaten Grobogan",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1894032.1,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.15",
+      "regency_name": "Kabupaten Grobogan",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2029569.04,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.15",
+      "regency_name": "Kabupaten Grobogan",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2116516,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.15",
+      "regency_name": "Kabupaten Grobogan",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2254090,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.16",
+      "regency_name": "Kabupaten Blora",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1904196.69,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.16",
+      "regency_name": "Kabupaten Blora",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2040080.17,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.16",
+      "regency_name": "Kabupaten Blora",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2101813,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.16",
+      "regency_name": "Kabupaten Blora",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2238430.85,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.17",
+      "regency_name": "Kabupaten Rembang",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1874322.05,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.17",
+      "regency_name": "Kabupaten Rembang",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2015927.08,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.17",
+      "regency_name": "Kabupaten Rembang",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2099689,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.17",
+      "regency_name": "Kabupaten Rembang",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2236168.78,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.18",
+      "regency_name": "Kabupaten Pati",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1968339.04,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.18",
+      "regency_name": "Kabupaten Pati",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2107697.44,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.18",
+      "regency_name": "Kabupaten Pati",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2190000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.18",
+      "regency_name": "Kabupaten Pati",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2332350,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.19",
+      "regency_name": "Kabupaten Kudus",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2293058.26,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.19",
+      "regency_name": "Kabupaten Kudus",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2439813.98,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.19",
+      "regency_name": "Kabupaten Kudus",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2516888,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.19",
+      "regency_name": "Kabupaten Kudus",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2680485.72,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.20",
+      "regency_name": "Kabupaten Jepara",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2108403.11,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.20",
+      "regency_name": "Kabupaten Jepara",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2272626.63,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.20",
+      "regency_name": "Kabupaten Jepara",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2450915,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.20",
+      "regency_name": "Kabupaten Jepara",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2610224,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.21",
+      "regency_name": "Kabupaten Demak",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2513005.89,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.21",
+      "regency_name": "Kabupaten Demak",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2680421.39,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.21",
+      "regency_name": "Kabupaten Demak",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2761236,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.21",
+      "regency_name": "Kabupaten Demak",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2940716,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.22",
+      "regency_name": "Kabupaten Semarang",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2311254.15,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.22",
+      "regency_name": "Kabupaten Semarang",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2480988,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.22",
+      "regency_name": "Kabupaten Semarang",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2582287,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.22",
+      "regency_name": "Kabupaten Semarang",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2750136,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1887832.11,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2027569.32,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2109690,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2246850,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.24",
+      "regency_name": "Kabupaten Kendal",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2340312.28,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.24",
+      "regency_name": "Kabupaten Kendal",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2508299.9,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.24",
+      "regency_name": "Kabupaten Kendal",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2613573,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.24",
+      "regency_name": "Kabupaten Kendal",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2783455.25,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.25",
+      "regency_name": "Kabupaten Batang",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2132535.02,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.25",
+      "regency_name": "Kabupaten Batang",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2282025.72,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.25",
+      "regency_name": "Kabupaten Batang",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2379702,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.25",
+      "regency_name": "Kabupaten Batang",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2534383,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.26",
+      "regency_name": "Kabupaten Pekalongan",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2094646.19,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.26",
+      "regency_name": "Kabupaten Pekalongan",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2247345.9,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.26",
+      "regency_name": "Kabupaten Pekalongan",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2334886,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.26",
+      "regency_name": "Kabupaten Pekalongan",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2486653.59,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.27",
+      "regency_name": "Kabupaten Pemalang",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1940890.41,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.27",
+      "regency_name": "Kabupaten Pemalang",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2081783,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.27",
+      "regency_name": "Kabupaten Pemalang",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2156000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.27",
+      "regency_name": "Kabupaten Pemalang",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2296140,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.28",
+      "regency_name": "Kabupaten Tegal",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1968446.34,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.28",
+      "regency_name": "Kabupaten Tegal",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2106237.58,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.28",
+      "regency_name": "Kabupaten Tegal",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2191161,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.28",
+      "regency_name": "Kabupaten Tegal",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2333586.46,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.29",
+      "regency_name": "Kabupaten Brebes",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1885019.39,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.29",
+      "regency_name": "Kabupaten Brebes",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2018862.85,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.29",
+      "regency_name": "Kabupaten Brebes",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2103100,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.29",
+      "regency_name": "Kabupaten Brebes",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2239801.5,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 1935913.27,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2066006.64,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2142000,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2281230,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.72",
+      "regency_name": "Kota Surakarta",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2035720.17,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.72",
+      "regency_name": "Kota Surakarta",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2174169,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.72",
+      "regency_name": "Kota Surakarta",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2269070,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.72",
+      "regency_name": "Kota Surakarta",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2416560,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.73",
+      "regency_name": "Kota Salatiga",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2128523.19,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.73",
+      "regency_name": "Kota Salatiga",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2284179.97,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.73",
+      "regency_name": "Kota Salatiga",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2378951,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.73",
+      "regency_name": "Kota Salatiga",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2533583,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.74",
+      "regency_name": "Kota Semarang",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2835021.29,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.74",
+      "regency_name": "Kota Semarang",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 3060348.78,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.74",
+      "regency_name": "Kota Semarang",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 3243969,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.74",
+      "regency_name": "Kota Semarang",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 3454827,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.75",
+      "regency_name": "Kota Pekalongan",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2156213.77,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.75",
+      "regency_name": "Kota Pekalongan",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2305822.66,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.75",
+      "regency_name": "Kota Pekalongan",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2389801,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.75",
+      "regency_name": "Kota Pekalongan",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2545138,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.76",
+      "regency_name": "Kota Tegal",
+      "province_code": "33",
+      "year": 2022,
+      "amount_idr": 2005930.52,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
+      "effective_date": "2022-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-39_th_2021.pdf"
+    },
+    {
+      "regency_code": "33.76",
+      "regency_name": "Kota Tegal",
+      "province_code": "33",
+      "year": 2023,
+      "amount_idr": 2145012.11,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/54 Tahun 2022, Upah Minimum Kabupaten/Kota Tahun 2023",
+      "effective_date": "2023-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-54_th_2022.pdf"
+    },
+    {
+      "regency_code": "33.76",
+      "regency_name": "Kota Tegal",
+      "province_code": "33",
+      "year": 2024,
+      "amount_idr": 2231628,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/57 Tahun 2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/SK_561-57_th_2023.pdf"
+    },
+    {
+      "regency_code": "33.76",
+      "regency_name": "Kota Tegal",
+      "province_code": "33",
+      "year": 2025,
+      "amount_idr": 2376683.82,
+      "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "35.01",
+      "regency_name": "Kabupaten Pacitan",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2199337,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.01",
+      "regency_name": "Kabupaten Pacitan",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2364287,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.02",
+      "regency_name": "Kabupaten Ponorogo",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2235311,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.02",
+      "regency_name": "Kabupaten Ponorogo",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2402959,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.03",
+      "regency_name": "Kabupaten Trenggalek",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2223163,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.03",
+      "regency_name": "Kabupaten Trenggalek",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2378784,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.04",
+      "regency_name": "Kabupaten Tulungagung",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2320000,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.04",
+      "regency_name": "Kabupaten Tulungagung",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2470800,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.05",
+      "regency_name": "Kabupaten Blitar",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2256050,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.05",
+      "regency_name": "Kabupaten Blitar",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2413974,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.06",
+      "regency_name": "Kabupaten Kediri",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2340668,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.06",
+      "regency_name": "Kabupaten Kediri",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2492811,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.07",
+      "regency_name": "Kabupaten Malang",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 3368275,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.07",
+      "regency_name": "Kabupaten Malang",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3553530,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.08",
+      "regency_name": "Kabupaten Lumajang",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2281469,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.08",
+      "regency_name": "Kabupaten Lumajang",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2429764,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.09",
+      "regency_name": "Kabupaten Jember",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2665392,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.09",
+      "regency_name": "Kabupaten Jember",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2838642,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.10",
+      "regency_name": "Kabupaten Banyuwangi",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2638628,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.10",
+      "regency_name": "Kabupaten Banyuwangi",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2810139,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.11",
+      "regency_name": "Kabupaten Bondowoso",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2183590,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.11",
+      "regency_name": "Kabupaten Bondowoso",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2347359,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.12",
+      "regency_name": "Kabupaten Situbondo",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2172287,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.12",
+      "regency_name": "Kabupaten Situbondo",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2335209,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.13",
+      "regency_name": "Kabupaten Probolinggo",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2806955,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.13",
+      "regency_name": "Kabupaten Probolinggo",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2989407,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.14",
+      "regency_name": "Kabupaten Pasuruan",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 4635133,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.14",
+      "regency_name": "Kabupaten Pasuruan",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 4866890,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.15",
+      "regency_name": "Kabupaten Sidoarjo",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 4638582,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.15",
+      "regency_name": "Kabupaten Sidoarjo",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 4870511,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.16",
+      "regency_name": "Kabupaten Mojokerto",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 4624787,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.16",
+      "regency_name": "Kabupaten Mojokerto",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 4856026,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.17",
+      "regency_name": "Kabupaten Jombang",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2945544,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.17",
+      "regency_name": "Kabupaten Jombang",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3137004,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.18",
+      "regency_name": "Kabupaten Nganjuk",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2258455,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.18",
+      "regency_name": "Kabupaten Nganjuk",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2405255,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.19",
+      "regency_name": "Kabupaten Madiun",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2243291,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.19",
+      "regency_name": "Kabupaten Madiun",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2400321,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.20",
+      "regency_name": "Kabupaten Magetan",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2238808,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.20",
+      "regency_name": "Kabupaten Magetan",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2406719,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.21",
+      "regency_name": "Kabupaten Ngawi",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2241054,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.21",
+      "regency_name": "Kabupaten Ngawi",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2397928,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.22",
+      "regency_name": "Kabupaten Bojonegoro",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2371016,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.22",
+      "regency_name": "Kabupaten Bojonegoro",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2525132,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.23",
+      "regency_name": "Kabupaten Tuban",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2864225,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.23",
+      "regency_name": "Kabupaten Tuban",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3050400,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.24",
+      "regency_name": "Kabupaten Lamongan",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2828323,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.24",
+      "regency_name": "Kabupaten Lamongan",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3012164,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.25",
+      "regency_name": "Kabupaten Gresik",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 4642031,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.25",
+      "regency_name": "Kabupaten Gresik",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 4874133,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.26",
+      "regency_name": "Kabupaten Bangkalan",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2240701,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.26",
+      "regency_name": "Kabupaten Bangkalan",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2397550,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.27",
+      "regency_name": "Kabupaten Sampang",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2182861,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.27",
+      "regency_name": "Kabupaten Sampang",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2335661,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.28",
+      "regency_name": "Kabupaten Pamekasan",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2221135,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.28",
+      "regency_name": "Kabupaten Pamekasan",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2376614,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.29",
+      "regency_name": "Kabupaten Sumenep",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2249113,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.29",
+      "regency_name": "Kabupaten Sumenep",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2406551,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.71",
+      "regency_name": "Kota Kediri",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2415362,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.71",
+      "regency_name": "Kota Kediri",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2572361,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.72",
+      "regency_name": "Kota Blitar",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2330000,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.72",
+      "regency_name": "Kota Blitar",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2481450,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.73",
+      "regency_name": "Kota Malang",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 3309144,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.73",
+      "regency_name": "Kota Malang",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3507693,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.74",
+      "regency_name": "Kota Probolinggo",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2701086,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.74",
+      "regency_name": "Kota Probolinggo",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2876657,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.75",
+      "regency_name": "Kota Pasuruan",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 3138838,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.75",
+      "regency_name": "Kota Pasuruan",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3358557,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.76",
+      "regency_name": "Kota Mojokerto",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2832710,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.76",
+      "regency_name": "Kota Mojokerto",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3031000,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.77",
+      "regency_name": "Kota Madiun",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 2274277,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.77",
+      "regency_name": "Kota Madiun",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 2422105,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.78",
+      "regency_name": "Kota Surabaya",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 4725479,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.78",
+      "regency_name": "Kota Surabaya",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 4961753,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "35.79",
+      "regency_name": "Kota Batu",
+      "province_code": "35",
+      "year": 2024,
+      "amount_idr": 3155367,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 188/656/KPTS/013/2023, Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://bappeda.jatimprov.go.id/bappeda/wp-content/uploads/2023/12/2023kg003506561.pdf"
+    },
+    {
+      "regency_code": "35.79",
+      "regency_name": "Kota Batu",
+      "province_code": "35",
+      "year": 2025,
+      "amount_idr": 3360466,
+      "source_instrument": "Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/775/KPTS/013/2024, Upah Minimum Kabupaten/Kota Tahun 2025",
+      "effective_date": "2025-01-01",
+      "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
+    },
+    {
+      "regency_code": "51.02",
+      "regency_name": "Kabupaten Tabanan",
+      "province_code": "51",
+      "year": 2024,
+      "amount_idr": 2913164.74,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 999/03-M/HK/2023, as quoted in Pengumuman Disnaker ESDM Provinsi Bali Nomor B.23.569/18051/IV/DISNAKER ESDM (29 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/diskominfos/2023/11/UMP-Kab-Kota.pdf"
+    },
+    {
+      "regency_code": "51.03",
+      "regency_name": "Kabupaten Badung",
+      "province_code": "51",
+      "year": 2024,
+      "amount_idr": 3318628.06,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 999/03-M/HK/2023, as quoted in Pengumuman Disnaker ESDM Provinsi Bali Nomor B.23.569/18051/IV/DISNAKER ESDM (29 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/diskominfos/2023/11/UMP-Kab-Kota.pdf"
+    },
+    {
+      "regency_code": "51.04",
+      "regency_name": "Kabupaten Gianyar",
+      "province_code": "51",
+      "year": 2024,
+      "amount_idr": 2928713,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 999/03-M/HK/2023, as quoted in Pengumuman Disnaker ESDM Provinsi Bali Nomor B.23.569/18051/IV/DISNAKER ESDM (29 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/diskominfos/2023/11/UMP-Kab-Kota.pdf"
+    },
+    {
+      "regency_code": "51.71",
+      "regency_name": "Kota Denpasar",
+      "province_code": "51",
+      "year": 2024,
+      "amount_idr": 3096823,
+      "source_instrument": "Keputusan Gubernur Bali Nomor 999/03-M/HK/2023, as quoted in Pengumuman Disnaker ESDM Provinsi Bali Nomor B.23.569/18051/IV/DISNAKER ESDM (29 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
+      "effective_date": "2024-01-01",
+      "source_url": "https://cloud-ng.baliprov.go.id/diskominfos/2023/11/UMP-Kab-Kota.pdf"
+    }
+  ],
+  "dropped": [],
+  "disagreements": []
+}

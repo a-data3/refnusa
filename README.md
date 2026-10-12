@@ -91,8 +91,10 @@ ayat (1), cited on every response.
 - `GET /v1/datasets`: coverage of every dataset: status, row count, source instrument, effective date.
 - `GET /v1/holidays` (MCP `get_holidays`): public holidays (libur nasional) and joint leave days (cuti bersama) for one year, from that year's SKB 3 Menteri decree.
 - `GET /v1/holidays/:date` (MCP `check_holiday`): whether one date is a public holiday or cuti bersama, with the decree it was checked against. Weekends count only when the decree names them.
-- `GET /v1/wages/ump` (MCP `get_ump`): provincial minimum wage (UMP) for one year, all provinces or one province, with the governor decree behind each figure.
-- `GET /v1/wages/umk` (MCP `get_umk`): regency or city minimum wage (UMK) for one year, starter set of the largest regencies only.
+- `GET /v1/wages/ump` (MCP `get_ump`): provincial minimum wage (UMP) for one year (default newest), all provinces or one province; 2026 cites the governor decree, 1997 to 2025 (no 2017) the BPS table.
+- `GET /v1/wages/ump/history` (MCP `get_ump_history`): every loaded year for one province, each row with its source and URL.
+- `GET /v1/wages/umk` (MCP `get_umk`): regency or city minimum wage (UMK) for one year (default newest for that region).
+- `GET /v1/wages/umk/history` (MCP `get_umk_history`): every loaded year for one kabupaten/kota, each row with the governor decree and URL.
 - `GET /v1/wilayah` (MCP `get_wilayah`): administrative regions: the 38 provinces, the children of one parent code, or one region by code.
 - `GET /v1/wilayah/:code`: one administrative region by code.
 - `GET /v1/postal-codes/reverse`: regions that carry one postal code.
