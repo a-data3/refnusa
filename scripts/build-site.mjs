@@ -193,7 +193,8 @@ function datasetsRows(datasets) {
 function navHtml() {
   const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path).replaceAll('/', '/<wbr>')}</a>`; }).join('');
   const item = (id, text) => `<a class="nav-link" href="#${id}" data-nav-target="${id}">${text}</a>`;
-  return `<div class="nav-group">${item('overview', 'Overview')}</div><div class="nav-group">${item('datasets', 'Datasets')}</div><div class="nav-group"><a class="nav-link" href="/peta.html">Map of minimum wages</a></div><div class="nav-group"><a class="nav-link" href="/grafik.html">Grafik</a></div><div class="nav-group"><a class="nav-link" href="/kalkulator-gaji.html">Kalkulator</a></div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
+  const page = (href, text) => `<div class="nav-group"><a class="nav-link" href="${href}">${text}</a></div>`;
+  return page('/peta.html', 'Peta') + page('/grafik.html', 'Grafik') + page('/kalkulator-gaji.html', 'Kalkulator') + page('/widget/', 'Widget') + `<div class="nav-group"><p class="nav-heading">Dokumentasi API</p>${item('overview', 'Overview')}${item('datasets', 'Datasets')}</div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
 }
 
 function toolsListHtml() {

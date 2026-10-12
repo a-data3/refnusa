@@ -746,7 +746,8 @@ cmd_selftest() {
   local bad=0 t n fmt out loc frag
   step "selftest (local, no SSH)"
 
-  if grep -nE '^[[:space:]]{8,}add_header' "$https"; then say "add_header inside a location would drop the site headers there"; bad=1; fi
+  # The /widget/ location is the one deliberate exception: it repeats the full header set itself.
+  if awk '/location \^~ \/widget\//{w=1} w && /^    }/{w=0; next} !w && /^[ \t]{8,}add_header/{print NR": "$0; f=1} END{exit !f}' "$https"; then say "add_header inside a location (other than /widget/) would drop the site headers there"; bad=1; fi
 
   for t in "$http" "$https"; do
     if grep -qE '^[[:space:]]*listen[^;]*default_server' "$t"; then say "default_server found in $t"; bad=1; fi

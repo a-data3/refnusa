@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widget untuk situs Anda | Refnusa</title>
+<meta name="description" content="Pasang jadwal sholat atau upah minimum (UMP) dari Refnusa di situs Anda dengan satu potongan kode. Pilih widget, wilayah dan tema, lihat pratinjau, lalu salin kodenya.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/widget/builder.css">
+</head>
+<body class="builder">
+<header class="appbar">
+  <div class="appbar-row">
+    <div class="appbar-left">
+      <a class="wordmark" href="/">Refnusa</a>
+      <span class="appbar-label">Widget</span>
+    </div>
+    <div class="appbar-right"><a href="/">Dokumentasi API</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Widget untuk situs Anda</h1>
+  <p class="lead">Tempel satu potongan kode dan situs Anda menampilkan data Refnusa. Setiap widget memuat tautan &quot;Data: Refnusa&quot; yang tidak perlu Anda tambahkan sendiri.</p>
+  <div class="cols">
+    <form class="panel" id="form">
+      <label class="field"><span>Widget</span>
+        <select id="w">
+          <option value="sholat">Jadwal sholat</option>
+          <option value="ump">UMP satu provinsi</option>
+          <option value="peta">Peta UMP seluruh Indonesia</option>
+        </select>
+      </label>
+      <label class="field" id="f-prov"><span>Provinsi</span><select id="prov"></select></label>
+      <label class="field" id="f-kota"><span>Kabupaten/kota</span><select id="kota"></select></label>
+      <label class="field"><span>Tema</span>
+        <select id="tema">
+          <option value="">Ikuti pengaturan pengunjung</option>
+          <option value="terang">Terang</option>
+          <option value="gelap">Gelap</option>
+        </select>
+      </label>
+      <h2>Kode untuk ditempel</h2>
+      <textarea id="code" readonly rows="5" spellcheck="false" aria-label="Kode sematan"></textarea>
+      <button type="button" id="copy">Salin kode</button>
+      <p class="note" id="copied" role="status"></p>
+    </form>
+    <section class="panel" aria-label="Pratinjau">
+      <h2>Pratinjau</h2>
+      <iframe id="preview" title="Pratinjau widget" width="100%" height="380" frameborder="0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </section>
+  </div>
+  <p class="note">Widget berjalan di dalam iframe dan menyesuaikan tingginya sendiri. Jadwal sholat dihitung dengan hisab dan bukan jadwal resmi Kemenag.</p>
+</main>
+<script type="module" src="/widget/builder.js"></script>
+</body>
+</html>
