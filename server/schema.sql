@@ -156,3 +156,18 @@ CREATE TABLE passport_fees (
   effective_date TEXT NOT NULL,
   source_url TEXT NOT NULL
 );
+CREATE TABLE food_commodities (
+  code TEXT PRIMARY KEY,
+  pihps_code INTEGER NOT NULL UNIQUE,
+  name_id TEXT NOT NULL,
+  name_en TEXT NOT NULL,
+  unit TEXT NOT NULL
+);
+CREATE TABLE food_prices (
+  month TEXT NOT NULL,
+  observed_on TEXT NOT NULL,
+  province_code TEXT NOT NULL,
+  commodity TEXT NOT NULL REFERENCES food_commodities (code),
+  price_idr_per_kg INTEGER NOT NULL CHECK (price_idr_per_kg > 0),
+  PRIMARY KEY (month, province_code, commodity)
+) WITHOUT ROWID;

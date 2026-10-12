@@ -131,5 +131,12 @@
     "effective_date": "2026-01-01",
     "summary": "Added Maluku Utara (82) UMP 2026 at Rp3.510.240 from a Kemenkeu KPPN Ternate page naming the decree. Rows 72, 73 and 74 re-checked against the saved decrees and left unchanged.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "food_prices",
+    "source_instrument": "PIHPS Nasional, Bank Indonesia (bi.go.id/hargapangan), GetGridData1 grid, commodities 1 to 10, priceType traditional market",
+    "effective_date": "2026-10",
+    "summary": "Added staple food prices per province: 10 commodities, 34 provinces, monthly snapshots from May 2017 to October 2026 (33,210 rows). Each point is the price on the first day of the month with data, not a monthly average.",
+    "recorded_at": "2026-10-12"
   }
 ]
