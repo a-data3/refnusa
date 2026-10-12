@@ -66,8 +66,8 @@ test('every in-page link has a target; the datasets table has one row per datase
   assert.equal((tbody.match(/<tr>/g) || []).length, DATASETS.length);
 });
 
-test('sitemap.xml lists the home page with the origin filled in, and robots.txt points at it', async () => {
-  const res = await fetch(`${base}/sitemap.xml`);
+test('sitemap-site.xml lists the home page with the origin filled in, and robots.txt points at it', async () => {
+  const res = await fetch(`${base}/sitemap-site.xml`);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /xml/);
   const locs = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -80,7 +80,7 @@ test('sitemap.xml lists the home page with the origin filled in, and robots.txt 
 // site/sitemap.xml to that commit's date. A change to scripts/build-site.mjs, server/routes.mjs or a
 // handler may change the page too; bump <lastmod> by hand when it does.
 test('the sitemap lastmod is not older than the last commit that changed the page', { skip: !existsSync(join(ROOT, '.git')) }, () => {
-  const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(readFileSync(join(out, 'sitemap.xml'), 'utf8'))[1];
+  const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(readFileSync(join(out, 'sitemap-site.xml'), 'utf8'))[1];
   const changed = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'site/index.html', 'site/site.css', 'site/app.js', 'data'], { cwd: ROOT, encoding: 'utf8' }).trim();
   assert.ok(lastmod.slice(0, 10) >= changed, `sitemap lastmod ${lastmod} is older than the page's last change on ${changed}`);
 });

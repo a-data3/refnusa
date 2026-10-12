@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { ROUTES, runTool, ApiError } from '../server/routes.mjs';
+import { buildPages } from './build-pages.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const REST_ROUTES = ROUTES.filter((r) => r.method);
@@ -251,6 +252,7 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
     for (const [marker, value] of Object.entries(blocks)) text = text.replaceAll(marker, value);
     writeFileSync(join(out, f), text);
   }
+  buildPages(origin, out);
   return out;
 }
 

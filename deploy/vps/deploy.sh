@@ -656,7 +656,7 @@ verify_200() { # $1 url, $2 label
 # IndexNow (the KettleHour pattern): tell Bing and its partners which URLs the sitemap lists. Wait
 # until the key file is served first: Bing caches a failed key fetch and answers 403 for that key.
 indexnow_ping() {
-  local key_url="https://$HOST/$INDEXNOW_KEY.txt" sitemap="$REPO/build/site/sitemap.xml" urls i
+  local key_url="https://$HOST/$INDEXNOW_KEY.txt" sitemap="$REPO/build/site/sitemap-site.xml" urls i
   for i in $(seq 1 24); do
     [[ $(curl -s --max-time 10 "$key_url" || true) == "$INDEXNOW_KEY" ]] && break
     sleep 5
