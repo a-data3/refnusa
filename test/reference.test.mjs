@@ -168,3 +168,12 @@ test('MCP: search_kbli, get_kbli, get_tax_rates, get_ojol_tariffs, get_zakat, ge
   assert.equal((await call('get_zakat', { zakat_code: 'fitrah_uang' })).figures[0].value, 50000);
   assert.equal((await call('get_het_prices', { commodity: 'lpg_3kg' })).prices[0].amount_idr, 18000);
 });
+
+test('KBLI search also matches the description; title matches rank first', async () => {
+  const r = await api(s.base, '/v1/kbli?q=perangkat%20lunak');
+  assert.equal(r.status, 200);
+  assert.ok(r.body.total > 0 && r.body.items.length > 0);
+  const t = await api(s.base, '/v1/kbli?q=pemrograman&limit=200');
+  const firstDescOnly = t.body.items.findIndex((i) => !i.title.toLowerCase().includes('pemrograman'));
+  assert.ok(firstDescOnly === -1 || t.body.items.slice(firstDescOnly).every((i) => !i.title.toLowerCase().includes('pemrograman')));
+});
