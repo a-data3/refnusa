@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peta upah minimum Indonesia | Refnusa</title>
-<meta name="description" content="Peta UMP per provinsi dan UMK per kabupaten/kota, dengan tabel, tahun dan sumber keputusan gubernur di setiap angka.">
+<title>Peta upah minimum dan harga pangan | Refnusa</title>
+<meta name="description" content="Peta UMP per provinsi, UMK per kabupaten/kota dan harga pangan pokok per provinsi, dengan tabel, tahun dan sumber di setiap angka.">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/map.css">
@@ -26,10 +26,17 @@
     <select id="dataset">
       <option value="ump">UMP provinsi</option>
       <option value="umk">UMK kabupaten/kota</option>
+      <option value="pangan">Harga pangan</option>
     </select>
   </label>
-  <label class="field"><span>Tahun</span>
+  <label class="field" id="f-year"><span>Tahun</span>
     <select id="year"><option value="2026">2026</option></select>
+  </label>
+  <label class="field" id="f-commodity" hidden><span>Komoditas</span>
+    <select id="commodity"><option value="beras">Beras</option></select>
+  </label>
+  <label class="field" id="f-month" hidden><span>Bulan</span>
+    <select id="month"></select>
   </label>
   <div class="seg" role="group" aria-label="Tampilan">
     <button type="button" id="view-map" aria-pressed="true">Peta</button>
@@ -44,17 +51,28 @@
 <main id="stage" class="stage" tabindex="-1">
   <p id="status" class="status" role="status" aria-live="polite"></p>
   <svg id="map" class="map" role="group" aria-label="Peta Indonesia" focusable="false"></svg>
+  <div id="zoom" class="zoom" role="group" aria-label="Perbesar peta">
+    <button type="button" id="zoom-in" aria-label="Perbesar">+</button>
+    <button type="button" id="zoom-out" aria-label="Perkecil">-</button>
+    <button type="button" id="zoom-reset" aria-label="Tampilkan seluruh peta">Semua</button>
+  </div>
+  <p id="map-hint" class="map-hint"></p>
   <div id="table-wrap" class="table-wrap" hidden></div>
   <div id="tip" class="tip" role="presentation" hidden></div>
   <section id="sheet" class="sheet" aria-label="Rincian wilayah" hidden>
-    <div class="sheet-head"><h2 id="sheet-title"></h2><button type="button" id="sheet-close" aria-label="Tutup rincian">Tutup</button></div>
+    <div class="sheet-head"><h2 id="sheet-title"></h2><span class="sheet-actions"><button type="button" id="sheet-more" aria-expanded="false" aria-controls="sheet-body">Rincian</button><button type="button" id="sheet-close" aria-label="Tutup rincian">Tutup</button></span></div>
     <div id="sheet-body"></div>
   </section>
 </main>
 
 <footer class="legend-bar">
-  <ul id="legend" class="legend" aria-label="Legenda warna"></ul>
-  <p id="legend-note" class="legend-note"></p>
+  <details id="legend-box" class="legend-box">
+    <summary>Legenda dan catatan</summary>
+    <div>
+      <ul id="legend" class="legend" aria-label="Legenda warna"></ul>
+      <p id="legend-note" class="legend-note"></p>
+    </div>
+  </details>
 </footer>
 <script src="/map.js" type="module"></script>
 </body>

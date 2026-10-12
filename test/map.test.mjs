@@ -23,3 +23,18 @@ test('kab-<prov>.json files cover 514 kabupaten/kota, all in wilayah.tsv under t
   }
   assert.equal(n, 514);
 });
+
+test('kab-all.json holds all 514 kabupaten/kota in one viewBox', () => {
+  const g = load('kab-all.json');
+  assert.equal(g.regions.length, 514);
+  for (const r of g.regions) { assert.ok(codes.has(r.c), `${r.c} not in wilayah.tsv`); assert.match(r.d, /^M\d/); }
+});
+
+test('the map page and its script stay within the CSP (no inline script or style, same-origin assets only)', () => {
+  const html = readFileSync(join(ROOT, 'site/peta.html'), 'utf8');
+  assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)/);
+  assert.doesNotMatch(html, /\sstyle=|<style/);
+  for (const [, u] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) if (/\.(js|css)$/.test(u)) assert.ok(existsSync(join(ROOT, 'site', u)), u);
+  const js = readFileSync(join(ROOT, 'site/map.js'), 'utf8');
+  assert.doesNotMatch(js, /setAttribute\(\s*['"]style|innerHTML|eval\(|https?:\/\/(?!www\.w3\.org)/);
+});

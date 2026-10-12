@@ -4,6 +4,7 @@
 // distortion across Indonesia is under 1 percent), and writes compact SVG path data to site/map/:
 //   provinsi.json   the 38 provinces in one viewBox
 //   kab-<kode>.json the kabupaten/kota of one province, each in its own viewBox
+//   kab-all.json    all 514 kabupaten/kota in one national viewBox
 // The output is committed, so deploy needs no _local_state.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -106,3 +107,8 @@ for (const [k, fs] of byProv) {
   total += s.length;
 }
 console.log('kab-*.json', total, 'bytes in', byProv.size, 'files,', kab.length, 'kabupaten/kota');
+
+// All 514 kabupaten/kota in one national viewBox, for the national UMK map.
+const ka = JSON.stringify(build(kab, { size: 2000, tol: 0.4, minArea: 0.4 }));
+writeFileSync(OUT + 'kab-all.json', ka);
+console.log('kab-all.json', ka.length, 'bytes');
