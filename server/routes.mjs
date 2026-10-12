@@ -48,6 +48,7 @@ export async function runTool(db, route, args) {
 }
 
 const YEAR = { type: 'integer', required: true, min: 2000, max: 2100, description: 'Calendar year, for example 2026' };
+const WAGE_YEAR = { type: 'integer', min: 1997, max: 2100, description: 'Calendar year, for example 2026; omit for the newest year loaded' };
 const WCODE = { type: 'string', pattern: /^\d{2}(\.\d{2}){0,2}(\.\d{4})?$/, format: '2, 5, 8 or 13 characters like 31, 31.71, 31.71.01, 31.71.01.1001', description: 'Kemendagri wilayah code' };
 
 export const ROUTES = [
@@ -60,12 +61,18 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/holidays/:date', tool: 'check_holiday', description: 'Whether one date is a public holiday or cuti bersama, with the decree it was checked against. Weekends count only when the decree names them.',
     params: { date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
     handler: holidays.check },
-  { method: 'GET', path: '/v1/wages/ump', tool: 'get_ump', description: 'Provincial minimum wage (UMP) for one year, all provinces or one province, with the governor decree behind each figure.',
-    params: { year: YEAR, province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional' } },
+  { method: 'GET', path: '/v1/wages/ump', tool: 'get_ump', description: 'Provincial minimum wage (UMP) for one year (default: the newest loaded), all provinces or one province. 2026 rows cite the governor decree; 1997 to 2025 rows (no 2017) cite the BPS yearly table.',
+    params: { year: WAGE_YEAR, province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional' } },
     handler: wages.ump },
-  { method: 'GET', path: '/v1/wages/umk', tool: 'get_umk', description: 'Regency or city minimum wage (UMK) for one year, for every kabupaten/kota whose 2026 UMK is confirmed.',
-    params: { year: YEAR, regency_code: { type: 'string', required: true, pattern: /^\d{2}\.\d{2}$/, format: 'like 32.73', description: 'Kemendagri kabupaten/kota code' } },
+  { method: 'GET', path: '/v1/wages/ump/history', tool: 'get_ump_history', description: 'Every loaded year of the provincial minimum wage (UMP) for one province, oldest first, each row with its source (governor decree or BPS table) and URL. 1997 to 2026, no 2017.',
+    params: { province_code: { type: 'string', required: true, pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code' } },
+    handler: wages.umpHistory },
+  { method: 'GET', path: '/v1/wages/umk', tool: 'get_umk', description: 'Regency or city minimum wage (UMK) for one year (default: the newest loaded for that region), for every kabupaten/kota with a confirmed figure for that year.',
+    params: { year: WAGE_YEAR, regency_code: { type: 'string', required: true, pattern: /^\d{2}\.\d{2}$/, format: 'like 32.73', description: 'Kemendagri kabupaten/kota code' } },
     handler: wages.umk },
+  { method: 'GET', path: '/v1/wages/umk/history', tool: 'get_umk_history', description: 'Every loaded year of the regency or city minimum wage (UMK) for one kabupaten/kota, oldest first, each row with the governor decree and URL behind it. Covers Jawa Barat 2023 to 2026, Jawa Tengah 2022 to 2026, Jawa Timur 2024 to 2026 and a few Riau and Bali regions for 2024.',
+    params: { regency_code: { type: 'string', required: true, pattern: /^\d{2}\.\d{2}$/, format: 'like 32.73', description: 'Kemendagri kabupaten/kota code' } },
+    handler: wages.umkHistory },
   { method: 'GET', path: '/v1/wilayah', tool: 'get_wilayah', description: 'Administrative regions: the 38 provinces, the children of one parent code, or one region by code.',
     params: { level: { type: 'string', enum: ['provinsi', 'kabupaten', 'kecamatan', 'kelurahan'], description: 'Level to list; anything below provinsi needs parent_code' },
       parent_code: { ...WCODE, description: 'List the children of this code' }, code: { ...WCODE, description: 'Return this one region' } },

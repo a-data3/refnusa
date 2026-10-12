@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { startServer, api, rpc, ROOT } from './helpers.mjs';
 
 const ump = JSON.parse(readFileSync(`${ROOT}data/ump-2026.json`, 'utf8'));
+const hist = JSON.parse(readFileSync(`${ROOT}data/ump-history.json`, 'utf8'));
 const UMK = `${ROOT}data/umk-2026.json`;
 let s;
 before(async () => { s = await startServer(); });
@@ -12,7 +13,8 @@ after(() => s.stop());
 test('every UMP row the file holds comes back with its own decree', async () => {
   const r = await api(s.base, '/v1/wages/ump?year=2026');
   assert.equal(r.status, 200);
-  assert.equal(r.body.ump.length, ump.rows.length);
+  // the decree rows plus the BPS 2026 rows for provinces without a decree on file
+  assert.equal(r.body.ump.length, ump.rows.length + hist.rows.filter((x) => x.year === 2026).length);
   for (const row of ump.rows) {
     const got = r.body.ump.find((x) => x.province_code === row.province_code);
     assert.equal(got.amount_idr, row.amount_idr, row.province_code);
@@ -24,7 +26,7 @@ test('one province; a year with no figures names the loaded years', async () => 
   const code = ump.rows[0].province_code;
   const one = await api(s.base, `/v1/wages/ump?year=2026&province_code=${code}`);
   assert.equal(one.body.ump.length, 1);
-  const none = await api(s.base, '/v1/wages/ump?year=2019');
+  const none = await api(s.base, '/v1/wages/ump?year=2017');
   assert.equal(none.status, 404);
   assert.match(none.body.message, /2026/);
 });
@@ -38,7 +40,8 @@ test('a province_code that is not a real province is 404 not_found, not "not sou
 
 test('coverage says loaded for 38 provinces, partial otherwise', async () => {
   const d = (await api(s.base, '/v1/datasets')).body.datasets.find((x) => x.dataset === 'wages_ump');
-  assert.equal(d.status, ump.rows.length === 38 ? 'loaded' : 'partial');
+  const covered = new Set([...ump.rows.map((r) => r.province_code), ...hist.rows.filter((r) => r.year === 2026).map((r) => r.province_code)]);
+  assert.equal(d.status, covered.size === 38 ? 'loaded' : 'partial');
 });
 
 test('UMK: a regency without a confirmed UMK is a 404 that names the scope', { skip: !existsSync(UMK) && 'scout task D6 found no UMK decrees' }, async () => {
