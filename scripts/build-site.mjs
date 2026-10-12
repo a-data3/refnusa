@@ -24,6 +24,7 @@ const LABEL = {
   prayer_times: 'Prayer times, computed',
   plate_prefixes: 'Vehicle plate prefixes',
   bpjs_rates: 'BPJS contribution rates (JHT, JP, JKK, JKM, JKP, JKN)',
+  food_prices: 'Staple food prices per province (PIHPS Nasional)',
   bank_codes: 'Bank codes (Sandi Bank), OJK list',
   fuel_prices: 'Subsidised and assigned fuel prices (BBM)',
   passport_fees: 'Passport and visa kunjungan fees (Imigrasi PNBP)',
@@ -34,7 +35,7 @@ const LABEL = {
   het_prices: 'Retail price ceilings: rice and LPG 3 kg (HET)'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
-const PARTIAL_LABEL = { bpjs_rates: 'All rates; JP wage cap not sourced', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only' };
+const PARTIAL_LABEL = { food_prices: '10 staple foods, 34 provinces, from May 2017', bpjs_rates: 'All rates; JP wage cap not sourced', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 
@@ -57,6 +58,9 @@ const EXAMPLES = {
   '/v1/prayer-times': { city_code: '31.71', date: '2026-10-01' },
   '/v1/bpjs-rates': { program: 'JKK' },
   '/v1/bank-codes': { code: '014' },
+  '/v1/food-prices/commodities': {},
+  '/v1/food-prices/latest': { commodity: 'beras', province_code: '31' },
+  '/v1/food-prices/series': { commodity: 'beras', province_code: '31', from: '2026-01' },
   '/v1/fuel-prices': { fuel: 'gas_oil' },
   '/v1/passport-fees': { category: 'passport' },
   '/v1/kbli': { q: 'akuntansi', level: 'subgolongan' },

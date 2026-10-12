@@ -10,6 +10,7 @@ import * as wages from './handlers/wages.mjs';
 import * as bpjs from './handlers/bpjs.mjs';
 import * as banks from './handlers/banks.mjs';
 import * as fuel from './handlers/fuel.mjs';
+import * as food from './handlers/food.mjs';
 import * as passport from './handlers/passport.mjs';
 import * as kbli from './handlers/kbli.mjs';
 import * as tables from './handlers/tables.mjs';
@@ -52,6 +53,8 @@ export async function runTool(db, route, args) {
 const YEAR = { type: 'integer', required: true, min: 2000, max: 2100, description: 'Calendar year, for example 2026' };
 const WAGE_YEAR = { type: 'integer', min: 1997, max: 2100, description: 'Calendar year, for example 2026; omit for the newest year loaded' };
 const WCODE = { type: 'string', pattern: /^\d{2}(\.\d{2}){0,2}(\.\d{4})?$/, format: '2, 5, 8 or 13 characters like 31, 31.71, 31.71.01, 31.71.01.1001', description: 'Kemendagri wilayah code' };
+
+const MONTH = { type: 'string', pattern: /^\d{4}-(0[1-9]|1[0-2])$/, format: 'YYYY-MM like 2026-03' };
 
 export const ROUTES = [
   { method: 'GET', path: '/v1/datasets', tool: null, description: 'Coverage of every dataset: status, row count, source instrument, effective date.',
@@ -113,6 +116,18 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/fuel-prices', tool: 'get_fuel_prices', description: 'Retail price per litre of the subsidised and special-assignment fuels (Solar, minyak tanah, RON 90) from Kepmen ESDM 218.K/MG.01/MEM.M/2022. Non-subsidised fuels are not included.',
     params: { fuel: { type: 'string', enum: ['kerosene', 'gas_oil', 'ron90'], description: 'kerosene, gas_oil (Solar) or ron90; omit for all three' } },
     handler: fuel.prices },
+  { method: 'GET', path: '/v1/food-prices/commodities', tool: 'list_food_commodities', description: 'The 10 staple foods PIHPS Nasional (Bank Indonesia) reports per province, with code, Indonesian and English name, unit (Rp/kg) and the first and last month on file.',
+    params: {},
+    handler: food.commodities },
+  { method: 'GET', path: '/v1/food-prices/latest', tool: 'get_food_prices_latest', description: 'Latest PIHPS Nasional (Bank Indonesia) market price of a staple food per province, in Rp/kg: the newest month on file for each province and commodity. It is the price on one observation day, not a monthly average. Filter by commodity and/or province.',
+    params: { commodity: { type: 'string', enum: ['beras', 'daging_ayam', 'daging_sapi', 'telur_ayam', 'bawang_merah', 'bawang_putih', 'cabai_merah', 'cabai_rawit', 'minyak_goreng', 'gula_pasir'], description: 'Commodity code from list_food_commodities, optional' },
+      province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional (Papua and Papua Barat only: 91, 92)' } },
+    handler: food.latest },
+  { method: 'GET', path: '/v1/food-prices/series', tool: 'get_food_price_series', description: 'Monthly PIHPS Nasional (Bank Indonesia) price series, in Rp/kg, for one province and one staple food from May 2017; each point is the price on the first day of the month with data (observed_on). Optional from and to months.',
+    params: { commodity: { type: 'string', required: true, enum: ['beras', 'daging_ayam', 'daging_sapi', 'telur_ayam', 'bawang_merah', 'bawang_putih', 'cabai_merah', 'cabai_rawit', 'minyak_goreng', 'gula_pasir'], description: 'Commodity code from list_food_commodities' },
+      province_code: { type: 'string', required: true, pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code' },
+      from: { ...MONTH, description: 'First month, optional' }, to: { ...MONTH, description: 'Last month, optional' } },
+    handler: food.series },
   { method: 'GET', path: '/v1/passport-fees', tool: 'get_passport_fees', description: 'Imigrasi PNBP fees from PP 45/2024: passport (biasa 5 and 10 years, electronic and non-electronic, SPLP, same-day service) and visa kunjungan (single and multiple trip). Government fee only.',
     params: { category: { type: 'string', enum: ['passport', 'visa'], description: 'passport or visa; omit for all' },
       fee_code: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'lowercase code like passport_biasa_elektronik_10y', description: 'One fee by code, optional' } },
