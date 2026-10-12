@@ -12,6 +12,7 @@
   },
   "postal_codes": {
     "source_instrument": "cahyadsn/wilayah_kodepos json/wilayah_kodepos.json, commit ba84971, MIT",
+    "note": "Kode pos dihimpun dari data terbuka cahyadsn (GitHub), yang bersumber dari data Kemendagri/Pos Indonesia; belum diverifikasi ke dokumen resmi.",
     "effective_date": "2026-07-17",
     "source_url": "https://github.com/cahyadsn/wilayah_kodepos/blob/ba8497156c5cc9bcbfc527f7b8875d403eda2354/json/wilayah_kodepos.json"
   }

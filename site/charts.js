@@ -8,6 +8,7 @@ const codeList = (v) => (v || '').split(',').filter((c) => /^[0-9]{2}$/.test(c))
 const UMK_PROVINCES = ['14', '32', '33', '35', '51'];
 
 const $ = (id) => document.getElementById(id);
+const bpsLabel = (t) => { const m = /^BPS table (\d+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
 const idr = (n) => `Rp ${Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 })}`;
 const pct = (n, d = 1) => `${Number(n).toLocaleString('id-ID', { maximumFractionDigits: d })}%`;
 const dec = (n) => String(+n.toFixed(1)).replace('.', ',');
@@ -336,7 +337,7 @@ async function renderUmk(root) {
     field('Provinsi', select('up', provs.map((p) => [p.code, p.name]), pc, (v) => { state.set({ up: v, reg: null }); renderUmk(root); })),
     field('Kabupaten/kota', select('reg', items.map((i) => [i.code, i.name]), rc, (v) => { state.set({ reg: v }); renderUmk(root); })));
   const status = rows.length ? null : h('p', { class: 'note', role: 'status' }, 'UMK belum dimuat untuk wilayah ini. Cakupan: Jawa Barat 2023 sampai 2026, Jawa Tengah 2022 sampai 2026, Jawa Timur 2024 sampai 2026, dan beberapa wilayah Riau dan Bali untuk 2024.');
-  const dt = dataTable([{ t: 'Tahun' }, { t: 'UMK', num: true }, { t: 'Keputusan' }], rows.map((r) => [String(r.year), idr(r.amount_idr), link(r.source_url, r.source_instrument.slice(0, 80) + (r.source_instrument.length > 80 ? '...' : ''))]), `UMK ${name}, rupiah per bulan`);
+  const dt = dataTable([{ t: 'Tahun' }, { t: 'UMK', num: true }, { t: 'Keputusan' }], rows.map((r) => [String(r.year), idr(r.amount_idr), link(r.source_url, bpsLabel(r.source_instrument).slice(0, 80) + (bpsLabel(r.source_instrument).length > 80 ? '...' : ''))]), `UMK ${name}, rupiah per bulan`);
   const host = view(root, {
     title: 'Upah minimum kabupaten/kota (UMK)',
     desc: 'UMK satu kabupaten atau kota dari tahun ke tahun. Hanya tahun yang sudah dimuat dari keputusan gubernur yang muncul.',

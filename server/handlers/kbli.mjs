@@ -28,6 +28,7 @@ export function one(db, { code }) {
   const ancestors = [];
   for (let p = item.parent; p; ) {
     const a = db.prepare('SELECT code, level, parent, title FROM kbli WHERE code = ?').get(p);
+    if (!a) break;
     ancestors.unshift(a);
     p = a.parent;
   }

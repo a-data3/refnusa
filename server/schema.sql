@@ -238,6 +238,7 @@ CREATE TABLE food_prices (
   price_idr_per_kg INTEGER NOT NULL CHECK (price_idr_per_kg > 0),
   PRIMARY KEY (month, province_code, commodity)
 ) WITHOUT ROWID;
+CREATE INDEX food_prices_province_commodity_month ON food_prices (province_code, commodity, month);
 CREATE TABLE stats_indicators (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,

@@ -21,6 +21,8 @@ const ALIAS = { 'Daerah Khusus Ibukota Jakarta': 'DKI Jakarta', 'Daerah Istimewa
 const pct = (a, b) => `${nf.format(Math.round(((a - b) / b) * 1000) / 10)}%`;
 const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const isBps = (r) => /^BPS/.test(r.source_instrument);
+const bpsLabel = (t) => { const m = /^BPS table (\d+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
 const dateId = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const dayOf = (iso) => DAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const shortName = (n) => n.replace(/^(Kabupaten|Kota) /, '');
@@ -125,7 +127,7 @@ ${script}</body>
   function wageTable(series, base, nameCol) {
     const rows = series.map((s, i) => {
       const prev = series[i - 1];
-      const chTxt = prev ? `${s.row.amount_idr >= prev.row.amount_idr ? '+' : ''}${pct(s.row.amount_idr, prev.row.amount_idr)}` : '-';
+      const chTxt = prev && prev.year === s.year - 1 ? `${s.row.amount_idr >= prev.row.amount_idr ? '+' : ''}${pct(s.row.amount_idr, prev.row.amount_idr)}` : '-';
       return `<tr><td><a href="${base}${s.year}/${nameCol}/">${s.year}</a></td><td class="num">${rp(s.row.amount_idr)}</td><td class="num">${chTxt}</td></tr>`;
     }).join('');
     return `<div class="table-scroll"><table class="flat"><thead><tr><th scope="col">Tahun</th><th scope="col">Besaran per bulan</th><th scope="col">Dibanding tahun sebelumnya</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -138,20 +140,22 @@ ${script}</body>
     const base = `/${kind}/`;
     const path = `${base}${year}/${region.slug}/`;
     const idx = series.findIndex((s) => s.year === year);
-    const row = series[idx].row, prev = series[idx - 1];
+    const row = series[idx].row, p0 = series[idx - 1], prev = p0 && p0.year === year - 1 ? p0 : null;
+    const bps = isBps(row);
     const amt = row.amount_idr;
     const chg = prev ? amt - prev.row.amount_idr : null;
     const chgTxt = prev ? `${chg >= 0 ? 'naik' : 'turun'} ${rp(Math.abs(chg))} (${rel(Math.abs(chg), prev.row.amount_idr)}) dari ${rp(prev.row.amount_idr)} pada ${prev.year}` : null;
     const title = `${label} ${region.name} ${year}: ${rp(amt)} per bulan`;
-    const desc = `${label} ${region.name} tahun ${year} sebesar ${rp(amt)} per bulan${prev ? `, ${chg >= 0 ? 'naik' : 'turun'} ${rel(Math.abs(chg), prev.row.amount_idr)} dari ${prev.year}` : ''}. Dasar hukum dan tautan sumber ada di halaman.`;
-    const src = row.source_instrument;
+    const desc = `${label} ${region.name} tahun ${year} sebesar ${rp(amt)} per bulan${prev ? `, ${chg >= 0 ? 'naik' : 'turun'} ${rel(Math.abs(chg), prev.row.amount_idr)} dari ${prev.year}` : ''}. ${bps ? 'Sumber dan tautan' : 'Dasar hukum dan tautan sumber'} ada di halaman.`;
+    const src = bps ? bpsLabel(row.source_instrument) : row.source_instrument;
+    const when = bps ? `Tahun ${year} (tabel BPS tidak menyebut tanggal berlaku)` : `berlaku sejak ${dateId(row.effective_date)}`;
     const apiCmd = isUmp ? `curl "__ORIGIN__/v1/wages/ump?year=${year}&province_code=${region.code}"` : `curl "__ORIGIN__/v1/wages/umk?year=${year}&regency_code=${region.code}"`;
     const crumbs = [['Beranda', '/'], [label, base], [`${label} ${year}`, `${base}${year}/`], [region.name, path]];
     const qa = [
-      [`Berapa ${label} ${region.name} ${year}?`, `${label} ${region.name} tahun ${year} adalah ${rp(amt)} per bulan, berlaku sejak ${dateId(row.effective_date)}.`],
+      [`Berapa ${label} ${region.name} ${year}?`, `${label} ${region.name} tahun ${year} adalah ${rp(amt)} per bulan${bps ? ` pada tahun ${year}, menurut tabel BPS yang tidak menyebut tanggal berlaku` : `, ${when}`}.`],
       prev
         ? [`Berapa kenaikan ${label} ${region.name} ${year}?`, `Angkanya ${chgTxt}.`]
-        : [`Dari tahun berapa data ${label} ${region.name} tersedia di Refnusa?`, `Data ${label} ${region.name} yang tersedia mulai ${series[0].year} sampai ${series.at(-1).year}; ${year} adalah tahun pertama yang tercatat.`],
+        : [`Dari tahun berapa data ${label} ${region.name} tersedia di Refnusa?`, `Data ${label} ${region.name} yang tersedia mulai ${series[0].year} sampai ${series.at(-1).year}; ${p0 ? `data ${year - 1} tidak tercatat, tahun sebelumnya yang ada adalah ${p0.year}` : `${year} adalah tahun pertama yang tercatat`}.`],
       [`Dari mana angka ${label} ${region.name} ${year} ini berasal?`, `${src}.`]
     ];
     let related;
@@ -168,7 +172,7 @@ ${script}</body>
     const mapHref = isUmp ? `/peta.html#ump/${year}/${region.code}` : `/peta.html#umk/${year}/${region.prov.code}`;
     const body = `<h1>${label} ${esc(region.name)} ${year}</h1>
 <p class="lead">${esc(long)} ${esc(region.name)} tahun ${year} adalah <strong>${rp(amt)}</strong> per bulan${prev ? `, ${chgTxt}` : ''}.</p>
-<dl class="facts"><div><dt>Besaran</dt><dd>${rp(amt)} per bulan</dd></div><div><dt>Perubahan</dt><dd>${prev ? `${chg >= 0 ? '+' : '-'}${rp(Math.abs(chg))} (${chg >= 0 ? '+' : '-'}${rel(Math.abs(chg), prev.row.amount_idr)}) dibanding ${prev.year}` : `Tidak ada tahun pembanding sebelum ${year}`}</dd></div><div><dt>Berlaku sejak</dt><dd>${dateId(row.effective_date)}</dd></div><div><dt>Dasar</dt><dd>${esc(src)}</dd></div><div><dt>Tautan sumber</dt><dd>${srcLink('Buka dokumen sumber', row.source_url)}</dd></div></dl>
+<dl class="facts"><div><dt>Besaran</dt><dd>${rp(amt)} per bulan</dd></div><div><dt>Perubahan</dt><dd>${prev ? `${chg >= 0 ? '+' : '-'}${rp(Math.abs(chg))} (${chg >= 0 ? '+' : '-'}${rel(Math.abs(chg), prev.row.amount_idr)}) dibanding ${prev.year}` : (p0 ? `Data ${year - 1} tidak tercatat, jadi tidak ada pembanding` : `Tidak ada tahun pembanding sebelum ${year}`)}</dd></div><div><dt>${bps ? 'Periode' : 'Berlaku sejak'}</dt><dd>${bps ? `Tahun ${year} (tabel BPS tidak menyebut tanggal berlaku)` : dateId(row.effective_date)}</dd></div><div><dt>${bps ? 'Sumber' : 'Dasar'}</dt><dd>${esc(src)}</dd></div><div><dt>Tautan sumber</dt><dd>${srcLink('Buka dokumen sumber', row.source_url)}</dd></div></dl>
 ${series.length > 1 ? spark(series, year, `${label} ${region.name}`) : ''}
 <h2>${label} ${esc(region.name)} dari tahun ke tahun</h2>${wageTable(series, base, region.slug)}
 ${related}
@@ -195,7 +199,7 @@ ${extra ?? ''}`;
       return `<tr><td><a href="/ump/${y}/${p.slug}/">${esc(p.name)}</a></td><td class="num">${rp(a)}</td><td class="num">${b ? `${a >= b ? '+' : ''}${pct(a, b)}` : '-'}</td></tr>`;
     }).join('');
     const vals = list.map((p) => m.get(p.code).amount_idr);
-    const desc = `Daftar UMP ${y} untuk ${list.length} provinsi, dari ${rp(Math.min(...vals))} sampai ${rp(Math.max(...vals))} per bulan, dengan dasar hukum dan tautan sumber di setiap provinsi.`;
+    const desc = `Daftar UMP ${y} untuk ${list.length} provinsi, dari ${rp(Math.min(...vals))} sampai ${rp(Math.max(...vals))} per bulan, dengan sumber dan tautan di setiap provinsi.`;
     layout({ type: 'ump', path: `/ump/${y}/`, title: `UMP ${y} semua provinsi: daftar upah minimum provinsi`, desc, crumbs: [['Beranda', '/'], ['UMP', '/ump/'], [`UMP ${y}`, `/ump/${y}/`]], lastmod: retrieved,
       body: `<h1>UMP ${y} per provinsi</h1><p class="lead">${list.length} dari ${provs.length} provinsi punya UMP ${y} yang tercatat. Terendah ${rp(Math.min(...vals))}, tertinggi ${rp(Math.max(...vals))}.</p><div class="table-scroll"><table class="flat"><thead><tr><th scope="col">Provinsi</th><th scope="col">UMP per bulan</th><th scope="col">Dibanding ${prevY ?? 'tahun lalu'}</th></tr></thead><tbody>${rows}</tbody></table></div><p>Sumber setiap angka dibuka dari halaman provinsinya. Tahun lain: ${umpYears.map((t) => (t === y ? `<strong>${t}</strong>` : `<a href="/ump/${t}/">${t}</a>`)).join(' ')}.</p>${apiBlock(`curl "__ORIGIN__/v1/wages/ump?year=${y}"`)}`,
       graph: [{ '@type': 'Dataset', name: `Upah Minimum Provinsi ${y}`, description: desc, url: `__ORIGIN__/ump/${y}/`, inLanguage: 'id', temporalCoverage: String(y), creator: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' } }] });
@@ -306,7 +310,7 @@ ${apiBlock(`curl "__ORIGIN__/v1/holidays?year=${y}"`)}${faqHtml(qa)}<p>Tahun lai
   const kids = new Map();
   for (const [c, n] of wil) { const p = c.includes('.') ? c.slice(0, c.lastIndexOf('.')) : null; if (p && c.split('.').length > 2) { if (!kids.has(p)) kids.set(p, []); kids.get(p).push([c, n]); } }
   const pcMeta = wilMeta.postal_codes;
-  const pcSrc = `<p>Sumber kode pos: ${srcLink(pcMeta.source_instrument, pcMeta.source_url)}. Wilayah: ${srcLink(wilMeta.wilayah.source_instrument, wilMeta.wilayah.source_url)}.</p>`;
+  const pcSrc = `<p>Kode pos dihimpun dari data terbuka cahyadsn (GitHub), yang bersumber dari data Kemendagri/Pos Indonesia; belum diverifikasi ke dokumen resmi.</p><p>Sumber kode pos: ${srcLink(pcMeta.source_instrument, pcMeta.source_url)}. Wilayah: ${srcLink(wilMeta.wilayah.source_instrument, wilMeta.wilayah.source_url)}.</p>`;
   const countKel = (kabCode) => (kids.get(kabCode) ?? []).reduce((n, [kc]) => n + (kids.get(kc)?.length ?? 0), 0);
   for (const k of kabs) {
     const kecs = (kids.get(k.code) ?? []).sort((a, b) => a[0].localeCompare(b[0]));

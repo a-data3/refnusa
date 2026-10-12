@@ -36,10 +36,10 @@ test('embed.js has no eval and only accepts resize messages from its own origin 
   assert.match(js, /new URL\(script\.src\)\.origin/);
 });
 
-test('nginx frames are denied everywhere except under /widget/', () => {
+test('nginx frames are denied everywhere except the widget pages', () => {
   const conf = read('deploy/vps/nginx/refnusa-https.conf');
   const server = conf.slice(conf.indexOf('listen 443'));
-  const widget = /location \^~ \/widget\/ \{([\s\S]*?)\n    \}/.exec(server);
+  const widget = /location ~ \^\/widget\/[^\n]*\{([\s\S]*?)\n    \}/.exec(server);
   assert.ok(widget, 'widget location missing');
   const rest = server.replace(widget[0], '');
   assert.match(rest, /frame-ancestors 'none'/);

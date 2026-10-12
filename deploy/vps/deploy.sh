@@ -659,7 +659,7 @@ verify_200() { # $1 url, $2 label
 # IndexNow (the KettleHour pattern): tell Bing and its partners which URLs the sitemap lists. Wait
 # until the key file is served first: Bing caches a failed key fetch and answers 403 for that key.
 indexnow_ping() {
-  local key_url="https://$HOST/$INDEXNOW_KEY.txt" sitemap="$REPO/build/site/sitemap-site.xml" urls i
+  local key_url="https://$HOST/$INDEXNOW_KEY.txt" dir="$REPO/build/site" urls i
   for i in $(seq 1 24); do
     [[ $(curl -s --max-time 10 "$key_url" || true) == "$INDEXNOW_KEY" ]] && break
     sleep 5
@@ -668,12 +668,19 @@ indexnow_ping() {
     say "indexnow: $key_url is not live yet, ping skipped"
     return 0
   fi
-  urls=$(grep -o '<loc>[^<]*</loc>' "$sitemap" | sed -e 's#</*loc>##g' -e 's/.*/"&"/' | paste -sd, -)
-  local body="{\"host\":\"$HOST\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"$key_url\",\"urlList\":[$urls]}"
-  local code
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.indexnow.org/indexnow \
-    -H 'Content-Type: application/json; charset=utf-8' -d "$body" || true)
-  say "indexnow: HTTP $code for [$urls]"
+  # every sitemap-*.xml, at most 10000 URLs per request (the IndexNow limit)
+  local list part code body n=0
+  list=$(mktemp)
+  grep -ho '<loc>[^<]*</loc>' "$dir"/sitemap-*.xml | sed -e 's#</*loc>##g' -e 's/.*/"&"/' > "$list"
+  split -l 10000 "$list" "$list.part."
+  for part in "$list".part.*; do
+    urls=$(paste -sd, "$part")
+    body="{\"host\":\"$HOST\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"$key_url\",\"urlList\":[$urls]}"
+    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST https://api.indexnow.org/indexnow \
+      -H 'Content-Type: application/json; charset=utf-8' -d "$body" || true)
+    n=$((n + 1)); say "indexnow: batch $n, HTTP $code, $(wc -l < "$part") URLs"
+  done
+  rm -f "$list" "$list".part.*
 }
 
 cmd_deploy() {
@@ -746,8 +753,8 @@ cmd_selftest() {
   local bad=0 t n fmt out loc frag
   step "selftest (local, no SSH)"
 
-  # The /widget/ location is the one deliberate exception: it repeats the full header set itself.
-  if awk '/location \^~ \/widget\//{w=1} w && /^    }/{w=0; next} !w && /^[ \t]{8,}add_header/{print NR": "$0; f=1} END{exit !f}' "$https"; then say "add_header inside a location (other than /widget/) would drop the site headers there"; bad=1; fi
+  # The widget-pages location is the one deliberate exception: it repeats the full header set itself.
+  if awk '/location ~ \^\/widget\//{w=1} w && /^    }/{w=0; next} !w && /^[ \t]{8,}add_header/{print NR": "$0; f=1} END{exit !f}' "$https"; then say "add_header inside a location (other than the widget pages) would drop the site headers there"; bad=1; fi
 
   for t in "$http" "$https"; do
     if grep -qE '^[[:space:]]*listen[^;]*default_server' "$t"; then say "default_server found in $t"; bad=1; fi
