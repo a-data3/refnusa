@@ -222,5 +222,40 @@
     "effective_date": "2026-10-12",
     "summary": "Added 16 regional indicators from saved BPS tables (12,464 values): TPT 1986-2026, poverty rate and count 2015-2025, poverty lines 2013-2026, HDI by province 2012-2025 and by kabupaten/kota 2014-2024, employee wage, informal income, population, GRDP per capita 2010-2025 and life expectancy 2010-2024. Three routes: indicator list, all regions for one period, and one region over time.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "calc",
+    "source_instrument": "PP 58/2023 and PMK 168/2023 (PPh 21 TER), PP 44/2015, PP 45/2015, PP 46/2015, PP 6/2025 and Perpres 64/2020 (BPJS), PMK 101/PMK.010/2016 (PTKP)",
+    "effective_date": "2026-10-12",
+    "summary": "New take-home pay calculator: GET /v1/calc/net-salary (MCP calculate_net_salary) and three browser calculators (gaji bersih, PPh 21, BPJS). It reads only the loaded TER, PTKP, BPJS and UMK rows and cites the decree on every line. The JP wage cap defaults to Rp10.547.400 for 2026 and can be overridden.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "bpjs_rates",
+    "source_instrument": "bpjsketenagakerjaan.go.id penerima-upah page (JP maximum wage, 2026)",
+    "effective_date": "2026-10-12",
+    "summary": "Added the 2026 JP wage cap, Rp10.547.400 a month, on the JP rows. The same site article 18913 prints Rp10.547.000, a Rp400 difference; the penerima-upah page is served. Dataset status is now loaded.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_ump",
+    "source_instrument": "Keputusan Gubernur per province (2026); BPS table 2824 for nine provinces without a decree on file",
+    "effective_date": "2026-10-12",
+    "summary": "Coverage for 2026 is 38 of 38 provinces: 29 from governor decrees and 9 from BPS tables. get_ump_history without province_code now returns every province and year in one response (about 1,000 rows), replacing 30 calls for a chart or an analysis.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "ojol_tariffs",
+    "source_instrument": "Permenhub PM 1/2026 (JDIH Kemenhub), checked against KP 667/2022",
+    "effective_date": "2026-10-12",
+    "summary": "Checked Permenhub PM 1/2026: it sets licensing standards for the transport sector and does not change the three zone tariffs of KP 667/2022. The earlier caveat that the table may be superseded is removed.",
+    "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "zakat",
+    "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 15 Tahun 2026",
+    "effective_date": "2026-02-21",
+    "summary": "SK Ketua BAZNAS 15/2026 (nisab zakat penghasilan dan jasa) is dated 21 February 2026 per the BAZNAS news page; the date is on its rows. The SK 14/2026 (zakat fitrah) date is not published on the pages read, so those rows keep the year.",
+    "recorded_at": "2026-10-12"
   }
 ]

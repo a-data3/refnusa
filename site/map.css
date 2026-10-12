@@ -129,7 +129,8 @@ body.sheet-open .map-hint { display: none; }
 }
 @media (max-width: 719px) {
   .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs) var(--space-sm); align-items: end; padding: var(--space-xs) var(--space-md); }
-  .toolbar select { min-width: 0; width: 100%; }
+  .toolbar select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+  #f-dataset { grid-column: 1 / -1; }
   .crumbs { margin-left: 0; justify-content: flex-end; min-height: 0; }
   .crumbs:not(:has(#back:not([hidden]))) { display: none; }
   .crumbs:has(#back:not([hidden])) { grid-column: 1 / -1; justify-content: space-between; }

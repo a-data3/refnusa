@@ -76,6 +76,7 @@ const EXAMPLES = {
   '/v1/stats/indicators': {},
   '/v1/stats/values': { indicator: 'unemployment_rate', period: '2025-08' },
   '/v1/stats/series': { indicator: 'unemployment_rate', region_code: '31' },
+  '/v1/calc/net-salary': { gross: 10000000, ptkp: 'TK/0', jkk_band: 'sangat_rendah' },
   '/v1/validate/nik': { nik: '3171010101900001' },
   '/v1/validate/plate': { plate: 'B 1234 XYZ' }
 };
