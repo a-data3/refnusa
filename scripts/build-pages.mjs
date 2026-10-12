@@ -3,7 +3,7 @@
 // sitemap files for all of them. Plain HTML, no JS needed to read a figure.
 // Called from scripts/build-site.mjs: buildPages(origin, outDir). The site's own sitemap.xml is kept
 // as sitemap-site.xml and a sitemap index takes its place.
-import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync, renameSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prayerTimes } from '../server/prayer.mjs';
@@ -244,10 +244,10 @@ ${extra ?? ''}`;
       [`Apakah jadwal ini sama dengan jadwal resmi Kemenag?`, `Tidak selalu. Hasil hitungan dibandingkan dengan jadwal Bimas Islam untuk Jakarta dan selisihnya dalam 1 menit pada enam tanggal uji. Untuk keperluan resmi, rujuk jadwal Bimas Islam Kemenag.`]
     ];
     const upLink = [...umkYears].reverse().find((y) => umk.get(y).has(k.code));
-    const body = `<h1>Jadwal sholat ${esc(k.name)} ${mon}</h1>
-<p class="lead">Waktu sholat ${esc(k.name)}, ${esc(k.prov.name)}, untuk setiap hari bulan ${mon}, dalam ${zone}. Baris hari ini disorot bila JavaScript aktif.</p>
+    const body = `<h1>Jadwal sholat ${esc(k.name)} <span class="bln">${mon}</span></h1>
+<p class="lead">Waktu sholat ${esc(k.name)}, ${esc(k.prov.name)}, untuk setiap hari bulan <span class="bln">${mon}</span>, dalam ${zone}. Baris hari ini disorot bila JavaScript aktif.</p>
 <p id="hari-ini" class="today-card" hidden></p>
-<div class="table-scroll"><table class="flat sholat" data-utc="${c.utc}"><thead><tr><th scope="col">Tanggal</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Dzuhur</th><th scope="col">Ashar</th><th scope="col">Maghrib</th><th scope="col">Isya</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+<div class="table-scroll"><table class="flat sholat" data-utc="${c.utc}" data-lat="${c.lat}" data-lng="${c.lng}" data-el="${c.el}" data-method="${esc(JSON.stringify(method))}"><thead><tr><th scope="col">Tanggal</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Dzuhur</th><th scope="col">Ashar</th><th scope="col">Maghrib</th><th scope="col">Isya</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
 <h2>Metode hitungan</h2>
 <p>Jadwal ini dihitung dengan metode ${esc(method.method_name)}: posisi matahari untuk lintang ${c.lat.toFixed(3)}, bujur ${c.lng.toFixed(3)}, ketinggian ${Math.round(c.el)} m. Subuh pada ${method.fajr_angle} derajat dan Isya pada ${method.isha_angle} derajat di bawah ufuk, Ashar dengan faktor bayangan ${method.asr_factor}, ihtiyat ${method.ihtiyat_minutes} menit. Dasar sudut Subuh: ${srcLink(methodSrc.source_instrument, methodSrc.source_url)}. Hasil hitungan ini bukan jadwal resmi Kemenag; selisihnya dengan jadwal Bimas Islam Jakarta dalam 1 menit pada tanggal uji.</p>
 <h2>Halaman terkait ${esc(k.name)}</h2><ul><li><a href="/kode-pos/${k.prov.slug}/${k.slug}/">Kode pos ${esc(k.name)}</a></li>${upLink ? `<li><a href="/umk/${upLink}/${k.slug}/">UMK ${esc(k.name)} ${upLink}</a></li>` : ''}${ump.get(2026)?.has(k.prov.code) ? `<li><a href="/ump/2026/${k.prov.slug}/">UMP ${esc(k.prov.name)} 2026</a></li>` : ''}</ul>
@@ -258,7 +258,7 @@ ${faqHtml(qa)}`;
       title: `Jadwal sholat ${shortName(k.name)} hari ini: ${mon} (${k.name})`,
       desc: `Jadwal sholat ${k.name} bulan ${mon}: Subuh, Terbit, Dzuhur, Ashar, Maghrib, Isya per hari dalam ${zone}. Dihitung dengan metode hisab, bukan jadwal resmi Kemenag.`,
       crumbs: [['Beranda', '/'], ['Jadwal sholat', '/jadwal-sholat/'], [k.name, path]], body,
-      script: '<script src="/sholat.js" defer></script>\n',
+      script: '<script src="/sholat.js" type="module"></script>\n',
       graph: [faqLd(qa)] });
   }
   layout({ type: 'jadwal-sholat', path: '/jadwal-sholat/', lastmod: today, title: 'Jadwal sholat 514 kabupaten/kota di Indonesia',
@@ -333,6 +333,9 @@ ${apiBlock(`curl "__ORIGIN__/v1/holidays?year=${y}"`)}${faqHtml(qa)}<p>Tahun lai
     desc: 'Kode pos seluruh Indonesia: 38 provinsi, 514 kabupaten/kota, kecamatan dan 83 ribu kelurahan atau desa dengan kode wilayah Kemendagri.',
     crumbs: [['Beranda', '/'], ['Kode pos', '/kode-pos/']],
     body: `<h1>Kode pos Indonesia</h1><p class="lead">Kode pos setiap kelurahan dan desa, dikelompokkan per provinsi, kabupaten/kota dan kecamatan.</p><ul class="cols">${provs.map((p) => `<li><a href="/kode-pos/${p.slug}/">${esc(p.name)}</a></li>`).join('')}</ul>${pcSrc}${apiBlock('curl "__ORIGIN__/v1/postal-codes/reverse?code=40111"')}` });
+
+  // The browser reuses the server's pure prayer module when the page month has passed.
+  copyFileSync(join(ROOT, 'server/prayer.mjs'), join(out, 'prayer.js'));
 
   /* ---------- sitemaps ---------- */
   const siteMap = join(out, 'sitemap.xml');

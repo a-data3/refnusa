@@ -2,10 +2,11 @@
    (sequential, colour-blind safe). Missing data is grey with its own legend entry. */
 :root {
   --c0: #edf8b1; --c1: #a1dab4; --c2: #41b6c4; --c3: #2c7fb8; --c4: #1d3b8f;
+  --b0: #ffffd4; --b1: #fed98e; --b2: #fe9929; --b3: #cc4c02; --b4: #662506;
   --nd: #d9dce1; --idle: #eceef1;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --c0: #4b6b3f; --c1: #3f8f7a; --c2: #3aa0b8; --c3: #5b8fe0; --c4: #a9c4ff; --nd: #2f343b; --idle: #23272d; }
+  :root { --c0: #4b6b3f; --c1: #3f8f7a; --c2: #3aa0b8; --c3: #5b8fe0; --c4: #a9c4ff; --b0: #4a3a1c; --b1: #8a5a1a; --b2: #c9791c; --b3: #f09a3a; --b4: #ffd08a; --nd: #2f343b; --idle: #23272d; }
 }
 html, body.map-page { height: 100%; }
 body.map-page { display: flex; flex-direction: column; overflow: hidden; }
@@ -47,6 +48,8 @@ body.sheet-open .map-hint { display: none; }
 .map path { stroke: var(--surface); stroke-width: 0.8px; vector-effect: non-scaling-stroke; fill-rule: evenodd; cursor: pointer; }
 .map path.c0 { fill: var(--c0); } .map path.c1 { fill: var(--c1); } .map path.c2 { fill: var(--c2); }
 .map path.c3 { fill: var(--c3); } .map path.c4 { fill: var(--c4); }
+.map path.b0 { fill: var(--b0); } .map path.b1 { fill: var(--b1); } .map path.b2 { fill: var(--b2); }
+.map path.b3 { fill: var(--b3); } .map path.b4 { fill: var(--b4); }
 .map path.nd { fill: var(--nd); } .map path.idle { fill: var(--idle); }
 .map path:hover, .map path.sel { stroke: var(--on-surface); stroke-width: 2px; }
 .map path:focus { outline: none; }
@@ -107,6 +110,8 @@ body.sheet-open .map-hint { display: none; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .legend i { width: 18px; height: 12px; border-radius: 2px; border: 1px solid var(--outline-variant); }
 .legend i.c0 { background: var(--c0); } .legend i.c1 { background: var(--c1); } .legend i.c2 { background: var(--c2); }
+.legend i.b0 { background: var(--b0); } .legend i.b1 { background: var(--b1); } .legend i.b2 { background: var(--b2); }
+.legend i.b3 { background: var(--b3); } .legend i.b4 { background: var(--b4); }
 .legend i.c3 { background: var(--c3); } .legend i.c4 { background: var(--c4); } .legend i.nd { background: var(--nd); }
 .legend-note { margin: 0; max-width: none; font-size: 0.8125rem; color: var(--on-surface-variant); }
 .table-wrap .linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--primary); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

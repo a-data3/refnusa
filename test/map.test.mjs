@@ -38,3 +38,12 @@ test('the map page and its script stay within the CSP (no inline script or style
   const js = readFileSync(join(ROOT, 'site/map.js'), 'utf8');
   assert.doesNotMatch(js, /setAttribute\(\s*['"]style|innerHTML|eval\(|https?:\/\/(?!www\.w3\.org)/);
 });
+
+test('the map has a spec and caveat for every BPS indicator, and states the IPM break and the Papua split', () => {
+  const js = readFileSync(join(ROOT, 'site/map.js'), 'utf8');
+  const ids = JSON.parse(readFileSync(join(ROOT, 'data/bps-indicators.json'), 'utf8')).indicators.map((i) => i.id);
+  for (const id of ids) assert.ok(js.includes(`  ${id}: { label:`), `STATS.${id}`);
+  for (const id of ids) assert.ok(js.includes(`  ${id}: '`), `CAVEAT.${id}`);
+  assert.match(js, /patahan deret pada 2020/);
+  assert.match(js, /Papua Selatan \(93\)/);
+});

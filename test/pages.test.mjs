@@ -68,5 +68,11 @@ test('the prayer table covers the build month and sholat.js is the only script',
   const h = readFileSync(pages['jadwal-sholat'].find((f) => f.includes('kota-bandung')), 'utf8');
   const rows = h.match(/<tr data-date="/g).length;
   assert.ok(rows >= 28 && rows <= 31);
-  assert.match(h, /<script src="\/sholat\.js" defer>/);
+  assert.match(h, /<script src="\/sholat\.js" type="module">/);
+});
+
+test('the browser can recompute a stale month: prayer.js is shipped and the table carries its inputs', () => {
+  const h = readFileSync(pages['jadwal-sholat'].find((f) => f.includes('kota-bandung')), 'utf8');
+  assert.match(h, /<table class="flat sholat"[^>]* data-lat="[-\d.]+" data-lng="[\d.]+" data-el="[-\d.]+" data-method="\{&quot;method_name/);
+  assert.equal(readFileSync(join(out, 'prayer.js'), 'utf8'), readFileSync(join(ROOT, 'server/prayer.mjs'), 'utf8'));
 });
