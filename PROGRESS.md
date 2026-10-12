@@ -1,3 +1,108 @@
+# Refnusa progress, 2026-10-12 evening (handover before compaction)
+
+**Read this first.** Then read `docs/superpowers/plans/2026-10-12-tonight-and-visualization.md` (the
+plan and the operator's decisions) and `_local_state/sources/HANDOVER/QUEUE.md` (the log of every
+gather run). The older sections further down are history.
+
+## Live now: https://refnusa.dev (repo master 03290c5, pushed)
+
+- **Datasets:** holidays 2026 and 2027; wilayah (91,599 codes); postal codes; PPh 21 TER; PTKP;
+  prayer times (514 kab/kota); plate prefixes; the NIK validator.
+- **Wages:**
+  - UMP 2026: 29 of 38 provinces.
+  - UMK 2026: 123 of 514 kabupaten/kota, national scope since 2026-10-12.
+- **Added 2026-10-12** (each with a REST route, an MCP tool, tests and docs):
+  - bank codes (105, from OJK);
+  - BPJS rates (20, PP 6/2025 JKK bands);
+  - fuel prices (3 subsidised);
+  - passport and visa fees (20, PP 45/2024).
+- **Infrastructure:** sitemap.xml, robots.txt and IndexNow on every deploy. Search Console and
+  Bing are on the operator's own account (aip.data3). The harness has 126 tests.
+- **Deploy:** from a `git archive HEAD` export, run
+  `REDIRECT_HOSTS=www.refnusa.dev,refnusa.43-156-92-70.sslip.io bash deploy/vps/deploy.sh deploy refnusa.dev`
+
+## The operator's rules in force (2026-10-11 and 2026-10-12)
+
+- **Coordinator:** the main session only coordinates; agents do the tasks. Agents work at medium
+  effort; ask the operator before raising effort on a task that keeps failing.
+- **Models:**
+  - Haiku (pass `model: haiku` explicitly) gathers only. It hands over candidate lists and
+    documents under `_local_state/sources/`, and never writes repo data.
+  - Sonnet verifies (dataset-scout) and builds.
+  - Opus reviews before every deploy.
+- **Parallel runs:** at most 4 agents at a time. Each builder works in its own git worktree
+  (`git worktree add ../refnusa-wt-<name> -b <branch> master`), then a merge agent merges the
+  branches.
+- **No regulations:** no policy, licence or copyright concern blocks a project (memory
+  `feedback-no-regulations-all`). Data-quality rules still apply: official sources, a decree number
+  and figure per row where one exists, no estimates.
+- **Scope:** the national UMK limit is lifted (PLAN.md section 2 updated).
+- **Git:** stage explicit paths only. The `.claude/agents/*.md` working-tree edits belong to
+  another session: never stage or revert them.
+
+## Next: the build (the operator says when)
+
+1. **Sonnet verifiers**, on the gathered data. Hand-overs are in `_local_state/sources/HANDOVER/`:
+   - UMP history: `wages_ump_history/bps/bps_ump_<year>.csv` for 1997 to 2026, except 2017. The
+     2017 file in `press_ump_2017.csv` is press leads only.
+   - UMK history: `wages_umk_history/umk-history-rows*.csv` covers Jabar 2023 to 2026, Jateng
+     2022 to 2025 (the 2022 figures are from scans), Jatim 2024 to 2025, Riau 2024 and Bali 2024.
+   - BPS series in `sources/bps/<series>/`:
+     - TPT per province, 1986 to 2026 (no 1995);
+     - poverty, 2015 to 2025;
+     - poverty line, 2013 to 2026;
+     - IPM per province, 2012 to 2025;
+     - IPM per kab/kota (new method), 2014 to 2024;
+     - upah buruh;
+     - informal income;
+     - population;
+     - PDRB per kapita, 2010 to 2025;
+     - AHH, 2010 to 2024.
+   - Food prices: `sources/daily/pihps-history/`, 1,135 monthly JSON files covering 10
+     commodities from 2017-05 to 2026-10. 36 files are empty; re-running the script fills them.
+   - KBLI: `sources/regulated/ref/kbli/kbli2020.csv`, 2,710 codes, checked.
+   - Small confirmed tables, in `HANDOVER/DATASET-PLAN.md`: PPN 12%, bea meterai, cukai 2025,
+     ojol zones (KP 667/2022), zakat 2026, beras HET, LPG Jatim.
+2. **Sonnet builders, in worktrees:**
+   - the new datasets plus their history tables;
+   - a local SQLite archive in `_local_state/archive/` as a backup.
+3. **The map prototype,** built locally only:
+   - a full-screen Indonesia map with dataset and year menus;
+   - per-region maps;
+   - boundaries from `sources/boundaries/cahyadsn/`: 514 kab/kota and 38 provinces, codes matching
+     wilayah.tsv exactly, MIT licence. Simplify them at build time to SVG paths, with no runtime
+     library;
+   - knowledge from `HANDOVER/dataviz-knowledge.md`.
+
+   Send the operator renders before any deploy.
+4. **Then:**
+   - the per-region pages ("jadwal sholat <kota>", "UMP <tahun> <provinsi>", "kode pos");
+   - the gaji bersih calculator;
+   - embeddable widgets.
+5. **Opus review, then deploy and push.**
+
+## Open items
+
+- **BPS access:** www.bps.go.id answers 403 to this network since the evening of 2026-10-12,
+  probably an IP block triggered by the day's many table reads. The operator's WebAPI sign-up page
+  showed "Akses ini ditolak" (Support ID 11951563928107198502). Wait for it to lift, or sign up from
+  another network such as a phone hotspot, or contact HaloSIS with the Support ID. Do not send more
+  BPS traffic until it clears.
+- **The BPS API key:** once the operator has one, store it in `_local_state`, never in the repo.
+- **Wage gaps:** the Medan UMK source (Drive only), the Babel UMP decree number (684 vs 654), and NTB
+  683 (it is the UMP decree). No official UMK 2026 for Sumatra outside Medan, Batam and Lampung,
+  nor for DIY, NTB, NTT, Kalsel or Kalteng.
+- **Not pursued:** UMR before 1997 (the yearbooks have no such table) and the Bapanas panel (under
+  maintenance).
+- **Listing:** the MCP registry needs no account, using the DNS key in `docs/listing/mcp-registry.md`.
+  Smithery and Glama need the operator's GitHub sign-in. The operator must also choose a public repo
+  name and say "publish".
+- **Monetisation idea,** not started: affiliate links (payroll and HR software) on the calculator
+  and wage pages, display ads, paid bulk CSV.
+
+
+---
+
 # Refnusa progress, 2026-09-24 23:10 WIB (overnight run)
 
 This is the handoff for the next session, or for after a context compaction. Read it first, then
