@@ -173,7 +173,7 @@ async function routeSection(db, origin, route) {
 }
 
 function coverageFor(d) {
-  if (d.dataset === 'wages_ump') return { pct: Math.round((d.row_count / 38) * 100), label: `${d.row_count} of 38 provinces` };
+  if (d.dataset === 'wages_ump') { const m = /(\d+) from governor decrees, (\d+) from BPS/.exec(d.note); return { pct: Math.round((d.row_count / 38) * 100), label: `${d.row_count} of 38 provinces${m ? ` (${m[1]} decrees, ${m[2]} BPS)` : ''}` }; }
   if (d.dataset === 'wages_umk') return { pct: Math.round((d.row_count / 514) * 100), label: `${d.row_count} of 514 kabupaten/kota` };
   if (d.status === 'not_loaded') return { pct: 0, label: 'Not loaded yet' };
   if (PARTIAL_LABEL[d.dataset]) return { pct: 100, label: PARTIAL_LABEL[d.dataset] };

@@ -69,7 +69,7 @@ curl -X POST "https://refnusa.dev/v1/validate/nik" \
 | Dataset | Source (short form) | Count | Status |
 |---|---|---|---|
 | Public holidays and cuti bersama | SKB 3 Menteri, one decree per year | 51 (years 2026 and 2027) | Loaded |
-| Provincial minimum wage (UMP) | Keputusan Gubernur, per province | 27 (of 38 provinces, 2026) | Partial |
+| Provincial minimum wage (UMP) | Keputusan Gubernur, per province | 38 (of 38 provinces, 2026: 29 decrees, 9 BPS) | Loaded |
 | Regency and city minimum wage (UMK), starter set | Keputusan Gubernur, per regency or city | 9 (of 10 target kabupaten/kota, 2026) | Partial |
 | Administrative region codes, province to kelurahan | Kepmendagri wilayah decree, via cahyadsn/wilayah (MIT) | 91,599 | Loaded |
 | Postal codes per kelurahan and desa | cahyadsn/wilayah_kodepos (MIT) | 83,762 | Loaded |

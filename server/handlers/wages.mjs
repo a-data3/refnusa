@@ -51,6 +51,10 @@ export function umk(db, { year, regency_code, province_code }) {
 
 export function umpHistory(db, { province_code }) {
   const ds = requireLoaded(db, 'wages_ump');
+  if (!province_code) {
+    const all = db.prepare('SELECT year, province_code, province_name, amount_idr, source_instrument, effective_date, source_url FROM wages_ump ORDER BY province_code, year').all();
+    return { province_code: null, history: all };
+  }
   const rows = db.prepare(`SELECT year, province_code, province_name, amount_idr, source_instrument, effective_date, source_url FROM wages_ump WHERE province_code = ? ORDER BY year`).all(province_code);
   if (rows.length) return { province_code, history: rows };
   checkProvince(db, province_code);

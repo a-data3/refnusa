@@ -66,7 +66,23 @@ test('/v1/wages/ump/history: oldest first, decree row for 2026, BPS before; 404 
   const young = await api(s.base, '/v1/wages/ump/history?province_code=36');
   assert.equal(young.body.history[0].year, 2000, 'Banten starts when the province did');
   assert.equal((await api(s.base, '/v1/wages/ump/history?province_code=99')).status, 404);
-  assert.equal((await api(s.base, '/v1/wages/ump/history')).status, 400);
+  assert.equal((await api(s.base, '/v1/wages/ump/history?province_code=abc')).status, 400);
+});
+
+test('/v1/wages/ump/history without province_code returns every province and year in one call', async () => {
+  const all = await api(s.base, '/v1/wages/ump/history');
+  assert.equal(all.status, 200);
+  assert.equal(all.body.province_code, null);
+  const one = (await api(s.base, '/v1/wages/ump/history?province_code=31')).body.history;
+  const rows = all.body.history;
+  assert.deepEqual(rows.filter((x) => x.province_code === '31'), one, 'the per-province rows are the same as the single call');
+  assert.equal(new Set(rows.map((x) => x.province_code)).size, 38);
+  assert.equal(rows.filter((x) => x.year === 2026).length, 38);
+  assert.ok(!rows.some((x) => x.year === 2017));
+  const keys = rows.map((x) => `${x.province_code}|${x.year}`);
+  assert.deepEqual(keys, [...keys].sort(), 'ordered by province then year');
+  const m = await rpc(s.base, 'tools/call', { name: 'get_ump_history', arguments: {} });
+  assert.equal(m.body.result.structuredContent.history.length, rows.length);
 });
 
 test('UMK history: every row names a decree and a .go.id file; Jawa Tengah 2022 is complete', () => {

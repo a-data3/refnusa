@@ -130,11 +130,21 @@ function lineChart(host, o) {
   const W = Math.max(280, host.clientWidth || 320);
   const f = frame(host, { xdom: [xmin, xmax], ydom, yticks: yt, xticks: o.xticks?.(xmin, xmax, W) ?? xTicksFor(xmin, xmax, W), xfmt: o.xfmt, yfmt: o.yfmt, label: o.label, left: o.left });
   const xs = [...new Set(o.series.flatMap((x) => x.pts.filter((p) => p[1] != null).map((p) => p[0])))].sort((a, b) => a - b);
+  const gaps = new Set();
   for (const se of o.series) {
-    let d = '', pen = false;
-    for (const [x, y] of se.pts) { if (y == null) { pen = false; continue; } d += `${pen ? 'L' : 'M'}${f.sx(x).toFixed(1)} ${f.sy(y).toFixed(1)}`; pen = true; }
+    let d = '', pen = false, last = null;
+    for (const [x, y] of se.pts) {
+      if (y == null) { pen = false; continue; }
+      // o.maxStep: a jump wider than this between two points is a missing stretch, drawn as a break, never a bridge
+      if (last !== null && o.maxStep && x - last > o.maxStep) { pen = false; gaps.add(`${last}|${x}`); }
+      d += `${pen ? 'L' : 'M'}${f.sx(x).toFixed(1)} ${f.sy(y).toFixed(1)}`; pen = true; last = x;
+    }
     f.svg.append(s('path', { class: `ln ${se.cls}${se.dash ? ' dash' : ''}`, d }));
     if (se.pts.length <= 14) for (const [x, y] of se.pts) if (y != null) f.svg.append(s('circle', { class: `mk ${se.cls}`, cx: f.sx(x), cy: f.sy(y), r: 3 }));
+  }
+  for (const g of gaps) {
+    const [a, b] = g.split('|').map(Number), gx = f.sx((a + b) / 2);
+    f.svg.append(s('line', { class: 'gapline', x1: gx, x2: gx, y1: f.m.t, y2: f.H - f.m.b }), s('text', { class: 'gapnote', x: gx, y: f.m.t + 12, 'text-anchor': 'middle' }, b - a === 2 ? `${a + 1} belum ada` : `${a + 1}-${b - 1} belum ada`));
   }
   const at = (x) => xs.reduce((b, v) => (Math.abs(v - x) < Math.abs(b - x) ? v : b), xs[0]);
   hover(f, host, {
@@ -273,35 +283,43 @@ async function renderUmp(root) {
   const provs = await provinces();
   const codes = codeList(state.get('p', UMP_DEFAULT.join(',')));
   const growth = state.get('pct', '0') === '1', median = state.get('med', '1') === '1';
-  const hist = await Promise.all(codes.map((c) => api(`/v1/wages/ump/history?province_code=${c}`)));
-  const base = hist.find(Boolean) ?? await api('/v1/wages/ump/history?province_code=31');
-  const years = base.history.map((r) => r.year);
-  const med = median ? await Promise.all(years.map(async (y) => {
-    const d = await api(`/v1/wages/ump?year=${y}`);
-    const v = d.ump.map((r) => r.amount_idr).sort((a, b) => a - b);
-    return [y, v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null];
-  })) : null;
+  // One call returns every province and year; the chosen series and the yearly median are cut from it.
+  const [all, ds] = await Promise.all([api('/v1/wages/ump/history'), api('/v1/datasets')]);
+  if (!all) { root.replaceChildren(h('p', { class: 'empty' }, 'Data UMP belum tersedia.')); return; }
+  const byProv = new Map();
+  for (const r of all.history) { if (!byProv.has(r.province_code)) byProv.set(r.province_code, []); byProv.get(r.province_code).push(r); }
+  const years = [...new Set(all.history.map((r) => r.year))].sort((a, b) => a - b);
+  const mid = (v) => (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2);
+  const medN = new Map();
+  const med = median ? years.map((y) => {
+    const v = all.history.filter((r) => r.year === y).map((r) => r.amount_idr).sort((a, b) => a - b);
+    medN.set(y, v.length);
+    return [y, v.length ? mid(v) : null];
+  }) : null;
   const toGrowth = (pts) => pts.map(([x, y], i) => [x, i > 0 && pts[i - 1][0] === x - 1 && pts[i - 1][1] && y != null ? (y / pts[i - 1][1] - 1) * 100 : null]);
   const series = codes.map((c, i) => {
-    const pts = hist[i] ? hist[i].history.map((r) => [r.year, r.amount_idr]) : [];
-    return { name: provs.find((p) => p.code === c)?.name ?? c, cls: `s${i}`, pts: growth ? toGrowth(pts) : pts, raw: pts, hist: hist[i] };
+    const pts = (byProv.get(c) ?? []).map((r) => [r.year, r.amount_idr]);
+    return { name: provs.find((p) => p.code === c)?.name ?? c, cls: `s${i}`, pts: growth ? toGrowth(pts) : pts, raw: pts };
   });
-  if (med) series.push({ name: 'Median 38 provinsi', cls: 'sm', dash: true, pts: growth ? toGrowth(med) : med, raw: med });
+  if (med) series.push({ name: 'Median provinsi', cls: 'sm', dash: true, pts: growth ? toGrowth(med) : med, raw: med, n: medN });
+  const ns = [...medN.values()], nMin = Math.min(...ns), nMax = Math.max(...ns);
   const controls = h('div', { class: 'controls' }, picker(provs, codes, (c) => { state.set({ p: c.join(',') || 'none' }); renderUmp(root); }, 'provinsi'),
     seg('Nilai', [['0', 'Rupiah'], ['1', 'Kenaikan %']], growth ? '1' : '0', (v) => { state.set({ pct: v }); renderUmp(root); }),
     seg('Median nasional', [['1', 'Dengan median'], ['0', 'Tanpa median']], median ? '1' : '0', (v) => { state.set({ med: v }); renderUmp(root); }));
+  const cell = (x, p) => (p?.[1] == null ? '-' : growth ? pct(p[1], 1) : idr(p[1]) + (x.n ? ` (${x.n.get(p[0])} prov.)` : ''));
   const dt = dataTable([{ t: 'Tahun' }, ...series.map((x) => ({ t: x.name, num: true })), { t: 'Sumber' }],
-    years.map((y) => [String(y), ...series.map((x) => { const p = x.pts.find((q) => q[0] === y); return p?.[1] == null ? '-' : growth ? pct(p[1], 1) : idr(p[1]); }),
-      (() => { const r = series.find((x) => x.hist)?.hist.history.find((q) => q.year === y); return r ? link(r.source_url, y === 2026 ? 'Keputusan gubernur' : 'BPS tabel 220') : '-'; })()]),
-    growth ? 'Kenaikan UMP dari tahun sebelumnya, persen' : 'UMP per tahun, rupiah per bulan');
+    years.map((y) => [String(y), ...series.map((x) => cell(x, x.pts.find((q) => q[0] === y))),
+      (() => { const r = (series.length > 1 || codes.length ? byProv.get(codes[0]) ?? [] : []).find((q) => q.year === y) ?? all.history.find((q) => q.year === y); return r ? link(r.source_url, /^BPS/.test(r.source_instrument) ? 'Tabel BPS' : 'Keputusan gubernur') : '-'; })()]),
+    growth ? 'Kenaikan UMP dari tahun sebelumnya, persen' : 'UMP per tahun, rupiah per bulan; kolom median menyebut jumlah provinsi yang punya data tahun itu');
+  const split = /(d+) from governor decrees, (d+) from BPS/.exec(ds?.datasets?.find((d) => d.dataset === 'wages_ump')?.note ?? '');
   const host = view(root, {
     title: 'Upah minimum provinsi (UMP), 1997 sampai 2026',
-    desc: 'Pilih sampai lima provinsi untuk membandingkan UMP dari tahun ke tahun. Garis putus-putus adalah median dari 38 provinsi pada tahun itu. Data tahun 2017 belum dimuat, jadi kenaikan tahun 2018 tidak dihitung.',
+    desc: `Pilih sampai lima provinsi untuk membandingkan UMP dari tahun ke tahun. Garis putus-putus adalah median dari provinsi yang punya data pada tahun itu: ${nMin} provinsi pada ${years[ns.indexOf(nMin)]} sampai ${nMax} pada ${years[ns.indexOf(nMax)]}, rinciannya di tabel data. Data tahun 2017 belum dimuat; garis terputus di sana dan kenaikan tahun 2018 tidak dihitung.`,
     controls, chart: { legend: legend(series.map((x) => ({ name: x.name, cls: x.cls, dash: x.dash }))) }, table: dt,
-    source: ['Sumber: tabel BPS "Upah Minimum Regional/Propinsi" untuk 1997 sampai 2025 dan keputusan gubernur masing-masing provinsi untuk 2026. ', link('https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html', 'Tabel BPS'), '.'],
-    call: 'GET /v1/wages/ump/history?province_code=31',
+    source: ['Sumber: tabel BPS "Upah Minimum Regional/Propinsi" untuk 1997 sampai 2025 dan keputusan gubernur untuk 2026. ', split ? `Untuk 2026, ${split[1]} provinsi dari keputusan gubernur dan ${split[2]} dari tabel BPS, bukan keputusan. ` : 'Untuk 2026, sebagian provinsi dari tabel BPS, bukan keputusan gubernur. ', link('https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html', 'Tabel BPS'), '.'],
+    call: 'GET /v1/wages/ump/history',
   });
-  const draw = () => lineChart(host, { series, label: growth ? 'Grafik garis kenaikan UMP per tahun' : 'Grafik garis UMP per tahun', xfmt: String, yfmt: growth ? (v) => `${v}%` : short, zero: growth, tipTitle: (x) => `Tahun ${x}`, tipValue: (v) => (growth ? pct(v, 1) : idr(v)), left: growth ? 44 : 54 });
+  const draw = () => lineChart(host, { series, label: growth ? 'Grafik garis kenaikan UMP per tahun' : 'Grafik garis UMP per tahun', xfmt: String, yfmt: growth ? (v) => `${v}%` : short, zero: growth, maxStep: 1, tipTitle: (x) => `Tahun ${x}`, tipValue: (v, se, x) => (growth ? pct(v, 1) : idr(v)) + (se.n ? ` (${se.n.get(x)} prov.)` : ''), left: growth ? 44 : 54 });
   draw(); watchResize(host, draw);
 }
 
