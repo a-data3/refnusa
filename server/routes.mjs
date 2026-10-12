@@ -15,6 +15,7 @@ import * as passport from './handlers/passport.mjs';
 import * as kbli from './handlers/kbli.mjs';
 import * as tables from './handlers/tables.mjs';
 import * as stats from './handlers/stats.mjs';
+import * as calc from './handlers/calc.mjs';
 export { ApiError, requireLoaded };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -174,5 +175,16 @@ export const ROUTES = [
     handler: validators.nik },
   { method: 'GET', path: '/v1/validate/plate', tool: 'validate_plate', description: 'Checks the format of an Indonesian vehicle plate and names the region of its prefix when the prefix table is loaded.',
     params: { plate: { type: 'string', required: true, maxLength: 16, description: 'Plate such as B 1234 XYZ' } },
-    handler: validators.plate }
+    handler: validators.plate },
+  { method: 'GET', path: '/v1/calc/net-salary', tool: 'calculate_net_salary', description: 'Estimated take-home pay from a monthly gross salary: worker BPJS deductions (JHT, JP, JKN), PPh 21 by the PP 58/2023 TER table or the December annual recalculation, and the employer\'s own contributions, each line with its decree. Give gross, or regency_code to use that kabupaten/kota UMK. An estimate; the employer payslip decides.',
+    params: { gross: { type: 'integer', min: 0, max: 1000000000, description: 'Monthly gross salary in rupiah; omit when regency_code is given' },
+      regency_code: { type: 'string', pattern: /^\d{2}\.\d{2}$/, format: 'like 32.73', description: 'Use this kabupaten/kota newest UMK as the gross, optional' },
+      ptkp: { type: 'string', required: true, upper: true, enum: ['TK/0', 'TK/1', 'TK/2', 'TK/3', 'K/0', 'K/1', 'K/2', 'K/3'], description: 'PTKP status' },
+      jkk_band: { type: 'string', required: true, enum: ['sangat_rendah', 'rendah', 'sedang', 'tinggi', 'sangat_tinggi'], description: 'JKK risk band of the employer' },
+      jp: { type: 'string', enum: ['true', 'false'], description: 'Whether Jaminan Pensiun applies, default true' },
+      jkn: { type: 'string', enum: ['true', 'false'], description: 'Whether BPJS Kesehatan applies, default true' },
+      jp_cap: { type: 'integer', min: 1, max: 1000000000, description: 'JP wage cap in rupiah for the current year; not in the data, give it when gross is above it' },
+      month: { type: 'string', enum: ['monthly', 'december'], description: 'monthly (TER, January to November) or december (annual recalculation), default monthly' },
+      jkn_employer_taxable: { type: 'string', enum: ['true', 'false'], description: 'Count the employer JKN premium as taxable income, default true' } },
+    handler: calc.netSalary }
 ];
