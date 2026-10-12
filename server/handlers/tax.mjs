@@ -17,3 +17,13 @@ export function ter(db, { category, income_idr }) {
     source_instrument: r.source_instrument, effective_date: r.effective_date, source_url: r.source_url
   };
 }
+
+// Every bracket of one TER category (or all three), so a chart needs one request, not one per step.
+export function terBrackets(db, { category }) {
+  requireLoaded(db, 'tax_pph21_ter');
+  const rows = db.prepare('SELECT ter_category, income_lower_idr, income_upper_idr, rate_percent, source_instrument, effective_date, source_url FROM tax_pph21_ter WHERE (? IS NULL OR ter_category = ?) ORDER BY ter_category, income_lower_idr').all(category ?? null, category ?? null);
+  return {
+    brackets: rows.map((r) => ({ category: r.ter_category, lower_idr: r.income_lower_idr, upper_idr: r.income_upper_idr, rate_percent: r.rate_percent })),
+    source_instrument: rows[0]?.source_instrument, effective_date: rows[0]?.effective_date, source_url: rows[0]?.source_url
+  };
+}
