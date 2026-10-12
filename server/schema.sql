@@ -238,3 +238,21 @@ CREATE TABLE food_prices (
   price_idr_per_kg INTEGER NOT NULL CHECK (price_idr_per_kg > 0),
   PRIMARY KEY (month, province_code, commodity)
 ) WITHOUT ROWID;
+CREATE TABLE stats_indicators (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  level TEXT NOT NULL CHECK (level IN ('provinsi','kabupaten')),
+  source_instrument TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  source_files TEXT NOT NULL,
+  note TEXT NOT NULL
+);
+CREATE TABLE stats (
+  indicator TEXT NOT NULL,
+  period TEXT NOT NULL,
+  region_code TEXT NOT NULL,
+  value REAL NOT NULL,
+  PRIMARY KEY (indicator, period, region_code)
+) WITHOUT ROWID;
+CREATE INDEX idx_stats_region ON stats(indicator, region_code);

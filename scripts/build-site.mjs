@@ -32,10 +32,11 @@ const LABEL = {
   tax_rates: 'PPN, bea meterai and tobacco excise rates',
   ojol_tariffs: 'Ride-hailing motorbike fare zones (ojol)',
   zakat: 'Zakat fitrah and nisab, BAZNAS 2026',
-  het_prices: 'Retail price ceilings: rice and LPG 3 kg (HET)'
+  het_prices: 'Retail price ceilings: rice and LPG 3 kg (HET)',
+  stats: 'Regional statistics (BPS): unemployment, poverty, HDI, wages, population, GRDP, life expectancy'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
-const PARTIAL_LABEL = { food_prices: '10 staple foods, 34 provinces, from May 2017', bpjs_rates: 'All rates; JP wage cap not sourced', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only' };
+const PARTIAL_LABEL = { food_prices: '10 staple foods, 34 provinces, from May 2017', bpjs_rates: 'All rates; JP wage cap not sourced', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 
@@ -69,6 +70,9 @@ const EXAMPLES = {
   '/v1/ojol-tariffs': { zone_code: 'zona_2' },
   '/v1/zakat': { category: 'fitrah' },
   '/v1/het-prices': { commodity: 'beras_medium', region: 'Kalimantan' },
+  '/v1/stats/indicators': {},
+  '/v1/stats/values': { indicator: 'unemployment_rate', period: '2025-08' },
+  '/v1/stats/series': { indicator: 'unemployment_rate', region_code: '31' },
   '/v1/validate/nik': { nik: '3171010101900001' },
   '/v1/validate/plate': { plate: 'B 1234 XYZ' }
 };
