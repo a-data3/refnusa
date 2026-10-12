@@ -71,7 +71,7 @@ test('sitemap.xml lists the home page with the origin filled in, and robots.txt 
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /xml/);
   const locs = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://example.test/', 'https://example.test/peta.html']);
+  assert.deepEqual(locs, ['https://example.test/', 'https://example.test/peta.html', 'https://example.test/kalkulator-gaji.html', 'https://example.test/kalkulator-pph21.html', 'https://example.test/kalkulator-bpjs.html']);
   assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/example\.test\/sitemap\.xml$/m);
 });
 

@@ -475,6 +475,9 @@ r_install() { # $1 allow apt upgrades (0|1)
   install -d -m 700 "$STAGE/app" "$STAGE/app/build"
   mv "$STAGE/server" "$STAGE/package.json" "$STAGE/app/"
   mv "$STAGE/build/refnusa.db" "$STAGE/app/build/"
+  # server/handlers/calc.mjs imports ../../site/calc.js, the same file the calculator pages load.
+  install -d -m 700 "$STAGE/app/site"
+  cp "$STAGE/build/site/calc.js" "$STAGE/app/site/calc.js"
   sync_dir "$STAGE/app" /opt/refnusa/app
   local app_changed=$SYNC_CHANGED
   sync_dir "$STAGE/build/site" /var/www/refnusa/site

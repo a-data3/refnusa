@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { ROUTES, runTool, ApiError } from '../server/routes.mjs';
+import { calcRows } from '../server/handlers/calc.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const REST_ROUTES = ROUTES.filter((r) => r.method);
@@ -186,7 +187,7 @@ function datasetsRows(datasets) {
 function navHtml() {
   const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path).replaceAll('/', '/<wbr>')}</a>`; }).join('');
   const item = (id, text) => `<a class="nav-link" href="#${id}" data-nav-target="${id}">${text}</a>`;
-  return `<div class="nav-group">${item('overview', 'Overview')}</div><div class="nav-group">${item('datasets', 'Datasets')}</div><div class="nav-group"><a class="nav-link" href="/peta.html">Map of minimum wages</a></div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
+  return `<div class="nav-group">${item('overview', 'Overview')}</div><div class="nav-group">${item('datasets', 'Datasets')}</div><div class="nav-group"><a class="nav-link" href="/peta.html">Map of minimum wages</a></div><div class="nav-group"><a class="nav-link" href="/kalkulator-gaji.html">Kalkulator</a></div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
 }
 
 function toolsListHtml() {
@@ -243,6 +244,8 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
     '<!--CHANGELOG-->': changelogHtml(db),
     '<!--MCP_CONNECT-->': mcpConnectionTabs(origin)
   };
+  // The calculator pages compute in the browser from these rows (site/calc.js), so they need no API call.
+  const calcData = { ...calcRows(db), umk: db.prepare("SELECT u.regency_code, u.regency_name, u.province_code, w.name AS province_name, u.year, u.amount_idr, u.source_instrument, u.effective_date, u.source_url FROM wages_umk u JOIN wilayah w ON w.code = u.province_code WHERE u.year = (SELECT MAX(year) FROM wages_umk x WHERE x.regency_code = u.regency_code) ORDER BY u.province_code, u.regency_name").all() };
   db.close();
   rmSync(out, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), out, { recursive: true });
@@ -251,6 +254,7 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
     for (const [marker, value] of Object.entries(blocks)) text = text.replaceAll(marker, value);
     writeFileSync(join(out, f), text);
   }
+  writeFileSync(join(out, 'calc-data.json'), JSON.stringify(calcData));
   return out;
 }
 
