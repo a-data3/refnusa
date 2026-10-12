@@ -99,7 +99,6 @@ function pphDetail(p, ptkp) {
 }
 
 const WARN = {
-  jp_wage_cap_missing: 'Gaji ini di atas Rp10.000.000. Iuran JP dihitung dari batas upah JP tahun berjalan, dan batas itu belum ada di data kami. Isi kolom batas upah JP agar iuran JP tepat; tanpa itu JP dihitung dari seluruh gaji.',
   december_overpaid: 'Hasil Desember negatif: potongan Januari sampai November lebih besar dari pajak setahun. Selisihnya lebih potong, yang dikembalikan atau diperhitungkan oleh pemberi kerja.'
 };
 const EXPLAIN_MONTH = h('details', { class: 'explain' }, h('summary', {}, 'Apa beda bulan biasa dan Desember?'),

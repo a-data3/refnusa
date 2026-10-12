@@ -42,19 +42,20 @@ test('JKK serves the PP 6/2025 bands by default and the PP 44/2015 bands as hist
   assert.equal(all.length, 10);
 });
 
-test('JKP: 0.36% total of which government 0.22%, wage cap Rp5.000.000; no JP wage cap is served', async () => {
+test('JKP: 0.36% total of which government 0.22%, wage cap Rp5.000.000; JP wage cap Rp10.547.400', async () => {
   const { rates } = (await api(s.base, '/v1/bpjs-rates?program=JKP')).body;
   assert.equal(rate(rates, 'JKP', 'iuran', 'total').rate_percent, 0.36);
   assert.equal(rate(rates, 'JKP', 'iuran', 'total').wage_cap_idr, 5000000);
   assert.equal(rate(rates, 'JKP', 'iuran', 'government').rate_percent, 0.22);
   const jp = (await api(s.base, '/v1/bpjs-rates?program=JP')).body.rates;
-  for (const x of jp) assert.equal(x.wage_cap_idr, null);
+  for (const x of jp) assert.equal(x.wage_cap_idr, 10547400);
 });
 
-test('coverage says partial and the note names the missing JP wage cap', async () => {
+test('coverage says loaded and the note names the JP wage cap and its variance', async () => {
   const d = (await api(s.base, '/v1/datasets')).body.datasets.find((x) => x.dataset === 'bpjs_rates');
-  assert.equal(d.status, 'partial');
-  assert.match(d.note, /JP wage cap/);
+  assert.equal(d.status, 'loaded');
+  assert.match(d.note, /JP wage cap is Rp10.547.400/);
+  assert.match(d.note, /10.547.000/);
   assert.equal(d.row_count, doc.rows.length);
 });
 

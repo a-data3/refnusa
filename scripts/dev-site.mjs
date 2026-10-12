@@ -1,8 +1,8 @@
 // Local preview on one origin, like nginx in production: node scripts/dev-site.mjs [port]
-// Serves site/ as is and proxies /v1, /mcp, /openapi.json and friends to the API it starts on port+1.
+// Serves build/site (npm run site) then site/, and proxies /v1, /mcp, /openapi.json and friends to the API it starts on port+1.
 import http from 'node:http';
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +14,7 @@ const child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 
 process.on('exit', () => child.kill());
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
+const WIDGET_CSP = CSP.replace("frame-ancestors 'none'", "frame-src 'self'; frame-ancestors *");
 http.createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (/^\/(v1\/|mcp$|health$|openapi\.json$|changelog\.json$)/.test(path)) {
@@ -21,12 +22,11 @@ http.createServer((req, res) => {
     up.on('error', () => { res.writeHead(502); res.end(); });
     return req.pipe(up);
   }
-  // Built pages (npm run site) are served from build/site when site/ does not have the file; /prayer.js is the server module.
-  let file = normalize(join(SITE, path === '/' ? 'index.html' : path));
-  if (path === '/prayer.js') file = join(ROOT, 'server/prayer.mjs');
-  else if (!existsSync(file) && !existsSync(`${file}.html`)) { const b = normalize(join(ROOT, 'build/site', path.endsWith('/') ? path + 'index.html' : path)); if (existsSync(b)) file = b; }
-  if (!existsSync(file) && existsSync(`${file}.html`)) file += '.html';
-  if (!(path === '/prayer.js' || file.startsWith(SITE) || file.startsWith(join(ROOT, 'build/site'))) || !existsSync(file) || !extname(file)) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'content-security-policy': CSP });
+  // Built pages (npm run site, build/site) win over the raw site/ templates; /prayer.js is the server module.
+  const BUILT = join(ROOT, 'build/site');
+  const pick = (base) => { const f = normalize(join(base, path)); if (!f.startsWith(base)) return null; for (const c of [f, f + '.html', join(f, 'index.html')]) if (existsSync(c) && statSync(c).isFile()) return c; return null; };
+  const file = path === '/prayer.js' ? join(ROOT, 'server/prayer.mjs') : pick(BUILT) ?? pick(SITE);
+  if (!file) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'content-security-policy': path.startsWith('/widget/') ? WIDGET_CSP : CSP });
   res.end(readFileSync(file));
 }).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}/peta.html (API on ${api})`));

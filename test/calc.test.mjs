@@ -23,8 +23,8 @@ const CASES = [
   ['A, below the 0% line', { gross: 5_000_000, ptkp: 'TK/0' }, 5_220_000, 'A', 0, 0, 200_000, 4_800_000],
   ['A, K/0 at Rp10 juta', { gross: 10_000_000, ptkp: 'K/0' }, 10_440_000, 'A', 2.5, 261_000, 400_000, 9_339_000],
   ['B, K/2 at Rp8 juta', { gross: 8_000_000, ptkp: 'K/2' }, 8_352_000, 'B', 1, 83_520, 320_000, 7_596_480],
-  ['B, TK/3 over the JKN cap', { gross: 15_000_000, ptkp: 'TK/3' }, 15_540_000, 'B', 6, 932_400, 570_000, 13_497_600],
-  ['C, K/3 at Rp20 juta', { gross: 20_000_000, ptkp: 'K/3' }, 20_560_000, 'C', 8, 1_644_800, 720_000, 17_635_200],
+  ['B, TK/3 over the JKN cap', { gross: 15_000_000, ptkp: 'TK/3' }, 15_540_000, 'B', 6, 932_400, 525_474, 13_542_126],
+  ['C, K/3 at Rp20 juta', { gross: 20_000_000, ptkp: 'K/3' }, 20_560_000, 'C', 8, 1_644_800, 625_474, 17_729_726],
   ['C, K/3 below the 0% line', { gross: 6_000_000, ptkp: 'K/3' }, 6_264_000, 'C', 0, 0, 240_000, 5_760_000],
   ['A, over the JKN and JP caps', { gross: 50_000_000, ptkp: 'TK/1', jp_cap: 10_000_000 }, 50_680_000, 'A', 18, 9_122_400, 1_220_000, 39_657_600]
 ];
@@ -51,7 +51,7 @@ test('PMK 168/2023 worked example: Tuan A, bruto Rp30.080.000 in category A is 1
   assert.equal(r.amount_idr, 3_910_400);
 });
 
-test('BPJS caps: JKN stops at Rp12.000.000 for both sides, JP only caps when a cap is given', () => {
+test('BPJS caps: JKN stops at Rp12.000.000 for both sides, JP caps at the stored 2026 cap unless the user gives one', () => {
   const b = calcBpjs({ gross: 50_000_000, jkk_band: 'sangat_rendah', jp_cap: 10_000_000 }, data);
   const jknW = line(b.worker_deductions, 'JKN');
   assert.deepEqual([jknW.base_idr, jknW.capped, jknW.amount_idr], [12_000_000, true, 120_000]);
@@ -61,8 +61,9 @@ test('BPJS caps: JKN stops at Rp12.000.000 for both sides, JP only caps when a c
   assert.equal(line(b.worker_deductions, 'JHT').amount_idr, 1_000_000, 'JHT has no cap in the data');
   assert.deepEqual(b.warnings, []);
   const open = calcBpjs({ gross: 50_000_000, jkk_band: 'sangat_rendah' }, data);
-  assert.equal(line(open.worker_deductions, 'JP').amount_idr, 500_000);
-  assert.deepEqual(open.warnings, ['jp_wage_cap_missing']);
+  assert.equal(line(open.worker_deductions, 'JP').amount_idr, 105_474);
+  assert.equal(line(open.employer_contributions, 'JP').amount_idr, 210_948);
+  assert.deepEqual(open.warnings, []);
   assert.deepEqual(calcBpjs({ gross: 9_000_000, jkk_band: 'sangat_rendah' }, data).warnings, []);
 });
 

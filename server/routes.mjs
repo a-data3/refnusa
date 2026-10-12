@@ -111,7 +111,7 @@ export const ROUTES = [
     params: { city_code: { ...WCODE, required: true, description: 'Kemendagri kabupaten/kota code; a kecamatan or kelurahan code falls back to its parent' },
       date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
     handler: prayer.times },
-  { method: 'GET', path: '/v1/bpjs-rates', tool: 'get_bpjs_rates', description: 'BPJS contribution rates as a percent of monthly wage, per program (JHT, JP, JKK, JKM, JKP, JKN), with the decree behind each rate. JKK serves the PP 6/2025 bands; the 2026 JP wage cap is not served.',
+  { method: 'GET', path: '/v1/bpjs-rates', tool: 'get_bpjs_rates', description: 'BPJS contribution rates as a percent of monthly wage, per program (JHT, JP, JKK, JKM, JKP, JKN), with the decree behind each rate. JKK serves the PP 6/2025 bands; the 2026 JP wage cap is Rp10.547.400 (the BPJS article 18913 says Rp10.547.000, see the row note).',
     params: { program: { type: 'string', upper: true, enum: ['JHT', 'JP', 'JKK', 'JKM', 'JKP', 'JKN'], description: 'Program; omit for all' },
       status: { type: 'string', enum: ['current', 'superseded', 'all'], description: 'current (default) or superseded rows, or all' } },
     handler: bpjs.rates },
@@ -186,7 +186,7 @@ export const ROUTES = [
       jkk_band: { type: 'string', required: true, enum: ['sangat_rendah', 'rendah', 'sedang', 'tinggi', 'sangat_tinggi'], description: 'JKK risk band of the employer' },
       jp: { type: 'string', enum: ['true', 'false'], description: 'Whether Jaminan Pensiun applies, default true' },
       jkn: { type: 'string', enum: ['true', 'false'], description: 'Whether BPJS Kesehatan applies, default true' },
-      jp_cap: { type: 'integer', min: 1, max: 1000000000, description: 'JP wage cap in rupiah for the current year; not in the data, give it when gross is above it' },
+      jp_cap: { type: 'integer', min: 1, max: 1000000000, description: 'JP wage cap in rupiah; default is the stored 2026 cap (Rp10.547.400), give it to use another' },
       month: { type: 'string', enum: ['monthly', 'december'], description: 'monthly (TER, January to November) or december (annual recalculation), default monthly' },
       jkn_employer_taxable: { type: 'string', enum: ['true', 'false'], description: 'Count the employer JKN premium as taxable income, default true' } },
     handler: calc.netSalary }

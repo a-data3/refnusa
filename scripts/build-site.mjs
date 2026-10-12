@@ -38,7 +38,7 @@ const LABEL = {
   stats: 'Regional statistics (BPS): unemployment, poverty, HDI, wages, population, GRDP, life expectancy'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
-const PARTIAL_LABEL = { food_prices: '10 staple foods, 34 provinces, from May 2017', bpjs_rates: 'All rates; JP wage cap not sourced', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
+const PARTIAL_LABEL = { food_prices: '10 staple foods, 34 provinces, from May 2017', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 

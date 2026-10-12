@@ -94,12 +94,13 @@ export function calcBpjs(input, data) {
     const base = cap ? Math.min(gross, cap) : gross;
     return { code, label, payer, base_idr: base, cap_idr: cap ?? null, capped: Boolean(cap) && gross > cap, rate_percent: row.rate_percent, amount_idr: pct(base, row.rate_percent), ...cite(row) };
   };
+  const jpRow = { w: bpjsRow(bpjs, 'JP', 'worker'), e: bpjsRow(bpjs, 'JP', 'employer') };
+  const cap = jpCap ?? jpRow.w.wage_cap_idr ?? null; // the user's own cap wins over the stored 2026 one
   const worker = [line('JHT', 'Jaminan Hari Tua (JHT)', 'worker', bpjsRow(bpjs, 'JHT', 'worker'), null)];
   const employer = [line('JHT', 'Jaminan Hari Tua (JHT)', 'employer', bpjsRow(bpjs, 'JHT', 'employer'), null)];
   if (jp) {
-    worker.push(line('JP', 'Jaminan Pensiun (JP)', 'worker', bpjsRow(bpjs, 'JP', 'worker'), jpCap));
-    employer.push(line('JP', 'Jaminan Pensiun (JP)', 'employer', bpjsRow(bpjs, 'JP', 'employer'), jpCap));
-    if (jpCap === null && gross > 10_000_000) warnings.push('jp_wage_cap_missing');
+    worker.push(line('JP', 'Jaminan Pensiun (JP)', 'worker', jpRow.w, cap));
+    employer.push(line('JP', 'Jaminan Pensiun (JP)', 'employer', jpRow.e, cap));
   }
   employer.push(line('JKK', `Jaminan Kecelakaan Kerja (JKK), risiko ${input.jkk_band.replace('_', ' ')}`, 'employer', bpjsRow(bpjs, 'JKK', 'employer', input.jkk_band), null));
   employer.push(line('JKM', 'Jaminan Kematian (JKM)', 'employer', bpjsRow(bpjs, 'JKM', 'employer'), null));

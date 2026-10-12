@@ -1,6 +1,6 @@
 {
  "retrieved": "2026-10-12",
- "note": "Percentages of the monthly wage, transcribed from the saved official instruments. PP 6/2025 digits were checked against the rendered PDF pages. The 2026 JP wage cap is left out: the two BPJS pages disagree (Rp10.547.400 and Rp10.547.000) and no decree or circular was found.",
+ "note": "Percentages of the monthly wage, transcribed from the saved official instruments. PP 6/2025 digits were checked against the rendered PDF pages. The 2026 JP wage cap is Rp10.547.400 (bpjsketenagakerjaan.go.id/penerima-upah.html); the article 18913 on the same site says Rp10.547.000, a Rp400 difference, and no decree or circular was found. The cap is stored on the JP rows, source in their note.",
  "rows": [
   {
    "program": "JHT",
@@ -34,12 +34,12 @@
    "payer": "employer",
    "risk_level": null,
    "rate_percent": 2,
-   "wage_cap_idr": null,
+   "wage_cap_idr": 10547400,
    "status": "current",
    "source_instrument": "Peraturan Pemerintah Nomor 45 Tahun 2015 tentang Penyelenggaraan Program Jaminan Pensiun, Pasal 28 ayat (3)",
    "effective_date": "2015-07-01",
    "source_url": "https://peraturan.bpk.go.id/Download/28931/PP%20Nomor%2045%20Tahun%202015.pdf",
-   "note": "Part of the 3% total (Pasal 28 ayat (2)); employer other than a state organiser. The wage cap is not served: see the dataset note."
+   "note": "Part of the 3% total (Pasal 28 ayat (2)); employer other than a state organiser. Wage cap for the contribution base: Rp10.547.400 a month for 2026, from the saved bpjsketenagakerjaan.go.id/penerima-upah.html (sources/fix-wave2/jp-cap/penerima-upah.html). The official article 18913 on the same site says Rp10.547.000; the penerima-upah page is used and the user can override it."
   },
   {
    "program": "JP",
@@ -47,12 +47,12 @@
    "payer": "worker",
    "risk_level": null,
    "rate_percent": 1,
-   "wage_cap_idr": null,
+   "wage_cap_idr": 10547400,
    "status": "current",
    "source_instrument": "Peraturan Pemerintah Nomor 45 Tahun 2015 tentang Penyelenggaraan Program Jaminan Pensiun, Pasal 28 ayat (3)",
    "effective_date": "2015-07-01",
    "source_url": "https://peraturan.bpk.go.id/Download/28931/PP%20Nomor%2045%20Tahun%202015.pdf",
-   "note": "Part of the 3% total (Pasal 28 ayat (2))."
+   "note": "Part of the 3% total (Pasal 28 ayat (2)). Wage cap for the contribution base: Rp10.547.400 a month for 2026, from the saved bpjsketenagakerjaan.go.id/penerima-upah.html (sources/fix-wave2/jp-cap/penerima-upah.html). The official article 18913 on the same site says Rp10.547.000; the penerima-upah page is used and the user can override it."
   },
   {
    "program": "JKK",

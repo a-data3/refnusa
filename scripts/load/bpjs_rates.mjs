@@ -24,9 +24,9 @@ export function load(db) {
   const ins = db.prepare('INSERT INTO bpjs_rates (program, component, payer, risk_level, rate_percent, wage_cap_idr, status, source_instrument, effective_date, source_url, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
   for (const r of doc.rows) ins.run(r.program, r.component, r.payer, r.risk_level ?? null, r.rate_percent, r.wage_cap_idr ?? null, r.status, r.source_instrument, r.effective_date, r.source_url, r.note ?? null);
   return {
-    status: 'partial', row_count: doc.rows.length,
+    status: 'loaded', row_count: doc.rows.length,
     source_instrument: 'PP 46/2015, PP 45/2015, PP 44/2015, PP 6/2025, Perpres 64/2020 and Perpres 59/2024; each row names its own',
     effective_date: doc.rows.filter((r) => r.status === 'current').map((r) => r.effective_date).sort().at(-1),
-    note: `${doc.rows.length} rate rows (JHT, JP, JKK bands, JKM, JKP, JKN). The 2026 JP wage cap is not served: the two BPJS pages disagree (Rp10.547.400 and Rp10.547.000) and no decree or circular states it; PP 45/2015 only fixes the 2015 cap and the yearly adjustment formula.`
+    note: `${doc.rows.length} rate rows (JHT, JP, JKK bands, JKM, JKP, JKN). The 2026 JP wage cap is Rp10.547.400 (bpjsketenagakerjaan.go.id penerima-upah page); the same site's article 18913 says Rp10.547.000, a Rp400 difference, and no decree or circular states it. Users can override it.`
   };
 }
