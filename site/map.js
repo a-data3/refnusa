@@ -76,12 +76,12 @@ function oklch(L, C, H) {
 }
 // Five perceptually even steps (lightness moves in equal strides); the dark theme runs low to high lightness.
 const RAMPS = {
-  c: { H: [262, 262, 264, 266, 268], C: [0.03, 0.065, 0.1, 0.13, 0.14], light: [0.95, 0.85, 0.72, 0.56, 0.4], dark: [0.42, 0.52, 0.62, 0.73, 0.85] },
-  b: { H: [95, 78, 55, 40, 30], C: [0.06, 0.11, 0.15, 0.16, 0.12], light: [0.96, 0.88, 0.76, 0.6, 0.42], dark: [0.4, 0.5, 0.61, 0.73, 0.86] }
+  c: { H: [262, 262, 264, 266, 268], C: [0.03, 0.065, 0.1, 0.13, 0.14], light: [0.95, 0.85, 0.72, 0.56, 0.4], dark: [0.4, 0.47, 0.55, 0.64, 0.74], Cd: [0.03, 0.07, 0.1, 0.14, 0.17] },
+  b: { H: [95, 78, 55, 40, 30], C: [0.06, 0.11, 0.15, 0.16, 0.12], light: [0.96, 0.88, 0.76, 0.6, 0.42], dark: [0.4, 0.46, 0.54, 0.63, 0.72], Cd: [0.025, 0.07, 0.11, 0.15, 0.19], Hd: [60, 55, 48, 40, 32] }
 };
 function applyRamps() {
   const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  for (const [p, r] of Object.entries(RAMPS)) for (let i = 0; i < 5; i++) document.body.style.setProperty(`--${p}${i}`, oklch((dark ? r.dark : r.light)[i], r.C[i], r.H[i]));
+  for (const [p, r] of Object.entries(RAMPS)) for (let i = 0; i < 5; i++) document.body.style.setProperty(`--${p}${i}`, oklch((dark ? r.dark : r.light)[i], (dark ? r.Cd : r.C)[i], (dark && r.Hd ? r.Hd : r.H)[i]));
 }
 applyRamps();
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyRamps);
@@ -122,7 +122,8 @@ const geoFile = () => {
 const canDrill = () => state.dataset === 'ump' && !state.prov;
 function mode() { return state.dataset === 'ump' && state.prov ? 'idle' : 'values'; }
 const regionName = (code) => provList.find((r) => r.c === code)?.n ?? code;
-const shortName = (n) => n.replace(/^(Kabupaten|Provinsi)\s+/i, '');
+const SHORT = { 'Daerah Khusus Ibukota Jakarta': 'DKI Jakarta', 'Daerah Istimewa Yogyakarta': 'DI Yogyakarta', 'Kepulauan Bangka Belitung': 'Kep. Bangka Belitung', 'Kepulauan Riau': 'Kep. Riau', 'Nusa Tenggara Barat': 'NTB', 'Nusa Tenggara Timur': 'NTT', 'Papua Barat Daya': 'Papua Barat Daya' };
+const shortName = (n) => SHORT[n] ?? n.replace(/^Kabupaten\s+/i, 'Kab. ').replace(/^Provinsi\s+/i, '').replace(/^Kepulauan\s+/i, 'Kep. ');
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
 const nfc = (d) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: d });
 // Short labels for the legend bar: no "Rp", compact units.
@@ -368,8 +369,8 @@ function renderLegend() {
 function renderHeadline() {
   const idle = mode() === 'idle';
   $('back').hidden = !state.prov;
-  $('where').textContent = state.prov ? regionName(state.prov) : 'Seluruh Indonesia';
-  $('hl-label').textContent = idle ? `UMP ${regionName(state.prov)}, ${periodText()}` : `${dsLabel()}, ${periodText()}`;
+  $('where').textContent = state.prov ? shortName(regionName(state.prov)) : 'Seluruh Indonesia';
+  $('hl-label').textContent = idle ? `UMP ${shortName(regionName(state.prov))}, ${periodText()}` : `${dsLabel()}, ${periodText()}`;
   const fig = $('hl-fig'), sub = $('hl-sub');
   if (idle) {
     const u = sets.get(`ump|${state.year}`)?.get(state.prov);
@@ -438,10 +439,11 @@ function renderRank() {
     return;
   }
   const items = (state.rank === 'top' ? summary.desc.slice(0, 5) : summary.desc.slice(-5).reverse());
+  const vs = items.map((x) => x.row.value), lo = Math.min(...vs), hi = Math.max(...vs);
   for (const x of items) {
-    const li = h('li', {}, h('span', { class: 'no' }, String(ranks.get(x.r.c))), h('button', { type: 'button', 'data-c': x.r.c }, x.r.n), h('span', { class: 'val' }, shortMoney(x.row.value)));
-    const fill = h('i');
-    fill.style.width = `${Math.max(3, (x.row.value / summary.max) * 100).toFixed(1)}%`;
+    const li = h('li', {}, h('span', { class: 'no' }, String(ranks.get(x.r.c))), h('button', { type: 'button', 'data-c': x.r.c, title: x.r.n }, shortName(x.r.n)), h('span', { class: 'val' }, shortMoney(x.row.value)));
+    const fill = h('i', { class: classer.cls(x.row.value) });
+    fill.style.width = `${(14 + (hi > lo ? ((x.row.value - lo) / (hi - lo)) * 86 : 86)).toFixed(1)}%`;
     li.append(h('div', { class: 'bar-t' }, fill));
     list.append(li);
   }
@@ -462,17 +464,18 @@ function placeLabels() {
     const bb = bboxes[i], w = bb.width * sc, hgt = bb.height * sc;
     if (w < minW || hgt < 18) return;
     const sx = ctm.a * r.x + ctm.e - wr.left, sy = ctm.d * r.y + ctm.f - wr.top;
-    if (sx < 20 || sy < 12 || sx > wr.width - 20 || sy > wr.height - 12) return;
+    if (sx < 0 || sy < 0 || sx > wr.width || sy > wr.height) return;
     cand.push({ i, r, sx, sy, area: w * hgt });
   });
   cand.sort((a, b) => b.area - a.area);
   const placed = [], show = new Set();
-  const avoid = [...document.querySelectorAll('.headline, .kpis, .chrome')].filter((e) => e.offsetParent && getComputedStyle(e).position === 'absolute').map((e) => { const b = e.getBoundingClientRect(); return { x0: b.left - wr.left - 6, y0: b.top - wr.top - 6, x1: b.right - wr.left + 6, y1: b.bottom - wr.top + 6 }; });
+  const avoid = [...document.querySelectorAll('.chrome')].filter((e) => e.offsetParent && getComputedStyle(e).position === 'absolute').map((e) => { const b = e.getBoundingClientRect(); return { x0: b.left - wr.left - 6, y0: b.top - wr.top - 6, x1: b.right - wr.left + 6, y1: b.bottom - wr.top + 6 }; });
   for (const c of cand) {
     if (placed.length >= 70) break;
     const row = valueOf(c.r.c), nm = shortName(c.r.n);
     if (!row && kabLevel() && !state.prov) continue;
     const w = Math.max(nm.length * 6.1, row ? shortMoney(row.value).length * 6.6 : 0) + 16, hh = row ? 34 : 18;
+    c.sx = Math.min(wr.width - w / 2 - 8, Math.max(w / 2 + 8, c.sx)); c.sy = Math.min(wr.height - hh / 2 - 8, Math.max(hh / 2 + 8, c.sy));
     const box1 = { x0: c.sx - w / 2, x1: c.sx + w / 2, y0: c.sy - hh / 2, y1: c.sy + hh / 2 };
     if ([...placed, ...avoid].some((p) => box1.x0 < p.x1 && box1.x1 > p.x0 && box1.y0 < p.y1 && box1.y1 > p.y0)) continue;
     placed.push(box1);
@@ -547,7 +550,9 @@ const vp = { cx: 0, cy: 0, w: 1 };
 let base = [0, 0, 1, 1];
 const MAX_ZOOM = 24;
 const aspect = () => { const r = mapEl.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r.width / r.height : 1.5; };
-const fitW = () => Math.max(base[2], base[3] * aspect()) * (PHONE.matches ? 1 : 1.12);   // the home view leaves air around the islands for the cards
+const fitW = () => Math.max(base[2], base[3] * aspect());
+// The home view: the whole map on desktop; on a phone, zoomed so the archipelago fills the width (far west Sumatra is cropped).
+const home = () => (PHONE.matches && !state.prov && base[2] / base[3] > 2 ? { cx: base[0] + base[2] * 0.5, cy: base[1] + base[3] / 2, w: fitW() * 0.92 } : { cx: base[0] + base[2] / 2, cy: base[1] + base[3] / 2, w: fitW() });
 function applyVp() {
   const a = aspect(), fw = fitW();
   vp.w = Math.min(fw, Math.max(fw / MAX_ZOOM, vp.w));
@@ -557,14 +562,15 @@ function applyVp() {
   mapEl.setAttribute('viewBox', `${(vp.cx - vp.w / 2).toFixed(1)} ${(vp.cy - hh / 2).toFixed(1)} ${vp.w.toFixed(1)} ${hh.toFixed(1)}`);
   $('zoom-in').disabled = vp.w <= fw / MAX_ZOOM + 0.01;
   $('zoom-out').disabled = vp.w >= fw - 0.01;
-  $('zoom-reset').disabled = vp.w >= fw - 0.01;
+  const ht = home();
+  $('zoom-reset').disabled = Math.abs(vp.w - ht.w) < 0.5 && Math.abs(vp.cx - ht.cx) < 0.5 && Math.abs(vp.cy - ht.cy) < 0.5;
   scheduleLabels();
 }
 // A new geometry: show all of it.
 function setBase(vb) {
   const pad = Math.max(vb[2], vb[3]) * 0.03;
   base = [vb[0] - pad, vb[1] - pad, vb[2] + 2 * pad, vb[3] + 2 * pad];
-  vp.cx = base[0] + base[2] / 2; vp.cy = base[1] + base[3] / 2; vp.w = fitW();
+  Object.assign(vp, home());
   applyVp();
 }
 function toUser(cx, cy) {
@@ -595,7 +601,7 @@ function flyTo(cx, cy, w) {
   flyRaf = requestAnimationFrame(step);
 }
 function flyToBox(bb) { flyTo(bb.x + bb.width / 2, bb.y + bb.height / 2, Math.max(fitW() / 9, bb.width * 2.6, bb.height * aspect() * 2.6)); }
-function resetView() { flyTo(base[0] + base[2] / 2, base[1] + base[3] / 2, fitW()); }
+function resetView() { const t = home(); flyTo(t.cx, t.cy, t.w); }
 
 let hintT = 0;
 function gestureHint(kind) {
@@ -664,7 +670,7 @@ const olHover = () => $('ol-hover'), olSel = () => $('ol-sel');
 function setOutline(el, r) { if (!el) return; if (r) el.setAttribute('d', r.d); else el.removeAttribute('d'); }
 function tipText(r) {
   const row = valueOf(r.c);
-  const box = h('div', {}, h('span', { class: 'n' }, r.n));
+  const box = h('div', {}, h('span', { class: 'n' }, shortName(r.n)));
   if (mode() === 'idle') box.append(h('span', { class: 'm' }, state.prov ? '' : 'Klik untuk membuka kabupaten/kota'));
   else if (row) box.append(h('span', { class: 'v' }, money(row.value)), h('span', { class: 'm' }, `${dsName()}, ${periodText()}`), h('span', { class: 'm' }, `Peringkat ${ranks.get(r.c)} dari ${summary.n}`));
   else box.append(h('span', { class: 'm' }, 'Belum ada data'));
@@ -1121,6 +1127,18 @@ document.addEventListener('pointerdown', (e) => {
   if (!e.target.closest('.dlwrap')) closeMenu();
 });
 document.addEventListener('fullscreenchange', () => { $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? 'Keluar dari layar penuh' : 'Layar penuh'); applyVp(); });
+
+/* ---------- in-page hash links and back/forward ---------- */
+window.addEventListener('hashchange', async () => {
+  const before = { dataset: state.dataset, stat: state.stat, year: state.year, period: state.period, month: state.month, commodity: state.commodity, prov: state.prov, view: state.view };
+  state.prov = null; state.view = 'map'; state.sel = null;
+  readHash();
+  if (JSON.stringify(before) === JSON.stringify({ dataset: state.dataset, stat: state.stat, year: state.year, period: state.period, month: state.month, commodity: state.commodity, prov: state.prov, view: state.view })) return;
+  stopPlay();
+  if (isStat() && !statMeta()) { state.dataset = 'ump'; state.prov = null; }
+  if (isFood()) fillFood(); else if (!isStat()) await loadYears(state.dataset === 'umk' ? 'umk' : 'ump');
+  ensurePeriod(); syncView(); render();
+});
 
 /* ---------- start ---------- */
 (async () => {
