@@ -8261,12 +8261,5 @@
       "reason": "Papua Barat Daya 2024 prints the Papua value 4,024,270 and then falls 10% in 2025; not traceable"
     }
   ],
-  "disagreements": [
-    {
-      "province_code": "65",
-      "year": 2026,
-      "decree_idr": 3755243,
-      "bps_idr": 3775243
-    }
-  ]
+  "disagreements": []
 }

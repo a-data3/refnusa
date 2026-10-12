@@ -185,11 +185,11 @@
     {
       "province_code": "65",
       "province_name": "Kalimantan Utara",
-      "amount_idr": 3755243,
-      "source_instrument": "SK Gubernur Kalimantan Utara Nomor 100.3.3.1/698/2025 tentang Upah Minimum Provinsi Kalimantan Utara Tahun 2026",
+      "amount_idr": 3775243,
+      "source_instrument": "BPS table 2824, \"Upah Minimum Provinsi (UMP) per Bulan Menurut Provinsi di Indonesia (rupiah)\", year 2026; decree SK Gubernur Kalimantan Utara Nomor 100.3.3.1/698/2025 tentang Upah Minimum Provinsi Kalimantan Utara Tahun 2026",
       "effective_date": "2026-01-01",
-      "source_url": "https://diskominfo.kaltaraprov.go.id/gubernur-tetapkan-ump-kaltara-2026-jadi-rp37-juta/",
-      "note": "Official Diskominfo Kaltara (provincial government) article: 'UMP Kaltara 2026 sebesar Rp3.755.243', naming SK Gubernur Kaltara Nomor 100.3.3.1/698/2025, signed Friday 26 Desember 2025 by Gubernur Zainal A. Paliwang following the Dewan Pengupahan plenary of 20 Desember 2025. Effective date taken as 1 Januari 2026, the uniform start date this article and every other 2026 Kepgub in this dataset use; not itself quoted as a separate diktum on this page. Some secondary outlets round the figure to 'Rp3,77 juta' or misprint 'Rp3.775.243'; the official page's precise Rp3.755.243 is used here."
+      "source_url": "https://jateng.bps.go.id/id/statistics-table/2/MjgyNCMy/upah-minimum-provinsi--ump--per-bulan-menurut-provinsi-di-indonesia.html",
+      "note": "Amount from BPS table 2824 (2026): Rp3.775.243. Press reports a 5,45% rise on the 2025 UMP of Rp3.580.160, which gives Rp3.775.279, consistent with BPS. The Diskominfo Kaltara page (diskominfo.kaltaraprov.go.id) prints Rp3.755.243; that is taken as a typo and not served. Decree number SK Gubernur Kaltara 100.3.3.1/698/2025, signed 26 Desember 2025 after the Dewan Pengupahan plenary of 20 Desember 2025 (Diskominfo page). Effective date taken as 1 Januari 2026, the uniform start date of every 2026 Kepgub in this dataset."
     },
     {
       "province_code": "72",

@@ -8,11 +8,11 @@
    "unit": "percent",
    "value": 12,
    "conditions": "Dari harga jual atau nilai impor",
-   "location": "Ringkasan JDIH Kemenkeu PMK 131/2024",
-   "note": "Tarif 12% as the JDIH summary of the PMK states it. The PMK PDF was not read in this build; the figure traces to the saved JDIH summary text only. PMK 11/2025 (berlaku 4 Feb 2025) consolidates the DPP rules and is not served.",
+   "location": "Pasal 2 ayat (2)",
+   "note": "PMK 131/2024 ditetapkan 31 Desember 2024, berlaku 1 Januari 2025. Pasal 2 ayat (2): \"dihitung dengan cara mengalikan tarif 12% (dua belas persen) dengan Dasar Pengenaan Pajak berupa harga jual atau nilai impor.\" (barang mewah, ayat (3)). Pasal 5: barang mewah ke konsumen akhir pada 1-31 Januari 2025 memakai 11/12 dari harga jual.",
    "source_instrument": "Peraturan Menteri Keuangan Nomor 131 Tahun 2024 tentang Pajak Pertambahan Nilai",
    "effective_date": "2025-01-01",
-   "source_url": "https://jdih.kemenkeu.go.id/dok/pmk-131-tahun-2024/summary"
+   "source_url": "https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf"
   },
   {
    "rate_code": "ppn_non_mewah_effective",
@@ -21,11 +21,11 @@
    "unit": "percent",
    "value": 11,
    "conditions": "DPP berupa nilai lain 11/12 dari nilai impor, harga jual, atau penggantian; 12% x 11/12 = 11%",
-   "location": "Ringkasan JDIH Kemenkeu PMK 131/2024",
-   "note": "Effective rate worked out from the stated 12% rate and the stated 11/12 DPP; the summary itself states the 11/12 DPP. Barang mewah: 12% of the harga jual or nilai impor, no 11/12 factor.",
+   "location": "Pasal 3 ayat (2) dan (3)",
+   "note": "Pasal 3 ayat (2): \"dihitung dengan cara mengalikan tarif 12% (dua belas persen) dengan Dasar Pengenaan Pajak berupa nilai lain.\" Ayat (3): \"Nilai lain ... dihitung sebesar 11/12 (sebelas per dua belas) dari nilai impor, harga jual, atau penggantian.\" Efektif 12% x 11/12 = 11% (dihitung dari kedua ayat). Barang mewah: 12% dari harga jual atau nilai impor, tanpa faktor 11/12. PMK 11/2025 (berlaku 4 Feb 2025) tidak dilayani.",
    "source_instrument": "Peraturan Menteri Keuangan Nomor 131 Tahun 2024 tentang Pajak Pertambahan Nilai",
    "effective_date": "2025-01-01",
-   "source_url": "https://jdih.kemenkeu.go.id/dok/pmk-131-tahun-2024/summary"
+   "source_url": "https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf"
   },
   {
    "rate_code": "bea_meterai_tarif",

@@ -105,7 +105,7 @@ const DECREE = {
   'Jawa Timur|2025': 'Nomor 100.3.3.1/775/KPTS/013/2024', 'Jawa Timur|2024': 'Nomor 188/656/KPTS/013/2023',
   'Riau|2024': 'Nomor Kpts.7618/XI/2023 (30 November 2023)'
 };
-const INSTRUMENT_OVERRIDE = { 'Bali|2024': 'Keputusan Gubernur Bali Nomor 999/03-M/HK/2023, as quoted in Pengumuman Disnaker ESDM Provinsi Bali Nomor B.23.569/18051/IV/DISNAKER ESDM (29 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024' };
+const INSTRUMENT_OVERRIDE = { 'Bali|2024': 'Keputusan Gubernur Bali Nomor 999/03-M/HK/2023 tentang Upah Minimum Kabupaten/Kota Tahun 2024, ditetapkan 28 November 2023, Lampiran' };
 const URL_OVERRIDE = { 'Riau|2024': 'https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf', 'Bali|2024': 'https://cloud-ng.baliprov.go.id/diskominfos/2023/11/UMP-Kab-Kota.pdf' };
 
 export function buildUmk() {
