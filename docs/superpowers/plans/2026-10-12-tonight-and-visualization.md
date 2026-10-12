@@ -88,3 +88,14 @@ source.
 2. Next: a local prototype of the map page (UMP and prayer times first), reviewed with renders,
    then deployed.
 3. Then the per-region pages and the gaji bersih calculator.
+
+## The operator's decisions (2026-10-12, later)
+
+- **Scope:** all three traffic ideas (per-region pages, calculators, widgets) are added to the
+  map concept. Both maps: the whole of Indonesia, and per-region maps.
+- **History:** go as far back as records exist (UMR or UMP from the 1980s if found; UMK history
+  too). Keep a local SQLite archive in `_local_state/archive/` as a backup before publishing.
+- **Sources:** BPS yearly tables are accepted as the source for historical UMP.
+- **Order:** the map first, then the per-region pages.
+- **Running now:** Haiku gathers for data-visualization knowledge, UMP history, UMK history and
+  boundary files. Hand-overs go to `_local_state/sources/HANDOVER/`.
