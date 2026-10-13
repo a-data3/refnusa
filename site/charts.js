@@ -202,7 +202,7 @@ function barChart(host, o) {
     for (const sg of r.segs) {
       const w = (sg.v / max) * (W - l - mR);
       g.append(s('rect', { class: `bar ${sg.cls}`, x: l + (x / max) * (W - l - mR), y: by, width: Math.max(0, w), height: 18 }));
-      if (r.segs.length > 1 && w > 34) g.append(s('text', { class: 'segv', x: l + (x / max) * (W - l - mR) + w / 2, y: by + 13, 'text-anchor': 'middle' }, o.segFmt(sg.v)));
+      if (r.segs.length > 1 && w > 34) g.append(s('text', { class: `segv ${sg.cls}`, x: l + (x / max) * (W - l - mR) + w / 2, y: by + 13, 'text-anchor': 'middle' }, o.segFmt(sg.v)));
       x += sg.v;
     }
     g.append(s('text', { class: 'bval', x: sx(r.total) + 6, y: by + 13 }, o.totalFmt(r.total)));
@@ -235,7 +235,7 @@ function view(root, { title, desc, controls, status, chart, table, source, call 
   const tip = h('div', { class: 'tip', role: 'presentation', hidden: true });
   const fig = h('div', { class: 'figwrap' }, figHost, tip);
   const tableId = 'dt-wrap', wrap = h('div', { id: tableId, class: 'dt-wrap', hidden: !tableOpen }, table);
-  const btn = h('button', { type: 'button', class: 'btn', 'aria-expanded': String(tableOpen), 'aria-controls': tableId }, tableOpen ? 'Sembunyikan tabel data' : 'Tampilkan tabel data');
+  const btn = h('button', { type: 'button', class: 'ui-btn ui-btn-secondary ui-btn-sm', 'aria-expanded': String(tableOpen), 'aria-controls': tableId }, tableOpen ? 'Sembunyikan tabel data' : 'Tampilkan tabel data');
   btn.addEventListener('click', () => { tableOpen = !tableOpen; wrap.hidden = !tableOpen; btn.setAttribute('aria-expanded', String(tableOpen)); btn.textContent = tableOpen ? 'Sembunyikan tabel data' : 'Tampilkan tabel data'; });
   root.replaceChildren(...[
     h('h2', {}, title), desc ? h('p', { class: 'lede' }, desc) : null, controls ?? null, status ?? null,
@@ -248,11 +248,11 @@ function view(root, { title, desc, controls, status, chart, table, source, call 
 }
 const field = (label, control) => h('label', { class: 'field' }, h('span', {}, label), control);
 function select(id, opts, val, on) {
-  const e = h('select', { id }, opts.map(([v, t]) => h('option', { value: v }, t)));
+  const e = h('select', { id, class: 'ui-select' }, opts.map(([v, t]) => h('option', { value: v }, t)));
   e.value = val; e.addEventListener('change', () => on(e.value)); return e;
 }
 function seg(label, opts, val, on) {
-  const g = h('div', { class: 'seg', role: 'group', 'aria-label': label });
+  const g = h('div', { class: 'ui-seg', role: 'group', 'aria-label': label });
   for (const [v, t] of opts) { const b = h('button', { type: 'button', 'aria-pressed': String(v === val) }, t); b.addEventListener('click', () => on(v)); g.append(b); }
   return g;
 }
@@ -269,7 +269,7 @@ function picker(provs, codes, onChange, label) {
     chips.append(h('li', {}, b));
   });
   const full = codes.length >= MAX_SERIES;
-  const sel = h('select', { 'aria-label': `Tambah ${label}`, disabled: full }, h('option', { value: '' }, full ? `Maksimal ${MAX_SERIES}` : `Tambah ${label}`), provs.filter((p) => !codes.includes(p.code)).map((p) => h('option', { value: p.code }, p.name)));
+  const sel = h('select', { class: 'ui-select', 'aria-label': `Tambah ${label}`, disabled: full }, h('option', { value: '' }, full ? `Maksimal ${MAX_SERIES}` : `Tambah ${label}`), provs.filter((p) => !codes.includes(p.code)).map((p) => h('option', { value: p.code }, p.name)));
   sel.addEventListener('change', () => { if (sel.value) onChange([...codes, sel.value]); });
   wrap.append(chips, sel);
   return wrap;
@@ -336,7 +336,7 @@ async function renderUmk(root) {
   const controls = h('div', { class: 'controls' },
     field('Provinsi', select('up', provs.map((p) => [p.code, p.name]), pc, (v) => { state.set({ up: v, reg: null }); renderUmk(root); })),
     field('Kabupaten/kota', select('reg', items.map((i) => [i.code, i.name]), rc, (v) => { state.set({ reg: v }); renderUmk(root); })));
-  const status = rows.length ? null : h('p', { class: 'note', role: 'status' }, 'UMK belum dimuat untuk wilayah ini. Cakupan: Jawa Barat 2023 sampai 2026, Jawa Tengah 2022 sampai 2026, Jawa Timur 2024 sampai 2026, dan beberapa wilayah Riau dan Bali untuk 2024.');
+  const status = rows.length ? null : h('p', { class: 'ui-alert ui-alert-warn', role: 'status' }, 'UMK belum dimuat untuk wilayah ini. Cakupan: Jawa Barat 2023 sampai 2026, Jawa Tengah 2022 sampai 2026, Jawa Timur 2024 sampai 2026, dan beberapa wilayah Riau dan Bali untuk 2024.');
   const dt = dataTable([{ t: 'Tahun' }, { t: 'UMK', num: true }, { t: 'Keputusan' }], rows.map((r) => [String(r.year), idr(r.amount_idr), link(r.source_url, bpsLabel(r.source_instrument).slice(0, 80) + (bpsLabel(r.source_instrument).length > 80 ? '...' : ''))]), `UMK ${name}, rupiah per bulan`);
   const host = view(root, {
     title: 'Upah minimum kabupaten/kota (UMK)',
@@ -363,7 +363,7 @@ async function renderFood(root) {
   const periods = [...new Set(series.flatMap((x) => x.rows.map((r) => r.period)))].sort();
   const controls = h('div', { class: 'controls' }, field('Komoditas', select('com', com.commodities.map((x) => [x.code, x.name_id]), cc, (v) => { state.set({ c: v }); renderFood(root); })),
     picker(provs, codes, (c) => { state.set({ fp: c.join(',') || 'none' }); renderFood(root); }, 'provinsi'));
-  const status = missing.length ? h('p', { class: 'note', role: 'status' }, `Tidak ada data harga untuk ${missing.map((c) => provs.find((p) => p.code === c)?.name ?? c).join(', ')}.`) : null;
+  const status = missing.length ? h('p', { class: 'ui-alert ui-alert-warn', role: 'status' }, `Tidak ada data harga untuk ${missing.map((c) => provs.find((p) => p.code === c)?.name ?? c).join(', ')}.`) : null;
   const dt = dataTable([{ t: 'Bulan' }, ...series.map((x) => ({ t: x.name, num: true }))],
     periods.map((p) => [p, ...series.map((x) => { const r = x.rows.find((q) => q.period === p); return r ? `${idr(r.price_idr_per_kg)} (${r.observed_on})` : '-'; })]), `Harga ${cname} per bulan, Rp/kg, dengan tanggal pengamatan`);
   const host = view(root, {
@@ -500,7 +500,7 @@ async function show() {
   const key = state.get('d', 'ump'), cur = DATASETS.find((x) => x[0] === key) ?? DATASETS[0];
   document.querySelectorAll('#switcher button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === cur[0])));
   const root = $('panel'); root.setAttribute('aria-busy', 'true');
-  try { await cur[2](root); } catch (e) { root.replaceChildren(h('p', { class: 'note', role: 'alert' }, 'Data tidak bisa dimuat. Muat ulang halaman, atau coba lagi nanti.')); }
+  try { await cur[2](root); } catch (e) { root.replaceChildren(h('p', { class: 'ui-alert ui-alert-bad', role: 'alert' }, 'Data tidak bisa dimuat. Muat ulang halaman, atau coba lagi nanti.')); }
   root.removeAttribute('aria-busy');
   document.title = `Grafik ${cur[1]} | Refnusa`;
 }
