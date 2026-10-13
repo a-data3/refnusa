@@ -14,47 +14,46 @@
 <body data-page="gaji">
 <a class="skip" href="#main">Lewati ke kalkulator</a>
 <!--HEADER:kalkulator-->
+<header class="hero hero-sm"><div class="hero-in"><p class="hero-eyebrow">Kalkulator</p><h1>Kalkulator gaji bersih</h1><p class="hero-lead">Dari gaji bruto sebulan ke gaji yang diterima: iuran BPJS pekerja, PPh 21 menurut tabel tarif efektif (PP 58/2023), dan biaya pemberi kerja. Setiap baris menyebut aturannya.</p></div></header>
 <main id="main" class="calc-main" tabindex="-1">
-  <nav class="calc-nav" aria-label="Kalkulator"><a href="/kalkulator-gaji.html" aria-current="page">Gaji bersih</a><a href="/kalkulator-pph21.html">PPh 21</a><a href="/kalkulator-bpjs.html">BPJS</a></nav>
-  <h1>Kalkulator gaji bersih</h1>
-  <p class="calc-lede">Dari gaji bruto sebulan ke gaji yang diterima: iuran BPJS pekerja, PPh 21 menurut tabel tarif efektif (PP 58/2023), dan biaya pemberi kerja. Setiap baris menyebut aturannya.</p>
+  <nav class="ui-seg calc-nav" aria-label="Kalkulator"><a href="/kalkulator-gaji.html" aria-current="page">Gaji bersih</a><a href="/kalkulator-pph21.html">PPh 21</a><a href="/kalkulator-bpjs.html">BPJS</a></nav>
   <div class="calc-grid">
-    <form class="calc-form" aria-label="Masukan">
+    <form class="ui-card calc-form" aria-label="Masukan">
       <fieldset><legend>Gaji</legend>
         <label class="pick"><input type="radio" name="mode" value="gross" checked><span>Isi gaji bruto sebulan</span></label>
         <label class="pick"><input type="radio" name="mode" value="umk"><span>Pakai UMK<small>Gaji sebesar UMK kabupaten/kota terbaru di data kami.</small></span></label>
-        <label class="f">Gaji bruto sebulan (Rp)
-          <input id="gross" name="gross" type="text" inputmode="numeric" autocomplete="off" value="10.000.000">
+        <label class="ui-field">Gaji bruto sebulan (Rp)
+          <input id="gross" class="ui-input" name="gross" type="text" inputmode="numeric" autocomplete="off" value="10.000.000">
         </label>
         <div id="umk-box" hidden>
-          <label class="f">Provinsi <select id="prov" name="prov"></select></label>
-          <label class="f">Kabupaten/kota <select id="regency" name="regency" disabled><option value="">Pilih kabupaten/kota</option></select></label>
+          <label class="ui-field">Provinsi <select class="ui-select" id="prov" name="prov"></select></label>
+          <label class="ui-field">Kabupaten/kota <select class="ui-select" id="regency" name="regency" disabled><option value="">Pilih kabupaten/kota</option></select></label>
           <p id="umk-note" class="explain"></p>
         </div>
       </fieldset>
-      <label class="f">Status PTKP
-        <select id="ptkp" name="ptkp"><option value="TK/0">TK/0</option><option value="TK/1">TK/1</option><option value="TK/2">TK/2</option><option value="TK/3">TK/3</option><option value="K/0">K/0</option><option value="K/1">K/1</option><option value="K/2">K/2</option><option value="K/3">K/3</option></select>
+      <label class="ui-field">Status PTKP
+        <select class="ui-select" id="ptkp" name="ptkp"><option value="TK/0">TK/0</option><option value="TK/1">TK/1</option><option value="TK/2">TK/2</option><option value="TK/3">TK/3</option><option value="K/0">K/0</option><option value="K/1">K/1</option><option value="K/2">K/2</option><option value="K/3">K/3</option></select>
         <small>TK tidak kawin, K kawin, angka setelah garis miring adalah jumlah tanggungan.</small>
       </label>
-      <label class="f">Kelas risiko JKK
-        <select id="jkk" name="jkk"><option value="sangat_rendah">Sangat rendah (0,10%)</option><option value="rendah">Rendah (0,40%)</option><option value="sedang">Sedang (0,75%)</option><option value="tinggi">Tinggi (1,13%)</option><option value="sangat_tinggi">Sangat tinggi (1,60%)</option></select>
+      <label class="ui-field">Kelas risiko JKK
+        <select class="ui-select" id="jkk" name="jkk"><option value="sangat_rendah">Sangat rendah (0,10%)</option><option value="rendah">Rendah (0,40%)</option><option value="sedang">Sedang (0,75%)</option><option value="tinggi">Tinggi (1,13%)</option><option value="sangat_tinggi">Sangat tinggi (1,60%)</option></select>
         <small>Ditentukan menurut jenis usaha pemberi kerja.</small>
       </label>
       <fieldset><legend>Program BPJS</legend>
         <label class="pick"><input id="jp" type="checkbox" checked><span>Jaminan Pensiun (JP)</span></label>
         <label class="pick"><input id="jkn" type="checkbox" checked><span>BPJS Kesehatan (JKN)<small>Batas upah Rp12.000.000.</small></span></label>
       </fieldset>
-      <label class="f">Batas upah JP (opsional)
-        <input id="jpcap" name="jpcap" type="text" inputmode="numeric" autocomplete="off" placeholder="10.547.400">
+      <label class="ui-field">Batas upah JP (opsional)
+        <input id="jpcap" class="ui-input" name="jpcap" type="text" inputmode="numeric" autocomplete="off" placeholder="10.547.400">
         <small>Bawaan Rp10.547.400 per bulan (2026, situs BPJS Ketenagakerjaan). Isi angka lain bila batas Anda berbeda.</small>
       </label>
       <label class="pick"><input id="jkn-tax" type="checkbox" checked><span>Premi JKN dari pemberi kerja dihitung sebagai penghasilan<small>Premi JKK dan JKM selalu dihitung.</small></span></label>
-      <label class="f">Bulan pajak
-        <select id="month" name="month"><option value="monthly">Januari sampai November (tarif efektif bulanan)</option><option value="december">Desember (hitung ulang setahun)</option></select>
+      <label class="ui-field">Bulan pajak
+        <select class="ui-select" id="month" name="month"><option value="monthly">Januari sampai November (tarif efektif bulanan)</option><option value="december">Desember (hitung ulang setahun)</option></select>
       </label>
     </form>
     <section class="calc-out" aria-live="polite" aria-label="Hasil">
-      <div id="result"><noscript><p class="notice">Kalkulator ini membutuhkan JavaScript.</p></noscript></div>
+      <div id="result"><noscript><p class="ui-alert">Kalkulator ini membutuhkan JavaScript.</p></noscript></div>
     </section>
   </div>
 </main>

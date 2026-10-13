@@ -14,29 +14,28 @@
 <body data-page="pph21">
 <a class="skip" href="#main">Lewati ke kalkulator</a>
 <!--HEADER:kalkulator-->
+<header class="hero hero-sm"><div class="hero-in"><p class="hero-eyebrow">Kalkulator</p><h1>Kalkulator PPh 21</h1><p class="hero-lead">PPh 21 pegawai tetap menurut tarif efektif bulanan (TER) dari PP 58/2023, atau hitung ulang Desember. Masukkan penghasilan bruto sebulan, yaitu gaji ditambah tunjangan dan premi asuransi yang dibayar pemberi kerja.</p></div></header>
 <main id="main" class="calc-main" tabindex="-1">
-  <nav class="calc-nav" aria-label="Kalkulator"><a href="/kalkulator-gaji.html">Gaji bersih</a><a href="/kalkulator-pph21.html" aria-current="page">PPh 21</a><a href="/kalkulator-bpjs.html">BPJS</a></nav>
-  <h1>Kalkulator PPh 21</h1>
-  <p class="calc-lede">PPh 21 pegawai tetap menurut tarif efektif bulanan (TER) dari PP 58/2023, atau hitung ulang Desember. Masukkan penghasilan bruto sebulan, yaitu gaji ditambah tunjangan dan premi asuransi yang dibayar pemberi kerja.</p>
+  <nav class="ui-seg calc-nav" aria-label="Kalkulator"><a href="/kalkulator-gaji.html">Gaji bersih</a><a href="/kalkulator-pph21.html" aria-current="page">PPh 21</a><a href="/kalkulator-bpjs.html">BPJS</a></nav>
   <div class="calc-grid">
-    <form class="calc-form" aria-label="Masukan">
-      <label class="f">Penghasilan bruto sebulan (Rp)
-        <input id="gross" name="gross" type="text" inputmode="numeric" autocomplete="off" value="10.000.000">
+    <form class="ui-card calc-form" aria-label="Masukan">
+      <label class="ui-field">Penghasilan bruto sebulan (Rp)
+        <input id="gross" class="ui-input" name="gross" type="text" inputmode="numeric" autocomplete="off" value="10.000.000">
       </label>
-      <label class="f">Status PTKP
-        <select id="ptkp" name="ptkp"><option value="TK/0">TK/0</option><option value="TK/1">TK/1</option><option value="TK/2">TK/2</option><option value="TK/3">TK/3</option><option value="K/0">K/0</option><option value="K/1">K/1</option><option value="K/2">K/2</option><option value="K/3">K/3</option></select>
+      <label class="ui-field">Status PTKP
+        <select class="ui-select" id="ptkp" name="ptkp"><option value="TK/0">TK/0</option><option value="TK/1">TK/1</option><option value="TK/2">TK/2</option><option value="TK/3">TK/3</option><option value="K/0">K/0</option><option value="K/1">K/1</option><option value="K/2">K/2</option><option value="K/3">K/3</option></select>
         <small>TK tidak kawin, K kawin, angka setelah garis miring adalah jumlah tanggungan.</small>
       </label>
-      <label class="f">Bulan pajak
-        <select id="month" name="month"><option value="monthly">Januari sampai November (tarif efektif bulanan)</option><option value="december">Desember (hitung ulang setahun)</option></select>
+      <label class="ui-field">Bulan pajak
+        <select class="ui-select" id="month" name="month"><option value="monthly">Januari sampai November (tarif efektif bulanan)</option><option value="december">Desember (hitung ulang setahun)</option></select>
       </label>
-      <label class="f">Iuran JHT dan JP pekerja sebulan (Rp)
-        <input id="pension" name="pension" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      <label class="ui-field">Iuran JHT dan JP pekerja sebulan (Rp)
+        <input id="pension" class="ui-input" name="pension" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
         <small>Hanya dipakai untuk hitung ulang Desember, sebagai pengurang.</small>
       </label>
     </form>
     <section class="calc-out" aria-live="polite" aria-label="Hasil">
-      <div id="result"><noscript><p class="notice">Kalkulator ini membutuhkan JavaScript.</p></noscript></div>
+      <div id="result"><noscript><p class="ui-alert">Kalkulator ini membutuhkan JavaScript.</p></noscript></div>
     </section>
   </div>
 </main>
