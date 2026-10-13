@@ -1,3 +1,14 @@
+# Refnusa 2026-10-13: wave1 shipped (read this section first)
+
+- **Shipped (master = build/wave1 ba15f04, 216 tests):** UMP/UMK wage history, KBLI and small tables,
+  food prices, map v2 plus map-ux redesign, BPS stats indicators, per-region static pages (UMP, prayer
+  times, postal codes, holidays), `grafik.html` charts, salary calculators (`/v1/calc/net-salary`),
+  embeddable widgets (`/widget/`), Opus review fixes (fbefe1f).
+- **Next step:** restyle the map, calculator, widget and region pages from the operator's UI sample
+  image. Operator review notes are in `_local_state/OVERNIGHT-QUEUE.md` (map: no labels, no sea rings,
+  no white province outlines, bad palette; calculator, widget and UMP Aceh page too plain). Build
+  locally, deploy only after the operator approves.
+
 # Refnusa progress, 2026-10-12 evening (handover before compaction)
 
 **Read this first.** Then read `docs/superpowers/plans/2026-10-12-tonight-and-visualization.md` (the
