@@ -59,33 +59,6 @@ const ICONS = {
 const icon = (n) => sv('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true', focusable: 'false' }, sv('path', { d: ICONS[n] }));
 for (const e of document.querySelectorAll('[data-icon]')) e.replaceChildren(icon(e.dataset.icon));
 
-/* ---------- OKLCH ramps, converted to sRGB here ---------- */
-function oklab2lin(L, C, H) {
-  const r = (H * Math.PI) / 180, a = C * Math.cos(r), b = C * Math.sin(r);
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
-}
-const gamma = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
-function oklch(L, C, H) {
-  let c = C;
-  for (let i = 0; i < 24; i++, c *= 0.93) {
-    const lin = oklab2lin(L, c, H);
-    if (lin.every((v) => v >= -0.0005 && v <= 1.0005)) return `#${lin.map((v) => Math.round(255 * Math.min(1, Math.max(0, gamma(v)))).toString(16).padStart(2, '0')).join('')}`;
-  }
-  return '#808080';
-}
-// Five perceptually even steps (lightness moves in equal strides); the dark theme runs low to high lightness.
-const RAMPS = {
-  c: { H: [262, 262, 264, 266, 268], C: [0.03, 0.065, 0.1, 0.13, 0.14], light: [0.95, 0.85, 0.72, 0.56, 0.4], dark: [0.4, 0.47, 0.55, 0.64, 0.74], Cd: [0.03, 0.07, 0.1, 0.14, 0.17] },
-  b: { H: [95, 78, 55, 40, 30], C: [0.06, 0.11, 0.15, 0.16, 0.12], light: [0.96, 0.88, 0.76, 0.6, 0.42], dark: [0.4, 0.46, 0.54, 0.63, 0.72], Cd: [0.025, 0.07, 0.11, 0.15, 0.19], Hd: [60, 55, 48, 40, 32] }
-};
-function applyRamps() {
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  for (const [p, r] of Object.entries(RAMPS)) for (let i = 0; i < 5; i++) document.body.style.setProperty(`--${p}${i}`, oklch((dark ? r.dark : r.light)[i], (dark ? r.Cd : r.C)[i], (dark && r.Hd ? r.Hd : r.H)[i]));
-}
-applyRamps();
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyRamps);
-
 /* ---------- dataset helpers ---------- */
 const isFood = () => state.dataset === 'pangan';
 const isStat = () => state.dataset === 'stat';
@@ -335,7 +308,6 @@ function paint() {
   renderHeadline();
   renderKpis();
   renderRank();
-  scheduleLabels();
   if (state.view === 'table') renderTable();
 }
 
@@ -370,6 +342,9 @@ function renderHeadline() {
   const idle = mode() === 'idle';
   $('back').hidden = !state.prov;
   $('where').textContent = state.prov ? shortName(regionName(state.prov)) : 'Seluruh Indonesia';
+  const bt = idle ? `Upah minimum ${shortName(regionName(state.prov))}` : state.dataset === 'ump' ? 'Upah minimum provinsi' : state.dataset === 'umk' ? 'Upah minimum kabupaten/kota' : dsLabel();
+  $('band-title').textContent = `${bt}, ${periodText()}`;
+  $('band-desc').textContent = idle ? 'Pilih UMK kabupaten/kota untuk nilai tiap wilayah.' : summary.n ? `Bandingkan ${summary.n} ${noun()}. Arahkan kursor untuk melihat nilainya.` : 'Belum ada data untuk periode ini.';
   $('hl-label').textContent = idle ? `UMP ${shortName(regionName(state.prov))}, ${periodText()}` : `${dsLabel()}, ${periodText()}`;
   const fig = $('hl-fig'), sub = $('hl-sub');
   if (idle) {
@@ -430,7 +405,7 @@ function renderRank() {
   const list = $('rank-list');
   list.replaceChildren();
   const idle = mode() === 'idle';
-  document.querySelector('#rank .seg').hidden = idle || !summary.n;
+  document.querySelector('#rank .ui-seg').hidden = idle || !summary.n;
   $('rank-title').textContent = idle ? `Kabupaten/kota di ${regionName(state.prov)}` : 'Peringkat wilayah';
   $('rank-top').setAttribute('aria-pressed', String(state.rank === 'top'));
   $('rank-low').setAttribute('aria-pressed', String(state.rank === 'low'));
@@ -447,51 +422,6 @@ function renderRank() {
     li.append(h('div', { class: 'bar-t' }, fill));
     list.append(li);
   }
-}
-
-/* ---------- labels on the map: names and short values, hidden where crowded ---------- */
-const labelEls = new Map();
-let labelRaf = 0;
-function scheduleLabels() { if (!labelRaf) labelRaf = requestAnimationFrame(placeLabels); }
-function placeLabels() {
-  labelRaf = 0;
-  const box = $('labels');
-  const ctm = mapEl.getScreenCTM(), wr = mapEl.getBoundingClientRect();
-  if (!ctm || state.view === 'table' || !regions.length || !bboxes.length) { for (const e of labelEls.values()) e.hidden = true; return; }
-  const sc = ctm.a, minW = kabLevel() || state.prov ? 64 : 76;
-  const cand = [];
-  regions.forEach((r, i) => {
-    const bb = bboxes[i], w = bb.width * sc, hgt = bb.height * sc;
-    if (w < minW || hgt < 18) return;
-    const sx = ctm.a * r.x + ctm.e - wr.left, sy = ctm.d * r.y + ctm.f - wr.top;
-    if (sx < 0 || sy < 0 || sx > wr.width || sy > wr.height) return;
-    cand.push({ i, r, sx, sy, area: w * hgt });
-  });
-  cand.sort((a, b) => b.area - a.area);
-  const placed = [], show = new Set();
-  const avoid = [...document.querySelectorAll('.chrome')].filter((e) => e.offsetParent && getComputedStyle(e).position === 'absolute').map((e) => { const b = e.getBoundingClientRect(); return { x0: b.left - wr.left - 6, y0: b.top - wr.top - 6, x1: b.right - wr.left + 6, y1: b.bottom - wr.top + 6 }; });
-  for (const c of cand) {
-    if (placed.length >= 70) break;
-    const row = valueOf(c.r.c), nm = shortName(c.r.n);
-    if (!row && kabLevel() && !state.prov) continue;
-    const w = Math.max(nm.length * 6.1, row ? shortMoney(row.value).length * 6.6 : 0) + 16, hh = row ? 34 : 18;
-    c.sx = Math.min(wr.width - w / 2 - 8, Math.max(w / 2 + 8, c.sx)); c.sy = Math.min(wr.height - hh / 2 - 8, Math.max(hh / 2 + 8, c.sy));
-    const box1 = { x0: c.sx - w / 2, x1: c.sx + w / 2, y0: c.sy - hh / 2, y1: c.sy + hh / 2 };
-    if ([...placed, ...avoid].some((p) => box1.x0 < p.x1 && box1.x1 > p.x0 && box1.y0 < p.y1 && box1.y1 > p.y0)) continue;
-    placed.push(box1);
-    let el = labelEls.get(c.i);
-    if (!el) { el = h('div', { class: 'lab' }); labelEls.set(c.i, el); box.append(el); }
-    const sig = `${c.r.c}|${row?.value ?? ''}|${mode()}`;
-    if (el.dataset.sig !== sig) {
-      el.dataset.sig = sig;
-      el.className = row ? 'lab' : 'lab plain';
-      el.replaceChildren(h('span', {}, nm), ...(row ? [h('b', {}, shortMoney(row.value))] : []));
-    }
-    el.hidden = false;
-    el.style.transform = `translate(${Math.round(c.sx)}px, ${Math.round(c.sy)}px) translate(-50%, -50%)`;
-    show.add(c.i);
-  }
-  for (const [i, e] of labelEls) if (!show.has(i)) e.hidden = true;
 }
 
 async function render() {
@@ -524,8 +454,6 @@ async function render() {
     });
     svg.replaceChildren(land, sv('path', { class: 'ol selected', id: 'ol-sel' }), sv('path', { class: 'ol hover', id: 'ol-hover' }));
     bboxes = [...land.children].map((p) => p.getBBox());
-    for (const e of labelEls.values()) e.remove();
-    labelEls.clear();
     renderedGeo = file;
     setBase(g.viewBox);
     $('skeleton').hidden = true;
@@ -564,7 +492,6 @@ function applyVp() {
   $('zoom-out').disabled = vp.w >= fw - 0.01;
   const ht = home();
   $('zoom-reset').disabled = Math.abs(vp.w - ht.w) < 0.5 && Math.abs(vp.cx - ht.cx) < 0.5 && Math.abs(vp.cy - ht.cy) < 0.5;
-  scheduleLabels();
 }
 // A new geometry: show all of it.
 function setBase(vb) {
@@ -755,7 +682,7 @@ function openSheet(r, opts = {}) {
   }
   const provOf = kabLevel() && !state.prov ? r.c.slice(0, 2) : null;
   if (canDrill() || provOf) {
-    const go = h('button', { type: 'button', class: 'btn solid go' }, provOf ? 'Perbesar ke provinsinya' : 'Buka kabupaten/kota');
+    const go = h('button', { type: 'button', class: 'ui-btn go' }, provOf ? 'Perbesar ke provinsinya' : 'Buka kabupaten/kota');
     go.addEventListener('click', () => drill(provOf ?? r.c));
     body.append(go);
   }
@@ -778,9 +705,8 @@ function syncView() {
   $('view-map').setAttribute('aria-pressed', String(!t));
   $('view-table').setAttribute('aria-pressed', String(t));
   $('map').hidden = t;
-  $('labels').hidden = t;
   $('table-wrap').hidden = !t;
-  if (t) renderTable(); else scheduleLabels();
+  if (t) renderTable();
   hideTip();
 }
 function syncControls() {
