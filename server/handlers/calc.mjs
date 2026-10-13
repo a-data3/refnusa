@@ -27,7 +27,7 @@ export function netSalary(db, args) {
   }
   try {
     const out = calcNetSalary({
-      gross: g, ptkp: args.ptkp, jkk_band: args.jkk_band, jp: args.jp !== 'false', jkn: args.jkn !== 'false',
+      gross: g, ptkp: args.ptkp, jkk_band: args.jkk_band ?? 'sangat_rendah', jp: args.jp !== 'false', jkn: args.jkn !== 'false',
       jp_cap: args.jp_cap, month: args.month, jkn_employer_taxable: args.jkn_employer_taxable !== 'false'
     }, calcData(calcRows(db)));
     return umk ? { umk, ...out } : out;

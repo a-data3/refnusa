@@ -183,7 +183,7 @@ export const ROUTES = [
     params: { gross: { type: 'integer', min: 0, max: 1000000000, description: 'Monthly gross salary in rupiah; omit when regency_code is given' },
       regency_code: { type: 'string', pattern: /^\d{2}\.\d{2}$/, format: 'like 32.73', description: 'Use this kabupaten/kota newest UMK as the gross, optional' },
       ptkp: { type: 'string', required: true, upper: true, enum: ['TK/0', 'TK/1', 'TK/2', 'TK/3', 'K/0', 'K/1', 'K/2', 'K/3'], description: 'PTKP status' },
-      jkk_band: { type: 'string', required: true, enum: ['sangat_rendah', 'rendah', 'sedang', 'tinggi', 'sangat_tinggi'], description: 'JKK risk band of the employer' },
+      jkk_band: { type: 'string', enum: ['sangat_rendah', 'rendah', 'sedang', 'tinggi', 'sangat_tinggi'], description: 'JKK risk band of the employer; default sangat_rendah (the lowest band, 0,24%)' },
       jp: { type: 'string', enum: ['true', 'false'], description: 'Whether Jaminan Pensiun applies, default true' },
       jkn: { type: 'string', enum: ['true', 'false'], description: 'Whether BPJS Kesehatan applies, default true' },
       jp_cap: { type: 'integer', min: 1, max: 1000000000, description: 'JP wage cap in rupiah; default is the stored 2026 cap (Rp10.547.400), give it to use another' },

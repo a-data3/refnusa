@@ -669,18 +669,18 @@ indexnow_ping() {
     return 0
   fi
   # every sitemap-*.xml, at most 10000 URLs per request (the IndexNow limit)
-  local list part code body n=0
-  list=$(mktemp)
+  local list part code n=0 bodyf
+  list=$(mktemp); bodyf=$(mktemp)
   grep -ho '<loc>[^<]*</loc>' "$dir"/sitemap-*.xml | sed -e 's#</*loc>##g' -e 's/.*/"&"/' > "$list"
   split -l 10000 "$list" "$list.part."
   for part in "$list".part.*; do
     urls=$(paste -sd, "$part")
-    body="{\"host\":\"$HOST\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"$key_url\",\"urlList\":[$urls]}"
+    printf '%s' "{\"host\":\"$HOST\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"$key_url\",\"urlList\":[$urls]}" > "$bodyf"
     code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST https://api.indexnow.org/indexnow \
-      -H 'Content-Type: application/json; charset=utf-8' -d "$body" || true)
+      -H 'Content-Type: application/json; charset=utf-8' --data-binary @"$bodyf" || true)
     n=$((n + 1)); say "indexnow: batch $n, HTTP $code, $(wc -l < "$part") URLs"
   done
-  rm -f "$list" "$list".part.*
+  rm -f "$list" "$bodyf" "$list".part.*
 }
 
 cmd_deploy() {

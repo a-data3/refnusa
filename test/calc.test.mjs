@@ -148,8 +148,8 @@ test('regency_code uses the newest UMK as the gross and says which decree it cam
   assert.equal((await api(s.base, q({ regency_code: '99.99', ptkp: 'TK/0', jkk_band: 'rendah' }))).status, 404);
 });
 
-test('route errors: missing gross, bad status, bad band, bad number, missing band', async () => {
-  const bad = [{ ptkp: 'TK/0', jkk_band: 'rendah' }, { gross: '1000000', ptkp: 'K/I/0', jkk_band: 'rendah' }, { gross: '1000000', ptkp: 'TK/0', jkk_band: 'x' }, { gross: '-5', ptkp: 'TK/0', jkk_band: 'rendah' }, { gross: '1000000', ptkp: 'TK/0' }];
+test('route errors: missing gross, bad status, bad band, bad number', async () => {
+  const bad = [{ ptkp: 'TK/0', jkk_band: 'rendah' }, { gross: '1000000', ptkp: 'K/I/0', jkk_band: 'rendah' }, { gross: '1000000', ptkp: 'TK/0', jkk_band: 'x' }, { gross: '-5', ptkp: 'TK/0', jkk_band: 'rendah' }];
   for (const o of bad) {
     const r = await api(s.base, q(o));
     assert.equal(r.status, 400, JSON.stringify(o));
@@ -179,4 +179,11 @@ test('the disclaimer line is in the page script and nothing else loads from outs
   const js = readFileSync(`${ROOT}site/calc-ui.js`, 'utf8');
   assert.match(js, /Perkiraan berdasarkan aturan yang berlaku; slip gaji resmi dari pemberi kerja yang menentukan\./);
   assert.doesNotMatch(js, /https?:\/\//);
+});
+
+test('jkk_band defaults to sangat_rendah when omitted', async () => {
+  const a = await api(s.base, q({ gross: '10000000', ptkp: 'TK/0' }));
+  const b = await api(s.base, q({ gross: '10000000', ptkp: 'TK/0', jkk_band: 'sangat_rendah' }));
+  assert.equal(a.status, 200);
+  assert.deepEqual(a.body, b.body);
 });
