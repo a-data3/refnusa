@@ -1,32 +1,39 @@
-/* Embeddable widgets. Colours and fonts come from /tokens.css (which also reads ?tema= as data-tema), so the frame never depends on the host page. */
+/* Embeddable widgets, brand book 13 "Embed widget frame": hairline card, 12 px radius, source line left and the Refnusa backlink right in Red Hat Mono.
+   Colours and fonts come from /tokens.css (which also reads ?tema= as data-tema), so the frame never depends on the host page. */
 :root { --c0: var(--seq-2); --c1: var(--seq-4); --c2: var(--seq-6); --c3: var(--seq-8); --c4: var(--seq-10); --nd: var(--map-nodata); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { color-scheme: light dark; }
-body { font: 400 14px/1.5 var(--font-text); color: var(--text); background: var(--surface); padding: 4px; }
-.card { border: 1px solid var(--border-strong); border-radius: 8px; padding: 14px 16px; }
-h1 { font-size: 15px; font-weight: 600; line-height: 1.3; }
+body { font: 400 14px/1.5 var(--font-text); color: var(--text); background: transparent; padding: 4px; font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-md); }
+.label { font-size: 12px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--text-muted); }
+h1 { font: 700 15px/1.3 var(--font-display); margin-top: 2px; }
 .sub { color: var(--text-muted); font-size: 12.5px; }
-.src { color: var(--text-muted); font-size: 12px; margin-top: 8px; }
-.credit { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
-.credit a::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; background: url(/brand/refnusa-mark-light.svg) center / contain no-repeat; }
-:root[data-tema="gelap"] .credit a::before { background-image: url(/brand/refnusa-mark-dark.svg); }
-@media (prefers-color-scheme: dark) { :root:not([data-tema="terang"]) .credit a::before { background-image: url(/brand/refnusa-mark-dark.svg); } }
-.credit a, .src a { color: var(--primary); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); }
+.src { color: var(--text-muted); }
+.credit a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .err { color: var(--text-muted); padding: 8px 0; }
+.err + .credit { margin-top: 8px; font: 500 12px/1.4 var(--font-mono); }
 /* prayer times */
-.next { margin: 10px 0; padding: 8px 10px; background: var(--primary-soft); color: var(--primary-hover); border-radius: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.next b { font-weight: 600; }
-.next .t { font-variant-numeric: tabular-nums; }
+.next { margin: 12px 0; padding: 10px 12px; background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.next > span:first-child { display: flex; flex-direction: column; }
+.next b { font: 700 16px/1.3 var(--font-display); color: var(--text); }
+.next .t { font: 700 22px/1.2 var(--font-display); color: var(--primary); }
 .times { list-style: none; }
-.times li { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; }
-.times li.on { background: var(--surface-3); font-weight: 600; }
+.times li { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: var(--radius-md); }
+.times li + li { margin-top: 2px; }
+.times li.on { background: var(--primary); color: var(--on-primary); font-weight: 700; }
 .times li.minor { color: var(--text-muted); }
+.times li.minor.on { color: var(--on-primary); }
 /* UMP */
-.fig { font-size: 28px; font-weight: 600; line-height: 1.2; margin-top: 6px; font-variant-numeric: tabular-nums; }
-.spark { display: block; width: 100%; height: 56px; margin-top: 10px; }
-.spark polyline { fill: none; stroke: var(--primary); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.spark circle { fill: var(--primary); }
+.fig { font: 700 34px/1.15 var(--font-display); letter-spacing: -.02em; color: var(--primary); margin-top: 6px; }
+.note { color: var(--text-muted); font-size: 12.5px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--primary-hover); }
+.tag.up { background: var(--success-bg); color: var(--success); }
+.tag.dn { background: var(--danger-bg); color: var(--danger); }
+.spark { display: block; width: 100%; height: 64px; margin-top: 12px; }
+.spark polyline { fill: none; stroke: var(--primary); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.spark .area { fill: var(--primary); fill-opacity: .1; stroke: none; }
 .spark-axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); }
 .map { display: block; width: 100%; height: auto; margin-top: 8px; }
 .map path { stroke: var(--surface); stroke-width: 0.6px; vector-effect: non-scaling-stroke; fill-rule: evenodd; fill: var(--nd); }

@@ -1,10 +1,10 @@
-import { $, q, api, el, rupiah, credit } from './common.js';
+import { $, q, api, el, rupiah, credit, foot } from './common.js';
 
 const root = $('#root');
 const SVG = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs = {}) => { const e = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 const year = /^\d{4}$/.test(q.get('tahun') || '') ? q.get('tahun') : null;
-const source = (r) => el('p', { class: 'src' }, `Sumber: ${r.source_instrument}, berlaku ${r.effective_date}.`);
+const source = (r) => foot(`Sumber: ${r.source_instrument}, berlaku ${r.effective_date}.`);
 
 // One province: the figure, its source and a sparkline of every loaded year up to the one shown.
 async function card(code) {
@@ -16,9 +16,14 @@ async function card(code) {
   const x = (y) => (pts.length > 1 ? ((y - pts[0].year) / (row.year - pts[0].year)) * 296 + 2 : 150);
   const y = (v) => (hi === lo ? 28 : 54 - ((v - lo) / (hi - lo)) * 50);
   const chart = svg('svg', { class: 'spark', viewBox: '0 0 300 56', preserveAspectRatio: 'none', role: 'img', 'aria-label': `UMP ${row.province_name} ${pts[0].year} sampai ${row.year}` });
-  chart.append(svg('polyline', { points: pts.map((r) => `${x(r.year).toFixed(1)},${y(r.amount_idr).toFixed(1)}`).join(' ') }));
+  const line = pts.map((r) => `${x(r.year).toFixed(1)},${y(r.amount_idr).toFixed(1)}`);
+  chart.append(svg('polygon', { class: 'area', points: `${x(pts[0].year).toFixed(1)},56 ${line.join(' ')} ${x(row.year).toFixed(1)},56` }), svg('polyline', { points: line.join(' ') }));
   const axis = el('div', { class: 'spark-axis' }); axis.append(el('span', {}, String(pts[0].year)), el('span', {}, String(row.year)));
-  root.replaceChildren(el('h1', {}, `UMP ${row.province_name}`), el('p', { class: 'sub' }, `Tahun ${row.year}`), el('p', { class: 'fig' }, rupiah(row.amount_idr)), chart, axis, source(row), credit());
+  const prev = hist.find((r) => r.year === row.year - 1);
+  const pc = prev ? Math.round(((row.amount_idr - prev.amount_idr) / prev.amount_idr) * 1000) / 10 : null;
+  const note = el('p', { class: 'note' }, 'per bulan');
+  if (pc !== null) note.append(' ', el('span', { class: `tag ${pc >= 0 ? 'up' : 'dn'}` }, `${pc >= 0 ? '+' : ''}${String(pc).replace('.', ',')}% vs ${prev.year}`));
+  root.replaceChildren(el('p', { class: 'label' }, `UMP ${row.year}`), el('h1', {}, row.province_name), el('p', { class: 'fig' }, rupiah(row.amount_idr)), note, chart, axis, source(row));
 }
 
 // National mini-map: provinces shaded in five steps by that year's UMP.
@@ -40,7 +45,7 @@ async function peta() {
   }
   const legend = el('p', { class: 'legend' });
   legend.append(rupiah(sorted[0]), ...[0, 1, 2, 3, 4].map((i) => el('i', { class: 'c' + i })), rupiah(sorted[sorted.length - 1]));
-  root.replaceChildren(el('h1', {}, `UMP per provinsi ${d.year}`), map, legend, hover, el('p', { class: 'src' }, 'Sumber: keputusan gubernur tiap provinsi.'), credit());
+  root.replaceChildren(el('p', { class: 'label' }, `UMP ${d.year}`), el('h1', {}, 'UMP per provinsi'), map, legend, hover, foot('Sumber: keputusan gubernur tiap provinsi.'));
 }
 
 const code = /^\d{2}$/.test(q.get('provinsi') || '') ? q.get('provinsi') : null;
