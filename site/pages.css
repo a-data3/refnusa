@@ -19,7 +19,7 @@
 .spark figcaption { font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: var(--space-xs); }
 .sp-line { stroke: var(--on-surface-variant); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .sp-dot { fill: var(--primary); }
-.sp-txt { fill: var(--on-surface-variant); font-size: 11px; font-family: 'IBM Plex Sans', sans-serif; }
+.sp-txt { fill: var(--on-surface-variant); font-size: 11px; font-family: var(--font-text); }
 /* Keep real tables on small screens: site.css stacks tables, these are long data tables. */
 .pg table.flat thead { display: table-header-group; }
 .pg table.flat tbody { display: table-row-group; }

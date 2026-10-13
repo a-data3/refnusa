@@ -1070,7 +1070,7 @@ function exportSvg() {
   const cs = (el, p) => getComputedStyle(el).getPropertyValue(p);
   const bg = getComputedStyle($('mapview')).backgroundColor === 'rgba(0, 0, 0, 0)' ? cs($('mapwrap'), 'background-color') : getComputedStyle($('mapview')).backgroundColor;
   const ink = cs(document.body, 'color'), soft = cs($('legend-note'), 'color');
-  const font = { 'font-family': 'IBM Plex Sans, Arial, sans-serif' };
+  const font = { 'font-family': 'Red Hat Text, Arial, sans-serif' };
   const out = sv('svg', { xmlns: NS, width: W, height: H, viewBox: `0 0 ${W} ${H}` });
   out.append(sv('rect', { width: W, height: H, fill: bg }));
   const t1 = sv('text', { x: 28, y: 36, 'font-size': 24, 'font-weight': 600, fill: ink, ...font }); t1.textContent = `${mode() === 'idle' ? `UMP ${regionName(state.prov)}` : dsLabel()}, ${periodText()}`;

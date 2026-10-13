@@ -46,11 +46,11 @@ test('every marker and placeholder is filled; the page is indexable', () => {
 });
 
 test('the overview offers the MCP connect line as the first next step', () => {
-  const overview = /<section id="overview">([\s\S]*?)<\/section>/.exec(html)[1];
+  const overview = /<section id="quickstart">([\s\S]*?)<\/section>/.exec(html)[1];
   const connect = overview.indexOf('claude mcp add --transport http refnusa https://example.test/mcp');
-  assert.ok(connect > -1, 'connect line missing from #overview');
+  assert.ok(connect > -1, 'connect line missing from #quickstart');
   assert.ok(connect < overview.indexOf('GET /v1/holidays/2026-08-17'), 'connect line must come before the example request');
-  assert.ok(html.indexOf('claude mcp add') < html.indexOf('<h2'), 'connect line must come before the first h2');
+  assert.ok(html.indexOf('claude mcp add') < html.indexOf('<section id="datasets"'), 'connect line must come before the dataset and reference sections');
 });
 
 test('copy rules: no em dash, no emoji, sentence-case headings', () => {
@@ -109,7 +109,7 @@ test('an unloaded dataset answers with a real dataset_not_loaded example, not a 
 });
 
 for (const [width, height, theme] of [[375, 812, 'light'], [1024, 768, 'light'], [1440, 900, 'light'], [1440, 900, 'dark']]) {
-  test(`renders at ${width} px ${theme}: no sideways scroll, the two families load and Newsreader does not, one h1`, async () => {
+  test(`renders at ${width} px ${theme}: no sideways scroll, the brand families load and Newsreader does not, one h1`, async () => {
     const page = await browser.newPage();
     if (theme === 'dark') await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
     await page.setViewport({ width, height });
@@ -125,7 +125,7 @@ for (const [width, height, theme] of [[375, 812, 'light'], [1024, 768, 'light'],
     await page.screenshot({ path: `${ROOT}build/renders/${name}.png`, fullPage: true });
     await page.close();
     assert.ok(m.overflow <= 0, `horizontal overflow of ${m.overflow}px`);
-    for (const f of ['IBM Plex Sans', 'IBM Plex Mono']) assert.ok(m.families.includes(f), `${f} not loaded: ${m.families}`);
+    for (const f of ['Red Hat Display', 'Red Hat Text']) assert.ok(m.families.includes(f), `${f} not loaded: ${m.families}`);
     assert.ok(!m.families.includes('Newsreader'), `Newsreader still loaded: ${m.families}`);
     assert.equal(m.h1, 1);
   });
@@ -197,7 +197,7 @@ for (const theme of ['light', 'dark']) {
     if (theme === 'dark') await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
     await page.setViewport({ width: 1440, height: 900 });
     await page.goto(`${base}/index.html`, { waitUntil: 'load' });
-    const targets = { 'body text': '#overview p', 'secondary text': '.appbar-label', link: '#sources a[href^="http"]' };
+    const targets = { 'body text': '#overview p', 'secondary text': '.topnav a:not([aria-current])', link: '#sources a[href^="http"]' };
     for (const [name, sel] of Object.entries(targets)) {
       const s = await sample(page, sel);
       assert.ok(s, `${name}: no element matches ${sel}`);

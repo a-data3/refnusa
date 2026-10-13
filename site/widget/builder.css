@@ -11,7 +11,7 @@
   font: inherit; font-size: 0.875rem; color: var(--on-surface); background: var(--surface);
   border: 1px solid var(--outline); border-radius: 6px; padding: 6px 10px; min-height: 36px;
 }
-.builder textarea { width: 100%; font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; resize: vertical; line-height: 1.5; }
+.builder textarea { width: 100%; font-family: var(--font-mono); font-size: 0.8125rem; resize: vertical; line-height: 1.5; }
 .builder button { cursor: pointer; margin-top: var(--space-sm); background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); }
 .builder button:hover { background: var(--surface-container); }
 .note { font-size: 0.8125rem; color: var(--on-surface-variant); margin: var(--space-sm) 0 0; }

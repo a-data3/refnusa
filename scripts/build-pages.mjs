@@ -7,6 +7,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync, renameSync, exist
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prayerTimes } from '../server/prayer.mjs';
+import { header, footer, headLinks, social } from './shell.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const json = (f) => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'));
@@ -52,30 +53,25 @@ export function buildPages(origin, out, { now = new Date() } = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="__ORIGIN__${path}">
-<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+${headLinks()}
+${social({ title, desc, path })}
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/pages.css">
 <script type="application/ld+json">${ld}</script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke isi</a>
-<header class="appbar">
-  <div class="appbar-row">
-    <div class="appbar-left"><a class="wordmark" href="/">Refnusa</a><span class="appbar-label">Data rujukan Indonesia</span></div>
-  </div>
-</header>
+${header()}
 <main id="main" class="pg">
 <nav class="sections" aria-label="Bagian situs"><ul>${NAV.map(([h, t]) => `<li><a href="${h}"${h === `/${path.split('/')[1]}/` ? ' aria-current="true"' : ''}>${t}</a></li>`).join('')}</ul></nav>
 <nav class="crumbs" aria-label="Jejak halaman"><ol>${crumbHtml}</ol></nav>
 ${body}
-<footer>
-  <p>Refnusa menyajikan data rujukan Indonesia dengan sumber yang disebut di setiap angka. Data yang sama tersedia lewat <a href="/">API REST dan server MCP</a>.</p>
-</footer>
+<p class="pg-api">Data yang sama tersedia lewat <a href="/">API REST dan server MCP</a>.</p>
 </main>
+${footer()}
 ${script}</body>
 </html>
 `;

@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { ROUTES, runTool, ApiError } from '../server/routes.mjs';
 import { buildPages } from './build-pages.mjs';
+import { applyShell } from './shell.mjs';
 import { calcRows } from '../server/handlers/calc.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -195,7 +196,7 @@ function navHtml() {
   const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path).replaceAll('/', '/<wbr>')}</a>`; }).join('');
   const item = (id, text) => `<a class="nav-link" href="#${id}" data-nav-target="${id}">${text}</a>`;
   const page = (href, text) => `<div class="nav-group"><a class="nav-link" href="${href}">${text}</a></div>`;
-  return page('/peta.html', 'Peta') + page('/grafik.html', 'Grafik') + page('/kalkulator-gaji.html', 'Kalkulator') + page('/widget/', 'Widget') + `<div class="nav-group"><p class="nav-heading">Dokumentasi API</p>${item('overview', 'Overview')}${item('datasets', 'Datasets')}</div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
+  return `<div class="nav-group"><p class="nav-heading">Dokumentasi API</p>${item('overview', 'Overview')}${item('quickstart', 'Quickstart')}${item('datasets', 'Datasets')}</div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
 }
 
 function toolsListHtml() {
@@ -257,8 +258,10 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
   db.close();
   rmSync(out, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), out, { recursive: true });
-  for (const f of readdirSync(out).filter((n) => /\.(html|txt|xml)$/.test(n))) {
-    let text = readFileSync(join(out, f), 'utf8').replaceAll('__ORIGIN__', origin);
+  for (const f of [...readdirSync(out).filter((n) => /.(html|txt|xml)$/.test(n)), 'widget/index.html']) {
+    let text = readFileSync(join(out, f), 'utf8');
+    if (f.endsWith('.html')) text = applyShell(text, /<html lang="en"/.test(text) ? 'en' : 'id', f === 'index.html' ? '/' : f === 'widget/index.html' ? '/widget/' : `/${f}`);
+    text = text.replaceAll('__ORIGIN__', origin);
     for (const [marker, value] of Object.entries(blocks)) text = text.replaceAll(marker, value);
     writeFileSync(join(out, f), text);
   }
