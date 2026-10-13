@@ -44,11 +44,7 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
 }
 
 test('stylesheets other than tokens.css hold no hard-coded colour', () => {
-<<<<<<< HEAD
-  for (const f of ['site.css', 'pages.css', 'calc.css', 'widget/widget.css', 'widget/builder.css', 'map.css']) {
-=======
-  for (const f of ['site.css', 'pages.css', 'calc.css', 'charts.css', 'widget/widget.css', 'widget/builder.css']) {
->>>>>>> build/brand-calc
+  for (const f of ['site.css', 'pages.css', 'calc.css', 'charts.css', 'widget/widget.css', 'widget/builder.css', 'map.css']) {
     const text = readFileSync(join(SITE, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(text, /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/, f);
   }
