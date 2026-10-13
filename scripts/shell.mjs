@@ -46,6 +46,7 @@ export function header(active = '') {
     <a class="brand" href="/" aria-label="Refnusa, beranda">${img('lockup lt', 'refnusa-lockup-h-light')}${img('lockup dk', 'refnusa-lockup-h-dark', ' aria-hidden="true"')}${img('mark lt', 'refnusa-mark-light', ' aria-hidden="true"')}${img('mark dk', 'refnusa-mark-dark', ' aria-hidden="true"')}</a>
     <nav class="topnav" aria-label="Utama">${NAV.map(([id, href, text]) => `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
   </div>
+<script src="/nav.js" defer></script>
 </header>`;
 }
 

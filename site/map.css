@@ -265,16 +265,16 @@ body.map-page .site-footer-row { padding-block: 8px; }
 .mband-desc { margin: 4px 0 0; font-size: var(--fs-small); color: var(--band-muted); max-width: 60ch; }
 @media (max-width: 899px) { .mband::before { width: 45%; opacity: .45; } .mband-in { padding: 12px 12px 14px; } .mband-eyebrow { display: none; } .mband h1 { font-size: 1.375rem; } .mband-desc { font-size: var(--fs-xs); } }
 
-/* ---------- dark: strong colour always means more (low end near the ground, high end the strongest) ---------- */
+/* ---------- dark: strong colour always means more; every class keeps at least 1.5:1 against --map-bg (lowest class 1.7:1 blue, 1.9:1 warm) ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body.map-page {
-    --c0: var(--main-900); --c1: var(--main-800); --c2: var(--main-700); --c3: var(--main-500); --c4: var(--main-400);
-    --b0: var(--accent-950); --b1: var(--accent-800); --b2: var(--accent-600); --b3: var(--accent-500); --b4: var(--accent-400);
+    --c0: var(--main-700); --c1: var(--main-600); --c2: var(--main-500); --c3: var(--main-400); --c4: var(--main-300);
+    --b0: var(--accent-700); --b1: var(--accent-600); --b2: var(--accent-500); --b3: var(--accent-400); --b4: var(--accent-300);
   }
 }
 :root[data-theme="dark"] body.map-page {
-  --c0: var(--main-900); --c1: var(--main-800); --c2: var(--main-700); --c3: var(--main-500); --c4: var(--main-400);
-  --b0: var(--accent-950); --b1: var(--accent-800); --b2: var(--accent-600); --b3: var(--accent-500); --b4: var(--accent-400);
+  --c0: var(--main-700); --c1: var(--main-600); --c2: var(--main-500); --c3: var(--main-400); --c4: var(--main-300);
+  --b0: var(--accent-700); --b1: var(--accent-600); --b2: var(--accent-500); --b3: var(--accent-400); --b4: var(--accent-300);
 }
 
 /* ---------- desktop height budget: the ranking shows five rows at 900 px ---------- */

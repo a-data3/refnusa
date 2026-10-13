@@ -154,3 +154,9 @@ ul.yearcards { list-style: none; padding: 0; display: grid; gap: var(--space-3);
 .pg td.bar i.w20 { width: 100%; }
 
 .pg table.flat td.bar { width: 160px; min-width: 120px; }
+
+/* the chart is drawn in a 640-wide box and scaled down on phones; enlarge the text so it still lands near 11px or more */
+@media (max-width: 600px) {
+  .ch-txt { font-size: 23px; }
+  .ch-val { font-size: 26px; }
+}

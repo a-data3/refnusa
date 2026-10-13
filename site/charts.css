@@ -50,7 +50,7 @@
 .s3 { stroke: var(--s3); fill: var(--s3); } .s4 { stroke: var(--s4); fill: var(--s4); } .sm { stroke: var(--sm); fill: var(--sm); }
 .chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart .gapline { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 2 3; }
-.chart .gapnote { fill: var(--text-muted); font-size: 11px; stroke: none; }
+.chart .gapnote { fill: var(--text-muted); font-size: 12px; stroke: var(--surface); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
 .chart .ln.dash { stroke-dasharray: 6 4; }
 
 .bars .blabel { fill: var(--text); font-size: 13px; font-weight: 500; stroke: none; }

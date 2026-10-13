@@ -137,15 +137,17 @@ function lineChart(host, o) {
     for (const [x, y] of se.pts) {
       if (y == null) { pen = false; continue; }
       // o.maxStep: a jump wider than this between two points is a missing stretch, drawn as a break, never a bridge
-      if (last !== null && o.maxStep && x - last > o.maxStep) { pen = false; gaps.add(`${last}|${x}`); }
+      if (last !== null && o.maxStep && x - last > o.maxStep) pen = false;
       d += `${pen ? 'L' : 'M'}${f.sx(x).toFixed(1)} ${f.sy(y).toFixed(1)}`; pen = true; last = x;
     }
     f.svg.append(s('path', { class: `ln ${se.cls}${se.dash ? ' dash' : ''}`, d }));
     if (se.pts.length <= 14) for (const [x, y] of se.pts) if (y != null) f.svg.append(s('circle', { class: `mk ${se.cls}`, cx: f.sx(x), cy: f.sy(y), r: 3 }));
   }
+  // gaps come from the union of x values, so series that end in different years do not draw two labels
+  if (o.maxStep) for (let i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] > o.maxStep) gaps.add(`${xs[i - 1]}|${xs[i]}`);
   for (const g of gaps) {
     const [a, b] = g.split('|').map(Number), gx = f.sx((a + b) / 2);
-    f.svg.append(s('line', { class: 'gapline', x1: gx, x2: gx, y1: f.m.t, y2: f.H - f.m.b }), s('text', { class: 'gapnote', x: gx, y: f.m.t + 12, 'text-anchor': 'middle' }, b - a === 2 ? `${a + 1} belum ada` : `${a + 1}-${b - 1} belum ada`));
+    f.svg.append(s('line', { class: 'gapline', x1: gx, x2: gx, y1: f.m.t, y2: f.H - f.m.b }), s('text', { class: 'gapnote', x: gx - 5, y: f.m.t + 12, 'text-anchor': 'end' }, b - a === 2 ? `${a + 1} belum ada` : `${a + 1}-${b - 1} belum ada`));
   }
   const at = (x) => xs.reduce((b, v) => (Math.abs(v - x) < Math.abs(b - x) ? v : b), xs[0]);
   hover(f, host, {

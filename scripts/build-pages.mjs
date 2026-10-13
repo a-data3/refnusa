@@ -117,25 +117,28 @@ ${script}</body>
   const umkSeries = (code) => umkYears.filter((y) => umk.get(y).has(code)).map((y) => ({ year: y, row: umk.get(y).get(code) }));
   const umkInProv = (pc, y) => [...(umk.get(y)?.keys() ?? [])].filter((c) => c.startsWith(`${pc}.`)).map((c) => kabBy.get(c)).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, 'id'));
 
-  const jt = (n) => (n >= 1e6 ? `${nf.format(Math.round(n / 1e5) / 10)} jt` : nf.format(n));
+  const jt1 = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const jt = (n) => `${jt1.format(Math.round(n / 1e5) / 10)} jt`; // one short format on the axis: millions, one decimal
   // Line chart: three gridlines, area under the line, the shown year as an orange dot with its figure. Colours come from pages.css.
   function chart(series, cur, label) {
-    const W = 640, H = 220, L = 58, R = 18, T = 26, B = 28;
+    const W = 640, H = 250, L = 84, R = 18, T = 44, B = 40;
     const vals = series.map((s) => s.row.amount_idr);
     const lo = Math.min(...vals), hi = Math.max(...vals), y0 = series[0].year, y1 = series.at(-1).year;
     const X = (y) => (y1 === y0 ? (L + W - R) / 2 : L + ((y - y0) / (y1 - y0)) * (W - L - R));
     const Y = (v) => (hi === lo ? (T + H - B) / 2 : H - B - ((v - lo) / (hi - lo)) * (H - B - T));
     const f1 = (n) => Math.round(n);
-    const pts = series.map((s) => `${f1(X(s.year))},${f1(Y(s.row.amount_idr))}`);
+    // a missing year breaks the line (and the area) instead of bridging it
+    const runs = []; for (const s of series) { const r = runs.at(-1); if (r && r.at(-1).year === s.year - 1) r.push(s); else runs.push([s]); }
+    const P = (s) => `${f1(X(s.year))},${f1(Y(s.row.amount_idr))}`;
     const base = H - B;
     const c = series.find((s) => s.year === cur);
     const ticks = hi === lo ? [lo] : [lo, (lo + hi) / 2, hi];
     const grid = ticks.map((v) => `<line class="ch-grid" x1="${L}" x2="${W - R}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="ch-txt" x="${L - 8}" y="${f1(Y(v) + 4)}" text-anchor="end">${jt(v)}</text>`).join('');
-    const dots = series.length <= 12 ? series.filter((s) => s.year !== cur).map((s) => `<circle class="ch-pt" cx="${f1(X(s.year))}" cy="${f1(Y(s.row.amount_idr))}" r="3"/>`).join('') : '';
+    const dots = series.length <= 12 || runs.length > 1 ? series.filter((s) => s.year !== cur).map((s) => `<circle class="ch-pt" cx="${f1(X(s.year))}" cy="${f1(Y(s.row.amount_idr))}" r="3"/>`).join('') : '';
     const cx = c ? X(cur) : 0;
     const mark = c ? `<circle class="ch-dot" cx="${f1(cx)}" cy="${f1(Y(c.row.amount_idr))}" r="5.5"/><text class="ch-val" x="${f1(cx)}" y="${f1(Y(c.row.amount_idr) - 12)}" text-anchor="${cx > W * 0.75 ? 'end' : cx < W * 0.25 ? 'start' : 'middle'}">${rp(c.row.amount_idr)}</text>` : '';
-    const xl = [y0, ...(c && cur !== y0 && cur !== y1 ? [cur] : []), ...(y1 !== y0 ? [y1] : [])].map((y) => `<text class="ch-txt" x="${f1(X(y))}" y="${H - 8}" text-anchor="${y === y0 && y !== cur ? 'start' : y === y1 && y !== cur ? 'end' : 'middle'}">${y}</text>`).join('');
-    return `<figure class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}: ${rp(vals[0])} pada ${y0} menjadi ${rp(vals.at(-1))} pada ${y1}">${grid}<path class="ch-area" d="M${f1(X(y0))},${base} L${pts.join(' L')} L${f1(X(y1))},${base}Z"/><polyline class="ch-line" fill="none" points="${pts.join(' ')}"/>${dots}${mark}${xl}</svg><figcaption>${esc(label)}, ${y0} sampai ${y1}: terendah ${rp(lo)}, tertinggi ${rp(hi)}.${c ? ` Titik jingga menandai ${cur}.` : ''}</figcaption></figure>`;
+    const xl = [y0, ...(c && cur !== y0 && cur !== y1 ? [cur] : []), ...(y1 !== y0 ? [y1] : [])].map((y) => `<text class="ch-txt" x="${f1(X(y))}" y="${H - 10}" text-anchor="${y === y0 ? 'start' : y === y1 ? 'end' : 'middle'}">${y}</text>`).join('');
+    return `<figure class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}: ${rp(vals[0])} pada ${y0} menjadi ${rp(vals.at(-1))} pada ${y1}">${grid}${runs.map((r) => `<path class="ch-area" d="M${f1(X(r[0].year))},${base} L${r.map(P).join(' L')} L${f1(X(r.at(-1).year))},${base}Z"/><polyline class="ch-line" fill="none" points="${r.map(P).join(' ')}"/>`).join('')}${dots}${mark}${xl}</svg><figcaption>${esc(label)}, ${y0} sampai ${y1}: terendah ${rp(lo)}, tertinggi ${rp(hi)}.${c ? ` Titik jingga menandai ${cur}.` : ''}</figcaption></figure>`;
   }
 
   function wageTable(series, base, nameCol, cur) {
