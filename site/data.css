@@ -1,0 +1,7 @@
+/* Catalogue pages (/data/): status tag, per-row details, changelog list. Tokens only. */
+.ui-tag.warn { background: var(--warning-bg); color: var(--warning); }
+.catalog-table td { vertical-align: top; }
+.catalog-table td details { margin-top: var(--space-2); }
+.catalog-table td details p { max-width: 36ch; }
+.changelog-list { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-3); }
+.changelog-list li { overflow-wrap: anywhere; }

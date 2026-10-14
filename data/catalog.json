@@ -248,12 +248,7 @@
       "prayer-reference.json"
     ],
     "checked": null,
-    "downloads": [
-      {
-        "table": "prayer_method",
-        "file": "metode-jadwal-sholat"
-      }
-    ],
+    "downloads": [],
     "hub": "/jadwal-sholat/"
   },
   "plate_prefixes": {
@@ -573,6 +568,10 @@
       {
         "table": "food_prices",
         "file": "harga-pangan-bulanan"
+      },
+      {
+        "table": "food_prices_latest",
+        "file": "harga-pangan-terbaru"
       }
     ],
     "hub": null

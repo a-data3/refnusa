@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { startServer, api, rpc, notLoadedDb } from './helpers.mjs';
 import { ROUTES } from '../server/routes.mjs';
 
-const TOOLS = ['get_holidays', 'check_holiday', 'get_ump', 'get_ump_history', 'get_umk', 'get_umk_history', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
+const TOOLS = ['list_datasets', 'get_holidays', 'check_holiday', 'get_ump', 'get_ump_history', 'get_umk', 'get_umk_history', 'get_wilayah', 'get_postal_code', 'reverse_postal_code',
   'get_pph21_ter', 'get_ptkp', 'get_prayer_times', 'get_bpjs_rates', 'get_bank_codes', 'get_fuel_prices', 'list_food_commodities', 'get_food_prices_latest', 'get_food_price_series', 'get_passport_fees', 'search_kbli', 'get_kbli', 'get_tax_rates', 'get_ojol_tariffs', 'get_zakat', 'get_het_prices', 'list_stat_indicators', 'get_stat_values', 'get_stat_series', 'validate_nik', 'validate_plate', 'calculate_net_salary'];
 let s;
 before(async () => { s = await startServer(); });
@@ -84,7 +84,7 @@ test('tools/call with a missing argument is a tool error that names the argument
 
 test('protocol errors: unknown tool, unknown method, batch, bad JSON, GET', async () => {
   assert.equal((await rpc(s.base, 'tools/call', { name: 'nope', arguments: {} })).body.error.code, -32602);
-  assert.equal((await rpc(s.base, 'resources/list', {})).body.error.code, -32601);
+  assert.equal((await rpc(s.base, 'zq9/list', {})).body.error.code, -32601);
   const batch = await api(s.base, '/mcp', { method: 'POST', body: [{ jsonrpc: '2.0', id: 1, method: 'ping' }] });
   assert.equal(batch.status, 400);
   assert.equal(batch.body.error.code, -32600);
@@ -122,4 +122,10 @@ test('the log names the MCP method and the tool, never the arguments or a hostil
   assert.match(logs, /POST \/mcp 200 \d+ms mcp=other$/m);
   assert.doesNotMatch(logs, /3171010101901234/);
   assert.doesNotMatch(logs, /zzzz|evil/);
+});
+
+test('resources, prompts and resource templates answer empty lists', async () => {
+  assert.deepEqual((await rpc(s.base, 'resources/list', {})).body.result, { resources: [] });
+  assert.deepEqual((await rpc(s.base, 'prompts/list', {})).body.result, { prompts: [] });
+  assert.deepEqual((await rpc(s.base, 'resources/templates/list', {})).body.result, { resourceTemplates: [] });
 });
