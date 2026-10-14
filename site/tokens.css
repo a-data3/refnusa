@@ -113,13 +113,6 @@
   --track-display: -.025em; --track-h1: -.02em; --track-h2: -.015em; --track-h3: -.01em; --track-label: .06em;
   --grid-max: 1200px; --grid-gutter: 24px;
   --ease: cubic-bezier(.2,.7,.2,1);
-  /* aliases for the older stylesheets (calc, charts, pages, builder): same values, brand tokens underneath */
-  --space-xs: var(--space-1); --space-sm: var(--space-2); --space-md: var(--space-4); --space-lg: var(--space-5); --space-xl: var(--space-6); --space-2xl: var(--space-7);
-  --on-surface: var(--text); --on-surface-variant: var(--text-muted);
-  --outline-variant: var(--border); --outline: var(--border-strong);
-  --surface-container-low: var(--surface-2); --surface-container: var(--surface-3);
-  --primary-container: var(--primary-soft); --on-primary-container: var(--primary-hover);
-  --code-surface: var(--code-bg); --on-code: var(--code-text);
   --band-bg: #07203D; --band-text: #E8F1FA; --band-muted: #9DB5CE; --band-accent: #FF731D;
   --tint: #EEF4FA;
   color-scheme: light;
