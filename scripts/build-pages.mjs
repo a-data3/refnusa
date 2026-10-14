@@ -248,7 +248,7 @@ ${extra ?? ''}`;
   layout({ type: 'ump', ds: 'wages_ump', path: '/ump/', title: 'UMP semua provinsi 1997 sampai 2026: upah minimum provinsi', lastmod: retrieved,
     desc: `Upah minimum provinsi (UMP) ${umpYears[0]} sampai ${umpYears.at(-1)} untuk setiap provinsi, dari keputusan gubernur dan tabel BPS, dengan tautan sumber.`,
     crumbs: [['Beranda', '/'], ['UMP', '/ump/']],
-    body: `<h1>Upah minimum provinsi (UMP)</h1><p class="lead">UMP setiap provinsi untuk tahun ${umpYears[0]} sampai ${umpYears.at(-1)} (tanpa 2017). Angka 2026 memakai keputusan gubernur bila tersedia; tahun lain memakai tabel BPS.</p><ul class="yeargrid yearcards">${[...umpYears].reverse().map((y) => `<li><a class="ui-card" href="/ump/${y}/"><b>UMP ${y}</b><span class="muted">${ump.get(y).size} provinsi</span></a></li>`).join('')}</ul><p>Upah di tingkat kabupaten/kota ada di <a href="/umk/">halaman UMK</a>. Peta: <a href="/peta.html">peta upah minimum</a>.</p>` });
+    body: `<h1>Upah minimum provinsi (UMP)</h1><p class="lead">UMP setiap provinsi untuk tahun ${umpYears[0]} sampai ${umpYears.at(-1)}. Angka 2026 memakai keputusan gubernur bila tersedia; tahun lain memakai tabel BPS.</p><ul class="yeargrid yearcards">${[...umpYears].reverse().map((y) => `<li><a class="ui-card" href="/ump/${y}/"><b>UMP ${y}</b><span class="muted">${ump.get(y).size} provinsi</span></a></li>`).join('')}</ul><p>Upah di tingkat kabupaten/kota ada di <a href="/umk/">halaman UMK</a>. Peta: <a href="/peta.html">peta upah minimum</a>.</p>` });
 
   for (const y of umkYears) {
     const m = umk.get(y);

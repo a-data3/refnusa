@@ -5,7 +5,7 @@ const DATA = fileURLToPath(new URL('../../data/', import.meta.url));
 const FIELDS = ['province_code', 'province_name', 'amount_idr', 'source_instrument', 'effective_date', 'source_url'];
 
 // data/ump-2026.json holds the governor decrees for 2026; data/ump-history.json holds the BPS yearly
-// tables for 1997 to 2026 (no 2017) and never repeats a province-year the decree file already has.
+// tables for 1997 to 2026 and never repeats a province-year the decree file already has.
 export function load(db) {
   if (!existsSync(`${DATA}ump-2026.json`)) return { status: 'not_loaded', row_count: 0, note: '' };
   const doc = JSON.parse(readFileSync(`${DATA}ump-2026.json`, 'utf8'));

@@ -18,15 +18,18 @@ test('parseAmount reads dots, commas, Rp prefixes and sen', () => {
   assert.ok(Number.isNaN(parseAmount('12a')));
 });
 
-test('UMP history: no 2017, none before a province existed, every row sourced', () => {
-  assert.ok(!ump.rows.some((r) => r.year === 2017));
+test('UMP history: 2017 present for all 34 provinces, none before a province existed, every row sourced', () => {
+  assert.equal(ump.rows.filter((r) => r.year === 2017).length, 34);
+  assert.equal(ump.rows.find((r) => r.province_code === '14' && r.year === 2017).amount_idr, 2266723);
   const start = { 19: 2000, 36: 2000, 75: 2000, 82: 1999, 21: 2002, 76: 2004, 92: 2003, 65: 2012, 93: 2022, 94: 2022, 95: 2022, 96: 2022 };
   for (const r of ump.rows) {
     assert.ok(r.year >= (start[r.province_code] ?? 1997), `${r.province_code} ${r.year}`);
-    assert.match(r.source_instrument, /^BPS table (220|2824)/);
+    assert.match(r.source_instrument, /^(BPS table (220|2824)|BPS, Statistik Indonesia 2018, Tabel 3\.2\.23, hlm\. 129$)/);
     assert.match(r.source_url, /^https?:\/\/\S+bps\.go\.id\//);
   }
-  assert.ok(!ump.rows.some((r) => r.province_code === '32' && r.year === 2016), 'Jawa Barat 2016 is not traceable');
+  assert.equal(ump.rows.find((r) => r.province_code === '32' && r.year === 2016).amount_idr, 1312355, 'Jawa Barat 2016 from the yearbook');
+  assert.equal(ump.rows.find((r) => r.province_code === '14' && r.year === 2016).amount_idr, 2095000, 'Riau 2016 keeps the web-table figure (yearbook prints 2,093,970)');
+  assert.ok(!ump.dropped.some((d) => d.province_code === '32' && d.year === 2016));
 });
 
 test('UMP history: no province loses more than 5% from one loaded year to the next', () => {
@@ -49,7 +52,7 @@ test('/v1/wages/ump?year=1997 serves the BPS figure with its table', async () =>
   const r = await api(s.base, '/v1/wages/ump?year=1997&province_code=31');
   assert.equal(r.body.ump[0].amount_idr, 172500);
   assert.match(r.body.ump[0].source_instrument, /BPS table 220/);
-  const gap = await api(s.base, '/v1/wages/ump?year=2017');
+  const gap = await api(s.base, '/v1/wages/ump?year=2020&province_code=96');
   assert.equal(gap.status, 404);
 });
 
@@ -60,7 +63,7 @@ test('/v1/wages/ump/history: oldest first, decree row for 2026, BPS before; 404 
   assert.deepEqual(years, [...years].sort((a, b) => a - b));
   assert.equal(years[0], 1997);
   assert.equal(years.at(-1), 2026);
-  assert.ok(!years.includes(2017));
+  assert.ok(years.includes(2017));
   assert.match(r.body.history.at(-1).source_instrument, /Keputusan Gubernur/);
   for (const h of r.body.history) for (const k of ['amount_idr', 'source_instrument', 'effective_date', 'source_url']) assert.ok(h[k], `${h.year} ${k}`);
   const young = await api(s.base, '/v1/wages/ump/history?province_code=36');
@@ -78,7 +81,7 @@ test('/v1/wages/ump/history without province_code returns every province and yea
   assert.deepEqual(rows.filter((x) => x.province_code === '31'), one, 'the per-province rows are the same as the single call');
   assert.equal(new Set(rows.map((x) => x.province_code)).size, 38);
   assert.equal(rows.filter((x) => x.year === 2026).length, 38);
-  assert.ok(!rows.some((x) => x.year === 2017));
+  assert.equal(rows.filter((x) => x.year === 2017).length, 34);
   const keys = rows.map((x) => `${x.province_code}|${x.year}`);
   assert.deepEqual(keys, [...keys].sort(), 'ordered by province then year');
   const m = await rpc(s.base, 'tools/call', { name: 'get_ump_history', arguments: {} });

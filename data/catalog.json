@@ -36,7 +36,7 @@
   "wages_ump": {
     "slug": "upah-minimum-provinsi",
     "title": "Upah minimum provinsi (UMP)",
-    "description": "UMP setiap provinsi sejak 1997 (tanpa 2017): angka 2026 dari keputusan gubernur bila tersedia, tahun lain dari tabel BPS, setiap baris dengan dokumen sumbernya.",
+    "description": "UMP setiap provinsi sejak 1997: angka 2026 dari keputusan gubernur bila tersedia, tahun lain dari tabel BPS, setiap baris dengan dokumen sumbernya.",
     "keywords": [
       "UMP",
       "upah minimum provinsi",

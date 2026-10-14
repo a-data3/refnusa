@@ -317,7 +317,7 @@ async function renderUmp(root) {
   const split = /([0-9]+) from governor decrees, ([0-9]+) from BPS/.exec(ds?.datasets?.find((d) => d.dataset === 'wages_ump')?.note ?? '');
   const host = view(root, {
     title: 'Upah minimum provinsi (UMP), 1997 sampai 2026',
-    desc: `Pilih sampai lima provinsi untuk membandingkan UMP dari tahun ke tahun. Garis putus-putus adalah median dari provinsi yang punya data pada tahun itu: ${nMin} provinsi pada ${years[ns.indexOf(nMin)]} sampai ${nMax} pada ${years[ns.indexOf(nMax)]}, rinciannya di tabel data. Data tahun 2017 belum dimuat; garis terputus di sana dan kenaikan tahun 2018 tidak dihitung.`,
+    desc: `Pilih sampai lima provinsi untuk membandingkan UMP dari tahun ke tahun. Garis putus-putus adalah median dari provinsi yang punya data pada tahun itu: ${nMin} provinsi pada ${years[ns.indexOf(nMin)]} sampai ${nMax} pada ${years[ns.indexOf(nMax)]}, rinciannya di tabel data.`,
     controls, chart: { legend: legend(series.map((x) => ({ name: x.name, cls: x.cls, dash: x.dash }))) }, table: dt,
     source: ['Sumber: tabel BPS "Upah Minimum Regional/Propinsi" untuk 1997 sampai 2025 dan keputusan gubernur untuk 2026. ', split ? `Untuk 2026, ${split[1]} provinsi dari keputusan gubernur dan ${split[2]} dari tabel BPS, bukan keputusan. ` : 'Untuk 2026, sebagian provinsi dari tabel BPS, bukan keputusan gubernur. ', link('https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html', 'Tabel BPS'), '.'],
     call: 'GET /v1/wages/ump/history',

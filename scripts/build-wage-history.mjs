@@ -3,7 +3,8 @@
 // _local_state/sources/ (default: ../_local_state/sources next to the repo). Run again after the
 // sources change; the two data files are committed, the sources are not.
 //
-// UMP: BPS yearly tables (table 220 for 1997-2020, table 2824 for 2021-2026), 2017 excluded (no table).
+// UMP: BPS yearly tables (table 220 for 1997-2020, table 2824 for 2021-2026). 2017 and Jawa Barat 2016 come
+// from the committed data/ump-yearbook-2018.csv (BPS Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129).
 // UMK: governor decrees saved as .go.id PDFs; each row's digits were checked against the PDF text or
 // the rendered page image (see HANDOVER/verify-wage-history.md).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -29,9 +30,11 @@ const provCode = (n) => {
 const EXISTS_FROM = { 82: 1999, 19: 2000, 36: 2000, 75: 2000, 21: 2002, 76: 2004, 92: 2003, 65: 2012, 93: 2022, 94: 2022, 95: 2022, 96: 2022 };
 // Values the BPS table prints but that fail the checks in the verification note.
 const DROP = {
-  '32|2016': 'Jawa Barat 2016 prints 2,250,000, identical to Sulawesi Selatan and above the 2018 figure by 46%; transcription error suspected',
   '96|2024': 'Papua Barat Daya 2024 prints the Papua value 4,024,270 and then falls 10% in 2025; not traceable'
 };
+// The 2016 web table prints Jawa Barat 2,250,000 (a transcription error); the yearbook figure replaces it.
+const YEARBOOK_FIXES = new Set(['32|2016']);
+const YEARBOOK = { instrument: 'BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129', url: 'https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html' };
 const T220 = { id: 220, title: 'Upah Minimum Regional/Propinsi (Rupiah)', url: 'https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html' };
 const T2824 = { id: 2824, title: 'Upah Minimum Provinsi (UMP) per Bulan Menurut Provinsi di Indonesia (rupiah)', url: 'https://jateng.bps.go.id/id/statistics-table/2/MjgyNCMy/upah-minimum-provinsi--ump--per-bulan-menurut-provinsi-di-indonesia.html' };
 const bpsAmount = (s) => (/^\d{1,3}(\.\d{3})+$/.test(s) ? Number(s.replace(/\./g, '')) : s === '-' ? null : NaN);
@@ -58,6 +61,7 @@ export function buildUmp() {
       if (amount === null) continue; // the table has no value
       const key = `${p.code}|${year}`;
       if (year < (EXISTS_FROM[p.code] ?? 0)) { dropped.push({ province_code: p.code, year, amount_idr: amount, reason: `${p.name} did not exist before ${EXISTS_FROM[p.code]}; BPS back-fills the parent province figure` }); continue; }
+      if (YEARBOOK_FIXES.has(key)) continue;
       if (DROP[key]) { dropped.push({ province_code: p.code, year, amount_idr: amount, reason: DROP[key] }); continue; }
       if (year === 2026 && have2026.has(p.code)) {
         const d = decree.rows.find((r) => r.province_code === p.code).amount_idr;
@@ -71,6 +75,13 @@ export function buildUmp() {
         effective_date: `${year}-01-01`, source_url: t.url
       });
     }
+  }
+  for (const line of read(`${ROOT}data/ump-yearbook-2018.csv`).trim().split('\n').slice(1).map((l) => l.trim())) {
+    const [code, year, amount] = line.split(',');
+    const p = provinces.find(([c]) => c === code);
+    if (!p || !/^\d+$/.test(amount)) throw new Error(`ump-yearbook-2018.csv: bad line ${line}`);
+    if (rows.some((r) => r.province_code === code && r.year === Number(year))) throw new Error(`ump-yearbook-2018.csv: ${code} ${year} already loaded`);
+    rows.push({ province_code: code, province_name: p[1], year: Number(year), amount_idr: Number(amount), source_instrument: YEARBOOK.instrument, effective_date: `${year}-01-01`, source_url: YEARBOOK.url });
   }
   rows.sort((a, b) => a.province_code.localeCompare(b.province_code) || a.year - b.year);
   return { rows, dropped, disagreements };
@@ -168,7 +179,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ump = buildUmp(), umk = buildUmk();
   writeFileSync(`${ROOT}data/ump-history.json`, JSON.stringify({
     retrieved: today,
-    scope: 'Provincial minimum wage per year from BPS yearly tables (1997 to 2016, 2018 to 2026; 2017 has no table). Where data/ump-2026.json holds a governor decree for 2026, the decree row is primary and is not repeated here.',
+    scope: 'Provincial minimum wage per year from BPS yearly tables (1997 to 2026; 2017 and Jawa Barat 2016 from BPS Statistik Indonesia 2018, Tabel 3.2.23). Where data/ump-2026.json holds a governor decree for 2026, the decree row is primary and is not repeated here.',
     rows: ump.rows, dropped: ump.dropped, disagreements: ump.disagreements
   }, null, 2) + '\n');
   writeFileSync(`${ROOT}data/umk-history.json`, JSON.stringify({

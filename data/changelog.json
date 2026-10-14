@@ -285,5 +285,12 @@
     "effective_date": "2026-10-14",
     "summary": "Added poverty_rate and poverty_count for 2026-03 (39 rows each: 38 provinces and the national row 00) from the BPS WebAPI. Before loading, every period the API and our saved tables both hold was compared for 11 indicators (1,000+ province values): all agree within rounding except hdi_province 2024, where the API series (new method, matches the kabupaten/kota basis) differs from the saved province table, so it was not loaded. No other indicator had a newer period. hdi_regency (var 413 returned province rows), income_informal_net (var 2465 is own-account workers only), population_census and population_projection were not loaded.",
     "recorded_at": "2026-10-14"
+  },
+  {
+    "dataset": "ump_history",
+    "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+    "effective_date": "2017-01-01",
+    "summary": "Added the provincial minimum wage (UMP) for 2017 for all 34 provinces, and Jawa Barat 2016 (1,312,355; the earlier 2,250,000 was a transcription error and is gone from the dropped list). BPS prints one amount per year without an effective date. The yearbook prints Riau 2016 as 2,093,970; the history keeps 2,095,000 from the BPS web table.",
+    "recorded_at": "2026-10-14"
   }
 ]

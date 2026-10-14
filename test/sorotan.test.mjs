@@ -44,13 +44,13 @@ test('UMK story: top row is the maximum UMK 2026', () => {
   assert.equal(html.match(/<tbody>[\s\S]*<\/tbody>/)[0].match(/<tr>/g).length, n);
 });
 
-test('UMP story: median 2026 and 1997 match the DB, 2017 stays a gap', () => {
+test('UMP story: median 2026 and 1997 match the DB, 2017 is present', () => {
   const med = (y) => median(db.prepare('SELECT amount_idr a FROM wages_ump WHERE year = ?').all(y).map((r) => r.a));
   const html = page('/sorotan/kenaikan-ump-1997-2026');
   assert.ok(html.includes(`Rp${new Intl.NumberFormat('id-ID').format(med(2026))}`));
   assert.ok(html.includes(`Rp${new Intl.NumberFormat('id-ID').format(med(1997))}`));
-  assert.match(html, /Angka tahun 2017 tidak ada/);
-  assert.doesNotMatch(html.match(/<details>[\s\S]*?<\/details>/)[0], /<td class="num">2017<\/td>/);
+  assert.doesNotMatch(html, /tidak ada di data kami/);
+  assert.match(html.match(/<details>[\s\S]*?<\/details>/)[0], /<td class="num">2017<\/td>/);
 });
 
 test('purchasing story: top row equals floor(UMP / modern beras price) maximum', () => {
