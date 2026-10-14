@@ -94,7 +94,7 @@ ayat (1), cited on every response.
 - `GET /v1/wages/ump` (MCP `get_ump`): provincial minimum wage (UMP) for one year (default newest), all provinces or one province; 2026 cites the governor decree, 1997 to 2025 (no 2017) the BPS table.
 - `GET /v1/wages/ump/history` (MCP `get_ump_history`): every loaded year for one province, each row with its source and URL.
 - `GET /v1/wages/umk` (MCP `get_umk`): regency or city minimum wage (UMK) for one year (default newest for that region).
-- `GET /v1/wages/umk/history` (MCP `get_umk_history`): every loaded year for one kabupaten/kota, each row with the governor decree and URL.
+- `GET /v1/wages/umk/history` (MCP `get_umk_history`): every loaded year for one kabupaten/kota, each row with its source instrument and URL (a governor decree, or a regional open-data portal that names the publishing agency and year but no decree).
 - `GET /v1/wilayah` (MCP `get_wilayah`): administrative regions: the 38 provinces, the children of one parent code, or one region by code.
 - `GET /v1/wilayah/:code`: one administrative region by code.
 - `GET /v1/postal-codes/reverse`: regions that carry one postal code.

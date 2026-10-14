@@ -23,6 +23,9 @@ const pct = (a, b) => `${nf.format(Math.round(((a - b) / b) * 1000) / 10)}%`;
 const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 const isBps = (r) => /^BPS/.test(r.source_instrument);
+const isPortal = (r) => /^Portal/.test(r.source_instrument);
+// BPS-style tables round to whole rupiah, so a move under Rp2 is rounding, not a change.
+const isSame = (a, b) => Math.abs(a - b) < 2;
 const bpsLabel = (t) => { const m = /^BPS table (\d+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
 const dateId = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const dayOf = (iso) => DAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()];
@@ -99,7 +102,7 @@ ${script}</body>
   const kabs = wil.filter(([c]) => /^\d\d\.\d\d$/.test(c)).map(([code, name]) => ({ code, name, slug: slug(name), prov: provBy.get(code.slice(0, 2)) }));
   const kabBy = new Map(kabs.map((k) => [k.code, k]));
   const wilMeta = json('wilayah.meta.json');
-  const retrieved = json('ump-2026.json').retrieved;
+  const retrieved = json('ump-2026.json').retrieved, umkRetrieved = json('umk-2026.json').retrieved;
 
   /* ---------- UMP ---------- */
   const ump = new Map(); // year -> Map(provCode -> row)
@@ -146,8 +149,9 @@ ${script}</body>
     const rows = series.map((s, i) => {
       const prev = series[i - 1];
       const up = prev && prev.year === s.year - 1 ? s.row.amount_idr >= prev.row.amount_idr : null;
-      const chTxt = up === null ? '-' : `${up ? '+' : ''}${pct(s.row.amount_idr, prev.row.amount_idr)}`;
-      return `<tr${s.year === cur ? ' aria-current="page"' : ''}><td><a href="${base}${s.year}/${nameCol}/">${s.year}</a></td><td class="num">${rp(s.row.amount_idr)}</td><td class="num${up === null ? '' : up ? ' up' : ' dn'}">${chTxt}</td><td class="bar"><i class="w${Math.round((s.row.amount_idr / hi) * 20)}"></i></td></tr>`;
+      const same = up !== null && isSame(s.row.amount_idr, prev.row.amount_idr);
+      const chTxt = up === null ? '-' : same ? 'tetap' : `${up ? '+' : ''}${pct(s.row.amount_idr, prev.row.amount_idr)}`;
+      return `<tr${s.year === cur ? ' aria-current="page"' : ''}><td><a href="${base}${s.year}/${nameCol}/">${s.year}</a></td><td class="num">${rp(s.row.amount_idr)}</td><td class="num${up === null || same ? '' : up ? ' up' : ' dn'}">${chTxt}</td><td class="bar"><i class="w${Math.round((s.row.amount_idr / hi) * 20)}"></i></td></tr>`;
     }).join('');
     return `<div class="table-scroll"><table class="flat hist"><thead><tr><th scope="col">Tahun</th><th scope="col" class="num">Besaran per bulan</th><th scope="col" class="num">Dibanding tahun sebelumnya</th><th scope="col"><span class="vh">Skala terhadap tertinggi</span></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
@@ -160,18 +164,20 @@ ${script}</body>
     const path = `${base}${year}/${region.slug}/`;
     const idx = series.findIndex((s) => s.year === year);
     const row = series[idx].row, p0 = series[idx - 1], prev = p0 && p0.year === year - 1 ? p0 : null;
-    const bps = isBps(row);
+    const bps = isBps(row), portal = isPortal(row), noDecree = bps || portal;
     const amt = row.amount_idr;
     const chg = prev ? amt - prev.row.amount_idr : null;
-    const chgTxt = prev ? `${chg >= 0 ? 'naik' : 'turun'} ${rp(Math.abs(chg))} (${rel(Math.abs(chg), prev.row.amount_idr)}) dari ${rp(prev.row.amount_idr)} pada ${prev.year}` : null;
+    const same = prev && isSame(amt, prev.row.amount_idr);
+    const chgTxt = prev ? same ? `tidak berubah dari ${prev.year}` : `${chg >= 0 ? 'naik' : 'turun'} ${rp(Math.abs(chg))} (${rel(Math.abs(chg), prev.row.amount_idr)}) dari ${rp(prev.row.amount_idr)} pada ${prev.year}` : null;
     const title = `${label} ${region.name} ${year}: ${rp(amt)} per bulan`;
-    const desc = `${label} ${region.name} tahun ${year} sebesar ${rp(amt)} per bulan${prev ? `, ${chg >= 0 ? 'naik' : 'turun'} ${rel(Math.abs(chg), prev.row.amount_idr)} dari ${prev.year}` : ''}. ${bps ? 'Sumber dan tautan' : 'Dasar hukum dan tautan sumber'} ada di halaman.`;
+    const desc = `${label} ${region.name} tahun ${year} sebesar ${rp(amt)} per bulan${prev ? same ? `, tetap dari ${prev.year}` : `, ${chg >= 0 ? 'naik' : 'turun'} ${rel(Math.abs(chg), prev.row.amount_idr)} dari ${prev.year}` : ''}. ${noDecree ? 'Sumber dan tautan' : 'Dasar hukum dan tautan sumber'} ada di halaman.`;
     const src = bps ? bpsLabel(row.source_instrument) : row.source_instrument;
-    const when = bps ? `Tahun ${year} (tabel BPS tidak menyebut tanggal berlaku)` : `berlaku sejak ${dateId(row.effective_date)}`;
+    const noDate = bps ? `Tahun ${year} (tabel BPS tidak menyebut tanggal berlaku)` : `Tahun ${year} (portal tidak menyebut keputusan atau tanggal berlaku)`;
+    const when = noDecree ? noDate : `berlaku sejak ${dateId(row.effective_date)}`;
     const apiCmd = isUmp ? `curl "__ORIGIN__/v1/wages/ump?year=${year}&province_code=${region.code}"` : `curl "__ORIGIN__/v1/wages/umk?year=${year}&regency_code=${region.code}"`;
     const crumbs = [['Beranda', '/'], [label, base], [`${label} ${year}`, `${base}${year}/`], [region.name, path]];
     const qa = [
-      [`Berapa ${label} ${region.name} ${year}?`, `${label} ${region.name} tahun ${year} adalah ${rp(amt)} per bulan${bps ? ` pada tahun ${year}, menurut tabel BPS yang tidak menyebut tanggal berlaku` : `, ${when}`}.`],
+      [`Berapa ${label} ${region.name} ${year}?`, `${label} ${region.name} tahun ${year} adalah ${rp(amt)} per bulan${bps ? ` pada tahun ${year}, menurut tabel BPS yang tidak menyebut tanggal berlaku` : portal ? ` pada tahun ${year}, menurut portal data resmi yang tidak menyebut keputusan atau tanggal berlaku` : `, ${when}`}.`],
       prev
         ? [`Berapa kenaikan ${label} ${region.name} ${year}?`, `Angkanya ${chgTxt}.`]
         : [`Dari tahun berapa data ${label} ${region.name} tersedia di Refnusa?`, `Data ${label} ${region.name} yang tersedia mulai ${series[0].year} sampai ${series.at(-1).year}; ${p0 ? `data ${year - 1} tidak tercatat, tahun sebelumnya yang ada adalah ${p0.year}` : `${year} adalah tahun pertama yang tercatat`}.`],
@@ -191,11 +197,11 @@ ${script}</body>
     }
     const cards = `<h2>Terkait</h2><div class="rels">${card(mapHref, 'Peta', 'Lihat di peta upah minimum')}${isUmp ? card('/jadwal-sholat/', 'Jadwal sholat', 'Waktu sholat per kota') : card(`/jadwal-sholat/${region.slug}/`, 'Jadwal sholat', esc(region.name))}${card(`/${kind === 'ump' ? 'umk' : 'ump'}/${year}/`, kind === 'ump' ? 'UMK' : 'UMP', `Semua ${kind === 'ump' ? 'UMK' : 'UMP'} ${year}`)}</div>`;
     const others = `<h2>Tahun lain</h2><nav class="yeargrid" aria-label="Tahun lain">${series.map((s) => (s.year === year ? `<b aria-current="page">${s.year}</b>` : `<a href="${base}${s.year}/${region.slug}/">${s.year}</a>`)).join('')}</nav>`;
-    const chgTag = prev ? `<span class="ui-tag ${chg >= 0 ? 'up' : 'dn'}">${chg >= 0 ? '+' : '-'}${rel(Math.abs(chg), prev.row.amount_idr)} vs ${prev.year}</span>` : `<span class="ui-tag">${p0 ? `Data ${year - 1} tidak tercatat` : 'Tahun pertama tercatat'}</span>`;
+    const chgTag = prev ? same ? `<span class="ui-tag">Tetap vs ${prev.year}</span>` : `<span class="ui-tag ${chg >= 0 ? 'up' : 'dn'}">${chg >= 0 ? '+' : '-'}${rel(Math.abs(chg), prev.row.amount_idr)} vs ${prev.year}</span>` : `<span class="ui-tag">${p0 ? `Data ${year - 1} tidak tercatat` : 'Tahun pertama tercatat'}</span>`;
     const body = `<h1>${label} ${esc(region.name)} ${year}</h1>
 <p class="lead">${esc(long)} ${esc(region.name)} tahun ${year} adalah <strong>${rp(amt)}</strong> per bulan${prev ? `, ${chgTxt}` : ''}.</p>
-<section class="headline" aria-label="Angka utama"><div class="ui-card hl-fig"><span class="label">${label} ${year}</span><span class="ui-figure">${rp(amt)}</span><span class="ui-figure-note">per bulan</span><p class="hl-tag">${chgTag}${prev ? ` <span class="muted">${chg >= 0 ? '+' : '-'}${rp(Math.abs(chg))} dari ${rp(prev.row.amount_idr)}</span>` : ''}</p></div>
-<dl class="ui-card hl-facts"><div><dt>${bps ? 'Periode' : 'Berlaku sejak'}</dt><dd>${bps ? `Tahun ${year} (tabel BPS tidak menyebut tanggal berlaku)` : dateId(row.effective_date)}</dd></div><div><dt>${bps ? 'Sumber' : 'Dasar'}</dt><dd>${esc(src)}</dd></div><div><dt>Tautan sumber</dt><dd>${srcLink('Buka dokumen sumber', row.source_url)}</dd></div></dl></section>
+<section class="headline" aria-label="Angka utama"><div class="ui-card hl-fig"><span class="label">${label} ${year}</span><span class="ui-figure">${rp(amt)}</span><span class="ui-figure-note">per bulan</span><p class="hl-tag">${chgTag}${prev ? ` <span class="muted">${same ? `sama dengan ${rp(prev.row.amount_idr)} pada ${prev.year}` : `${chg >= 0 ? '+' : '-'}${rp(Math.abs(chg))} dari ${rp(prev.row.amount_idr)}`}</span>` : ''}</p></div>
+<dl class="ui-card hl-facts"><div><dt>${noDecree ? 'Periode' : 'Berlaku sejak'}</dt><dd>${noDecree ? noDate : dateId(row.effective_date)}</dd></div><div><dt>${noDecree ? 'Sumber' : 'Dasar'}</dt><dd>${esc(src)}</dd></div><div><dt>Tautan sumber</dt><dd>${srcLink('Buka dokumen sumber', row.source_url)}</dd></div></dl></section>
 ${series.length > 1 ? chart(series, year, `${label} ${region.name}`) : ''}
 <h2>${label} ${esc(region.name)} dari tahun ke tahun</h2>${wageTable(series, base, region.slug, year)}
 ${related}
@@ -205,7 +211,7 @@ ${apiBlock(apiCmd)}
 ${faqHtml(qa)}
 ${extra ?? ''}`;
     layout({
-      type: kind, path, title, desc, crumbs, body, lastmod: retrieved,
+      type: kind, path, title, desc, crumbs, body, lastmod: isUmp ? retrieved : umkRetrieved,
       graph: [{ '@type': 'Dataset', name: `${long} ${region.name} ${year}`, description: desc, url: `__ORIGIN__${path}`, inLanguage: 'id', temporalCoverage: String(year), spatialCoverage: region.name, isBasedOn: row.source_url, creator: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' }, distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: apiCmd.match(/"([^"]+)"/)[1] }] }, faqLd(qa)]
     });
   }
@@ -238,15 +244,15 @@ ${extra ?? ''}`;
     const byProv = provs.map((p) => ({ p, ks: umkInProv(p.code, y) })).filter((g) => g.ks.length);
     const total = [...m.keys()].filter((c) => kabBy.has(c)).length;
     const sections = byProv.map(({ p, ks }) => `<h2 id="${p.slug}">${esc(p.name)}</h2><div class="table-scroll"><table class="flat"><thead><tr><th scope="col">Kabupaten/kota</th><th scope="col" class="num">UMK ${y} per bulan</th></tr></thead><tbody>${ks.map((k) => `<tr><td><a href="/umk/${y}/${k.slug}/">${esc(k.name)}</a></td><td class="num">${rp(m.get(k.code).amount_idr)}</td></tr>`).join('')}</tbody></table></div>`).join('');
-    layout({ type: 'umk', path: `/umk/${y}/`, title: `UMK ${y} semua kabupaten/kota: daftar upah minimum`, lastmod: retrieved,
-      desc: `UMK ${y} untuk ${total} kabupaten/kota di ${byProv.length} provinsi, dikelompokkan per provinsi, dengan keputusan gubernur dan tautan sumber di setiap daerah.`,
+    layout({ type: 'umk', path: `/umk/${y}/`, title: `UMK ${y} semua kabupaten/kota: daftar upah minimum`, lastmod: umkRetrieved,
+      desc: `UMK ${y} untuk ${total} kabupaten/kota di ${byProv.length} provinsi, dikelompokkan per provinsi, dengan keputusan gubernur atau portal data resmi dan tautan sumber di setiap daerah.`,
       crumbs: [['Beranda', '/'], ['UMK', '/umk/'], [`UMK ${y}`, `/umk/${y}/`]],
-      body: `<h1>UMK ${y} per kabupaten/kota</h1><p class="lead">${total} kabupaten/kota di ${byProv.length} provinsi punya UMK ${y} yang terkonfirmasi pada dokumen resmi. Daerah tanpa dokumen sumber tidak ditampilkan.</p><h2>Lompat ke provinsi</h2><ul class="chips">${byProv.map(({ p }) => `<li><a href="#${p.slug}">${esc(p.name)}</a></li>`).join('')}</ul>${sections}${apiBlock(`curl "__ORIGIN__/v1/wages/umk?year=${y}&regency_code=32.73"`)}` });
+      body: `<h1>UMK ${y} per kabupaten/kota</h1><p class="lead">${total} kabupaten/kota di ${byProv.length} provinsi punya UMK ${y} yang terkonfirmasi pada keputusan gubernur atau portal data resmi pemerintah daerah. Daerah tanpa dokumen sumber tidak ditampilkan.</p><h2>Lompat ke provinsi</h2><ul class="chips">${byProv.map(({ p }) => `<li><a href="#${p.slug}">${esc(p.name)}</a></li>`).join('')}</ul>${sections}${apiBlock(`curl "__ORIGIN__/v1/wages/umk?year=${y}&regency_code=32.73"`)}` });
   }
-  layout({ type: 'umk', path: '/umk/', title: 'UMK 2026 dan tahun sebelumnya: upah minimum kabupaten/kota', lastmod: retrieved,
-    desc: 'Upah minimum kabupaten/kota (UMK) untuk setiap daerah yang punya keputusan gubernur terkonfirmasi, per tahun dan per provinsi.',
+  layout({ type: 'umk', path: '/umk/', title: 'UMK 2026 dan tahun sebelumnya: upah minimum kabupaten/kota', lastmod: umkRetrieved,
+    desc: 'Upah minimum kabupaten/kota (UMK) untuk setiap daerah yang punya keputusan gubernur atau portal data resmi, per tahun dan per provinsi.',
     crumbs: [['Beranda', '/'], ['UMK', '/umk/']],
-    body: `<h1>Upah minimum kabupaten/kota (UMK)</h1><p class="lead">UMK dari keputusan gubernur yang sudah dibaca dan dicek angkanya. Daerah yang belum punya dokumen sumber tidak ditampilkan.</p><ul class="yeargrid yearcards">${[...umkYears].reverse().map((y) => `<li><a class="ui-card" href="/umk/${y}/"><b>UMK ${y}</b><span class="muted">${umk.get(y).size} kabupaten/kota</span></a></li>`).join('')}</ul><p>Upah di tingkat provinsi ada di <a href="/ump/">halaman UMP</a>.</p>` });
+    body: `<h1>Upah minimum kabupaten/kota (UMK)</h1><p class="lead">UMK dari keputusan gubernur dan dari portal data resmi pemerintah daerah yang sudah dibaca dan dicek angkanya. Daerah yang belum punya dokumen sumber tidak ditampilkan.</p><ul class="yeargrid yearcards">${[...umkYears].reverse().map((y) => `<li><a class="ui-card" href="/umk/${y}/"><b>UMK ${y}</b><span class="muted">${umk.get(y).size} kabupaten/kota</span></a></li>`).join('')}</ul><p>Upah di tingkat provinsi ada di <a href="/ump/">halaman UMP</a>.</p>` });
 
   /* ---------- jadwal sholat ---------- */
   const coords = new Map(tsv('wilayah-coords.tsv').map(([c, la, lo, el, utc]) => [c, { lat: +la, lng: +lo, el: +el, utc: +utc }]));

@@ -1,3 +1,17 @@
+# Refnusa 2026-10-14: open-data portal wages (branch build/opendata, not merged)
+
+- **2026-10-14 deployed:** build/opendata merged (31cfe07) and live at refnusa.dev: 173 portal UMK history rows (Kalteng 2020 held back, year unconfirmed), 5 Bengkulu UMK 2026 rows, 484 UMK history rows in all. Live checks and IndexNow 200, TiadaKesan 200.
+
+- **Added:** 173 UMK history rows (Kalteng 2020, 14 rows, held back: year label unconfirmed) from regional open-data portals (Kalbar 2019/2022/2025, Banten 2020-2024,
+  Sumsel 2024, Kaltim: PPU, Berau, Kutai Barat, Kutai Timur, Samarinda; Magelang area 2014-2020, Tegal, Rembang) and five Bengkulu UMK 2026 rows
+  (decree K.647). UMK 2026 is now 128 of 514. Verification note:
+  `_local_state/sources/HANDOVER/verify-opendata.md`.
+- **How it is built:** `_local_state/sources/opendata/extract-umk.py` reads the saved portal files and writes
+  `verified-umk-rows.csv` / `verified-umk-dropped.csv`; `scripts/build-wage-history.mjs` merges them into
+  `data/umk-history.json` (a decree row always wins over a portal row). Bengkulu rows were added to
+  `data/umk-2026.json` by hand from the scan.
+- Most portal rows have no decree number; their `source_instrument` starts with "Portal" and says so.
+
 # Refnusa 2026-10-13: wave1 shipped (read this section first)
 
 - **Shipped (master = build/wave1 ba15f04, 216 tests):** UMP/UMK wage history, KBLI and small tables,
