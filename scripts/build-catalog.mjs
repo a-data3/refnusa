@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, dateId, MONTHS, pageHtml } from './shell.mjs';
 import { xlsx } from './xlsx.mjs';
+import { STORIES } from './build-stories.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const nf = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 });
@@ -110,6 +111,8 @@ export async function build({ db, origin, out, today }) {
     const preview = first ? `<h2>Contoh data</h2><p class="muted">10 baris pertama dari ${nf.format(first.total)} baris${Object.keys(first.constants).length ? '; kolom yang nilainya sama di semua baris ada di tabel "Sumber" pada unduhan' : ''}.</p><div class="table-scroll"><table class="flat"><thead><tr>${first.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${first.preview.map((row) => `<tr>${row.map((v) => `<td${typeof v === 'number' ? ' class="num"' : ''}>${esc(cut(v, 120))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
     const downloads = fl.length ? `<h2>Unduh</h2><div class="table-scroll"><table class="flat"><thead><tr><th scope="col">Berkas</th><th scope="col" class="num">Baris</th><th scope="col">Format</th></tr></thead><tbody>${fl.map((f) => `<tr><td><code>${esc(f.name)}</code></td><td class="num">${nf.format(f.total)}</td><td>${exts.map((x) => `<a href="/data/${f.name}.${x}" download>${x.toUpperCase()}</a> <span class="muted">${size(f.bytes[x])}</span>`).join(' &nbsp; ')}</td></tr>`).join('')}</tbody></table></div><p class="muted">CSV memakai koma, UTF-8. Buka berkas XLSX bila Excel Anda memakai titik koma sebagai pemisah. Sel yang diawali tanda rumus diberi awalan petik.</p>` : '<h2>Unduh</h2><p>Dataset ini dihitung saat diminta, jadi tidak ada berkas unduhan. Gunakan API di bawah.</p>';
     const mine = changelog.filter((c) => c.dataset === r.dataset).slice(0, 5);
+    const tales = STORIES.filter((x) => x.uses.includes(r.dataset));
+    const talesHtml = tales.length ? `<h2>Sorotan data</h2><ul>${tales.map((x) => `<li><a href="${x.path}">${esc(x.title)}</a></li>`).join('')}</ul>` : '';
     const rel = e.hub ? `<h2>Halaman terkait</h2><p><a href="${e.hub}">Lihat halaman ${esc(r.title)}</a> atau kembali ke <a href="/data/">katalog data</a>.</p>` : '<p><a href="/data/">Kembali ke katalog data</a>.</p>';
     const body = `<h1>${esc(r.title)}</h1><p class="lead">${esc(e.description)}</p>
 <dl class="ui-card hl-facts" aria-label="Fakta dataset"><div><dt>Penerbit</dt><dd>${esc(r.publisher)} (${src(r)})</dd></div><div><dt>Lisensi</dt><dd>${esc(r.licence)}</dd></div><div><dt>Periode data</dt><dd>${esc(period(r))}</dd></div><div><dt>Terakhir dicek</dt><dd>${dateId(r.last_checked)}, ${age(r)}</dd></div><div><dt>Pembaruan</dt><dd>${CADENCE[r.cadence]}. ${esc(r.cadence_note)}</dd></div>${r.source_instrument ? `<div><dt>Dasar${r.effective_date ? ' dan berlaku sejak' : ''}</dt><dd>${esc(r.source_instrument)}${r.effective_date ? `, ${fmt(r.effective_date)}` : ''}</dd></div>` : ''}<div><dt>Jumlah baris</dt><dd>${nf.format(r.row_count)}</dd></div><div><dt>Status</dt><dd>${tag(r)}</dd></div></dl>
@@ -117,7 +120,7 @@ export async function build({ db, origin, out, today }) {
 <h2>Bila data belum ada</h2><p>${esc(r.fallback)}</p>
 ${preview}${downloads}
 <h2>Ambil lewat API</h2><p>Tanpa kunci API. Semua dataset juga terdaftar di <code>/v1/datasets</code> dan alat MCP <code>list_datasets</code>.</p><div class="code-panel"><div class="code-panel-header"><span class="code-label">curl</span><button type="button" class="copy-btn" hidden>Salin</button></div><pre><code>${esc(`curl "__ORIGIN__${API[r.dataset]}"`)}</code></pre></div>
-${rel}${mine.length ? `<h2>Perubahan terakhir</h2><ul class="changelog-list">${mine.map(logLi).join('')}</ul><p><a href="/changelog.xml">Umpan perubahan (Atom)</a></p>` : ''}`;
+${rel}${talesHtml}${mine.length ? `<h2>Perubahan terakhir</h2><ul class="changelog-list">${mine.map(logLi).join('')}</ul><p><a href="/changelog.xml">Umpan perubahan (Atom)</a></p>` : ''}`;
     page(r.catalog_path, {
       title: `${r.title} - unduh CSV, JSON, XLSX | Refnusa`, desc: e.description, head,
       crumbs: [['Beranda', '/'], ['Katalog data', '/data/'], [r.title, r.catalog_path]], graph: [ld], body
@@ -135,6 +138,7 @@ ${rel}${mine.length ? `<h2>Perubahan terakhir</h2><ul class="changelog-list">${m
 <div class="table-scroll"><table class="flat catalog-table"><thead><tr><th scope="col">Dataset</th><th scope="col">Penerbit</th><th scope="col">Periode data</th><th scope="col">Terakhir dicek</th><th scope="col">Pembaruan</th><th scope="col">Status</th></tr></thead><tbody>${hubRows}</tbody></table></div>
 <p class="muted">Status "Segar" berarti pemeriksaan terakhir masih dalam batas umur dataset itu dan jadwal pembaruan berikutnya belum lewat. Halaman ini menghitungnya ulang di peramban Anda dari tanggal pemeriksaan.</p>
 <h2>Perubahan terbaru</h2><ul class="changelog-list">${changelog.slice(0, 10).map(logLi).join('')}</ul><p><a href="/changelog.xml">Umpan Atom</a> &nbsp; <a href="/changelog.json">Berkas JSON</a></p>
+<h2>Sorotan data</h2><ul>${STORIES.map((x) => `<li><a href="${x.path}">${esc(x.title)}</a></li>`).join('')}</ul>
 <h2>Cara kami memeriksa</h2><p>Setiap kali data diperbarui, kami membaca dokumen sumbernya lagi dan mencatat tanggal pengambilan di berkas data. Tanggal itulah yang tampil sebagai "terakhir dicek".</p><p>Harga pangan diambil otomatis dari PIHPS Nasional setiap pekan. Hasilnya diperiksa sebelum dipakai, dan bila pengambilan gagal, data terakhir yang lolos pemeriksaan tetap tampil dengan tanggalnya. Tidak ada pemantau otomatis lain yang berjalan.</p><p>Dataset dengan jadwal tahunan, seperti upah minimum dan hari libur, diperiksa ulang saat penerbit biasanya mengumumkannya.</p>`
   }, newest);
 

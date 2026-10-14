@@ -71,7 +71,7 @@ test('sitemap-site.xml lists the home page with the origin filled in, and robots
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /xml/);
   const locs = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://example.test/', 'https://example.test/peta.html', 'https://example.test/kalkulator-gaji.html', 'https://example.test/kalkulator-pph21.html', 'https://example.test/kalkulator-bpjs.html', 'https://example.test/grafik.html', 'https://example.test/widget/']);
+  assert.deepEqual(locs, ['https://example.test/', 'https://example.test/id/', 'https://example.test/peta.html', 'https://example.test/kalkulator-gaji.html', 'https://example.test/kalkulator-pph21.html', 'https://example.test/kalkulator-bpjs.html', 'https://example.test/grafik.html', 'https://example.test/widget/']);
   assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/example\.test\/sitemap\.xml$/m);
 });
 
@@ -241,4 +241,54 @@ test('at 375 px the last nav link, when current, is scrolled into view', async (
   const r = await page.evaluate(() => { const n = document.querySelector('.topnav'), c = n.querySelector('[aria-current]').getBoundingClientRect(); return [n.hasAttribute('data-fade-start'), n.hasAttribute('data-fade-end'), c.right <= innerWidth + 1]; });
   await page.close();
   assert.deepEqual(r, [true, false, true]);
+});
+
+const hreflangs = (h) => Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
+const canonical = (h) => /<link rel="canonical" href="([^"]+)">/.exec(h)[1];
+
+test('/id/ is Indonesian with one h1, filled markers, one table row per dataset and no em dash', () => {
+  const id = readFileSync(join(out, 'id/index.html'), 'utf8');
+  assert.match(id, /^<!doctype html>\s*<html lang="id">/);
+  assert.equal((id.match(/<h1>/g) || []).length, 1);
+  for (const s of [...MARKERS, '<!--DATASETS_ID-->', '<!--HEAD-->', '<!--SOCIAL-->', '<!--HEADER', '<!--FOOTER-->']) assert.ok(!id.includes(s), s);
+  const tbody = /<section id="dataset">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/.exec(id)[1];
+  assert.equal((tbody.match(/<tr>/g) || []).length, DATASETS.length);
+  assert.match(tbody, /<a href="\/data\/upah-minimum-provinsi\/">/);
+  assert.doesNotMatch(id.replace(/<[^>]+>/g, ' '), /—|\p{Extended_Pictographic}/u);
+  for (const [, h] of id.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)) assert.doesNotMatch(h.trim(), /^[A-Z][a-z]+ [A-Z][a-z]/, h);
+});
+
+test('/ and /id/ have self canonicals and reciprocal hreflang with x-default pointing at /; each hero links to the other', () => {
+  const en = html, id = readFileSync(join(out, 'id/index.html'), 'utf8');
+  assert.equal(canonical(en), 'https://example.test/');
+  assert.equal(canonical(id), 'https://example.test/id/');
+  const want = { en: 'https://example.test/', id: 'https://example.test/id/', 'x-default': 'https://example.test/' };
+  assert.deepEqual(hreflangs(en), want);
+  assert.deepEqual(hreflangs(id), want);
+  assert.match(en, /<p class="hero-lang"><a href="\/id\/"[^>]*>Ringkasan dalam bahasa Indonesia<\/a>/);
+  assert.match(id, /<p class="hero-lang"><a href="\/"[^>]*>Full reference in English<\/a>/);
+  assert.match(en, /href="\/changelog\.xml"/);
+  assert.match(en, /<a href="\/data\/">/);
+});
+
+test('every static page has the Data link in the header and the three catalogue links in the footer, and they resolve', () => {
+  for (const f of ['index.html', 'id/index.html', 'peta.html', 'grafik.html', 'kalkulator-gaji.html', 'widget/index.html', 'data/index.html', 'sorotan/index.html']) {
+    const h = readFileSync(join(out, f), 'utf8');
+    assert.match(h, /<nav class="topnav"[^>]*>[\s\S]*?<a href="\/data\/"[^>]*>Data<\/a><a href="\/widget\/"/, f);
+    for (const href of ['/data/', '/sorotan/', '/changelog.xml']) assert.ok(h.includes(`<li><a href="${href}">`), `${f} footer lacks ${href}`);
+  }
+  for (const p of ['data/index.html', 'sorotan/index.html', 'changelog.xml']) assert.ok(existsSync(join(out, p)), p);
+  assert.match(readFileSync(join(out, 'data/index.html'), 'utf8'), /<a href="\/data\/" aria-current="page">Data<\/a>/);
+});
+
+test('region pages link the full dataset and the catalogue links the stories; stories link their datasets', () => {
+  assert.match(readFileSync(join(out, 'umk/2026/kota-bandung/index.html'), 'utf8'), /<a href="\/data\/upah-minimum-kabupaten-kota\/">Data lengkap: Upah minimum kabupaten\/kota \(UMK\)<\/a>/);
+  assert.match(readFileSync(join(out, 'data/upah-minimum-provinsi/index.html'), 'utf8'), /href="\/sorotan\/kenaikan-ump-1997-2026\/"/);
+  assert.match(readFileSync(join(out, 'data/index.html'), 'utf8'), /href="\/sorotan\/daya-beli-ump-2026\/"/);
+  assert.match(readFileSync(join(out, 'sorotan/daya-beli-ump-2026/index.html'), 'utf8'), /href="\/data\/harga-pangan\/"/);
+});
+
+test('the README route and tool counts match the route table', () => {
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+  assert.ok(readme.includes(`${REST_ROUTES.length} REST endpoints and ${ROUTES.filter((r) => r.tool).length} MCP tools`));
 });

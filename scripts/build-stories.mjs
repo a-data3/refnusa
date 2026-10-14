@@ -10,6 +10,14 @@ import { unitsFor, timesFor, COMPARE_CAVEAT } from '../site/purchasing.js';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CATALOG = JSON.parse(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'));
 const PUBLISHED = '2026-10-15';
+// The five stories and the catalogue datasets each one uses: the stories link their datasets, the /data/ pages link their stories.
+export const STORIES = [
+  { path: '/sorotan/umk-tertinggi-2026/', title: 'UMK 2026 tertinggi di Indonesia', uses: ['wages_umk'] },
+  { path: '/sorotan/kenaikan-ump-1997-2026/', title: 'Kenaikan UMP 1997 sampai 2026', uses: ['wages_ump'] },
+  { path: '/sorotan/harga-beras-per-provinsi/', title: 'Harga beras per provinsi', uses: ['food_prices'] },
+  { path: '/sorotan/daya-beli-ump-2026/', title: 'Daya beli UMP 2026', uses: ['wages_ump', 'food_prices', 'stats'] },
+  { path: '/sorotan/selisih-umk-dalam-provinsi-2026/', title: 'Selisih UMK dalam satu provinsi, 2026', uses: ['wages_umk'] }
+];
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ALIAS = { 'Daerah Khusus Ibukota Jakarta': 'DKI Jakarta', 'Daerah Istimewa Yogyakarta': 'DI Yogyakarta' };
 const nf = new Intl.NumberFormat('id-ID');
@@ -169,6 +177,9 @@ ${apiBlock('curl "__ORIGIN__/v1/wages/umk?year=2026"')}`;
   const write = (path, html) => { const file = join(out, path, 'index.html'); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html.replaceAll('__ORIGIN__', origin)); };
   const crumbs = (s) => [['Beranda', '/'], ['Sorotan data', '/sorotan/'], ...(s ? [[s.title, s.path]] : [])];
   for (const s of stories) {
+    const meta = STORIES.find((x) => x.path === s.path);
+    if (meta?.title !== s.title) throw new Error(`STORIES is out of date for ${s.path}`);
+    s.body = s.body.replace('<h2>Ambil lewat API</h2>', `<h2>Data yang dipakai</h2><p>${meta.uses.map((id) => `<a href="/data/${CATALOG[id].slug}/">${esc(CATALOG[id].title)}</a>`).join(', ')}. Semua dataset ada di <a href="/data/">katalog data</a>.</p><h2>Ambil lewat API</h2>`);
     const modified = s.dataDate > PUBLISHED ? s.dataDate : PUBLISHED;
     const article = { '@type': 'Article', headline: s.title, description: s.desc, inLanguage: 'id', datePublished: PUBLISHED, dateModified: modified, mainEntityOfPage: `__ORIGIN__${s.path}`, author: { '@type': 'Organization', name: 'Refnusa' }, publisher: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' } };
     s.html = pageHtml({ path: s.path, title: `${s.title} | Refnusa`, desc: s.desc, crumbs: crumbs(s), body: s.body, graph: [article], head: '<link rel="stylesheet" href="/sorotan.css">' });
@@ -177,7 +188,7 @@ ${apiBlock('curl "__ORIGIN__/v1/wages/umk?year=2026"')}`;
   const hubBody = `<h1>Sorotan data</h1>
 <p class="lead">Lima temuan dari data resmi di Refnusa: upah minimum, harga pangan dan garis kemiskinan. Setiap angka punya sumber, cara hitung dan catatan keterbatasannya.</p>
 <div class="rels">${stories.map((s) => `<a class="ui-card rel" href="${s.path}"><span class="label">Sorotan</span><b>${esc(s.title)}</b><span class="muted">${esc(s.hub)}</span></a>`).join('')}</div>
-<p>Data lengkapnya tersedia di <a href="/ump/">UMP</a>, <a href="/umk/">UMK</a> dan <a href="/peta.html">peta upah</a>.</p>`;
+<p>Data lengkapnya tersedia di <a href="/data/">katalog data</a>, <a href="/ump/">UMP</a>, <a href="/umk/">UMK</a> dan <a href="/peta.html">peta upah</a>.</p>`;
   write('/sorotan/', pageHtml({ path: '/sorotan/', title: 'Sorotan data | Refnusa', desc: 'Lima temuan dari data upah minimum, harga pangan dan garis kemiskinan, dengan cara hitung dan sumber resmi.', crumbs: crumbs(), body: hubBody, graph: [{ '@type': 'CollectionPage', name: 'Sorotan data', inLanguage: 'id', url: '__ORIGIN__/sorotan/' }], head: '<link rel="stylesheet" href="/sorotan.css">' }));
   return { sorotan: [{ loc: `${origin}/sorotan/`, lastmod: today }, ...stories.map((s) => ({ loc: `${origin}${s.path}`, lastmod: s.dataDate > PUBLISHED ? s.dataDate : PUBLISHED }))] };
 }

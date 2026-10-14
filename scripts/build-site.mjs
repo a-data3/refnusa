@@ -39,7 +39,7 @@ const LABEL = {
   stats: 'Regional statistics (BPS): unemployment, poverty, HDI, wages, population, GRDP, life expectancy'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
-const PARTIAL_LABEL = { food_prices: '10 staple foods, 34 provinces, from May 2017', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
+const PARTIAL_LABEL = { food_prices: '31 staple items; latest day in two markets, monthly series since May 2017 (traditional markets)', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 
@@ -192,6 +192,13 @@ function datasetsRows(datasets) {
   }).join('');
 }
 
+const STATUS_ID = { loaded: 'Dimuat', partial: 'Sebagian', not_loaded: 'Belum dimuat' };
+const nfId = new Intl.NumberFormat('id-ID');
+// The /id/ datasets table: catalogue title (linked to its /data/ page), the one-line caveat, status and row count.
+function datasetsRowsId(datasets) {
+  return datasets.map((d) => `<tr><td data-label="Dataset"><a href="${esc(d.catalog_path)}">${esc(d.title)}</a></td><td data-label="Catatan">${esc(d.caveat)}</td><td data-label="Status"><span class="status">${STATUS_ID[d.status]}</span></td><td data-label="Baris">${nfId.format(d.row_count)}</td></tr>`).join('');
+}
+
 function navHtml() {
   const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path).replaceAll('/', '/<wbr>')}</a>`; }).join('');
   const item = (id, text) => `<a class="nav-link" href="#${id}" data-nav-target="${id}">${text}</a>`;
@@ -242,11 +249,12 @@ function changelogHtml(db) {
 export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath = join(ROOT, 'build/refnusa.db')) {
   if (!/^https?:\/\/[a-z0-9.:-]+$/i.test(origin)) throw new Error('origin must look like https://host');
   const db = new DatabaseSync(dbPath, { readOnly: true });
-  const datasets = db.prepare('SELECT dataset, status, row_count, source_instrument, note FROM datasets').all();
+  const datasets = db.prepare('SELECT dataset, status, row_count, source_instrument, note, title, caveat, catalog_path FROM datasets').all();
   const blocks = {
     '<!--NAV-->': navHtml(),
     '<!--QUICKSTART-->': await quickstartHtml(db),
     '<!--DATASETS-->': datasetsRows(datasets),
+    '<!--DATASETS_ID-->': datasetsRowsId(datasets),
     '<!--ROUTES-->': (await Promise.all(REST_ROUTES.map((r) => routeSection(db, origin, r)))).join(''),
     '<!--MCP_EXAMPLE-->': await mcpExampleHtml(db),
     '<!--TOOLS-->': toolsListHtml(),
@@ -257,9 +265,9 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
   const calcData = { ...calcRows(db), umk: db.prepare("SELECT u.regency_code, u.regency_name, u.province_code, w.name AS province_name, u.year, u.amount_idr, u.source_instrument, u.effective_date, u.source_url FROM wages_umk u JOIN wilayah w ON w.code = u.province_code WHERE u.year = (SELECT MAX(year) FROM wages_umk x WHERE x.regency_code = u.regency_code) ORDER BY u.province_code, u.regency_name").all() };
   rmSync(out, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), out, { recursive: true });
-  for (const f of [...readdirSync(out).filter((n) => /.(html|txt|xml)$/.test(n)), 'widget/index.html']) {
+  for (const f of [...readdirSync(out).filter((n) => /.(html|txt|xml)$/.test(n)), 'widget/index.html', 'id/index.html']) {
     let text = readFileSync(join(out, f), 'utf8');
-    if (f.endsWith('.html')) text = applyShell(text, /<html lang="en"/.test(text) ? 'en' : 'id', f === 'index.html' ? '/' : f === 'widget/index.html' ? '/widget/' : `/${f}`);
+    if (f.endsWith('.html')) text = applyShell(text, /<html lang="en"/.test(text) ? 'en' : 'id', f === 'index.html' ? '/' : f === 'widget/index.html' ? '/widget/' : f === 'id/index.html' ? '/id/' : `/${f}`);
     text = text.replaceAll('__ORIGIN__', origin);
     for (const [marker, value] of Object.entries(blocks)) text = text.replaceAll(marker, value);
     writeFileSync(join(out, f), text);
