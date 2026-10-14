@@ -261,3 +261,12 @@ Nothing reached the data files or the live site tonight. The results sit in `_lo
 - Waiting on the operator: running Sonnet verification, the national UMK scope (PLAN.md section 2
   says no full national UMK in v1), which new datasets to build, and the licence questions
   (PIHPS, KBLI).
+
+- 2026-10-14: shipped master 2ba096b (build/brand plus the Opus-review fixes) to https://refnusa.dev from a clean
+  export with `PIHPS_FIRST_RUN=0`. Fixes: food `latest` default is one row per province and commodity (tradisional,
+  else modern); the compare card's beras row falls back to modern and names the market; `het_prices` is "Perlu dicek"
+  (Kepka Bapanas 299/2025 unverified); pihps-swap stages and symlink-checks root-owned copies and keeps the last
+  `.prev`; MemoryMax=900M and `--max-old-space-size=400` on the child builds; Indonesian `summary_id` in the changelog.
+  Live checks passed (pages, API, MCP 32 tools, empty resources, Red Hat fonts, TiadaKesan 200 before and after).
+  Timer enabled, next run Sat 2026-10-17 04:25 CST. First job (`pihps-now`, 13:03 to 13:06): "no new data", swap
+  skipped, API untouched; the log shows no peak memory.
