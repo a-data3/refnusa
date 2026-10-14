@@ -1,0 +1,5 @@
+/* Sorotan data stories: key-figure cards. Loaded only by /sorotan/ pages. */
+.figs { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: var(--space-5) 0; }
+.figs .ui-figure { font-size: var(--fs-h2); overflow-wrap: anywhere; }
+.pg table.flat td a + a { margin-left: var(--space-2); }
+.pg details > summary { cursor: pointer; margin: var(--space-3) 0; }
