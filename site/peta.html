@@ -31,6 +31,10 @@
     <label class="field" id="f-commodity" hidden><span class="vh">Komoditas</span>
       <select id="commodity" class="ui-select"><option value="beras">Beras</option></select>
     </label>
+    <div class="ui-seg" id="f-market" role="group" aria-label="Jenis pasar" hidden>
+      <button type="button" data-m="tradisional" aria-pressed="true">Tradisional</button>
+      <button type="button" data-m="modern" aria-pressed="false">Modern</button>
+    </div>
     <div class="pick">
       <button type="button" id="ds-btn" class="ui-btn ui-btn-secondary pickbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ds-pop"><span id="ds-label">UMP provinsi</span><span class="ico" data-icon="chevron"></span><kbd title="Tekan / untuk memilih data">/</kbd></button>
       <div id="ds-pop" class="pop" role="dialog" aria-label="Pilih data" hidden>
@@ -110,6 +114,12 @@
       <div class="grab" aria-hidden="true"></div>
       <div class="sheet-head"><div><p id="sheet-eyebrow" class="eyebrow"></p><h2 id="sheet-title"></h2></div><span class="sheet-actions"><button type="button" id="sheet-more" class="ui-btn ui-btn-ghost ui-btn-sm" aria-expanded="false" aria-controls="sheet-body">Rincian</button><button type="button" id="sheet-close" class="ibtn" data-icon="close" aria-label="Tutup rincian"></button></span></div>
       <div id="sheet-body"></div>
+    </section>
+    <section id="cmp" class="card sheet cmp" aria-label="Perbandingan dua wilayah" hidden>
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-head"><div><p id="cmp-eyebrow" class="eyebrow"></p><h2 id="cmp-title" tabindex="-1"></h2></div><span class="sheet-actions"><button type="button" id="cmp-close" class="ibtn" data-icon="close" aria-label="Selesai membandingkan" title="Selesai (Esc)"></button></span></div>
+      <p id="cmp-result" class="cmp-result" role="status" aria-live="polite"></p>
+      <div id="cmp-body"></div>
     </section>
   </aside>
 </main>

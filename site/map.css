@@ -293,3 +293,33 @@ body.map-page .site-footer-row { padding-block: 8px; }
   .rank-list li { padding: 5px 0; }
   .rank-list .bar-t { margin-top: 3px; }
 }
+
+/* ---------- compare two regions ---------- */
+.map path.ol.selected.b { stroke-dasharray: 7 4; }
+body.cmp-open .rank, body.cmp-open .kpis { display: none; }
+.cmp-result { margin: 0 0 8px; font-size: var(--fs-md); font-weight: 600; max-width: none; }
+.cmp-result:empty { display: none; }
+.cmp-t { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); table-layout: fixed; }
+.cmp-t th, .cmp-t td { padding: 8px 6px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.cmp-t thead th, .cmp-t thead td { border-top: 0; font-weight: 600; color: var(--text); }
+.cmp-t tbody th { width: 28%; font-weight: 500; color: var(--text-muted); }
+.cmp-t strong { font-weight: 700; color: var(--text); }
+.cmp-t .pp { display: grid; gap: 2px; }
+.cmp-t .sm { font-size: var(--fs-xs); color: var(--text-muted); }
+.cmp-m { margin-top: 8px; font-size: var(--fs-sm); color: var(--text-muted); }
+.cmp-m summary { cursor: pointer; color: var(--text); }
+.cmp-m p, .cmp-cav { margin: 6px 0 0; max-width: none; font-size: var(--fs-sm); color: var(--text-muted); }
+#cmp-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 899px) {
+  #f-market { order: 4; flex: 1 0 100%; } #f-market > button { flex: 1; }
+  body.cmp-open .rank { display: flex; }
+  body.cmp-open .stage { padding-bottom: 60vh; }
+  .sheet.cmp { max-height: 58vh; }
+}
+.cmp-t { display: table; min-width: 0; }
+.cmp-t thead { display: table-header-group; }
+.cmp-t tbody { display: table-row-group; }
+.cmp-t tr { display: table-row; padding: 0; border: 0; }
+.cmp-t th, .cmp-t td { display: table-cell; width: auto; }
+.cmp-t td::before { content: none; }
+.cmp-t thead th { background: transparent; border-bottom: 0; text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); color: var(--text); }
