@@ -14,6 +14,8 @@ function cityNow() {
 const toSecs = (t) => Number(t.slice(0, 2)) * 3600 + Number(t.slice(3)) * 60;
 const plusDay = (iso) => new Date(Date.parse(iso) + 864e5).toISOString().slice(0, 10);
 const get = (date) => api(`/v1/prayer-times?city_code=${m[1]}.${m[2]}&date=${date}`);
+// Footer: the method note plus a link to the Kemenag page that sets the Subuh angle (new tab, no opener).
+const srcFoot = () => { const f = foot('Hasil hisab, bukan jadwal resmi Kemenag. Dasar metode:'); f.querySelector('.src').append(' ', el('a', { href: 'https://kemenag.go.id/nasional/kriteria-waktu-subuh-20-derajat-benar-secara-fikih-dan-sains-qq3pfh', target: '_blank', rel: 'noopener' }, 'Kemenag')); return f; };
 const p2 = (x) => String(x).padStart(2, '0');
 
 async function load() {
@@ -34,7 +36,7 @@ function build() {
     li.append(el('span', {}, name), el('span', {}, today[k]));
     ul.append(li);
   }
-  card.append(el('p', { class: 'label' }, 'Jadwal sholat'), el('h1', {}, today.city_name), el('p', { class: 'sub' }, `${day}, ${today.timezone}`), nx, ul, foot('Hasil hisab, bukan jadwal resmi Kemenag.'));
+  card.append(el('p', { class: 'label' }, 'Jadwal sholat'), el('h1', {}, today.city_name), el('p', { class: 'sub' }, `${day}, ${today.timezone}`), nx, ul, srcFoot());
   root.replaceChildren(card);
 }
 
