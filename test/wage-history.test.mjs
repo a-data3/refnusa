@@ -116,8 +116,9 @@ test('UMK history, open-data portals: figures pinned to the saved files, decree 
   assert.equal(at('33.08', 2018).amount_idr, 1742000, 'Magelang 2018: the two Magelang files agree');
   assert.equal(at('33.76', 2021).amount_idr, 1982750, 'Kota Tegal 2021');
   assert.equal(at('33.17', 2019).amount_idr, 1660000, 'Rembang 2019');
-  assert.equal(at('62.71', 2020).amount_idr, 2931674, 'Kota Palangkaraya 2020, Kalteng portal');
-  assert.equal(umk.rows.filter((r) => r.province_code === '62').length, 14);
+  assert.equal(umk.rows.filter((r) => r.province_code === '62').length, 0, 'Kalteng 2020 is held back: year label not confirmed');
+  assert.equal(umk.dropped.filter((d) => /tahun belum terkonfirmasi/.test(d.reason)).length, 14);
+  assert.ok(Math.abs(at('36.01', 2022).amount_idr - at('36.01', 2021).amount_idr) < 2 && /whole rupiah/.test(at('36.01', 2022).source_instrument), 'Banten rounding noted');
   assert.equal(at('35.78', 2020), undefined, 'Jatim portal table is dropped: its year labels run one year behind the decrees');
   assert.equal(at('32.79', 2021), undefined, 'Kota Banjar portal table is dropped for the same reason');
   assert.deepEqual(umk.disagreements, [], 'the portal tables agree with every decree row they overlap');

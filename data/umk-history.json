@@ -1,6 +1,6 @@
 {
   "retrieved": "2026-10-14",
-  "scope": "Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025. Regions not listed use the provincial figure or are not sourced yet.",
+  "scope": "Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019. Held back: Kalimantan Tengah 2020 (year label not confirmed). Regions not listed use the provincial figure or are not sourced yet.",
   "rows": [
     {
       "regency_code": "14.01",
@@ -3598,7 +3598,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 2758909,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3608,7 +3608,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 2800293,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3618,7 +3618,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 2800292,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3628,7 +3628,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 2980351,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3638,7 +3638,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 3010929,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3648,7 +3648,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 2710654,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3658,7 +3658,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 2751314,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3668,7 +3668,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 2773590,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3678,7 +3678,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 2944665,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3688,7 +3688,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 2978764,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3698,7 +3698,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 4168268,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3708,7 +3708,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 4230793,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3718,7 +3718,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 4230792,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3728,7 +3728,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 4527689,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3738,7 +3738,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 4601988,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3748,7 +3748,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 4152887,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3758,7 +3758,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 4215181,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3768,7 +3768,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 4215180,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3778,7 +3778,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 4492961,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3788,7 +3788,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 4560894,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3798,7 +3798,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 4199029,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3808,7 +3808,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 4262015,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3818,7 +3818,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 4285798,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3828,7 +3828,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 4584519,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3838,7 +3838,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 4760289,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3848,7 +3848,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 4246081,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3858,7 +3858,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 4309773,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3868,7 +3868,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 4340254,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3878,7 +3878,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 4657223,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3888,7 +3888,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 4815102,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3898,7 +3898,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 3773940,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3908,7 +3908,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 3830549,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3918,7 +3918,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 3850526,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3928,7 +3928,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 4090799,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3938,7 +3938,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 4148602,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3948,7 +3948,7 @@
       "province_code": "36",
       "year": 2020,
       "amount_idr": 4168268,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2020-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3958,7 +3958,7 @@
       "province_code": "36",
       "year": 2021,
       "amount_idr": 4230793,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2021-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3968,7 +3968,7 @@
       "province_code": "36",
       "year": 2022,
       "amount_idr": 4280214,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2022-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3978,7 +3978,7 @@
       "province_code": "36",
       "year": 2023,
       "amount_idr": 4551452,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2023-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -3988,7 +3988,7 @@
       "province_code": "36",
       "year": 2024,
       "amount_idr": 4670791,
-      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January",
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
       "effective_date": "2024-01-01",
       "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
     },
@@ -4441,146 +4441,6 @@
       "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
       "effective_date": "2025-01-01",
       "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
-    },
-    {
-      "regency_code": "62.01",
-      "regency_name": "Kabupaten Kotawaringin Barat",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 3047533,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.02",
-      "regency_name": "Kabupaten Kotawaringin Timur",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 2991946,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.03",
-      "regency_name": "Kabupaten Kapuas",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 2909962,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.04",
-      "regency_name": "Kabupaten Barito Selatan",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 3244837,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.05",
-      "regency_name": "Kabupaten Barito Utara",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 3307767,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.06",
-      "regency_name": "Kabupaten Katingan",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 2962344,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.07",
-      "regency_name": "Kabupaten Seruyan",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 3193750,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.08",
-      "regency_name": "Kabupaten Sukamara",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 3088502,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.09",
-      "regency_name": "Kabupaten Lamandau",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 3130152,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.10",
-      "regency_name": "Kabupaten Gunung Mas",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 2936816,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.11",
-      "regency_name": "Kabupaten Pulang Pisau",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 2947368,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.12",
-      "regency_name": "Kabupaten Murung Raya",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 3205291,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.13",
-      "regency_name": "Kabupaten Barito Timur",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 2973171,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
-    },
-    {
-      "regency_code": "62.71",
-      "regency_name": "Kota Palangkaraya",
-      "province_code": "62",
-      "year": 2020,
-      "amount_idr": 2931674,
-      "source_instrument": "Portal Satu Data Kalimantan Tengah, Pemerintah Provinsi Kalimantan Tengah, dataset \"Jumlah UMR Per Bulan Berdasarkan Kab/Kota Tahun 2020\"; the dataset carries no decree number; effective date taken as 1 January",
-      "effective_date": "2020-01-01",
-      "source_url": "https://api.satudata.kalteng.go.id/dataset/bd005dd6-a69d-4a86-88eb-23c7205dcc89/csv"
     },
     {
       "regency_code": "64.03",
@@ -5165,6 +5025,104 @@
       "amt": "",
       "file": "acehprov/upah-minimum-ewalidata/x",
       "reason": "counts of decrees (jumlah SK), no amounts"
+    },
+    {
+      "prov": "62.01",
+      "year": "2020",
+      "amt": "3047533",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.02",
+      "year": "2020",
+      "amt": "2991946",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.03",
+      "year": "2020",
+      "amt": "2909962",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.04",
+      "year": "2020",
+      "amt": "3244837",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.05",
+      "year": "2020",
+      "amt": "3307767",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.06",
+      "year": "2020",
+      "amt": "2962344",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.07",
+      "year": "2020",
+      "amt": "3193750",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.08",
+      "year": "2020",
+      "amt": "3088502",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.09",
+      "year": "2020",
+      "amt": "3130152",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.10",
+      "year": "2020",
+      "amt": "2936816",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.11",
+      "year": "2020",
+      "amt": "2947368",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.12",
+      "year": "2020",
+      "amt": "3205291",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.13",
+      "year": "2020",
+      "amt": "2973171",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.71",
+      "year": "2020",
+      "amt": "2931674",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
     }
   ],
   "disagreements": []

@@ -1,7 +1,7 @@
 # Refnusa 2026-10-14: open-data portal wages (branch build/opendata, not merged)
 
-- **Added:** 187 UMK history rows from regional open-data portals (Kalbar 2019/2022/2025, Banten 2020-2024,
-  Sumsel 2024, Kaltim: PPU, Berau, Kutai Barat, Kutai Timur, Samarinda; Magelang area 2014-2020, Tegal, Rembang, Kalteng 2020) and five Bengkulu UMK 2026 rows
+- **Added:** 173 UMK history rows (Kalteng 2020, 14 rows, held back: year label unconfirmed) from regional open-data portals (Kalbar 2019/2022/2025, Banten 2020-2024,
+  Sumsel 2024, Kaltim: PPU, Berau, Kutai Barat, Kutai Timur, Samarinda; Magelang area 2014-2020, Tegal, Rembang) and five Bengkulu UMK 2026 rows
   (decree K.647). UMK 2026 is now 128 of 514. Verification note:
   `_local_state/sources/HANDOVER/verify-opendata.md`.
 - **How it is built:** `_local_state/sources/opendata/extract-umk.py` reads the saved portal files and writes

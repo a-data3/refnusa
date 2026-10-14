@@ -140,10 +140,13 @@ export function buildUmk() {
   // Portal rows (provincial and kab/kota open-data portals on .go.id hosts), checked by hand and extracted by
   // _local_state/sources/opendata/extract-umk.py. A decree-sourced row for the same region and year always wins.
   const portalFile = `${SRC}/opendata/verified-umk-rows.csv`;
-  if (existsSync(portalFile)) {
+  if (!existsSync(portalFile)) throw new Error(`missing ${portalFile}`);
+  {
     const names = new Map(regencies);
     for (const r of parseCsv(read(portalFile))) {
-      const [code, year, amt, instr, url] = [r[0], +r[1], r[2], r[3], r[4]];
+      const [code, year, amt, url] = [r[0], +r[1], r[2], r[4]];
+      let instr = r[3];
+      if (code.startsWith('36.')) instr += '; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change';
       if (!names.has(code)) throw new Error(`portal row: unknown regency ${code}`);
       const amount = Number(amt);
       if (!(amount >= 5e5 && amount < 2e7) || !/^https?:\/\/\S+\.go\.id\//.test(url)) throw new Error(`portal row: bad amount or url ${code} ${year}`);
@@ -170,7 +173,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }, null, 2) + '\n');
   writeFileSync(`${ROOT}data/umk-history.json`, JSON.stringify({
     retrieved: today,
-    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019, Kalimantan Tengah 2020. Regions not listed use the provincial figure or are not sourced yet.',
+    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019. Held back: Kalimantan Tengah 2020 (year label not confirmed). Regions not listed use the provincial figure or are not sourced yet.',
     rows: umk.rows, dropped: umk.dropped, disagreements: umk.disagreements
   }, null, 2) + '\n');
   console.log(`ump-history: ${ump.rows.length} rows, ${ump.dropped.length} dropped, ${ump.disagreements.length} 2026 disagreements`);
