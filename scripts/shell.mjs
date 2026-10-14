@@ -1,6 +1,16 @@
 // Shared page shell: head links, header, footer, social meta. Used by build-site (static pages, via markers)
 // and build-pages (generated pages), so every page type carries the same brand frame.
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Number and date formatters shared by every page family (id-ID).
+const nf = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
+export const rp = (n) => `Rp${nf.format(n)}`;
+export const pct = (a, b) => `${nf.format(Math.round(((a - b) / b) * 1000) / 10)}%`;
+export const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+export const dateId = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+
+// Section tabs under the title band of a generated page.
+export const SECTIONS = [['/ump/', 'UMP'], ['/umk/', 'UMK'], ['/jadwal-sholat/', 'Jadwal sholat'], ['/libur-nasional/', 'Libur nasional'], ['/kode-pos/', 'Kode pos'], ['/peta.html', 'Peta upah'], ['/', 'API']];
 
 export const NAV = [['peta', '/peta.html', 'Peta'], ['grafik', '/grafik.html', 'Grafik'], ['kalkulator', '/kalkulator-gaji.html', 'Kalkulator'], ['widget', '/widget/', 'Widget'], ['api', '/', 'Dokumentasi API']];
 
@@ -72,4 +82,47 @@ export function applyShell(html, lang, path) {
     .replace('<!--SOCIAL-->', title && desc ? social({ title: un(title), desc: un(desc), path, lang }) : '')
     .replace(/<!--HEADER(?::(\w+))?-->/, (_, id) => header(id))
     .replace('<!--FOOTER-->', footer(lang));
+}
+
+// A whole generated page: head, brand frame, title band (the h1 and optional .lead paragraph that open body), section
+// tabs, main, footer. graph = extra JSON-LD nodes beside the breadcrumb list; head = extra head markup; script goes after pages.js.
+export function pageHtml({ path, title, desc, crumbs, body, graph = [], head = '', script = '', lang = 'id' }) {
+  const bc = { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `__ORIGIN__${href}` })) };
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [bc, ...graph] }).replaceAll('<', '\u003c');
+  const crumbHtml = crumbs.map(([name, href], i) => (i === crumbs.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${href}">${esc(name)}</a></li>`)).join('');
+  // The H1 and the one-line summary go into the dark title band; everything after them is the page body.
+  const m = /^(<h1>[\s\S]*?<\/h1>)\s*(<p class="lead">[\s\S]*?<\/p>)?/.exec(body);
+  const band = m[1] + (m[2] ?? '');
+  const rest = body.slice(m[0].length);
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="__ORIGIN__${path}">
+${headLinks()}
+${social({ title, desc, path, lang })}
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/pages.css">
+${head ? `${head}\n` : ''}<script type="application/ld+json">${ld}</script>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke isi</a>
+${header()}
+<div class="pgband"><div class="pgband-in">
+<nav class="crumbs" aria-label="Jejak halaman"><ol>${crumbHtml}</ol></nav>
+${band}
+<nav class="pgtabs" aria-label="Bagian situs"><ul>${SECTIONS.map(([h, t]) => `<li><a href="${h}"${h === `/${path.split('/')[1]}/` ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
+</div></div>
+<main id="main" class="pg">
+${rest}
+<p class="pg-api">Data yang sama tersedia lewat <a href="/">API REST dan server MCP</a>.</p>
+</main>
+${footer(lang)}
+<script src="/pages.js" defer></script>
+${script}</body>
+</html>
+`.replaceAll('—', '-');
 }

@@ -7,33 +7,51 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync, renameSync, exist
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prayerTimes } from '../server/prayer.mjs';
-import { header, footer, headLinks, social } from './shell.mjs';
+import { pageHtml, esc, rp, pct, MONTHS, dateId } from './shell.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const json = (f) => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'));
 const tsv = (f) => readFileSync(join(ROOT, 'data', f), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t'));
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nf = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
-const rp = (n) => `Rp${nf.format(n)}`;
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const rel = (x, b) => `${nf.format(Math.round((x / b) * 1000) / 10)}%`;
 const ALIAS = { 'Daerah Khusus Ibukota Jakarta': 'DKI Jakarta', 'Daerah Istimewa Yogyakarta': 'DI Yogyakarta' };
-const pct = (a, b) => `${nf.format(Math.round(((a - b) / b) * 1000) / 10)}%`;
-const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 const isBps = (r) => /^BPS/.test(r.source_instrument);
 const isPortal = (r) => /^Portal/.test(r.source_instrument);
 // BPS-style tables round to whole rupiah, so a move under Rp2 is rounding, not a change.
 const isSame = (a, b) => Math.abs(a - b) < 2;
 const bpsLabel = (t) => { const m = /^BPS table (\d+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
-const dateId = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const dayOf = (iso) => DAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const shortName = (n) => n.replace(/^(Kabupaten|Kota) /, '');
 
-const NAV = [['/ump/', 'UMP'], ['/umk/', 'UMK'], ['/jadwal-sholat/', 'Jadwal sholat'], ['/libur-nasional/', 'Libur nasional'], ['/kode-pos/', 'Kode pos'], ['/peta.html', 'Peta upah'], ['/', 'API']];
 
-export function buildPages(origin, out, { now = new Date() } = {}) {
+const jt1 = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const jt = (n) => `${jt1.format(Math.round(n / 1e5) / 10)} jt`; // one short format on the axis: millions, one decimal
+// Line chart: three gridlines, area under the line, the shown year as an orange dot with its figure. Colours come from pages.css.
+export function lineChart(series, cur, label) {
+  const W = 640, H = 250, L = 84, R = 18, T = 44, B = 40;
+  const vals = series.map((s) => s.row.amount_idr);
+  const lo = Math.min(...vals), hi = Math.max(...vals), y0 = series[0].year, y1 = series.at(-1).year;
+  const X = (y) => (y1 === y0 ? (L + W - R) / 2 : L + ((y - y0) / (y1 - y0)) * (W - L - R));
+  const Y = (v) => (hi === lo ? (T + H - B) / 2 : H - B - ((v - lo) / (hi - lo)) * (H - B - T));
+  const f1 = (n) => Math.round(n);
+  // a missing year breaks the line (and the area) instead of bridging it
+  const runs = []; for (const s of series) { const r = runs.at(-1); if (r && r.at(-1).year === s.year - 1) r.push(s); else runs.push([s]); }
+  const P = (s) => `${f1(X(s.year))},${f1(Y(s.row.amount_idr))}`;
+  const base = H - B;
+  const c = series.find((s) => s.year === cur);
+  const ticks = hi === lo ? [lo] : [lo, (lo + hi) / 2, hi];
+  const grid = ticks.map((v) => `<line class="ch-grid" x1="${L}" x2="${W - R}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="ch-txt" x="${L - 8}" y="${f1(Y(v) + 4)}" text-anchor="end">${jt(v)}</text>`).join('');
+  const dots = series.length <= 12 || runs.length > 1 ? series.filter((s) => s.year !== cur).map((s) => `<circle class="ch-pt" cx="${f1(X(s.year))}" cy="${f1(Y(s.row.amount_idr))}" r="3"/>`).join('') : '';
+  const cx = c ? X(cur) : 0;
+  const mark = c ? `<circle class="ch-dot" cx="${f1(cx)}" cy="${f1(Y(c.row.amount_idr))}" r="5.5"/><text class="ch-val" x="${f1(cx)}" y="${f1(Y(c.row.amount_idr) - 12)}" text-anchor="${cx > W * 0.75 ? 'end' : cx < W * 0.25 ? 'start' : 'middle'}">${rp(c.row.amount_idr)}</text>` : '';
+  const xl = [y0, ...(c && cur !== y0 && cur !== y1 ? [cur] : []), ...(y1 !== y0 ? [y1] : [])].map((y) => `<text class="ch-txt" x="${f1(X(y))}" y="${H - 10}" text-anchor="${y === y0 ? 'start' : y === y1 ? 'end' : 'middle'}">${y}</text>`).join('');
+  return `<figure class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}: ${rp(vals[0])} pada ${y0} menjadi ${rp(vals.at(-1))} pada ${y1}">${grid}${runs.map((r) => `<path class="ch-area" d="M${f1(X(r[0].year))},${base} L${r.map(P).join(' L')} L${f1(X(r.at(-1).year))},${base}Z"/><polyline class="ch-line" fill="none" points="${r.map(P).join(' ')}"/>`).join('')}${dots}${mark}${xl}</svg><figcaption>${esc(label)}, ${y0} sampai ${y1}: terendah ${rp(lo)}, tertinggi ${rp(hi)}.${c ? ` Titik jingga menandai ${cur}.` : ''}</figcaption></figure>`;
+}
+
+export function buildPages(origin, out, { now = new Date(), extra = {} } = {}) {
   const files = { ump: [], umk: [], 'jadwal-sholat': [], 'libur-nasional': [], 'kode-pos': [] };
   const counts = {};
   const today = new Date(now.getTime() + 7 * 3600e3).toISOString().slice(0, 10); // WIB date of the build
@@ -47,46 +65,8 @@ export function buildPages(origin, out, { now = new Date() } = {}) {
     counts[type] = (counts[type] ?? 0) + 1;
   }
 
-  function layout({ type, path, title, desc, crumbs, body, graph = [], script = '', lastmod }) {
-    const bc = { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `__ORIGIN__${href}` })) };
-    const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [bc, ...graph] }).replaceAll('<', '\\u003c');
-    const crumbHtml = crumbs.map(([name, href], i) => (i === crumbs.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${href}">${esc(name)}</a></li>`)).join('');
-    // The H1 and the one-line summary go into the dark title band; everything after them is the page body.
-    const m = /^(<h1>[\s\S]*?<\/h1>)\s*(<p class="lead">[\s\S]*?<\/p>)?/.exec(body);
-    const band = m[1] + (m[2] ?? '');
-    const rest = body.slice(m[0].length);
-    const html = `<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="__ORIGIN__${path}">
-${headLinks()}
-${social({ title, desc, path })}
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/pages.css">
-<script type="application/ld+json">${ld}</script>
-</head>
-<body>
-<a class="skip" href="#main">Lewati ke isi</a>
-${header()}
-<div class="pgband"><div class="pgband-in">
-<nav class="crumbs" aria-label="Jejak halaman"><ol>${crumbHtml}</ol></nav>
-${band}
-<nav class="pgtabs" aria-label="Bagian situs"><ul>${NAV.map(([h, t]) => `<li><a href="${h}"${h === `/${path.split('/')[1]}/` ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
-</div></div>
-<main id="main" class="pg">
-${rest}
-<p class="pg-api">Data yang sama tersedia lewat <a href="/">API REST dan server MCP</a>.</p>
-</main>
-${footer()}
-<script src="/pages.js" defer></script>
-${script}</body>
-</html>
-`;
-    write(type, path, html, lastmod);
+  function layout({ type, path, lastmod, ...page }) {
+    write(type, path, pageHtml({ path, ...page }), lastmod);
   }
 
   const faqLd = (qa) => ({ '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -119,30 +99,6 @@ ${script}</body>
   const umkYears = [...umk.keys()].sort((a, b) => a - b);
   const umkSeries = (code) => umkYears.filter((y) => umk.get(y).has(code)).map((y) => ({ year: y, row: umk.get(y).get(code) }));
   const umkInProv = (pc, y) => [...(umk.get(y)?.keys() ?? [])].filter((c) => c.startsWith(`${pc}.`)).map((c) => kabBy.get(c)).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, 'id'));
-
-  const jt1 = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const jt = (n) => `${jt1.format(Math.round(n / 1e5) / 10)} jt`; // one short format on the axis: millions, one decimal
-  // Line chart: three gridlines, area under the line, the shown year as an orange dot with its figure. Colours come from pages.css.
-  function chart(series, cur, label) {
-    const W = 640, H = 250, L = 84, R = 18, T = 44, B = 40;
-    const vals = series.map((s) => s.row.amount_idr);
-    const lo = Math.min(...vals), hi = Math.max(...vals), y0 = series[0].year, y1 = series.at(-1).year;
-    const X = (y) => (y1 === y0 ? (L + W - R) / 2 : L + ((y - y0) / (y1 - y0)) * (W - L - R));
-    const Y = (v) => (hi === lo ? (T + H - B) / 2 : H - B - ((v - lo) / (hi - lo)) * (H - B - T));
-    const f1 = (n) => Math.round(n);
-    // a missing year breaks the line (and the area) instead of bridging it
-    const runs = []; for (const s of series) { const r = runs.at(-1); if (r && r.at(-1).year === s.year - 1) r.push(s); else runs.push([s]); }
-    const P = (s) => `${f1(X(s.year))},${f1(Y(s.row.amount_idr))}`;
-    const base = H - B;
-    const c = series.find((s) => s.year === cur);
-    const ticks = hi === lo ? [lo] : [lo, (lo + hi) / 2, hi];
-    const grid = ticks.map((v) => `<line class="ch-grid" x1="${L}" x2="${W - R}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="ch-txt" x="${L - 8}" y="${f1(Y(v) + 4)}" text-anchor="end">${jt(v)}</text>`).join('');
-    const dots = series.length <= 12 || runs.length > 1 ? series.filter((s) => s.year !== cur).map((s) => `<circle class="ch-pt" cx="${f1(X(s.year))}" cy="${f1(Y(s.row.amount_idr))}" r="3"/>`).join('') : '';
-    const cx = c ? X(cur) : 0;
-    const mark = c ? `<circle class="ch-dot" cx="${f1(cx)}" cy="${f1(Y(c.row.amount_idr))}" r="5.5"/><text class="ch-val" x="${f1(cx)}" y="${f1(Y(c.row.amount_idr) - 12)}" text-anchor="${cx > W * 0.75 ? 'end' : cx < W * 0.25 ? 'start' : 'middle'}">${rp(c.row.amount_idr)}</text>` : '';
-    const xl = [y0, ...(c && cur !== y0 && cur !== y1 ? [cur] : []), ...(y1 !== y0 ? [y1] : [])].map((y) => `<text class="ch-txt" x="${f1(X(y))}" y="${H - 10}" text-anchor="${y === y0 ? 'start' : y === y1 ? 'end' : 'middle'}">${y}</text>`).join('');
-    return `<figure class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}: ${rp(vals[0])} pada ${y0} menjadi ${rp(vals.at(-1))} pada ${y1}">${grid}${runs.map((r) => `<path class="ch-area" d="M${f1(X(r[0].year))},${base} L${r.map(P).join(' L')} L${f1(X(r.at(-1).year))},${base}Z"/><polyline class="ch-line" fill="none" points="${r.map(P).join(' ')}"/>`).join('')}${dots}${mark}${xl}</svg><figcaption>${esc(label)}, ${y0} sampai ${y1}: terendah ${rp(lo)}, tertinggi ${rp(hi)}.${c ? ` Titik jingga menandai ${cur}.` : ''}</figcaption></figure>`;
-  }
 
   function wageTable(series, base, nameCol, cur) {
     const hi = Math.max(...series.map((s) => s.row.amount_idr));
@@ -202,7 +158,7 @@ ${script}</body>
 <p class="lead">${esc(long)} ${esc(region.name)} tahun ${year} adalah <strong>${rp(amt)}</strong> per bulan${prev ? `, ${chgTxt}` : ''}.</p>
 <section class="headline" aria-label="Angka utama"><div class="ui-card hl-fig"><span class="label">${label} ${year}</span><span class="ui-figure">${rp(amt)}</span><span class="ui-figure-note">per bulan</span><p class="hl-tag">${chgTag}${prev ? ` <span class="muted">${same ? `sama dengan ${rp(prev.row.amount_idr)} pada ${prev.year}` : `${chg >= 0 ? '+' : '-'}${rp(Math.abs(chg))} dari ${rp(prev.row.amount_idr)}`}</span>` : ''}</p></div>
 <dl class="ui-card hl-facts"><div><dt>${noDecree ? 'Periode' : 'Berlaku sejak'}</dt><dd>${noDecree ? noDate : dateId(row.effective_date)}</dd></div><div><dt>${noDecree ? 'Sumber' : 'Dasar'}</dt><dd>${esc(src)}</dd></div><div><dt>Tautan sumber</dt><dd>${srcLink('Buka dokumen sumber', row.source_url)}</dd></div></dl></section>
-${series.length > 1 ? chart(series, year, `${label} ${region.name}`) : ''}
+${series.length > 1 ? lineChart(series, year, `${label} ${region.name}`) : ''}
 <h2>${label} ${esc(region.name)} dari tahun ke tahun</h2>${wageTable(series, base, region.slug, year)}
 ${related}
 ${cards}
@@ -391,7 +347,7 @@ ${apiBlock(`curl "__ORIGIN__/v1/holidays?year=${y}"`)}${faqHtml(qa)}<h2>Tahun la
   if (existsSync(siteMap)) renameSync(siteMap, join(out, 'sitemap-site.xml'));
   const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
   const idx = [{ loc: `${origin}/sitemap-site.xml` }];
-  for (const [type, list] of Object.entries(files)) {
+  for (const [type, list] of Object.entries({ ...files, ...extra })) {
     if (list.length > 50000) throw new Error(`sitemap ${type} exceeds 50000 URLs`);
     writeFileSync(join(out, `sitemap-${type}.xml`), urlset(list));
     idx.push({ loc: `${origin}/sitemap-${type}.xml`, lastmod: today });

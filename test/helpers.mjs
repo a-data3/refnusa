@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
+// The site built by npm pretest (origin https://example.test); tests that only read generated pages use it instead of building their own.
+export const TEST_SITE = join(ROOT, 'build/test-site');
+
 // A copy of build/refnusa.db with wages_umk forced back to not_loaded, for tests that exercise the
 // "dataset not loaded yet" path now that the UMK data means no dataset is unloaded for real.
 export function notLoadedDb() {
