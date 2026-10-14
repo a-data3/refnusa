@@ -1,6 +1,6 @@
 {
-  "retrieved": "2026-10-12",
-  "scope": "Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Regions not listed use the provincial figure or are not sourced yet.",
+  "retrieved": "2026-10-14",
+  "scope": "Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019. Held back: Kalimantan Tengah 2020 (year label not confirmed). Regions not listed use the provincial figure or are not sourced yet.",
   "rows": [
     {
       "regency_code": "14.01",
@@ -101,6 +101,76 @@
       "source_instrument": "Keputusan Gubernur Riau Nomor Kpts.7618/XI/2023 (30 November 2023), Upah Minimum Kabupaten/Kota Tahun 2024",
       "effective_date": "2024-01-01",
       "source_url": "https://jdih.riau.go.id/downloadProdukhukum/1702356693sk-no-7618-november-2023-umk-salin.pdf"
+    },
+    {
+      "regency_code": "16.03",
+      "regency_name": "Kabupaten Muara Enim",
+      "province_code": "16",
+      "year": 2024,
+      "amount_idr": 3627622,
+      "source_instrument": "Portal Satu Data Sumatera Selatan, Dinas Tenaga Kerja dan Transmigrasi, dataset \"Upah Minimum Provinsi dan Kabupaten/Kota di Provinsi Sumatera Selatan\" (2024); the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.sumselprov.go.id/dataset/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan"
+    },
+    {
+      "regency_code": "16.05",
+      "regency_name": "Kabupaten Musi Rawas",
+      "province_code": "16",
+      "year": 2024,
+      "amount_idr": 3564933,
+      "source_instrument": "Portal Satu Data Sumatera Selatan, Dinas Tenaga Kerja dan Transmigrasi, dataset \"Upah Minimum Provinsi dan Kabupaten/Kota di Provinsi Sumatera Selatan\" (2024); the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.sumselprov.go.id/dataset/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan"
+    },
+    {
+      "regency_code": "16.06",
+      "regency_name": "Kabupaten Musi Banyuasin",
+      "province_code": "16",
+      "year": 2024,
+      "amount_idr": 3547745,
+      "source_instrument": "Portal Satu Data Sumatera Selatan, Dinas Tenaga Kerja dan Transmigrasi, dataset \"Upah Minimum Provinsi dan Kabupaten/Kota di Provinsi Sumatera Selatan\" (2024); the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.sumselprov.go.id/dataset/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan"
+    },
+    {
+      "regency_code": "16.07",
+      "regency_name": "Kabupaten Banyuasin",
+      "province_code": "16",
+      "year": 2024,
+      "amount_idr": 3488289,
+      "source_instrument": "Portal Satu Data Sumatera Selatan, Dinas Tenaga Kerja dan Transmigrasi, dataset \"Upah Minimum Provinsi dan Kabupaten/Kota di Provinsi Sumatera Selatan\" (2024); the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.sumselprov.go.id/dataset/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan"
+    },
+    {
+      "regency_code": "16.08",
+      "regency_name": "Kabupaten Ogan Komering Ulu Timur",
+      "province_code": "16",
+      "year": 2024,
+      "amount_idr": 3520941,
+      "source_instrument": "Portal Satu Data Sumatera Selatan, Dinas Tenaga Kerja dan Transmigrasi, dataset \"Upah Minimum Provinsi dan Kabupaten/Kota di Provinsi Sumatera Selatan\" (2024); the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.sumselprov.go.id/dataset/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan"
+    },
+    {
+      "regency_code": "16.13",
+      "regency_name": "Kabupaten Musi Rawas Utara",
+      "province_code": "16",
+      "year": 2024,
+      "amount_idr": 3564933,
+      "source_instrument": "Portal Satu Data Sumatera Selatan, Dinas Tenaga Kerja dan Transmigrasi, dataset \"Upah Minimum Provinsi dan Kabupaten/Kota di Provinsi Sumatera Selatan\" (2024); the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.sumselprov.go.id/dataset/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan"
+    },
+    {
+      "regency_code": "16.71",
+      "regency_name": "Kota Palembang",
+      "province_code": "16",
+      "year": 2024,
+      "amount_idr": 3677592,
+      "source_instrument": "Portal Satu Data Sumatera Selatan, Dinas Tenaga Kerja dan Transmigrasi, dataset \"Upah Minimum Provinsi dan Kabupaten/Kota di Provinsi Sumatera Selatan\" (2024); the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.sumselprov.go.id/dataset/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan"
     },
     {
       "regency_code": "32.01",
@@ -1076,6 +1146,76 @@
       "regency_code": "33.05",
       "regency_name": "Kabupaten Kebumen",
       "province_code": "33",
+      "year": 2014,
+      "amount_idr": 975000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2014-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2015,
+      "amount_idr": 1157500,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2015-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2016,
+      "amount_idr": 1324600,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2016-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2017,
+      "amount_idr": 1433900,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2017-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2018,
+      "amount_idr": 1560000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2018-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2019,
+      "amount_idr": 1686000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
+      "year": 2020,
+      "amount_idr": 1835000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.05",
+      "regency_name": "Kabupaten Kebumen",
+      "province_code": "33",
       "year": 2022,
       "amount_idr": 1906781.84,
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
@@ -1111,6 +1251,76 @@
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
       "effective_date": "2025-01-01",
       "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2014,
+      "amount_idr": 1050000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2014-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2015,
+      "amount_idr": 1178000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2015-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2016,
+      "amount_idr": 1313000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2016-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2017,
+      "amount_idr": 1431500,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2017-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2018,
+      "amount_idr": 1557000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2018-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2019,
+      "amount_idr": 1700000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.06",
+      "regency_name": "Kabupaten Purworejo",
+      "province_code": "33",
+      "year": 2020,
+      "amount_idr": 1845000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
     },
     {
       "regency_code": "33.06",
@@ -1156,6 +1366,76 @@
       "regency_code": "33.07",
       "regency_name": "Kabupaten Wonosobo",
       "province_code": "33",
+      "year": 2014,
+      "amount_idr": 910000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2014-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2015,
+      "amount_idr": 1165000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2015-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2016,
+      "amount_idr": 1300000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2016-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2017,
+      "amount_idr": 1445000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2017-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2018,
+      "amount_idr": 1573000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2018-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2019,
+      "amount_idr": 1712500,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
+      "year": 2020,
+      "amount_idr": 1859000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.07",
+      "regency_name": "Kabupaten Wonosobo",
+      "province_code": "33",
       "year": 2022,
       "amount_idr": 1931285.33,
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
@@ -1191,6 +1471,76 @@
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
       "effective_date": "2025-01-01",
       "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2014,
+      "amount_idr": 1152000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2014-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2015,
+      "amount_idr": 1255000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2015-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2016,
+      "amount_idr": 1410000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2016-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2017,
+      "amount_idr": 1570000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2017-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2018,
+      "amount_idr": 1742000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2018-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2019,
+      "amount_idr": 1882000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.08",
+      "regency_name": "Kabupaten Magelang",
+      "province_code": "33",
+      "year": 2020,
+      "amount_idr": 2042200,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
     },
     {
       "regency_code": "33.08",
@@ -1556,6 +1906,26 @@
       "regency_code": "33.17",
       "regency_name": "Kabupaten Rembang",
       "province_code": "33",
+      "year": 2010,
+      "amount_idr": 702000,
+      "source_instrument": "Portal Data Kabupaten Rembang, Kabupaten Rembang, dataset \"Upah minimum Kab. Rembang 2010\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2010-01-01",
+      "source_url": "https://data.rembangkab.go.id/dataset/6f77e894-431d-4f05-a12c-2bed6d796615/resource/0a54dfee-0fd0-4d11-b59b-0e454e175747/download/144_2010.csv"
+    },
+    {
+      "regency_code": "33.17",
+      "regency_name": "Kabupaten Rembang",
+      "province_code": "33",
+      "year": 2019,
+      "amount_idr": 1660000,
+      "source_instrument": "Portal Data Kabupaten Rembang, Kabupaten Rembang, dataset \"Upah minimum Kab. Rembang 2019\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.rembangkab.go.id/dataset/89cfecd7-112c-4196-b6fa-8ecb71f96045/resource/3512a3cb-cb3e-4a2e-b48c-129b12f66124/download/144_2019.csv"
+    },
+    {
+      "regency_code": "33.17",
+      "regency_name": "Kabupaten Rembang",
+      "province_code": "33",
       "year": 2022,
       "amount_idr": 1874322.05,
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
@@ -1791,6 +2161,76 @@
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
       "effective_date": "2025-01-01",
       "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2014,
+      "amount_idr": 990000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2014-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2015,
+      "amount_idr": 1166000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2015-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2016,
+      "amount_idr": 1326000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2016-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2017,
+      "amount_idr": 1457100,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2017-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2018,
+      "amount_idr": 1585000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2018-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2019,
+      "amount_idr": 1682027,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.23",
+      "regency_name": "Kabupaten Temanggung",
+      "province_code": "33",
+      "year": 2020,
+      "amount_idr": 1825200,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
     },
     {
       "regency_code": "33.23",
@@ -2076,6 +2516,76 @@
       "regency_code": "33.71",
       "regency_name": "Kota Magelang",
       "province_code": "33",
+      "year": 2014,
+      "amount_idr": 1037000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2014-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2015,
+      "amount_idr": 1211000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2015-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2016,
+      "amount_idr": 1341000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2016-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2017,
+      "amount_idr": 1453000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2017-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2018,
+      "amount_idr": 1580000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2018-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7577c818-d7c8-49b3-af73-d24ac3fd6d4a/resource/d19efd19-d7b6-4774-b10c-b15f16188bbd/download/3.2.10-upah-minimum-kabupaten-magelang-dan-sekitarnya-2014-2018.xlsx"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2019,
+      "amount_idr": 1707000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
+      "year": 2020,
+      "amount_idr": 1853000,
+      "source_instrument": "Portal Data Kabupaten Magelang, Dinas Perindustrian dan Tenaga Kerja Kabupaten Magelang, dataset \"Upah Minimum Kabupaten Magelang dan Sekitarnya\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "http://opendata.magelangkab.go.id/dataset/7d8042d6-304a-4024-891b-298ce440741b/resource/e8a587b2-a49c-4794-9545-cad7b69f392a/download/bab-3.2.12.xlsx"
+    },
+    {
+      "regency_code": "33.71",
+      "regency_name": "Kota Magelang",
+      "province_code": "33",
       "year": 2022,
       "amount_idr": 1935913.27,
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/39 Tahun 2021, Upah Minimum Kabupaten/Kota Tahun 2022",
@@ -2271,6 +2781,16 @@
       "source_instrument": "Keputusan Gubernur Jawa Tengah Nomor 561/45 Tahun 2024, Upah Minimum Kabupaten/Kota Tahun 2025",
       "effective_date": "2025-01-01",
       "source_url": "https://jdih.jatengprov.go.id/produk_hukum/kepgub/sk_561-45_th_2024.pdf"
+    },
+    {
+      "regency_code": "33.76",
+      "regency_name": "Kota Tegal",
+      "province_code": "33",
+      "year": 2021,
+      "amount_idr": 1982750,
+      "source_instrument": "Portal Data Kota Tegal, Kota Tegal, dataset \"Besaran UMK Kota Tegal 2021-2023\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2021-01-01",
+      "source_url": "http://opendata.tegalkota.go.id/dataset/7da791aa-67d0-4eb8-b129-873d0bbded98/resource/2b32176c-75fe-48f7-a3d6-8a21e2f5c63c/download/f_besaran-upah-minimum-kota-tegal-2021-2023.xlsx"
     },
     {
       "regency_code": "33.76",
@@ -3073,6 +3593,406 @@
       "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2024kg00350775.pdf"
     },
     {
+      "regency_code": "36.01",
+      "regency_name": "Kabupaten Pandeglang",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 2758909,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.01",
+      "regency_name": "Kabupaten Pandeglang",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 2800293,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.01",
+      "regency_name": "Kabupaten Pandeglang",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 2800292,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.01",
+      "regency_name": "Kabupaten Pandeglang",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 2980351,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.01",
+      "regency_name": "Kabupaten Pandeglang",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 3010929,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.02",
+      "regency_name": "Kabupaten Lebak",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 2710654,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.02",
+      "regency_name": "Kabupaten Lebak",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 2751314,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.02",
+      "regency_name": "Kabupaten Lebak",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 2773590,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.02",
+      "regency_name": "Kabupaten Lebak",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 2944665,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.02",
+      "regency_name": "Kabupaten Lebak",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 2978764,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.03",
+      "regency_name": "Kabupaten Tangerang",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 4168268,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.03",
+      "regency_name": "Kabupaten Tangerang",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 4230793,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.03",
+      "regency_name": "Kabupaten Tangerang",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 4230792,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.03",
+      "regency_name": "Kabupaten Tangerang",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 4527689,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.03",
+      "regency_name": "Kabupaten Tangerang",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 4601988,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.04",
+      "regency_name": "Kabupaten Serang",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 4152887,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.04",
+      "regency_name": "Kabupaten Serang",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 4215181,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.04",
+      "regency_name": "Kabupaten Serang",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 4215180,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.04",
+      "regency_name": "Kabupaten Serang",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 4492961,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.04",
+      "regency_name": "Kabupaten Serang",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 4560894,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.71",
+      "regency_name": "Kota Tangerang",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 4199029,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.71",
+      "regency_name": "Kota Tangerang",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 4262015,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.71",
+      "regency_name": "Kota Tangerang",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 4285798,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.71",
+      "regency_name": "Kota Tangerang",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 4584519,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.71",
+      "regency_name": "Kota Tangerang",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 4760289,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.72",
+      "regency_name": "Kota Cilegon",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 4246081,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.72",
+      "regency_name": "Kota Cilegon",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 4309773,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.72",
+      "regency_name": "Kota Cilegon",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 4340254,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.72",
+      "regency_name": "Kota Cilegon",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 4657223,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.72",
+      "regency_name": "Kota Cilegon",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 4815102,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.73",
+      "regency_name": "Kota Serang",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 3773940,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.73",
+      "regency_name": "Kota Serang",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 3830549,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.73",
+      "regency_name": "Kota Serang",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 3850526,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.73",
+      "regency_name": "Kota Serang",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 4090799,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.73",
+      "regency_name": "Kota Serang",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 4148602,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.74",
+      "regency_name": "Kota Tangerang Selatan",
+      "province_code": "36",
+      "year": 2020,
+      "amount_idr": 4168268,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.74",
+      "regency_name": "Kota Tangerang Selatan",
+      "province_code": "36",
+      "year": 2021,
+      "amount_idr": 4230793,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.74",
+      "regency_name": "Kota Tangerang Selatan",
+      "province_code": "36",
+      "year": 2022,
+      "amount_idr": 4280214,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.74",
+      "regency_name": "Kota Tangerang Selatan",
+      "province_code": "36",
+      "year": 2023,
+      "amount_idr": 4551452,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
+      "regency_code": "36.74",
+      "regency_name": "Kota Tangerang Selatan",
+      "province_code": "36",
+      "year": 2024,
+      "amount_idr": 4670791,
+      "source_instrument": "Portal Data Banten, Badan Pusat Statistik, dataset \"Upah Minimum Kabupaten/Kota per Bulan di Provinsi Banten (rupiah), 2020-2024\" (BPS table 3.2.25); the dataset carries no decree number; effective date taken as 1 January; BPS rounds to whole rupiah, so a move of Rp1 between years is rounding, not a change",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.bantenprov.go.id/dataset/upah-minimum-kabupaten-kota-per-bulan-di-provinsi-banten-rupiah-2020-2024"
+    },
+    {
       "regency_code": "51.02",
       "regency_name": "Kabupaten Tabanan",
       "province_code": "51",
@@ -3111,8 +4031,1099 @@
       "source_instrument": "Keputusan Gubernur Bali Nomor 999/03-M/HK/2023 tentang Upah Minimum Kabupaten/Kota Tahun 2024, ditetapkan 28 November 2023, Lampiran",
       "effective_date": "2024-01-01",
       "source_url": "https://cloud-ng.baliprov.go.id/diskominfos/2023/11/UMP-Kab-Kota.pdf"
+    },
+    {
+      "regency_code": "61.01",
+      "regency_name": "Kabupaten Sambas",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2377000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 576/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.01",
+      "regency_name": "Kabupaten Sambas",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2609393.78,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1472/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.01",
+      "regency_name": "Kabupaten Sambas",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3015520,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.02",
+      "regency_name": "Kabupaten Mempawah",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2232600,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 578/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.02",
+      "regency_name": "Kabupaten Mempawah",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2437279.99,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1470/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.02",
+      "regency_name": "Kabupaten Mempawah",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 2878286,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.03",
+      "regency_name": "Kabupaten Sanggau",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2318000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 582/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.03",
+      "regency_name": "Kabupaten Sanggau",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2547405.69,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1467/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.03",
+      "regency_name": "Kabupaten Sanggau",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 2970885,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.04",
+      "regency_name": "Kabupaten Ketapang",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2636000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 590/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.04",
+      "regency_name": "Kabupaten Ketapang",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2876252.79,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1462/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.04",
+      "regency_name": "Kabupaten Ketapang",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3396267.26,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.05",
+      "regency_name": "Kabupaten Sintang",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2393000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 585/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.05",
+      "regency_name": "Kabupaten Sintang",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2611966.41,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1464/DISNAKERTRANS/2019, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; the decree year prints as 2019 in the table while the neighbouring decrees print 2021, kept as printed; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.05",
+      "regency_name": "Kabupaten Sintang",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3039805,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.06",
+      "regency_name": "Kabupaten Kapuas Hulu",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2381700,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 588/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.06",
+      "regency_name": "Kabupaten Kapuas Hulu",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2486796.4,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1465/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.06",
+      "regency_name": "Kabupaten Kapuas Hulu",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 2924501,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.07",
+      "regency_name": "Kabupaten Bengkayang",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2364777,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 577/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.07",
+      "regency_name": "Kabupaten Bengkayang",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2586291,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1474/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.07",
+      "regency_name": "Kabupaten Bengkayang",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3062260,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.08",
+      "regency_name": "Kabupaten Landak",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2349870,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 591/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.08",
+      "regency_name": "Kabupaten Landak",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2582000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1469/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.08",
+      "regency_name": "Kabupaten Landak",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3054906,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.09",
+      "regency_name": "Kabupaten Sekadau",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2267970,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 587/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.09",
+      "regency_name": "Kabupaten Sekadau",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 2878286,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.10",
+      "regency_name": "Kabupaten Melawi",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2288306,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 580/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.10",
+      "regency_name": "Kabupaten Melawi",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2515896.49,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1466/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.10",
+      "regency_name": "Kabupaten Melawi",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 2953711.47,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.11",
+      "regency_name": "Kabupaten Kayong Utara",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2501850,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 589/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.11",
+      "regency_name": "Kabupaten Kayong Utara",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2748507.34,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1471/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.11",
+      "regency_name": "Kabupaten Kayong Utara",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3220756,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.12",
+      "regency_name": "Kabupaten Kubu Raya",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2242000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 586/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.12",
+      "regency_name": "Kabupaten Kubu Raya",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2467630,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1468/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.12",
+      "regency_name": "Kabupaten Kubu Raya",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 2878286,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.71",
+      "regency_name": "Kota Pontianak",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2318000,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 579/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.71",
+      "regency_name": "Kota Pontianak",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2579616.01,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1461/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.71",
+      "regency_name": "Kota Pontianak",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3034820,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "61.72",
+      "regency_name": "Kota Singkawang",
+      "province_code": "61",
+      "year": 2019,
+      "amount_idr": 2338840,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 581/DISNAKERTRANS/2018, Upah Minimum Kabupaten/Kota Tahun 2019; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi dan Upah Minimum Sektoral di Provinsi Kalbar Tahun 2019\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-dan-upah-minimum-sektoral-di-provinsi-kalbar-tahun-2019"
+    },
+    {
+      "regency_code": "61.72",
+      "regency_name": "Kota Singkawang",
+      "province_code": "61",
+      "year": 2022,
+      "amount_idr": 2596120.45,
+      "source_instrument": "Keputusan Gubernur Kalimantan Barat Nomor 1473/DISNAKERTRANS/2021, Upah Minimum Kabupaten/Kota Tahun 2022; number and amount as printed in the table of the dataset \"Upah Minimum Kabupaten/Kota/Provinsi di Provinsi Kalimantan Barat Tahun 2022\", Portal Satu Data Kalimantan Barat, Dinas Komunikasi dan Informatika Provinsi Kalimantan Barat; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022"
+    },
+    {
+      "regency_code": "61.72",
+      "regency_name": "Kota Singkawang",
+      "province_code": "61",
+      "year": 2025,
+      "amount_idr": 3074566,
+      "source_instrument": "Portal Satu Data Kalimantan Barat, Dinas Tenaga Kerja dan Transmigrasi Prov. Kalbar, dataset \"Upah Minimum Kabupaten/Kota Tahun 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kalbarprov.go.id/dataset/upah-minimum-kabupaten-kota-2025"
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "year": 2019,
+      "amount_idr": 3120996.44,
+      "source_instrument": "Portal Satu Data Berau, Kabupaten Berau (Dinas Tenaga Kerja dan Transmigrasi Kabupaten Berau), dataset \"UMP Kaltim dan UMK Berau\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://data.beraukab.go.id/dataset/ump-kaltim-dan-umk-berau"
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "year": 2020,
+      "amount_idr": 3386593.23,
+      "source_instrument": "Portal Satu Data Berau, Kabupaten Berau (Dinas Tenaga Kerja dan Transmigrasi Kabupaten Berau), dataset \"UMP Kaltim dan UMK Berau\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "https://data.beraukab.go.id/dataset/ump-kaltim-dan-umk-berau"
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "year": 2021,
+      "amount_idr": 3412331,
+      "source_instrument": "Portal Satu Data Berau, Kabupaten Berau (Dinas Tenaga Kerja dan Transmigrasi Kabupaten Berau), dataset \"UMP Kaltim dan UMK Berau\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.beraukab.go.id/dataset/ump-kaltim-dan-umk-berau"
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "year": 2022,
+      "amount_idr": 3443067,
+      "source_instrument": "Portal Satu Data Berau, Kabupaten Berau (Dinas Tenaga Kerja dan Transmigrasi Kabupaten Berau), dataset \"UMP Kaltim dan UMK Berau\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.beraukab.go.id/dataset/ump-kaltim-dan-umk-berau"
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "year": 2023,
+      "amount_idr": 3675887.11,
+      "source_instrument": "Portal Satu Data Berau, Kabupaten Berau (Dinas Tenaga Kerja dan Transmigrasi Kabupaten Berau), dataset \"UMP Kaltim dan UMK Berau\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.beraukab.go.id/dataset/ump-kaltim-dan-umk-berau"
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "year": 2024,
+      "amount_idr": 3832297,
+      "source_instrument": "Portal Satu Data Berau, Kabupaten Berau (Dinas Tenaga Kerja dan Transmigrasi Kabupaten Berau), dataset \"UMP Kaltim dan UMK Berau\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.beraukab.go.id/dataset/ump-kaltim-dan-umk-berau"
+    },
+    {
+      "regency_code": "64.03",
+      "regency_name": "Kabupaten Berau",
+      "province_code": "64",
+      "year": 2025,
+      "amount_idr": 4081396.31,
+      "source_instrument": "Portal Satu Data Berau, Kabupaten Berau (Dinas Tenaga Kerja dan Transmigrasi Kabupaten Berau), dataset \"UMP Kaltim dan UMK Berau\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.beraukab.go.id/dataset/ump-kaltim-dan-umk-berau"
+    },
+    {
+      "regency_code": "64.07",
+      "regency_name": "Kabupaten Kutai Barat",
+      "province_code": "64",
+      "year": 2021,
+      "amount_idr": 3310000,
+      "source_instrument": "Portal Satu Data Kutai Barat, Kabupaten Kutai Barat (Dinas Tenaga Kerja dan Transmigrasi), dataset \"Upah Minimum Kabupaten (UMK) per Bulan di Kabupaten Kutai Barat\"; one dataset file; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2021-01-01",
+      "source_url": "https://data.kutaibaratkab.go.id/dataset/upah-minimum-kabupaten-umk-per-bulan-di-kabupaten-kutai-barat"
+    },
+    {
+      "regency_code": "64.07",
+      "regency_name": "Kabupaten Kutai Barat",
+      "province_code": "64",
+      "year": 2022,
+      "amount_idr": 3320596.99,
+      "source_instrument": "Portal Satu Data Kutai Barat, Kabupaten Kutai Barat (Dinas Tenaga Kerja dan Transmigrasi), dataset \"Upah Minimum Kabupaten (UMK) per Bulan di Kabupaten Kutai Barat\"; 2 dataset files agree on this figure; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kutaibaratkab.go.id/dataset/upah-minimum-kabupaten-umk-per-bulan-di-kabupaten-kutai-barat"
+    },
+    {
+      "regency_code": "64.07",
+      "regency_name": "Kabupaten Kutai Barat",
+      "province_code": "64",
+      "year": 2023,
+      "amount_idr": 3551179.24,
+      "source_instrument": "Portal Satu Data Kutai Barat, Kabupaten Kutai Barat (Dinas Tenaga Kerja dan Transmigrasi), dataset \"Upah Minimum Kabupaten (UMK) per Bulan di Kabupaten Kutai Barat\"; 3 dataset files agree on this figure; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.kutaibaratkab.go.id/dataset/upah-minimum-kabupaten-umk-per-bulan-di-kabupaten-kutai-barat"
+    },
+    {
+      "regency_code": "64.07",
+      "regency_name": "Kabupaten Kutai Barat",
+      "province_code": "64",
+      "year": 2024,
+      "amount_idr": 3711017.82,
+      "source_instrument": "Portal Satu Data Kutai Barat, Kabupaten Kutai Barat (Dinas Tenaga Kerja dan Transmigrasi), dataset \"Upah Minimum Kabupaten (UMK) per Bulan di Kabupaten Kutai Barat\"; 3 dataset files agree on this figure; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.kutaibaratkab.go.id/dataset/upah-minimum-kabupaten-umk-per-bulan-di-kabupaten-kutai-barat-2022-2024"
+    },
+    {
+      "regency_code": "64.07",
+      "regency_name": "Kabupaten Kutai Barat",
+      "province_code": "64",
+      "year": 2025,
+      "amount_idr": 3952233.98,
+      "source_instrument": "Portal Satu Data Kutai Barat, Kabupaten Kutai Barat (Dinas Tenaga Kerja dan Transmigrasi), dataset \"Upah Minimum Kabupaten (UMK) per Bulan di Kabupaten Kutai Barat\"; 2 dataset files agree on this figure; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kutaibaratkab.go.id/dataset/upah-minimum-kabupaten-umk-per-bulan-di-kabupaten-kutai-barat-rupiah-tahun-2020-2025"
+    },
+    {
+      "regency_code": "64.08",
+      "regency_name": "Kabupaten Kutai Timur",
+      "province_code": "64",
+      "year": 2022,
+      "amount_idr": 3175427,
+      "source_instrument": "Portal Satu Data Kutai Timur, Kabupaten Kutai Timur (Bidang Hubungan Industrial), dataset \"UMK Kabupaten Kutai Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://data.kutaitimurkab.go.id/dataset/umk-kabupaten-kutai-timur"
+    },
+    {
+      "regency_code": "64.08",
+      "regency_name": "Kabupaten Kutai Timur",
+      "province_code": "64",
+      "year": 2023,
+      "amount_idr": 3356109,
+      "source_instrument": "Portal Satu Data Kutai Timur, Kabupaten Kutai Timur (Bidang Hubungan Industrial), dataset \"UMK Kabupaten Kutai Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2023-01-01",
+      "source_url": "https://data.kutaitimurkab.go.id/dataset/umk-kabupaten-kutai-timur"
+    },
+    {
+      "regency_code": "64.08",
+      "regency_name": "Kabupaten Kutai Timur",
+      "province_code": "64",
+      "year": 2024,
+      "amount_idr": 3515324,
+      "source_instrument": "Portal Satu Data Kutai Timur, Kabupaten Kutai Timur (Bidang Hubungan Industrial), dataset \"UMK Kabupaten Kutai Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://data.kutaitimurkab.go.id/dataset/umk-kabupaten-kutai-timur"
+    },
+    {
+      "regency_code": "64.08",
+      "regency_name": "Kabupaten Kutai Timur",
+      "province_code": "64",
+      "year": 2025,
+      "amount_idr": 3743820,
+      "source_instrument": "Portal Satu Data Kutai Timur, Kabupaten Kutai Timur (Bidang Hubungan Industrial), dataset \"UMK Kabupaten Kutai Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://data.kutaitimurkab.go.id/dataset/umk-kabupaten-kutai-timur"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2007,
+      "amount_idr": 787500,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2007-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2009,
+      "amount_idr": 1000000,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2009-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2010,
+      "amount_idr": 1059000,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2010-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2011,
+      "amount_idr": 1125000,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2011-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2012,
+      "amount_idr": 1303900,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2012-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2013,
+      "amount_idr": 1903262,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2013-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2014,
+      "amount_idr": 2100000,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2014-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2015,
+      "amount_idr": 2350000,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2015-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2016,
+      "amount_idr": 2440000,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2016-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2017,
+      "amount_idr": 2566392,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2017-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2018,
+      "amount_idr": 2789925,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2018-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2019,
+      "amount_idr": 3100000,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2019-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2020,
+      "amount_idr": 3363809,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2021,
+      "amount_idr": 3363809,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2021-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2022,
+      "amount_idr": 3369306.64,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2023,
+      "amount_idr": 3561020,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2023-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2024,
+      "amount_idr": 3715817,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.09",
+      "regency_name": "Kabupaten Penajam Paser Utara",
+      "province_code": "64",
+      "year": 2025,
+      "amount_idr": 3957587,
+      "source_instrument": "Portal Satu Data Penajam Paser Utara, Kabupaten Penajam Paser Utara, dataset \"Upah Minimum Kabupaten Penajam Paser Utara\" and \"... dan Upah Minimum Provinsi Kalimantan Timur\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://opendata.penajamkab.go.id/dataset/upah-minimum-kabupaten-penajam-paser-utara"
+    },
+    {
+      "regency_code": "64.72",
+      "regency_name": "Kota Samarinda",
+      "province_code": "64",
+      "year": 2020,
+      "amount_idr": 3112156,
+      "source_instrument": "Portal Satu Data Kota Samarinda, Dinas Tenaga Kerja Kota Samarinda, dataset \"Upah Minimum Kota Samarinda (UMK) dalam Periode 6 tahun 2020 sd 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2020-01-01",
+      "source_url": "https://cdn.samarindakota.go.id/satudata/887be308-6117-11f0-9c2f-1866dab29db8/upah-minimum-kota-samarinda-umk-dalam-periode-6-tahun-2020-sd-2025.csv"
+    },
+    {
+      "regency_code": "64.72",
+      "regency_name": "Kota Samarinda",
+      "province_code": "64",
+      "year": 2021,
+      "amount_idr": 3112156,
+      "source_instrument": "Portal Satu Data Kota Samarinda, Dinas Tenaga Kerja Kota Samarinda, dataset \"Upah Minimum Kota Samarinda (UMK) dalam Periode 6 tahun 2020 sd 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2021-01-01",
+      "source_url": "https://cdn.samarindakota.go.id/satudata/887be308-6117-11f0-9c2f-1866dab29db8/upah-minimum-kota-samarinda-umk-dalam-periode-6-tahun-2020-sd-2025.csv"
+    },
+    {
+      "regency_code": "64.72",
+      "regency_name": "Kota Samarinda",
+      "province_code": "64",
+      "year": 2022,
+      "amount_idr": 3137675,
+      "source_instrument": "Portal Satu Data Kota Samarinda, Dinas Tenaga Kerja Kota Samarinda, dataset \"Upah Minimum Kota Samarinda (UMK) dalam Periode 6 tahun 2020 sd 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2022-01-01",
+      "source_url": "https://cdn.samarindakota.go.id/satudata/887be308-6117-11f0-9c2f-1866dab29db8/upah-minimum-kota-samarinda-umk-dalam-periode-6-tahun-2020-sd-2025.csv"
+    },
+    {
+      "regency_code": "64.72",
+      "regency_name": "Kota Samarinda",
+      "province_code": "64",
+      "year": 2023,
+      "amount_idr": 3329199,
+      "source_instrument": "Portal Satu Data Kota Samarinda, Dinas Tenaga Kerja Kota Samarinda, dataset \"Upah Minimum Kota Samarinda (UMK) dalam Periode 6 tahun 2020 sd 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2023-01-01",
+      "source_url": "https://cdn.samarindakota.go.id/satudata/887be308-6117-11f0-9c2f-1866dab29db8/upah-minimum-kota-samarinda-umk-dalam-periode-6-tahun-2020-sd-2025.csv"
+    },
+    {
+      "regency_code": "64.72",
+      "regency_name": "Kota Samarinda",
+      "province_code": "64",
+      "year": 2024,
+      "amount_idr": 3497124,
+      "source_instrument": "Portal Satu Data Kota Samarinda, Dinas Tenaga Kerja Kota Samarinda, dataset \"Upah Minimum Kota Samarinda (UMK) dalam Periode 6 tahun 2020 sd 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2024-01-01",
+      "source_url": "https://cdn.samarindakota.go.id/satudata/887be308-6117-11f0-9c2f-1866dab29db8/upah-minimum-kota-samarinda-umk-dalam-periode-6-tahun-2020-sd-2025.csv"
+    },
+    {
+      "regency_code": "64.72",
+      "regency_name": "Kota Samarinda",
+      "province_code": "64",
+      "year": 2025,
+      "amount_idr": 3724437,
+      "source_instrument": "Portal Satu Data Kota Samarinda, Dinas Tenaga Kerja Kota Samarinda, dataset \"Upah Minimum Kota Samarinda (UMK) dalam Periode 6 tahun 2020 sd 2025\"; the dataset carries no decree number; effective date taken as 1 January",
+      "effective_date": "2025-01-01",
+      "source_url": "https://cdn.samarindakota.go.id/satudata/887be308-6117-11f0-9c2f-1866dab29db8/upah-minimum-kota-samarinda-umk-dalam-periode-6-tahun-2020-sd-2025.csv"
     }
   ],
-  "dropped": [],
+  "dropped": [
+    {
+      "prov": "Sekadau",
+      "year": "2022",
+      "amt": "2.486.031,138",
+      "file": "kalbarprov/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-barat-tahun-2022/upah-minimum-kabupaten-kota-provinsi-di-provinsi-kalimantan-.csv",
+      "reason": "amount has three decimal digits (2.486.031,138), not a rupiah-and-sen figure; the digits cannot be confirmed"
+    },
+    {
+      "prov": "Kabupaten Ogan Komering Ulu",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kabupaten Ogan Komering Ilir",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kabupaten Lahat",
+      "year": "2024",
+      "amt": "None",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kabupaten Ogan Komering Ulu Selatan",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kabupaten Ogan Ilir",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kabupaten Empat Lawang",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kabupaten Penukal Abab Lematang Ilir",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kota Pagar Alam",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kota Lubuk Linggau",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kota Prabumulih",
+      "year": "2024",
+      "amt": "0",
+      "file": "sumselprov/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumatera-selatan/upah-minimum-provinsi-dan-kabupaten-kota-di-provinsi-sumater.xlsx",
+      "reason": "portal lists 0 or an empty cell, which is no value rather than a wage"
+    },
+    {
+      "prov": "Kabupaten Penajam Paser Utara",
+      "year": "2008",
+      "amt": "868000.0",
+      "file": "kaltimprov/upah-minimum-kabupaten-penajam-paser-utara/upah-minimum-kabupaten-penajam-paser-utara-2007-2022.csv",
+      "reason": "UMK 868,000 is below the Kaltim UMP of that year (889,654 in BPS table 220); a UMK cannot be below the UMP, so the value is not trusted"
+    },
+    {
+      "prov": "Kabupaten Kutai Barat",
+      "year": "2023",
+      "amt": "3,553,038,78",
+      "file": "kaltimprov/upah-minimum-kabupaten-umk-per-bulan-di-kabupaten-kutai-barat-tahun-2023-2025/upah-minimum-kabupaten-umk-per-bulan-di-kabupaten-kutai-bara.xlsx",
+      "reason": "prints 3,553,038,78; the other three Kutai Barat files print 3.551.179,24 for 2023, which is used"
+    },
+    {
+      "prov": "Jawa Timur (38 kab/kota, 228 rows)",
+      "year": "2020-2025",
+      "amt": "",
+      "file": "jatimprov/data-upah-minimum-kabkota-umk/x",
+      "reason": "portal year label runs one year behind the decree year (portal figure for Y equals the governor decree figure for Y+1 in every overlapping region and year); earlier years cannot be dated safely"
+    },
+    {
+      "prov": "Kota Banjar (6 rows)",
+      "year": "2020-2025",
+      "amt": "",
+      "file": "jabarprov/data-upah-minimum-kota-banjar/x",
+      "reason": "portal year label runs one year behind the decree year (portal figure for Y equals the governor decree figure for Y+1 in every overlapping region and year); earlier years cannot be dated safely"
+    },
+    {
+      "prov": "Kabupaten Bandung Barat (5 rows)",
+      "year": "2021-2025",
+      "amt": "",
+      "file": "jabarprov/perkembangan-upah-minimum-kabupaten-umk-dan-upah-minimum-provinsi/x",
+      "reason": "portal year label runs one year behind the decree year (portal figure for Y equals the governor decree figure for Y+1 in every overlapping region and year); earlier years cannot be dated safely"
+    },
+    {
+      "prov": "(file)",
+      "year": "",
+      "amt": "",
+      "file": "kalbarprov/upah-minimum-provinsi-kalimantan-barat-tahun-2020/x",
+      "reason": "Kalbar UMP 2020 scan: provincial, BPS series already loaded; amount not read"
+    },
+    {
+      "prov": "(file)",
+      "year": "",
+      "amt": "",
+      "file": "kalbarprov/upah-minimum-provinsi-kalimantan-barat-tahun-2022/x",
+      "reason": "Kalbar UMP 2022 scan: provincial, BPS series already loaded; amount not read"
+    },
+    {
+      "prov": "(file)",
+      "year": "",
+      "amt": "",
+      "file": "kalbarprov/upah-minimum-provinsi-kalimantan-barat-tahun-2023/x",
+      "reason": "Kalbar UMP 2023 scan: provincial, BPS series already loaded; amount not read"
+    },
+    {
+      "prov": "(file)",
+      "year": "",
+      "amt": "",
+      "file": "kepriprov/x",
+      "reason": "Kepri 2022 file is real wage against UMP per hour, not a UMK table"
+    },
+    {
+      "prov": "(file)",
+      "year": "",
+      "amt": "",
+      "file": "data.go.id/pass2-umk/mukomuko-2025-dataset-page.html",
+      "reason": "Mukomuko 2025: resource returned HTML, no data file"
+    },
+    {
+      "prov": "(file)",
+      "year": "",
+      "amt": "",
+      "file": "jatimprov/data-upah-minimum-provinsi-ump/x",
+      "reason": "Jatim UMP 2020-2024: provincial, BPS series already loaded"
+    },
+    {
+      "prov": "(file)",
+      "year": "",
+      "amt": "",
+      "file": "data.go.id/pass2-umk/kutaibarat-2022-2024-umk.xlsx",
+      "reason": "Kutai Barat 2022-2024: already used from the Kaltim set"
+    },
+    {
+      "prov": "Aceh (all)",
+      "year": "",
+      "amt": "",
+      "file": "acehprov/upah-minimum-provinsi-ump-per-bulan-menurut-provinsi-di-indonesia-rupiah/x",
+      "reason": "UMP-by-province CSV: about a fifth of the checkable values lose digits (e.g. Jawa Barat 2023 printed 198667 for 1,986,670) and the Papua provinces repeat one figure; it is not a UMK file"
+    },
+    {
+      "prov": "Aceh (all)",
+      "year": "",
+      "amt": "",
+      "file": "acehprov/upah-minimum-provinsi-ump/x",
+      "reason": "several different amounts under the same province and year (2013) with no way to tell them apart; provincial, not UMK"
+    },
+    {
+      "prov": "Aceh (all)",
+      "year": "",
+      "amt": "",
+      "file": "acehprov/upah-minimum-ewalidata/x",
+      "reason": "counts of decrees (jumlah SK), no amounts"
+    },
+    {
+      "prov": "62.01",
+      "year": "2020",
+      "amt": "3047533",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.02",
+      "year": "2020",
+      "amt": "2991946",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.03",
+      "year": "2020",
+      "amt": "2909962",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.04",
+      "year": "2020",
+      "amt": "3244837",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.05",
+      "year": "2020",
+      "amt": "3307767",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.06",
+      "year": "2020",
+      "amt": "2962344",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.07",
+      "year": "2020",
+      "amt": "3193750",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.08",
+      "year": "2020",
+      "amt": "3088502",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.09",
+      "year": "2020",
+      "amt": "3130152",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.10",
+      "year": "2020",
+      "amt": "2936816",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.11",
+      "year": "2020",
+      "amt": "2947368",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.12",
+      "year": "2020",
+      "amt": "3205291",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.13",
+      "year": "2020",
+      "amt": "2973171",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    },
+    {
+      "prov": "62.71",
+      "year": "2020",
+      "amt": "2931674",
+      "file": "data.go.id/pass2-umk/kalteng-2020.csv",
+      "reason": "tahun belum terkonfirmasi (portal Kalteng tidak menyebut keputusan; label tahun tidak bisa dicek tanpa BPS atau keputusan gubernur)"
+    }
+  ],
   "disagreements": []
 }

@@ -15,7 +15,7 @@ export function load(db) {
     if (!regencies.has(r.regency_code)) throw new Error(`${file}: unknown regency ${r.regency_code}`);
     if (r.regency_code.slice(0, 2) !== r.province_code) throw new Error(`${file}: ${r.regency_code} does not belong to province ${r.province_code}`);
     // Amounts may keep the sen when the decree states them.
-    if (!/^\d+(\.\d{1,2})?$/.test(String(r.amount_idr)) || r.amount_idr < 1000000 || r.amount_idr > 20000000) throw new Error(`${file}: implausible amount for ${r.regency_code}`);
+    if (!/^\d+(\.\d{1,2})?$/.test(String(r.amount_idr)) || r.amount_idr < 500000 || r.amount_idr > 20000000) throw new Error(`${file}: implausible amount for ${r.regency_code}`);
     ins.run(r.regency_code, r.regency_name, r.province_code, year, r.amount_idr, r.source_instrument, r.effective_date, r.source_url);
   };
   for (const r of doc.rows) put(r, doc.year, 'data/umk-2026.json');
@@ -23,6 +23,6 @@ export function load(db) {
   return {
     status: 'partial', row_count: doc.rows.length,
     source_instrument: 'Keputusan Gubernur per regency/city; each row names its own', effective_date: `${doc.year}-01-01`,
-    note: history.length ? `${doc.scope} Earlier years: ${history.length} rows in data/umk-history.json, only where a saved governor decree names the number and the amount.` : doc.scope
+    note: history.length ? `${doc.scope} Earlier years: ${history.length} rows in data/umk-history.json, from saved governor decrees, plus regional open-data portal tables (no decree number) for Kalimantan Barat, Banten, Sumatera Selatan, Kalimantan Timur, Kalimantan Tengah and parts of Jawa Tengah.` : doc.scope
   };
 }
