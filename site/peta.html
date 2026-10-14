@@ -3,44 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title>Peta upah minimum dan harga pangan | Refnusa</title>
 <meta name="description" content="Peta UMP per provinsi, UMK per kabupaten/kota dan harga pangan pokok per provinsi, dengan tabel, tahun dan sumber di setiap angka.">
-<meta name="color-scheme" content="light dark">
-<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--HEAD-->
+<!--SOCIAL-->
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/map.css">
 </head>
 <body class="map-page">
 <a class="skip" href="#stage">Lewati ke peta</a>
-<header class="appbar">
-  <div class="appbar-row">
-    <div class="appbar-left">
-      <a class="wordmark" href="/">Refnusa</a>
-      <span class="appbar-label">Peta</span>
-    </div>
-    <div class="appbar-right"><a href="/">Dokumentasi API</a></div>
-  </div>
-</header>
+<!--HEADER:peta-->
+<section class="mband" aria-labelledby="band-title">
+  <div class="mband-in"><p class="mband-eyebrow">Peta</p><h1 id="band-title">Upah minimum provinsi</h1><p id="band-desc" class="mband-desc">Bandingkan wilayah. Arahkan kursor untuk melihat nilainya.</p></div>
+</section>
 
 <div class="bar" role="group" aria-label="Pengaturan peta">
-  <div class="seg" role="group" aria-label="Tampilan">
+  <div class="ui-seg" role="group" aria-label="Tampilan">
     <button type="button" id="view-map" aria-pressed="true">Peta</button>
     <button type="button" id="view-table" aria-pressed="false">Tabel</button>
   </div>
   <div class="bar-right">
     <div class="search" id="search">
       <span class="ico" data-icon="search"></span>
-      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Cari provinsi atau kab/kota" aria-label="Cari wilayah">
+      <input id="q" class="ui-input" type="text" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Cari provinsi atau kab/kota" aria-label="Cari wilayah">
       <ul id="q-list" class="list" role="listbox" aria-label="Hasil pencarian wilayah" hidden></ul>
     </div>
     <label class="field" id="f-commodity" hidden><span class="vh">Komoditas</span>
-      <select id="commodity"><option value="beras">Beras</option></select>
+      <select id="commodity" class="ui-select"><option value="beras">Beras</option></select>
     </label>
+    <div class="ui-seg" id="f-market" role="group" aria-label="Jenis pasar" hidden>
+      <button type="button" data-m="tradisional" aria-pressed="true">Tradisional</button>
+      <button type="button" data-m="modern" aria-pressed="false">Modern</button>
+    </div>
     <div class="pick">
-      <button type="button" id="ds-btn" class="btn pickbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ds-pop"><span id="ds-label">UMP provinsi</span><span class="ico" data-icon="chevron"></span><kbd title="Tekan / untuk memilih data">/</kbd></button>
+      <button type="button" id="ds-btn" class="ui-btn ui-btn-secondary pickbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ds-pop"><span id="ds-label">UMP provinsi</span><span class="ico" data-icon="chevron"></span><kbd title="Tekan / untuk memilih data">/</kbd></button>
       <div id="ds-pop" class="pop" role="dialog" aria-label="Pilih data" hidden>
-        <div class="pop-q"><span class="ico" data-icon="search"></span><input id="ds-q" type="text" role="combobox" aria-expanded="true" aria-controls="ds-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Cari data" aria-label="Cari data"></div>
+        <div class="pop-q"><span class="ico" data-icon="search"></span><input id="ds-q" class="ui-input" type="text" role="combobox" aria-expanded="true" aria-controls="ds-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Cari data" aria-label="Cari data"></div>
         <ul id="ds-list" class="list" role="listbox" aria-label="Data"></ul>
         <p id="ds-empty" class="pop-empty" hidden>Tidak ada data yang cocok.</p>
       </div>
@@ -52,15 +50,10 @@
   <div class="mapcol">
     <div id="mapwrap" class="mapwrap">
       <div class="mapview" id="mapview">
-      <svg class="rings" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <circle class="halo" cx="500" cy="500" r="330"/>
-        <circle cx="500" cy="500" r="330"/><circle cx="500" cy="500" r="420"/><circle cx="500" cy="500" r="520"/><circle cx="500" cy="500" r="640"/><circle cx="500" cy="500" r="780"/>
-      </svg>
-      <svg id="map" class="map" role="group" aria-label="Peta Indonesia" focusable="false"></svg>
-      <div id="labels" class="labels" aria-hidden="true"></div>
+            <svg id="map" class="map" role="group" aria-label="Peta Indonesia" focusable="false"></svg>
 
       <div id="skeleton" class="skeleton" aria-hidden="true" hidden></div>
-      <div id="state" class="state card" hidden><p id="state-msg"></p><button type="button" id="state-act" class="btn solid"></button></div>
+      <div id="state" class="state card" hidden><p id="state-msg"></p><button type="button" id="state-act" class="ui-btn"></button></div>
       <div id="gesture-hint" class="gesture-hint" aria-hidden="true" hidden></div>
       <div id="table-wrap" class="table-wrap" hidden></div>
       <div id="tip" class="tip" role="presentation" hidden></div>
@@ -87,7 +80,7 @@
         <span id="t-first" class="t-end"></span>
         <input id="slider" type="range" min="0" max="0" step="1" value="0" aria-label="Periode">
         <span id="t-last" class="t-end"></span>
-        <label class="field" id="f-period"><span class="vh">Periode</span><select id="period"><option>2026</option></select></label>
+        <label class="field" id="f-period"><span class="vh">Periode</span><select id="period" class="ui-select"><option>2026</option></select></label>
         <p class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> ganti periode</p>
       </div>
       <div class="legend-row" id="legend-row">
@@ -103,7 +96,7 @@
 
   <aside class="side">
     <section class="card headline" aria-label="Ringkasan">
-      <div class="crumbs"><button type="button" id="back" class="btn ghost" hidden><span class="ico" data-icon="back"></span>Semua provinsi</button><span id="where" class="where">Seluruh Indonesia</span></div>
+      <div class="crumbs"><button type="button" id="back" class="ui-btn ui-btn-ghost ui-btn-sm" hidden><span class="ico" data-icon="back"></span>Semua provinsi</button><span id="where" class="where">Seluruh Indonesia</span></div>
       <p id="hl-label" class="eyebrow"></p>
       <p id="hl-fig" class="fig"></p>
       <p id="hl-sub" class="sub"></p>
@@ -113,17 +106,24 @@
     <div id="kpis" class="kpis" aria-label="Angka ringkas"></div>
     <section id="rank" class="card rank" aria-label="Peringkat wilayah">
       <div class="rank-head"><h2 id="rank-title">Peringkat</h2>
-        <div class="seg small" role="group" aria-label="Urutan peringkat"><button type="button" id="rank-top" aria-pressed="true">Tertinggi</button><button type="button" id="rank-low" aria-pressed="false">Terendah</button></div>
+        <div class="ui-seg small" role="group" aria-label="Urutan peringkat"><button type="button" id="rank-top" aria-pressed="true">Tertinggi</button><button type="button" id="rank-low" aria-pressed="false">Terendah</button></div>
       </div>
       <ol id="rank-list" class="rank-list"></ol>
     </section>
     <section id="sheet" class="card sheet" aria-label="Rincian wilayah" hidden>
       <div class="grab" aria-hidden="true"></div>
-      <div class="sheet-head"><div><p id="sheet-eyebrow" class="eyebrow"></p><h2 id="sheet-title"></h2></div><span class="sheet-actions"><button type="button" id="sheet-more" class="btn ghost" aria-expanded="false" aria-controls="sheet-body">Rincian</button><button type="button" id="sheet-close" class="ibtn" data-icon="close" aria-label="Tutup rincian"></button></span></div>
+      <div class="sheet-head"><div><p id="sheet-eyebrow" class="eyebrow"></p><h2 id="sheet-title"></h2></div><span class="sheet-actions"><button type="button" id="sheet-more" class="ui-btn ui-btn-ghost ui-btn-sm" aria-expanded="false" aria-controls="sheet-body">Rincian</button><button type="button" id="sheet-close" class="ibtn" data-icon="close" aria-label="Tutup rincian"></button></span></div>
       <div id="sheet-body"></div>
+    </section>
+    <section id="cmp" class="card sheet cmp" aria-label="Perbandingan dua wilayah" hidden>
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-head"><div><p id="cmp-eyebrow" class="eyebrow"></p><h2 id="cmp-title" tabindex="-1"></h2></div><span class="sheet-actions"><button type="button" id="cmp-close" class="ibtn" data-icon="close" aria-label="Selesai membandingkan" title="Selesai (Esc)"></button></span></div>
+      <p id="cmp-result" class="cmp-result" role="status" aria-live="polite"></p>
+      <div id="cmp-body"></div>
     </section>
   </aside>
 </main>
+<!--FOOTER-->
 <script src="/map.js" type="module"></script>
 </body>
 </html>

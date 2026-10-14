@@ -1,0 +1,53 @@
+# Refnusa weekly food-price refresh. Installed by deploy/vps/deploy.sh to /etc/systemd/system/.
+# Step 1 builds a new DB and site in /var/lib/refnusa-sync/work as the unprivileged user refnusa-sync.
+# Step 2 (the + line, root) only swaps the DB, the food data files and the site, under the shared deploy lock.
+# Step 3 sends IndexNow for the changed pages. Any failure before step 2 leaves the live data untouched.
+[Unit]
+Description=Refnusa weekly PIHPS food-price refresh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=refnusa-sync
+Group=refnusa-sync
+WorkingDirectory=/var/lib/refnusa-sync
+EnvironmentFile=/etc/refnusa/env
+Environment=PATH=/opt/refnusa/node/bin:/usr/bin:/bin
+ExecStart=/opt/refnusa/node/bin/node --max-old-space-size=400 --disable-warning=ExperimentalWarning /opt/refnusa/app/scripts/weekly-pihps.mjs run
+ExecStartPost=+/bin/bash /opt/refnusa/app/deploy/vps/pihps-swap.sh
+ExecStartPost=/opt/refnusa/node/bin/node --disable-warning=ExperimentalWarning /opt/refnusa/app/scripts/weekly-pihps.mjs ping
+SyslogIdentifier=refnusa-pihps
+TimeoutStartSec=45min
+
+# Resource limits
+MemoryMax=900M
+MemorySwapMax=0
+CPUQuota=50%
+TasksMax=64
+Nice=15
+IOSchedulingClass=idle
+OOMScoreAdjust=800
+
+# Hardening. Outbound network stays open (PIHPS, IndexNow). No SystemCallFilter on purpose.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/refnusa-sync
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+UMask=0027
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

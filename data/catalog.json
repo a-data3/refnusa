@@ -1,0 +1,646 @@
+{
+  "holidays": {
+    "slug": "hari-libur-nasional",
+    "title": "Hari libur nasional dan cuti bersama",
+    "description": "Tanggal libur nasional dan cuti bersama 2026 dan 2027 menurut SKB 3 Menteri, lengkap dengan hari, jenis dan dokumen keputusan setiap tahun.",
+    "keywords": [
+      "libur nasional",
+      "cuti bersama",
+      "SKB 3 Menteri",
+      "tanggal merah"
+    ],
+    "publisher": "Menteri Agama, Menteri Ketenagakerjaan dan Menteri PANRB (SKB 3 Menteri)",
+    "source_url": "https://www.kemenkopmk.go.id/sites/default/files/pengumuman/2025-09/SKB%20Libur%20Nasional%20dan%20Cuti%20Bersama%20Tahun%202026.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "Kemenko PMK: beranda situs tidak memuat kata hak cipta atau lisensi. Kemenag: kaki beranda menyatakan hak cipta dilindungi, tanpa lisensi (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "yearly",
+    "cadence_note": "SKB terbit setahun sekali untuk tahun berikutnya: SKB 2026 bertanggal 19 September 2025 dan SKB 2027 bertanggal 15 September 2026.",
+    "max_age_days": 400,
+    "next_expected": null,
+    "fallback": "Tahun yang SKB-nya belum terbit tidak ditampilkan; tidak ada tanggal perkiraan. Bila SKB direvisi, tanggal baru dicatat di umpan perubahan.",
+    "caveat": "Hanya tahun 2026 dan 2027 yang dimuat; revisi SKB di tengah tahun baru masuk setelah dokumennya kami baca.",
+    "files": [
+      "holidays-2026.json",
+      "holidays-2027.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "holidays",
+        "file": "hari-libur-nasional"
+      }
+    ],
+    "hub": "/libur-nasional/"
+  },
+  "wages_ump": {
+    "slug": "upah-minimum-provinsi",
+    "title": "Upah minimum provinsi (UMP)",
+    "description": "UMP setiap provinsi sejak 1997: angka 2026 dari keputusan gubernur bila tersedia, tahun lain dari tabel BPS, setiap baris dengan dokumen sumbernya.",
+    "keywords": [
+      "UMP",
+      "upah minimum provinsi",
+      "upah minimum"
+    ],
+    "publisher": "Gubernur setiap provinsi; Badan Pusat Statistik untuk tabel tahunan",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html",
+    "source_label": "Sumber resmi",
+    "licence": "Keputusan gubernur: peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026). Tabel BPS: Halaman pengembang BPS yang tersimpan tidak memuat pernyataan lisensi atau ketentuan penggunaan, dan ketentuan pusat tidak ditemukan (dicek 14 Oktober 2026). Cuplikan hasil pencarian untuk halaman ketentuan BPS daerah menyebut konten bebas dipakai dengan mencantumkan BPS, tetapi halaman itu belum dibuka.",
+    "licence_url": null,
+    "cadence": "yearly",
+    "cadence_note": "UMP berlaku setiap 1 Januari. Menurut pernyataan Menaker yang dimuat pers (belum dicocokkan dengan teks PP 51/2023), batas pengumuman UMP adalah 21 November.",
+    "max_age_days": 400,
+    "next_expected": "2026-11-21",
+    "fallback": "Bila keputusan gubernur belum ditemukan, provinsi itu memakai tabel BPS dan diberi label BPS. Tidak ada angka perkiraan.",
+    "caveat": "Angka 1997 sampai 2025 dari tabel BPS tanpa tanggal berlaku; 2026 memakai keputusan gubernur untuk 29 provinsi dan tabel BPS untuk 9.",
+    "files": [
+      "ump-2026.json",
+      "ump-history.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "wages_ump",
+        "file": "upah-minimum-provinsi"
+      }
+    ],
+    "hub": "/ump/"
+  },
+  "wages_umk": {
+    "slug": "upah-minimum-kabupaten-kota",
+    "title": "Upah minimum kabupaten/kota (UMK)",
+    "description": "UMK 2026 untuk 128 kabupaten/kota yang angkanya terkonfirmasi pada dokumen resmi, ditambah riwayat tahun sebelumnya. Daerah tanpa dokumen sumber tidak ditampilkan. Tautan katalog menuju satu keputusan gubernur sebagai contoh.",
+    "keywords": [
+      "UMK",
+      "upah minimum kabupaten",
+      "upah minimum kota"
+    ],
+    "publisher": "Gubernur setiap provinsi; portal data resmi pemerintah daerah",
+    "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "Keputusan gubernur: peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026). Portal data daerah menulis lisensi berbeda per set data (dicek 14 Oktober 2026): Creative Commons Attribution (Penajam Paser Utara, Kutai Timur, Magelang, Kalimantan Barat 2019 dan 2022); tanpa lisensi (Banten, Berau, Kutai Barat); lisensi tidak dinyatakan (Kalimantan Barat 2025, Sumatera Selatan). Portal lain belum diperiksa.",
+    "licence_url": null,
+    "cadence": "yearly",
+    "cadence_note": "UMK berlaku setiap 1 Januari. Menurut pernyataan Menaker yang dimuat pers (belum dicocokkan dengan teks PP 51/2023), batas pengumuman UMK adalah 30 November.",
+    "max_age_days": 400,
+    "next_expected": "2026-11-30",
+    "fallback": "Daerah tanpa dokumen sumber dibiarkan kosong. Tidak ada angka perkiraan atau salinan dari daerah lain.",
+    "caveat": "Hanya 128 dari 514 kabupaten/kota yang punya angka UMK 2026 bersumber dokumen resmi; sisanya belum dimuat.",
+    "files": [
+      "umk-2026.json",
+      "umk-history.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "wages_umk",
+        "file": "upah-minimum-kabupaten-kota"
+      }
+    ],
+    "hub": "/umk/"
+  },
+  "wilayah": {
+    "slug": "kode-wilayah",
+    "title": "Kode wilayah administrasi",
+    "description": "Kode dan nama wilayah dari provinsi sampai kelurahan atau desa menurut Kepmendagri, dengan koordinat dan selisih waktu UTC untuk provinsi dan kabupaten/kota, dihimpun dari data terbuka cahyadsn/wilayah.",
+    "keywords": [
+      "kode wilayah",
+      "kode Kemendagri",
+      "provinsi",
+      "kelurahan"
+    ],
+    "publisher": "cahyadsn/wilayah (GitHub), mengikuti Kepmendagri tentang kode wilayah",
+    "source_url": "https://github.com/cahyadsn/wilayah",
+    "source_label": "Sumber data",
+    "licence": "Lisensi MIT, hak cipta 2017 sampai 2025 Cahya DSN, tertulis di berkas LICENSE repositori cahyadsn/wilayah (dicek 14 Oktober 2026).",
+    "licence_url": "https://opensource.org/license/mit",
+    "cadence": "on_issue",
+    "cadence_note": "Diperbarui bila Kemendagri menerbitkan keputusan baru dan repositori sumber mengikutinya.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Wilayah yang tidak ada di salinan sumber dikembalikan sebagai tidak ditemukan; kode tidak ditebak.",
+    "caveat": "Nomor Kepmendagri dasar tidak pasti: kepala berkas sumber menyebut 2138/2025, README repositori menyebut 2430/2025.",
+    "files": [],
+    "checked": "2026-09-24",
+    "downloads": [
+      {
+        "table": "wilayah",
+        "file": "kode-wilayah"
+      }
+    ],
+    "hub": null
+  },
+  "postal_codes": {
+    "slug": "kode-pos",
+    "title": "Kode pos per kelurahan dan desa",
+    "description": "Kode pos 83.762 kelurahan dan desa dengan kode wilayah Kemendagri, dihimpun dari data terbuka cahyadsn/wilayah_kodepos.",
+    "keywords": [
+      "kode pos",
+      "kelurahan",
+      "desa"
+    ],
+    "publisher": "cahyadsn/wilayah_kodepos (GitHub), dari data Kemendagri dan Pos Indonesia",
+    "source_url": "https://github.com/cahyadsn/wilayah_kodepos",
+    "source_label": "Sumber data",
+    "licence": "Lisensi MIT, hak cipta 2024 Cahya DSN, tertulis di berkas LICENSE repositori cahyadsn/wilayah_kodepos (dicek 14 Oktober 2026).",
+    "licence_url": "https://opensource.org/license/mit",
+    "cadence": "on_issue",
+    "cadence_note": "Diperbarui saat repositori sumber berubah.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Kelurahan tanpa kode pos ditandai tanda hubung; tidak ada kode yang ditebak.",
+    "caveat": "Dihimpun dari data terbuka cahyadsn; belum diverifikasi ke dokumen resmi Pos Indonesia.",
+    "files": [],
+    "checked": "2026-09-24",
+    "downloads": [
+      {
+        "table": "postal_codes",
+        "file": "kode-pos"
+      }
+    ],
+    "hub": "/kode-pos/"
+  },
+  "tax_pph21_ter": {
+    "slug": "tarif-efektif-pph21",
+    "title": "Tarif efektif rata-rata PPh 21 (TER)",
+    "description": "Tabel tarif efektif bulanan PPh 21 kategori A, B dan C menurut PP 58/2023: 125 lapisan penghasilan bruto bulanan dengan tarif setiap lapisan.",
+    "keywords": [
+      "PPh 21",
+      "TER",
+      "tarif efektif rata-rata"
+    ],
+    "publisher": "Pemerintah Republik Indonesia (PP 58/2023); Kementerian Keuangan (PMK 168/2023)",
+    "source_url": "https://peraturan.bpk.go.id/Download/332609/PP%20Nomor%2058%20Tahun%202023.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "static",
+    "cadence_note": "Berlaku sejak 1 Januari 2024 sampai peraturan diganti; dicek ulang bila PP atau PMK berubah.",
+    "max_age_days": 730,
+    "next_expected": null,
+    "fallback": "Penghasilan di luar tabel tidak dihitung; tarif tidak diperkirakan.",
+    "caveat": "Tarif efektif bulanan untuk pemotongan, bukan perhitungan pajak tahunan; kategori mengikuti Pasal 2 ayat 4 PP 58/2023.",
+    "files": [
+      "tax-ter.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "tax_pph21_ter",
+        "file": "tarif-efektif-pph21"
+      }
+    ],
+    "hub": null
+  },
+  "tax_ptkp": {
+    "slug": "ptkp",
+    "title": "Penghasilan tidak kena pajak (PTKP)",
+    "description": "Besaran PTKP tahunan untuk 12 status wajib pajak menurut PMK 101/PMK.010/2016, dengan rincian komponennya.",
+    "keywords": [
+      "PTKP",
+      "penghasilan tidak kena pajak",
+      "status pajak"
+    ],
+    "publisher": "Kementerian Keuangan (PMK 101/PMK.010/2016)",
+    "source_url": "https://peraturan.bpk.go.id/Download/111866/PMK%20Nomor%20101%20Tahun%202016.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "static",
+    "cadence_note": "Berlaku sejak 1 Januari 2016 sampai ada PMK pengganti.",
+    "max_age_days": 730,
+    "next_expected": null,
+    "fallback": "Status di luar 12 status resmi dikembalikan sebagai tidak dikenal.",
+    "caveat": "Angka tahunan menurut PMK 101/2016; perubahan PTKP baru dimuat setelah PMK-nya kami baca.",
+    "files": [
+      "tax-ptkp.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "tax_ptkp",
+        "file": "ptkp"
+      }
+    ],
+    "hub": null
+  },
+  "prayer_times": {
+    "slug": "jadwal-sholat",
+    "title": "Jadwal sholat, dihitung",
+    "description": "Parameter metode hisab yang dipakai untuk menghitung jadwal sholat 514 kabupaten/kota. Jadwal setiap kota dihitung dari posisi matahari, bukan diambil dari feed resmi Kemenag.",
+    "keywords": [
+      "jadwal sholat",
+      "waktu sholat",
+      "hisab"
+    ],
+    "publisher": "Refnusa (hitungan sendiri); sudut Subuh merujuk Ditjen Bimas Islam, Kemenag",
+    "source_url": "https://kemenag.go.id/nasional/kriteria-waktu-subuh-20-derajat-benar-secara-fikih-dan-sains-qq3pfh",
+    "source_label": "Dasar metode",
+    "licence": "Jadwal dihitung oleh Refnusa. Kemenag: kaki beranda menyatakan hak cipta dilindungi, tanpa lisensi (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "computed",
+    "cadence_note": "Dihitung saat situs dibangun dan oleh peramban untuk bulan berjalan. Metode dibandingkan dengan jadwal Bimas Islam Jakarta pada enam tanggal uji.",
+    "max_age_days": 400,
+    "next_expected": null,
+    "fallback": "Bila metode berubah, halaman memuat nama metode baru; tidak ada jadwal lama yang diklaim resmi.",
+    "caveat": "Hasil hitungan, bukan jadwal resmi Kemenag; hanya sudut Subuh 20 derajat bersumber Kemenag, sisanya parameter umum.",
+    "files": [
+      "prayer-reference.json"
+    ],
+    "checked": null,
+    "downloads": [],
+    "hub": "/jadwal-sholat/"
+  },
+  "plate_prefixes": {
+    "slug": "kode-plat-nomor",
+    "title": "Kode wilayah plat nomor kendaraan",
+    "description": "Huruf awal plat nomor kendaraan dan wilayah registrasinya menurut lampiran Perpol 7/2021, 57 kode.",
+    "keywords": [
+      "plat nomor",
+      "kode plat",
+      "Regident Ranmor"
+    ],
+    "publisher": "Kepolisian Negara Republik Indonesia (Perpol 7/2021)",
+    "source_url": "https://peraturan.bpk.go.id/Details/225016/perpol-no-7-tahun-2021",
+    "source_label": "Sumber resmi",
+    "licence": "peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "static",
+    "cadence_note": "Berlaku sejak 5 Mei 2021 sampai Polri menerbitkan lampiran baru.",
+    "max_age_days": 730,
+    "next_expected": null,
+    "fallback": "Kode yang tidak ada di lampiran dikembalikan sebagai tidak ditemukan.",
+    "caveat": "Kode Papua mendahului pemekaran provinsi 2022 dan belum dipisah per provinsi baru.",
+    "files": [
+      "plate-prefixes.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "plate_prefixes",
+        "file": "kode-plat-nomor"
+      }
+    ],
+    "hub": null
+  },
+  "bank_codes": {
+    "slug": "sandi-bank",
+    "title": "Sandi bank",
+    "description": "Sandi bank 105 bank umum dan bank syariah dari daftar kantor pusat OJK edisi Juni 2026, dengan nama resmi setiap bank.",
+    "keywords": [
+      "sandi bank",
+      "kode bank",
+      "OJK"
+    ],
+    "publisher": "Otoritas Jasa Keuangan (OJK)",
+    "source_url": "https://www.ojk.go.id/en/kanal/perbankan/data-dan-statistik/Documents/Pages/Daftar-Alamat-Kantor-Pusat-Bank-Umum-Dan-Syariah/List%20of%20Commercial%20Banks%20and%20Sharia%20Banks%20Head%20Offices%20-%20June%202026.xlsx",
+    "source_label": "Sumber resmi",
+    "licence": "OJK: halaman Syarat dan Kondisi tersimpan tetapi isinya tidak terbaca (halaman SharePoint); kaki halaman itu memuat tulisan Copyright Otoritas Jasa Keuangan 2024 (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "Mengikuti edisi daftar kantor pusat bank yang OJK terbitkan; edisi baru dimuat setelah kami membaca berkasnya.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Sandi yang tidak ada di daftar dikembalikan sebagai tidak ditemukan.",
+    "caveat": "Lembar kedua berkas OJK menamai sandi 213 berbeda dari lembar pertama; kami memakai lembar pertama. Berkas tidak memuat tanggal terbit.",
+    "files": [
+      "bank-codes.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "bank_codes",
+        "file": "sandi-bank"
+      }
+    ],
+    "hub": null
+  },
+  "fuel_prices": {
+    "slug": "harga-bbm",
+    "title": "Harga BBM bersubsidi dan penugasan",
+    "description": "Harga jual eceran Solar, minyak tanah dan BBM RON 90 menurut Kepmen ESDM 218.K/MG.01/MEM.M/2022. Harga BBM nonsubsidi per provinsi tidak dimuat.",
+    "keywords": [
+      "harga BBM",
+      "solar",
+      "RON 90",
+      "ESDM"
+    ],
+    "publisher": "Kementerian Energi dan Sumber Daya Mineral (Kepmen ESDM 218.K/MG.01/MEM.M/2022)",
+    "source_url": "https://migas.esdm.go.id/post/kepmen-esdm-tentang-harga-jual-eceran-bbm-jenis-tertentu-dan-khusus-penugasan",
+    "source_label": "Sumber resmi",
+    "licence": "Beranda migas.esdm.go.id mengembalikan halaman galat 500 saat dicek, sehingga pernyataan hak cipta atau lisensi tidak ditemukan (14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "Diperbarui bila ESDM menerbitkan keputusan harga baru untuk BBM tertentu dan penugasan.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Jenis BBM di luar keputusan itu tidak ditampilkan; harga tidak diambil dari sumber lain.",
+    "caveat": "Hanya BBM bersubsidi dan penugasan; harga Pertamax dan lainnya per provinsi tidak dimuat karena tanggal berlakunya tidak jelas.",
+    "files": [
+      "fuel-prices.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "fuel_prices",
+        "file": "harga-bbm"
+      }
+    ],
+    "hub": null
+  },
+  "passport_fees": {
+    "slug": "tarif-paspor-visa",
+    "title": "Tarif paspor dan visa kunjungan",
+    "description": "Tarif PNBP paspor biasa 5 dan 10 tahun, paspor elektronik dan visa kunjungan menurut PP 45/2024, Lampiran III (pelayanan keimigrasian), 20 baris.",
+    "keywords": [
+      "tarif paspor",
+      "visa kunjungan",
+      "PNBP imigrasi"
+    ],
+    "publisher": "Kementerian Hukum dan HAM, Direktorat Jenderal Imigrasi (PP 45/2024)",
+    "source_url": "https://peraturan.bpk.go.id/Download/365416/PP%20Nomor%2045%20Tahun%202024.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026). Situs Imigrasi belum diperiksa.",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "Diperbarui bila tarif PNBP imigrasi berubah. PP 30/2026 mencabut sebagian PP 45/2024 untuk kategori lain, bukan paspor dan visa kunjungan.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Tarif di luar paspor dan visa kunjungan tidak ditampilkan.",
+    "caveat": "Hanya paspor dan visa kunjungan; izin tinggal dan layanan imigrasi lain dalam lampiran tidak dimuat. Tidak ada baris visa on arrival.",
+    "files": [
+      "passport-fees.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "passport_fees",
+        "file": "tarif-paspor-visa"
+      }
+    ],
+    "hub": null
+  },
+  "kbli": {
+    "slug": "kbli-2020",
+    "title": "Klasifikasi Baku Lapangan Usaha Indonesia (KBLI 2020)",
+    "description": "KBLI 2020 lengkap lima tingkat: 21 kategori, 88 golongan pokok, 245 golongan, 567 subgolongan dan 1.789 kelompok menurut Peraturan BPS 2/2020, dengan uraian setiap kode.",
+    "keywords": [
+      "KBLI",
+      "KBLI 2020",
+      "kode usaha"
+    ],
+    "publisher": "Badan Pusat Statistik (Peraturan BPS 2/2020)",
+    "source_url": "https://ppid.bps.go.id/upload/doc/KBLI_2020_1659511143.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "Halaman pengembang BPS yang tersimpan tidak memuat pernyataan lisensi atau ketentuan penggunaan, dan ketentuan pusat tidak ditemukan (dicek 14 Oktober 2026). Cuplikan hasil pencarian untuk halaman ketentuan BPS daerah menyebut konten bebas dipakai dengan mencantumkan BPS, tetapi halaman itu belum dibuka.",
+    "licence_url": null,
+    "cadence": "static",
+    "cadence_note": "Berlaku sejak diundangkan 24 September 2020 sampai BPS menerbitkan edisi baru.",
+    "max_age_days": 730,
+    "next_expected": null,
+    "fallback": "Kode yang tidak ada di KBLI 2020 dikembalikan sebagai tidak ditemukan.",
+    "caveat": "Uraian diambil dari teks PDF; sebagian masih mengandung sisa pemenggalan baris. Revisi dan erata setelah 2020 belum diterapkan.",
+    "files": [
+      "kbli-2020.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "kbli",
+        "file": "kbli-2020"
+      }
+    ],
+    "hub": null
+  },
+  "tax_rates": {
+    "slug": "tarif-ppn-meterai-cukai",
+    "title": "Tarif PPN, bea meterai dan cukai hasil tembakau",
+    "description": "Tarif PPN 12% dengan dasar pengenaan 11/12 (PMK 131/2024), tarif dan batas bea meterai (UU 10/2020) dan tabel cukai hasil tembakau dalam negeri (PMK 97/2024, Lampiran I).",
+    "keywords": [
+      "PPN",
+      "bea meterai",
+      "cukai rokok"
+    ],
+    "publisher": "Kementerian Keuangan; Dewan Perwakilan Rakyat dan Presiden (UU 10/2020)",
+    "source_url": "https://jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026). Situs Kementerian Keuangan belum diperiksa.",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "Diperbarui bila PMK atau undang-undang tarif berubah.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Tarif yang tidak dimuat tidak diperkirakan; permintaan atasnya dijawab tidak ditemukan.",
+    "caveat": "Tidak termasuk cukai tembakau impor, cukai barang lain, PPnBM dan pengecualian bea meterai.",
+    "files": [
+      "tax-rates.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "tax_rates",
+        "file": "tarif-ppn-meterai-cukai"
+      }
+    ],
+    "hub": null
+  },
+  "ojol_tariffs": {
+    "slug": "tarif-ojek-online",
+    "title": "Tarif ojek online per zona",
+    "description": "Tarif batas bawah, batas atas per kilometer dan tarif minimum ojek online untuk tiga zona menurut Kepmenhub KP 667/2022.",
+    "keywords": [
+      "tarif ojol",
+      "ojek online",
+      "KP 667/2022"
+    ],
+    "publisher": "Kementerian Perhubungan (KP 667/2022)",
+    "source_url": "https://jdih.kemenhub.go.id/",
+    "source_label": "Sumber resmi",
+    "licence": "Pernyataan hak cipta atau lisensi Kementerian Perhubungan belum diperiksa.",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "Berlaku sejak 7 September 2022. Permenhub PM 1/2026 dicek dan tidak mengubah zona atau tarif ini.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Zona yang tidak ada di keputusan itu dikembalikan sebagai tidak ditemukan.",
+    "caveat": "Tabel zona tahun 2022; keputusan tarif yang lebih baru belum ditemukan. Tautan katalog menuju beranda JDIH; dokumen ada di setiap baris.",
+    "files": [
+      "ojol-tariffs.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "ojol_tariffs",
+        "file": "tarif-ojek-online"
+      }
+    ],
+    "hub": null
+  },
+  "zakat": {
+    "slug": "zakat",
+    "title": "Zakat fitrah dan nisab zakat penghasilan 2026",
+    "description": "Zakat fitrah 1447 H/2026 M dan nisab zakat penghasilan dan jasa 2026 menurut SK Ketua BAZNAS 14 dan 15 Tahun 2026.",
+    "keywords": [
+      "zakat fitrah",
+      "nisab zakat penghasilan",
+      "BAZNAS"
+    ],
+    "publisher": "Badan Amil Zakat Nasional (BAZNAS)",
+    "source_url": "https://baznas.go.id/zakatfitrah",
+    "source_label": "Sumber resmi",
+    "licence": "BAZNAS: kaki beranda memuat tulisan Copyright 2026 BAZNAS dan tautan Kebijakan Privasi serta Syarat & Ketentuan, yang belum dibuka (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "yearly",
+    "cadence_note": "BAZNAS menetapkan angka baru setiap tahun.",
+    "max_age_days": 400,
+    "next_expected": null,
+    "fallback": "Tahun yang belum ditetapkan BAZNAS tidak ditampilkan.",
+    "caveat": "Dibaca dari halaman web BAZNAS; teks SK belum ditemukan. Fidyah, nisab zakat mal dan angka BAZNAS daerah tidak dimuat.",
+    "files": [
+      "zakat.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "zakat",
+        "file": "zakat"
+      }
+    ],
+    "hub": null
+  },
+  "het_prices": {
+    "slug": "harga-eceran-tertinggi",
+    "title": "Harga eceran tertinggi: beras dan LPG 3 kg",
+    "description": "HET beras medium dan premium untuk delapan wilayah menurut Perbadan 5/2024, dan HET LPG 3 kg di Jawa Timur menurut Kepgub 801/2024. Daerah dan komoditas lain tidak dimuat.",
+    "keywords": [
+      "HET beras",
+      "HET LPG 3 kg",
+      "harga eceran tertinggi"
+    ],
+    "publisher": "Badan Pangan Nasional; Gubernur Jawa Timur",
+    "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "Badan Pangan Nasional: kaki beranda memuat tulisan Copyright 2026 Badan Pangan Nasional dan All Rights Reserved; tautan Terms & Conditions belum dibuka (dicek 14 Oktober 2026). peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "Diperbarui bila Badan Pangan Nasional atau gubernur menerbitkan HET baru.",
+    "max_age_days": 180,
+    "next_expected": null,
+    "fallback": "Wilayah dan komoditas di luar dokumen tidak ditampilkan; HET tidak diperkirakan. Baris dipertahankan sebagai riwayat Perbadan 5/2024 dan jangan dibaca sebagai HET yang berlaku sekarang.",
+    "needs_check": true,
+    "caveat": "Perlu dicek: kata pers, Kepka Bapanas 299/2025 (Agt 2025) menggantikan Perbadan 5/2024; belum diverifikasi dari dokumen primer.",
+    "files": [
+      "het-prices.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "het_prices",
+        "file": "harga-eceran-tertinggi"
+      }
+    ],
+    "hub": null
+  },
+  "food_prices": {
+    "slug": "harga-pangan",
+    "title": "Harga pangan pokok per provinsi (PIHPS Nasional)",
+    "description": "Harga 10 kelompok dan 21 jenis pangan pokok per provinsi dari PIHPS Nasional Bank Indonesia: harga hari pengamatan terbaru di pasar tradisional dan modern, serta deret bulanan pasar tradisional sejak Mei 2017.",
+    "keywords": [
+      "harga pangan",
+      "harga beras",
+      "PIHPS"
+    ],
+    "publisher": "Bank Indonesia (PIHPS Nasional)",
+    "source_url": "https://www.bi.go.id/hargapangan",
+    "source_label": "Sumber resmi",
+    "licence": "Bank Indonesia tidak mencantumkan lisensi penggunaan ulang; kaki halaman PIHPS menyebut hak cipta 2022 PIHPS Nasional dan semua hak dilindungi (dicek 14 Oktober 2026).",
+    "licence_url": null,
+    "cadence": "weekly",
+    "cadence_note": "PIHPS terbit setiap hari kerja. Refnusa mengambil harga terbaru setiap Sabtu pagi WIB dan menambah deret bulanan pada awal setiap bulan.",
+    "max_age_days": 10,
+    "next_expected": null,
+    "fallback": "Provinsi yang tidak melapor dibiarkan kosong, tidak diisi dari provinsi lain. Bila pengambilan mingguan gagal, data terakhir yang lolos pemeriksaan tetap tampil dengan tanggalnya.",
+    "caveat": "Harga provinsi pada satu hari, bukan rata-rata bulanan. Pasar tradisional hanya 12-13 provinsi per jenis pada 14 Okt 2026; Papua sebelum 2022.",
+    "files": [
+      "food-prices.meta.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "food_prices",
+        "file": "harga-pangan-bulanan"
+      },
+      {
+        "table": "food_prices_latest",
+        "file": "harga-pangan-terbaru"
+      }
+    ],
+    "hub": null
+  },
+  "bpjs_rates": {
+    "slug": "iuran-bpjs",
+    "title": "Iuran BPJS Ketenagakerjaan dan BPJS Kesehatan",
+    "description": "Persentase iuran JHT, JP, JKK menurut kelompok risiko, JKM, JKP dan JKN dari PP 44, 45 dan 46 Tahun 2015, PP 6/2025 dan Perpres 64/2020, termasuk batas upah JP 2026.",
+    "keywords": [
+      "iuran BPJS",
+      "JHT",
+      "JP",
+      "JKN"
+    ],
+    "publisher": "Pemerintah Republik Indonesia; BPJS Ketenagakerjaan untuk batas upah JP",
+    "source_url": "https://peraturan.bpk.go.id/Download/375603/PP%20Nomor%206%20Tahun%202025.pdf",
+    "source_label": "Sumber resmi",
+    "licence": "peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026). Situs BPJS Ketenagakerjaan belum diperiksa.",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "Diperbarui bila peraturan iuran berubah; batas upah JP dicek setiap awal tahun.",
+    "max_age_days": 365,
+    "next_expected": null,
+    "fallback": "Program yang tidak dimuat dikembalikan sebagai tidak ditemukan.",
+    "caveat": "Batas upah JP 2026 Rp10.547.400 dari situs BPJS; artikel lain di situs yang sama menulis Rp10.547.000, dan tidak ada keputusan yang menyatakannya.",
+    "files": [
+      "bpjs-rates.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "bpjs_rates",
+        "file": "iuran-bpjs"
+      }
+    ],
+    "hub": null
+  },
+  "stats": {
+    "slug": "statistik-wilayah-bps",
+    "title": "Statistik wilayah BPS",
+    "description": "16 indikator BPS per wilayah: pengangguran, kemiskinan, garis kemiskinan, IPM, upah dan pendapatan, penduduk, PDRB per kapita dan harapan hidup, dari tabel yang dibaca pada 12 Oktober 2026.",
+    "keywords": [
+      "statistik BPS",
+      "tingkat pengangguran",
+      "garis kemiskinan",
+      "IPM"
+    ],
+    "publisher": "Badan Pusat Statistik (BPS)",
+    "source_url": "https://www.bps.go.id/id/statistics-table",
+    "source_label": "Sumber resmi",
+    "licence": "Halaman pengembang BPS yang tersimpan tidak memuat pernyataan lisensi atau ketentuan penggunaan, dan ketentuan pusat tidak ditemukan (dicek 14 Oktober 2026). Cuplikan hasil pencarian untuk halaman ketentuan BPS daerah menyebut konten bebas dipakai dengan mencantumkan BPS, tetapi halaman itu belum dibuka.",
+    "licence_url": null,
+    "cadence": "on_issue",
+    "cadence_note": "BPS memperbarui tiap indikator pada jadwalnya sendiri; Refnusa membaca ulang tabel secara manual.",
+    "max_age_days": 200,
+    "next_expected": null,
+    "fallback": "Periode atau wilayah yang BPS tidak laporkan dibiarkan kosong, tidak diisi.",
+    "caveat": "Cakupan dan periode berbeda per indikator; angka nasional memakai kode wilayah 00. Nilai ditulis seperti di halaman BPS.",
+    "files": [
+      "bps-indicators.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "stats",
+        "file": "statistik-wilayah-bps"
+      }
+    ],
+    "hub": null
+  }
+}

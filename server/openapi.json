@@ -9,7 +9,7 @@
   "paths": {
     "/v1/datasets": {
       "get": {
-        "summary": "Coverage of every dataset: status, row count, source instrument, effective date.",
+        "summary": "Coverage and status of every dataset: status, row count, source instrument, effective date, publisher, official source URL, last check, data period, cadence, maximum age, next expected update, and the catalogue page. The licence, caveat and fallback fields are Indonesian text.",
         "responses": {
           "200": {
             "description": "OK"
@@ -442,7 +442,7 @@
     },
     "/v1/food-prices/commodities": {
       "get": {
-        "summary": "The 10 staple foods PIHPS Nasional reports, with unit and months on file.",
+        "summary": "The 10 staple food groups and 21 items PIHPS Nasional reports, with unit, markets and months on file.",
         "responses": {
           "200": {
             "description": "OK"
@@ -461,7 +461,7 @@
     },
     "/v1/food-prices/latest": {
       "get": {
-        "summary": "Latest PIHPS Nasional price per province and staple food, in Rp/kg.",
+        "summary": "Latest PIHPS Nasional price per province and staple food, in Rp/kg: tradisional if reported, else modern (each row names its market); market= picks one.",
         "responses": {
           "200": {
             "description": "OK"

@@ -11,6 +11,7 @@ import * as bpjs from './handlers/bpjs.mjs';
 import * as banks from './handlers/banks.mjs';
 import * as fuel from './handlers/fuel.mjs';
 import * as food from './handlers/food.mjs';
+import { FOOD_CODES, FOOD_GROUP_CODES, FOOD_MARKETS } from './handlers/food.mjs';
 import * as passport from './handlers/passport.mjs';
 import * as kbli from './handlers/kbli.mjs';
 import * as tables from './handlers/tables.mjs';
@@ -59,19 +60,19 @@ const WCODE = { type: 'string', pattern: /^\d{2}(\.\d{2}){0,2}(\.\d{4})?$/, form
 const MONTH = { type: 'string', pattern: /^\d{4}-(0[1-9]|1[0-2])$/, format: 'YYYY-MM like 2026-03' };
 
 export const ROUTES = [
-  { method: 'GET', path: '/v1/datasets', tool: null, description: 'Coverage of every dataset: status, row count, source instrument, effective date.',
+  { method: 'GET', path: '/v1/datasets', tool: 'list_datasets', description: 'Coverage and status of every dataset: status, row count, source instrument, effective date, publisher, official source URL, last check, data period, cadence, maximum age, next expected update, and the catalogue page. The licence, caveat and fallback fields are Indonesian text.',
     params: {},
-    handler: (db) => ({ datasets: db.prepare('SELECT dataset, status, row_count, source_instrument, effective_date, note FROM datasets').all() }) },
+    handler: (db) => ({ datasets: db.prepare('SELECT dataset, status, row_count, source_instrument, effective_date, note, title, publisher, source_url, source_label, licence, cadence, cadence_note, max_age_days, next_expected, caveat, fallback, catalog_path, last_checked, period_start, period_end FROM datasets').all().map((d) => (d.dataset === 'wages_ump' || d.dataset === 'wages_umk' ? { ...d, years: db.prepare(`SELECT DISTINCT year FROM ${d.dataset} ORDER BY year`).all().map((r) => r.year) } : d)) }) },
   { method: 'GET', path: '/v1/holidays', tool: 'get_holidays', description: 'Public holidays (libur nasional) and joint leave days (cuti bersama) for one year, from that year\'s SKB 3 Menteri decree.',
     params: { year: YEAR },
     handler: holidays.list },
   { method: 'GET', path: '/v1/holidays/:date', tool: 'check_holiday', description: 'Whether one date is a public holiday or cuti bersama, with the decree it was checked against. Weekends count only when the decree names them.',
     params: { date: { type: 'date', required: true, description: 'Date in YYYY-MM-DD form' } },
     handler: holidays.check },
-  { method: 'GET', path: '/v1/wages/ump', tool: 'get_ump', description: 'Provincial minimum wage (UMP) for one year (default: the newest loaded), all provinces or one province. For 2026, 29 provinces cite the governor decree and 9 the BPS table; 1997 to 2025 rows (no 2017) cite the BPS yearly table.',
+  { method: 'GET', path: '/v1/wages/ump', tool: 'get_ump', description: 'Provincial minimum wage (UMP) for one year (default: the newest loaded), all provinces or one province. For 2026, 29 provinces cite the governor decree and 9 the BPS table; 1997 to 2025 rows cite the BPS yearly table (2017 and Jawa Barat 2016: BPS Statistik Indonesia 2018, Tabel 3.2.23).',
     params: { year: WAGE_YEAR, province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional' } },
     handler: wages.ump },
-  { method: 'GET', path: '/v1/wages/ump/history', tool: 'get_ump_history', description: 'Every loaded year of the provincial minimum wage (UMP) for one province, oldest first, each row with its source (governor decree or BPS table) and URL. 1997 to 2026, no 2017. Without province_code: the same rows for all provinces in one response, ordered by province then year (for charts and bulk analysis).',
+  { method: 'GET', path: '/v1/wages/ump/history', tool: 'get_ump_history', description: 'Every loaded year of the provincial minimum wage (UMP) for one province, oldest first, each row with its source (governor decree or BPS table) and URL. 1997 to 2026. Without province_code: the same rows for all provinces in one response, ordered by province then year (for charts and bulk analysis).',
     params: { province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code; omit for all provinces' } },
     handler: wages.umpHistory },
   { method: 'GET', path: '/v1/wages/umk', tool: 'get_umk', description: 'Regency or city minimum wage (UMK) for one year. With regency_code: that kabupaten/kota (default year: its newest). Without it: every kabupaten/kota with a confirmed figure for the year (default: the newest loaded), in one response, optionally limited to one province_code.',
@@ -122,16 +123,17 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/fuel-prices', tool: 'get_fuel_prices', description: 'Retail price per litre of the subsidised and special-assignment fuels (Solar, minyak tanah, RON 90) from Kepmen ESDM 218.K/MG.01/MEM.M/2022. Non-subsidised fuels are not included.',
     params: { fuel: { type: 'string', enum: ['kerosene', 'gas_oil', 'ron90'], description: 'kerosene, gas_oil (Solar) or ron90; omit for all three' } },
     handler: fuel.prices },
-  { method: 'GET', path: '/v1/food-prices/commodities', tool: 'list_food_commodities', description: 'The 10 staple foods PIHPS Nasional (Bank Indonesia) reports per province, with code, Indonesian and English name, unit (Rp/kg) and the first and last month on file.',
+  { method: 'GET', path: '/v1/food-prices/commodities', tool: 'list_food_commodities', description: 'The 10 staple food groups and their 21 items that PIHPS Nasional (Bank Indonesia) reports per province, with code, Indonesian and English name, unit (Rp/kg), the markets (tradisional, modern) that have a price on the newest day, and for the groups the first and last month of the monthly series.',
     params: {},
     handler: food.commodities },
-  { method: 'GET', path: '/v1/food-prices/latest', tool: 'get_food_prices_latest', description: 'Latest PIHPS Nasional (Bank Indonesia) market price of a staple food per province, in Rp/kg: the newest month on file for each province and commodity. It is the price on one observation day, not a monthly average. Filter by commodity and/or province. With month (YYYY-MM): the price of that month instead of the newest, for the provinces that have one.',
-    params: { commodity: { type: 'string', enum: ['beras', 'daging_ayam', 'daging_sapi', 'telur_ayam', 'bawang_merah', 'bawang_putih', 'cabai_merah', 'cabai_rawit', 'minyak_goreng', 'gula_pasir'], description: 'Commodity code from list_food_commodities, optional' },
+  { method: 'GET', path: '/v1/food-prices/latest', tool: 'get_food_prices_latest', description: 'Latest PIHPS Nasional (Bank Indonesia) price of a staple food per province, in Rp/kg, on the newest observation day, plus PIHPS national averages. Covers the 10 groups and 21 items. Without market you get one row per province and commodity: the traditional-market (tradisional) price when it exists, otherwise the modern-market price; each row names its market and day. Traditional markets report for fewer provinces than modern ones. Pass market for one market only. Filter by commodity, province and market. With month (YYYY-MM): the monthly series price instead, for the 10 groups in traditional markets only.',
+    params: { commodity: { type: 'string', enum: FOOD_CODES, description: 'Commodity code from list_food_commodities (a group or an item), optional; with month, groups only' },
+      market: { type: 'string', enum: FOOD_MARKETS, description: 'tradisional or modern; omit for one row per province and commodity, tradisional first then modern (with month: tradisional only)' },
       province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional (Papua and Papua Barat only: 91, 92)' },
       month: { ...MONTH, description: 'Return this month instead of the newest on file, optional' } },
     handler: food.latest },
   { method: 'GET', path: '/v1/food-prices/series', tool: 'get_food_price_series', description: 'Monthly PIHPS Nasional (Bank Indonesia) price series, in Rp/kg, for one province and one staple food from May 2017; each point is the price on the first day of the month with data (observed_on). Optional from and to months.',
-    params: { commodity: { type: 'string', required: true, enum: ['beras', 'daging_ayam', 'daging_sapi', 'telur_ayam', 'bawang_merah', 'bawang_putih', 'cabai_merah', 'cabai_rawit', 'minyak_goreng', 'gula_pasir'], description: 'Commodity code from list_food_commodities' },
+    params: { commodity: { type: 'string', required: true, enum: FOOD_GROUP_CODES, description: 'Commodity code from list_food_commodities' },
       province_code: { type: 'string', required: true, pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code' },
       from: { ...MONTH, description: 'First month, optional' }, to: { ...MONTH, description: 'Last month, optional' } },
     handler: food.series },
@@ -158,7 +160,7 @@ export const ROUTES = [
     params: { category: { type: 'string', enum: ['fitrah', 'penghasilan'], description: 'fitrah or penghasilan; omit for all' },
       zakat_code: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'lowercase code like fitrah_uang', description: 'One figure by code, optional' } },
     handler: tables.zakat },
-  { method: 'GET', path: '/v1/het-prices', tool: 'get_het_prices', description: 'Harga eceran tertinggi: beras medium and premium by wilayah (Perbadan Bapanas 5/2024) and LPG 3 kg in Jawa Timur (Kepgub 801/2024).',
+  { method: 'GET', path: '/v1/het-prices', tool: 'get_het_prices', description: 'Harga eceran tertinggi: beras medium and premium by wilayah (Perbadan Bapanas 5/2024) and LPG 3 kg in Jawa Timur (Kepgub 801/2024). Needs checking: the press reports Kepala Bapanas decision 299/2025 (Aug 2025) replaced Perbadan 5/2024, not yet verified from the primary document; do not treat these rows as current.',
     params: { commodity: { type: 'string', enum: ['beras_medium', 'beras_premium', 'lpg_3kg'], description: 'Commodity; omit for all' },
       region: { type: 'string', description: 'Part of the region name, for example Kalimantan, optional' } },
     handler: tables.hetPrices },

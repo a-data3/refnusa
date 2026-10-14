@@ -1,6 +1,6 @@
 {
- "retrieved": "2026-10-12",
- "source": "Badan Pusat Statistik (BPS), statistics tables at bps.go.id, read in a browser on 2026-10-12 and saved as CSV; values as shown on the page",
+ "retrieved": "2026-10-14",
+ "source": "Badan Pusat Statistik (BPS), statistics tables at bps.go.id, read in a browser on 2026-10-12 and saved as CSV; values as shown on the page. Newer periods, where listed per indicator, come from the BPS WebAPI (read 2026-10-14).",
  "indicators": [
   {
    "id": "unemployment_rate",
@@ -18,9 +18,9 @@
    "unit": "percent",
    "level": "provinsi",
    "source_instrument": "Badan Pusat Statistik, tabel \"Jumlah dan Persentase Penduduk Miskin Menurut Provinsi\"",
-   "source_url": "https://www.bps.go.id/id/statistics-table?subject=519",
-   "source_files": "bps/penduduk_miskin/penduduk_miskin_<year>.csv; 2025-09 from bps/penduduk_miskin_provinsi_2025.csv",
-   "note": "March survey (period YYYY-03) 2015-2025, plus September 2025. The other September surveys were not saved. National 2018-03 is dropped: the saved cell holds a wrong value (see the verification note). Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/192",
+   "source_files": "bps/penduduk_miskin/penduduk_miskin_<year>.csv; 2025-09 from bps/penduduk_miskin_provinsi_2025.csv; 2026-03 from bps-api/series-latest/data-poverty_rate-var192-th125-126.json (BPS WebAPI var 192, read 2026-10-14; data/bps-api-latest.tsv)",
+   "note": "March survey (period YYYY-03) 2015-2025, plus September 2025. The other September surveys were not saved. National 2018-03 is dropped: the saved cell holds a wrong value (see the verification note). Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data. 2026-03 added from the BPS WebAPI (var 192, read 2026-10-14), newer than the saved table files; every period both sources hold was compared first and agreed within rounding."
   },
   {
    "id": "poverty_count",
@@ -28,9 +28,9 @@
    "unit": "thousand persons",
    "level": "provinsi",
    "source_instrument": "Badan Pusat Statistik, tabel \"Jumlah dan Persentase Penduduk Miskin Menurut Provinsi\"",
-   "source_url": "https://www.bps.go.id/id/statistics-table?subject=519",
-   "source_files": "bps/penduduk_miskin/penduduk_miskin_<year>.csv; 2025-09 from bps/penduduk_miskin_provinsi_2025.csv",
-   "note": "March survey (period YYYY-03) 2015-2025, plus September 2025. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/185",
+   "source_files": "bps/penduduk_miskin/penduduk_miskin_<year>.csv; 2025-09 from bps/penduduk_miskin_provinsi_2025.csv; 2026-03 from bps-api/series-latest/data-poverty_count-var185-th125-126.json (BPS WebAPI var 185, read 2026-10-14; data/bps-api-latest.tsv)",
+   "note": "March survey (period YYYY-03) 2015-2025, plus September 2025. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data. 2026-03 added from the BPS WebAPI (var 185, read 2026-10-14), newer than the saved table files; every period both sources hold was compared first and agreed within rounding."
   },
   {
    "id": "poverty_line_total",
@@ -90,7 +90,7 @@
    "source_instrument": "Badan Pusat Statistik, tabel \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Provinsi dan Jenis Pekerjaan Utama\"",
    "source_url": "https://www.bps.go.id/id/statistics-table?subject=520",
    "source_files": "bps/upah_bersih_buruh_provinsi/upah_bersih_buruh_provinsi_<year>.csv",
-   "note": "Total (\"Jumlah\") column across occupations, Sakernas. Saved years: 2016, 2024, 2025, 2026 only. Period YYYY-02 (February) or YYYY-08 (August); the annual column is empty in every saved file. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data. Some provinces show identical February and August 2025 values (for example DKI Jakarta), exactly as BPS publishes them."
+   "note": "Total (\"Jumlah\") column across occupations, Sakernas. Saved years: 2016, 2024, 2025, 2026 only. Period YYYY-02 (February) or YYYY-08 (August); the annual column is empty in every saved file. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
   },
   {
    "id": "income_informal_net",

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refnusa: data rujukan Indonesia lewat REST dan MCP</title>
+<meta name="description" content="Hari libur, upah minimum, kode wilayah dan kode pos, tabel pajak, jadwal sholat dan pengecekan NIK dan plat untuk Indonesia, lewat REST dan MCP, setiap angka dengan sumbernya.">
+<link rel="canonical" href="__ORIGIN__/id/">
+<link rel="alternate" hreflang="en" href="__ORIGIN__/">
+<link rel="alternate" hreflang="id" href="__ORIGIN__/id/">
+<link rel="alternate" hreflang="x-default" href="__ORIGIN__/">
+<link rel="alternate" type="application/atom+xml" title="Perubahan data Refnusa" href="/changelog.xml">
+<!--HEAD-->
+<!--SOCIAL-->
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="docs">
+<a class="skip" href="#main">Lewati ke isi</a>
+<!--HEADER:api-->
+<section class="hero" id="ringkasan">
+  <div class="hero-in">
+    <p class="hero-eyebrow">API data rujukan</p>
+    <h1>API data rujukan Indonesia</h1>
+    <p class="hero-lead">Hari libur nasional, upah minimum, kode wilayah dan kode pos, tabel pajak penghasilan, jadwal sholat, serta pengecekan NIK dan plat nomor, lewat REST dan MCP. Setiap catatan menyebut aturan sumbernya dan tanggal aturan itu berlaku.</p>
+    <p class="hero-cta"><a class="ui-btn ui-btn-accent" href="#mulai">Mulai cepat</a><a class="ui-btn ui-btn-onband" href="#dataset">Dataset</a></p>
+    <p class="hero-lang"><a href="/" hreflang="en" lang="en">Full reference in English</a></p>
+  </div>
+</section>
+<main id="main" class="plain-main">
+
+  <section id="tentang">
+    <h2>Apa itu Refnusa</h2>
+    <p>Refnusa menyediakan data rujukan resmi Indonesia sebagai API yang bisa dipanggil dari kode atau dari asisten AI. Tidak perlu kunci API dan tidak perlu mendaftar. Setiap dataset menyebut penerbit, tautan sumber, tanggal pemeriksaan terakhir dan apa yang belum dimuat.</p>
+    <p>Data yang sama tersedia sebagai <a href="/data/">katalog data</a> dengan unduhan CSV, JSON dan XLSX, sebagai <a href="/peta.html">peta upah</a>, <a href="/grafik.html">grafik</a> dan <a href="/kalkulator-gaji.html">kalkulator</a>, dan sebagai halaman per daerah seperti <a href="/ump/">UMP</a> dan <a href="/umk/">UMK</a>. <a href="/sorotan/">Sorotan data</a> merangkum lima temuan, dan <a href="/changelog.xml">umpan Atom</a> mengabarkan perubahan data.</p>
+  </section>
+
+  <section id="mulai">
+    <h2>Sambungkan MCP</h2>
+    <p>Refnusa adalah server MCP jarak jauh di <code>__ORIGIN__/mcp</code> lewat Streamable HTTP, dengan data yang sama seperti REST.</p>
+    <div class="code-panel"><div class="code-panel-header"><span class="code-label">Claude Code</span></div><pre><code>claude mcp add --transport http refnusa __ORIGIN__/mcp</code></pre></div>
+    <p>Di Claude.ai, buka Settings, Connectors, lalu Add custom connector dan tempel alamat di atas. Klien MCP lain bisa memakai alamat yang sama di berkas konfigurasinya.</p>
+  </section>
+
+  <section id="permintaan">
+    <h2>Permintaan pertama</h2>
+    <p>Hari libur nasional 17 Agustus 2026, lewat REST dan tanpa kunci:</p>
+    <div class="code-panel"><div class="code-panel-header"><span class="code-label">curl</span></div><pre><code>curl "__ORIGIN__/v1/holidays/2026-08-17"</code></pre></div>
+    <p>Alamat dasar semua rute adalah <code>__ORIGIN__</code>. Daftar rute lengkap, parameter, contoh dalam cURL, JavaScript dan Python, dan balasan nyata ada di <a href="/#rest" hreflang="en" lang="en">REST reference</a> (bahasa Inggris).</p>
+  </section>
+
+  <section id="dataset">
+    <h2>Dataset</h2>
+    <p>Cakupan build ini, dibaca dari <code>/v1/datasets</code>. Dataset yang belum dimuat menjawab dengan 404 yang menyatakannya terus terang, tidak pernah dengan angka tebakan. Dataset upah memuat daftar tahun di kolom <code>years</code> pada <code>/v1/datasets</code>.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">Catatan</th><th scope="col">Status</th><th scope="col">Baris</th></tr></thead>
+        <tbody>
+<!--DATASETS_ID-->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="batas">
+    <h2>Batas dan kode galat</h2>
+    <p>Paket gratis tidak punya batas bulanan. Setiap klien boleh mengirim 60 permintaan per menit; lebihnya dijawab 429 dengan header <code>Retry-After</code>.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Kode</th><th scope="col">Status</th><th scope="col">Arti</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Kode"><code>invalid_parameter</code></td><td data-label="Status">400</td><td data-label="Arti">Parameter kurang atau tidak lolos pemeriksaan.</td></tr>
+          <tr><td data-label="Kode"><code>bad_json</code></td><td data-label="Status">400</td><td data-label="Arti">Isi permintaan bukan JSON yang sah.</td></tr>
+          <tr><td data-label="Kode"><code>not_found</code></td><td data-label="Status">404</td><td data-label="Arti">Tidak ada catatan yang cocok.</td></tr>
+          <tr><td data-label="Kode"><code>dataset_not_loaded</code></td><td data-label="Status">404</td><td data-label="Arti">Dataset di balik rute ini belum dimuat.</td></tr>
+          <tr><td data-label="Kode"><code>body_too_large</code></td><td data-label="Status">413</td><td data-label="Arti">Isi permintaan lebih dari 64 KB.</td></tr>
+          <tr><td data-label="Kode"><code>rate_limited</code></td><td data-label="Status">429</td><td data-label="Arti">Klien sudah melewati 60 permintaan dalam semenit terakhir.</td></tr>
+          <tr><td data-label="Kode"><code>server_error</code></td><td data-label="Status">500</td><td data-label="Arti">Galat tak terduga; bukan karena permintaan Anda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Referensi lengkap rute REST, alat MCP dan contoh balasan ada di <a href="/" hreflang="en" lang="en">halaman referensi dalam bahasa Inggris</a>.</p>
+  </section>
+
+</main>
+<!--FOOTER-->
+<div class="snackbar" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

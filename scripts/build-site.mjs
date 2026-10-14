@@ -4,12 +4,13 @@
 // REST route with a real request/response example, the MCP tools/call example, the tools list and
 // the changelog. Every example runs through the real runTool at build time, so the page never
 // drifts from the code or the data it ships with.
-import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { ROUTES, runTool, ApiError } from '../server/routes.mjs';
 import { buildPages } from './build-pages.mjs';
+import { applyShell } from './shell.mjs';
 import { calcRows } from '../server/handlers/calc.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -38,7 +39,7 @@ const LABEL = {
   stats: 'Regional statistics (BPS): unemployment, poverty, HDI, wages, population, GRDP, life expectancy'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
-const PARTIAL_LABEL = { food_prices: '10 staple foods, 34 provinces, from May 2017', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
+const PARTIAL_LABEL = { food_prices: '31 staple items; latest day in two markets, monthly series since May 2017 (traditional markets)', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 
@@ -114,7 +115,7 @@ function prettyTruncated(value, indent = 0) {
   return JSON.stringify(value);
 }
 // Two-tone JSON highlighting: keys get --code-key, punctuation and the truncation comment get
-// --code-muted, everything else (strings, numbers, literals) stays the default --on-code text
+// --code-muted, everything else (strings, numbers, literals) stays the default --code-text text
 // colour, so it needs no span. Escape HTML first; the tokenizer below depends on literal quotes.
 function highlightJSON(value) {
   const text = escCode(prettyTruncated(value));
@@ -187,15 +188,24 @@ function datasetsRows(datasets) {
     const srcCell = src
       ? `<span class="source-clamp" title="${esc(src)}">${esc(src)}</span><details><summary>Full source</summary><p>${esc(src)}</p></details>`
       : '<span class="source-clamp">Not sourced yet</span>';
-    return `<tr><td data-label="Dataset"><p class="dataset-label">${esc(LABEL[d.dataset] ?? d.dataset)}</p><code class="dataset-code">${esc(d.dataset)}</code></td><td data-label="Source">${srcCell}</td><td data-label="Coverage"><div class="meter"><progress class="meter-bar" value="${cov.pct}" max="100"></progress><span class="meter-label">${esc(cov.label)}</span></div></td><td data-label="Status"><span class="status">${STATUS_TEXT[d.status]}</span></td></tr>`;
+    return `<tr><td data-label="Dataset"><p class="dataset-label">${esc(LABEL[d.dataset] ?? d.dataset)}</p><code class="dataset-code">${esc(d.dataset)}</code></td><td data-label="Source">${srcCell}</td><td data-label="Coverage"><div class="meter"><progress class="meter-bar" value="${cov.pct}" max="100"></progress><span class="meter-label">${esc(cov.label)}</span></div></td><td data-label="Status"><span class="status">${NEEDS_CHECK.has(d.dataset) ? 'Needs checking' : STATUS_TEXT[d.status]}</span></td></tr>`;
   }).join('');
+}
+
+const STATUS_ID = { loaded: 'Dimuat', partial: 'Sebagian', not_loaded: 'Belum dimuat' };
+// A dataset flagged needs_check in data/catalog.json shows 'Perlu dicek' instead of its load status.
+const NEEDS_CHECK = new Set(Object.entries(JSON.parse(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'))).filter(([, e]) => e.needs_check).map(([k]) => k));
+const nfId = new Intl.NumberFormat('id-ID');
+// The /id/ datasets table: catalogue title (linked to its /data/ page), the one-line caveat, status and row count.
+function datasetsRowsId(datasets) {
+  return datasets.map((d) => `<tr><td data-label="Dataset"><a href="${esc(d.catalog_path)}">${esc(d.title)}</a></td><td data-label="Catatan">${esc(d.caveat)}</td><td data-label="Status"><span class="status">${NEEDS_CHECK.has(d.dataset) ? 'Perlu dicek' : STATUS_ID[d.status]}</span></td><td data-label="Baris">${nfId.format(d.row_count)}</td></tr>`).join('');
 }
 
 function navHtml() {
   const restLinks = REST_ROUTES.map((r) => { const id = `route-${slug(r)}`; return `<a class="nav-link nav-sub" href="#${id}" data-nav-target="${id}"><code>${esc(r.method)}</code> ${esc(r.path).replaceAll('/', '/<wbr>')}</a>`; }).join('');
   const item = (id, text) => `<a class="nav-link" href="#${id}" data-nav-target="${id}">${text}</a>`;
   const page = (href, text) => `<div class="nav-group"><a class="nav-link" href="${href}">${text}</a></div>`;
-  return page('/peta.html', 'Peta') + page('/grafik.html', 'Grafik') + page('/kalkulator-gaji.html', 'Kalkulator') + page('/widget/', 'Widget') + `<div class="nav-group"><p class="nav-heading">Dokumentasi API</p>${item('overview', 'Overview')}${item('datasets', 'Datasets')}</div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
+  return `<div class="nav-group"><p class="nav-heading">Dokumentasi API</p>${item('overview', 'Overview')}${item('quickstart', 'Quickstart')}${item('datasets', 'Datasets')}</div><div class="nav-group"><p class="nav-heading">REST reference</p><a class="nav-link nav-sub" href="#rest" data-nav-target="rest">Introduction</a>${restLinks}</div><div class="nav-group">${item('mcp', 'MCP server')}</div><div class="nav-group">${item('sources', 'Sources and changelog')}</div><div class="nav-group">${item('errors', 'Limits and errors')}</div>`;
 }
 
 function toolsListHtml() {
@@ -241,11 +251,12 @@ function changelogHtml(db) {
 export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath = join(ROOT, 'build/refnusa.db')) {
   if (!/^https?:\/\/[a-z0-9.:-]+$/i.test(origin)) throw new Error('origin must look like https://host');
   const db = new DatabaseSync(dbPath, { readOnly: true });
-  const datasets = db.prepare('SELECT dataset, status, row_count, source_instrument, note FROM datasets').all();
+  const datasets = db.prepare('SELECT dataset, status, row_count, source_instrument, note, title, caveat, catalog_path FROM datasets').all();
   const blocks = {
     '<!--NAV-->': navHtml(),
     '<!--QUICKSTART-->': await quickstartHtml(db),
     '<!--DATASETS-->': datasetsRows(datasets),
+    '<!--DATASETS_ID-->': datasetsRowsId(datasets),
     '<!--ROUTES-->': (await Promise.all(REST_ROUTES.map((r) => routeSection(db, origin, r)))).join(''),
     '<!--MCP_EXAMPLE-->': await mcpExampleHtml(db),
     '<!--TOOLS-->': toolsListHtml(),
@@ -254,15 +265,24 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
   };
   // The calculator pages compute in the browser from these rows (site/calc.js), so they need no API call.
   const calcData = { ...calcRows(db), umk: db.prepare("SELECT u.regency_code, u.regency_name, u.province_code, w.name AS province_name, u.year, u.amount_idr, u.source_instrument, u.effective_date, u.source_url FROM wages_umk u JOIN wilayah w ON w.code = u.province_code WHERE u.year = (SELECT MAX(year) FROM wages_umk x WHERE x.regency_code = u.regency_code) ORDER BY u.province_code, u.regency_name").all() };
-  db.close();
   rmSync(out, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), out, { recursive: true });
-  for (const f of readdirSync(out).filter((n) => /\.(html|txt|xml)$/.test(n))) {
-    let text = readFileSync(join(out, f), 'utf8').replaceAll('__ORIGIN__', origin);
+  for (const f of [...readdirSync(out).filter((n) => /.(html|txt|xml)$/.test(n)), 'widget/index.html', 'id/index.html']) {
+    let text = readFileSync(join(out, f), 'utf8');
+    if (f.endsWith('.html')) text = applyShell(text, /<html lang="en"/.test(text) ? 'en' : 'id', f === 'index.html' ? '/' : f === 'widget/index.html' ? '/widget/' : f === 'id/index.html' ? '/id/' : `/${f}`);
+    text = text.replaceAll('__ORIGIN__', origin);
     for (const [marker, value] of Object.entries(blocks)) text = text.replaceAll(marker, value);
     writeFileSync(join(out, f), text);
   }
-  buildPages(origin, out);
+  // Family builders (catalog, stories) are optional files that each return sitemap groups: build({ db, origin, out, today }) -> { name: [{ loc, lastmod }] }.
+  const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // WIB date, as buildPages computes it
+  const extra = {};
+  for (const name of ['catalog', 'stories']) {
+    const file = join(ROOT, `scripts/build-${name}.mjs`);
+    if (existsSync(file)) Object.assign(extra, await (await import(pathToFileURL(file).href)).build({ db, origin, out, today }));
+  }
+  db.close();
+  buildPages(origin, out, { extra });
   writeFileSync(join(out, 'calc-data.json'), JSON.stringify(calcData));
   return out;
 }

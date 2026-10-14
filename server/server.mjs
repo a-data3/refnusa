@@ -114,7 +114,7 @@ async function handle(req, res) {
   const retry = retryAfter(clientIp(req));
   if (retry) return json(res, 429, { error: 'rate_limited', message: `the free tier allows ${RATE_LIMIT} requests a minute per client; retry after ${retry} seconds` }, { 'retry-after': String(retry), ...NO_STORE });
   if (pathname === '/openapi.json') return json(res, 200, { ...openapi, servers: [{ url: publicOrigin }] }, CACHE);
-  if (pathname === '/changelog.json') return json(res, 200, { entries: db.prepare('SELECT dataset, source_instrument, effective_date, summary, recorded_at FROM changelog ORDER BY recorded_at DESC, id DESC').all() }, CACHE);
+  if (pathname === '/changelog.json') return json(res, 200, { entries: db.prepare('SELECT dataset, source_instrument, effective_date, summary, summary_id, recorded_at FROM changelog ORDER BY recorded_at DESC, id DESC').all() }, CACHE);
   if (pathname === '/sse') return json(res, 404, { error: 'not_found', message: 'the legacy SSE transport is not offered; connect with Streamable HTTP at /mcp' });
 
   let body = null;

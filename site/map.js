@@ -1,5 +1,7 @@
 // Map page. No library, no inline script (CSP script-src 'self'). Geometry comes from /map/*.json
 // (built by scripts/build-map.mjs); values come from the same-origin REST API.
+import { parseHash, formatHash } from './map-state.js';
+import { unitsFor, pickRice, PP_METHOD, PP_CAVEAT, COMPARE_CAVEAT } from './purchasing.js';
 const $ = (id) => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const idr = new Intl.NumberFormat('id-ID');
@@ -12,13 +14,15 @@ const PHONE = window.matchMedia('(max-width: 899px)');
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform ?? '');
 
-const state = { dataset: 'ump', stat: null, period: null, year: 2026, prov: null, view: 'map', sel: null, sortBy: 'nilai', sortDir: 'desc', commodity: 'beras', month: null, rank: 'top' };
+const state = { dataset: 'ump', stat: null, period: null, year: 2026, prov: null, view: 'map', sel: null, sortBy: 'nilai', sortDir: 'desc', commodity: 'beras', month: null, market: 'tradisional', cmp: null, rank: 'top' };
 const geoCache = new Map();
 const sets = new Map();       // "ump|2026", "umk|2026", "pangan|beras|2026-10", "stat|id|period" -> Map(code -> row)
 const metas = new Map();      // same keys -> { national }
 const inflight = new Map();
 let years = { ump: [2026], umk: [2026] };
-let commodities = [];         // from /v1/food-prices/commodities
+let commodities = [];         // the 10 groups from /v1/food-prices/commodities, each with items
+let foodMarkets = ['tradisional']; // markets that have data today
+let datasets = new Map();     // /v1/datasets rows by id; caveat, source_url and source_label when the API gives them
 let statList = [];            // from /v1/stats/indicators
 let regions = [];             // regions on screen: {c, n, d, x, y}
 let bboxes = [];              // user-space bounding box of each region, same order
@@ -59,33 +63,6 @@ const ICONS = {
 const icon = (n) => sv('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true', focusable: 'false' }, sv('path', { d: ICONS[n] }));
 for (const e of document.querySelectorAll('[data-icon]')) e.replaceChildren(icon(e.dataset.icon));
 
-/* ---------- OKLCH ramps, converted to sRGB here ---------- */
-function oklab2lin(L, C, H) {
-  const r = (H * Math.PI) / 180, a = C * Math.cos(r), b = C * Math.sin(r);
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
-}
-const gamma = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
-function oklch(L, C, H) {
-  let c = C;
-  for (let i = 0; i < 24; i++, c *= 0.93) {
-    const lin = oklab2lin(L, c, H);
-    if (lin.every((v) => v >= -0.0005 && v <= 1.0005)) return `#${lin.map((v) => Math.round(255 * Math.min(1, Math.max(0, gamma(v)))).toString(16).padStart(2, '0')).join('')}`;
-  }
-  return '#808080';
-}
-// Five perceptually even steps (lightness moves in equal strides); the dark theme runs low to high lightness.
-const RAMPS = {
-  c: { H: [262, 262, 264, 266, 268], C: [0.03, 0.065, 0.1, 0.13, 0.14], light: [0.95, 0.85, 0.72, 0.56, 0.4], dark: [0.4, 0.47, 0.55, 0.64, 0.74], Cd: [0.03, 0.07, 0.1, 0.14, 0.17] },
-  b: { H: [95, 78, 55, 40, 30], C: [0.06, 0.11, 0.15, 0.16, 0.12], light: [0.96, 0.88, 0.76, 0.6, 0.42], dark: [0.4, 0.46, 0.54, 0.63, 0.72], Cd: [0.025, 0.07, 0.11, 0.15, 0.19], Hd: [60, 55, 48, 40, 32] }
-};
-function applyRamps() {
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  for (const [p, r] of Object.entries(RAMPS)) for (let i = 0; i < 5; i++) document.body.style.setProperty(`--${p}${i}`, oklch((dark ? r.dark : r.light)[i], (dark ? r.Cd : r.C)[i], (dark && r.Hd ? r.Hd : r.H)[i]));
-}
-applyRamps();
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyRamps);
-
 /* ---------- dataset helpers ---------- */
 const isFood = () => state.dataset === 'pangan';
 const isStat = () => state.dataset === 'stat';
@@ -94,22 +71,24 @@ const statSpec = () => STATS[state.stat] ?? { label: state.stat, kind: 'num2', u
 const kabStat = () => isStat() && statMeta()?.level === 'kabupaten';
 const kabLevel = () => state.dataset === 'umk' || kabStat();   // drawn on kabupaten/kota geometry
 const warm = () => isStat() && !!statSpec().bad;               // higher is worse: its own warm scale
-const comm = () => commodities.find((c) => c.code === state.commodity);
+const allComm = () => commodities.flatMap((c) => [c, ...(c.items ?? []).map((i) => ({ ...i, group: c }))]);
+const comm = () => allComm().find((c) => c.code === state.commodity);
+const MARKET = { tradisional: 'pasar tradisional', modern: 'pasar modern' };
 const dsName = () => (isStat() ? statSpec().label : isFood() ? `Harga ${comm()?.name_id?.toLowerCase() ?? state.commodity}` : state.dataset.toUpperCase());
-const dsLabel = () => (isStat() ? statSpec().label : isFood() ? `Harga ${comm()?.name_id?.toLowerCase() ?? state.commodity}` : state.dataset === 'umk' ? 'UMK kabupaten/kota' : 'UMP provinsi');
+const dsLabel = () => (isStat() ? statSpec().label : isFood() ? `Harga ${comm()?.name_id?.toLowerCase() ?? state.commodity}${state.market === 'modern' ? ' (pasar modern)' : ''}` : state.dataset === 'umk' ? 'UMK kabupaten/kota' : 'UMP provinsi');
 const dsValue = () => (isStat() ? `stat:${state.stat}` : state.dataset);
-const keyOf = (s) => (s.dataset === 'stat' ? `stat|${s.stat}|${s.period}` : s.dataset === 'pangan' ? `pangan|${s.commodity}|${s.month}` : `${s.dataset}|${s.year}`);
-const cur = () => ({ dataset: state.dataset, stat: state.stat, period: state.period, year: state.year, commodity: state.commodity, month: state.month });
+const keyOf = (s) => (s.dataset === 'stat' ? `stat|${s.stat}|${s.period}` : s.dataset === 'pangan' ? `pangan|${s.commodity}|${s.month}|${s.market}` : `${s.dataset}|${s.year}`);
+const cur = () => ({ dataset: state.dataset, stat: state.stat, period: state.period, year: state.year, commodity: state.commodity, month: state.month, market: state.market });
 const dsKey = () => keyOf(cur());
 const unitText = () => (isStat() ? statSpec().unit : isFood() ? 'per kg' : 'per bulan');
 const money = (v) => (isStat() ? statFmt(v) : isFood() ? `${rupiah(v)}/kg` : rupiah(v));
 const shortMoney = (v) => (isStat() ? statFmt(v) : isFood() ? rupiah(v) : juta(v));
-const periodId = (p) => (/^\d{4}-\d{2}$/.test(p ?? '') ? monthId(p) : String(p ?? ''));
+const periodId = (p) => (/^\d{4}-\d{2}$/.test(p ?? '') ? monthId(p) : p === 'terbaru' ? 'Terbaru' : String(p ?? ''));
 const periodText = () => periodId(curPeriod());
 const whenText = (row) => row.when ?? dateId(row.effective_date);
 const valueText = (v) => (isStat() ? statFmt(v) : rupiah(v));
 const noun = () => (kabLevel() || state.prov ? 'kabupaten/kota' : 'provinsi');
-const periodsAsc = () => (isStat() ? [...(statMeta()?.periods ?? [])] : isFood() ? monthsOf(comm()).reverse() : [...years[state.dataset === 'umk' ? 'umk' : 'ump']].sort((a, b) => a - b).map(String));
+const periodsAsc = () => (isStat() ? [...(statMeta()?.periods ?? [])] : isFood() ? [...(state.market === 'modern' ? [] : monthsOf(comm()).reverse()), 'terbaru'] : [...years[state.dataset === 'umk' ? 'umk' : 'ump']].sort((a, b) => a - b).map(String));
 const curPeriod = () => (isStat() ? state.period : isFood() ? state.month : String(state.year));
 function setPeriodState(p) { if (isStat()) state.period = p; else if (isFood()) state.month = p; else state.year = Number(p); }
 function specFor(p) { const s = cur(); if (isStat()) s.period = p; else if (isFood()) s.month = p; else s.year = Number(p); return s; }
@@ -159,19 +138,25 @@ async function geo(file) {
   if (!geoCache.has(file)) geoCache.set(file, fetch(`/map/${file}.json`).then((r) => { if (!r.ok) throw new Error(file); return r.json(); }).catch((e) => { geoCache.delete(file); throw e; }));
   return geoCache.get(file);
 }
-// The set of years comes from the API, never from a constant: a deliberately out-of-range probe
-// answers 404 with "loaded years: ..." today, and a `years` array if the route adds one.
+// The set of years comes from the API, never from a constant: /v1/datasets lists them per wage dataset.
+let datasetsReq;
+const getDatasets = () => (datasetsReq ??= getJSON('/v1/datasets'));
 async function loadYears(ds) {
-  const { body } = await getJSON(`/v1/wages/${ds}?year=2099`);
-  let list = Array.isArray(body?.years) ? body.years.map(Number) : null;
-  const m = /loaded years:\s*([\d,\s]+)/.exec(body?.message ?? '');
-  if (!list && m) list = m[1].split(',').map((x) => Number(x.trim())).filter(Boolean);
-  years[ds] = list?.length ? list.sort((a, b) => b - a) : [2026];
+  const { body } = await getDatasets();
+  const list = body?.datasets?.find((d) => d.dataset === 'wages_' + ds)?.years;
+  years[ds] = list?.length ? list.map(Number).sort((a, b) => b - a) : [2026];
 }
 async function loadCommodities() {
   const { body } = await getJSON('/v1/food-prices/commodities');
   commodities = body?.commodities ?? [];
+  foodMarkets = body?.markets?.length ? body.markets : ['tradisional'];
 }
+// Caveat and source link per dataset come from /v1/datasets when it carries them; nothing is shown otherwise.
+async function loadDatasets() {
+  const { body } = await getJSON('/v1/datasets');
+  datasets = new Map((body?.datasets ?? []).map((d) => [d.dataset ?? d.id, d]));
+}
+const DS_ID = { ump: 'wages_ump', umk: 'wages_umk', pangan: 'food_prices', stat: 'stats' };
 async function loadStats() {
   const { body } = await getJSON('/v1/stats/indicators');
   statList = (body?.indicators ?? []).filter((s) => STATS[s.id] && s.periods?.length);
@@ -199,8 +184,8 @@ function fillSet(s) {
       url = `/v1/stats/values?indicator=${s.stat}&period=${s.period}`;
       shape = (b) => b.values.map((v) => ({ code: v.region_code, row: { value: v.value, source_instrument: b.indicator.source_instrument, source_url: b.indicator.source_url, when: periodId(b.period) } }));
     } else if (s.dataset === 'pangan') {
-      url = `/v1/food-prices/latest?commodity=${s.commodity}&month=${s.month}`;
-      shape = (b) => b.prices.map((p) => ({ code: p.province_code, row: { value: p.price_idr_per_kg, source_instrument: b.source_instrument, effective_date: p.observed_on, source_url: b.source_url, note: b.price_type } }));
+      url = `/v1/food-prices/latest?commodity=${s.commodity}&market=${s.market}${s.month === 'terbaru' ? '' : `&month=${s.month}`}`;
+      shape = (b) => b.prices.map((p) => ({ code: p.province_code, row: { value: p.price_idr_per_kg, source_instrument: b.source_instrument, effective_date: p.observed_on, source_url: b.source_url, note: b.price_type, market: p.market ?? s.market } }));
     } else if (s.dataset === 'umk') {
       url = `/v1/wages/umk?year=${s.year}`;
       shape = (b) => b.umk.map((r) => ({ code: r.regency_code, row: { ...r, value: r.amount_idr } }));
@@ -214,7 +199,7 @@ function fillSet(s) {
       try {
         const m = new Map();
         for (const { code, row } of shape(body)) m.set(code, row);
-        metas.set(key, { national: s.dataset === 'stat' ? body.national : null });
+        metas.set(key, { national: s.dataset === 'stat' ? body.national : null, observed: body.observed_on_max ?? null, source_url: body.source_url ?? body.indicator?.source_url ?? null });
         sets.set(key, m);
         return m;
       } catch { failNotice(0); return null; }
@@ -335,19 +320,18 @@ function paint() {
   renderHeadline();
   renderKpis();
   renderRank();
-  scheduleLabels();
+  renderCmp();
   if (state.view === 'table') renderTable();
 }
 
 function renderLegend() {
   const ul = $('legend');
   ul.replaceChildren();
-  const note = $('legend-note');
   const idle = mode() === 'idle';
   $('legend-row').hidden = idle;
   if (idle) {
     const u = sets.get(`ump|${state.year}`)?.get(state.prov);
-    note.textContent = `UMP ${regionName(state.prov)} ${state.year}: ${u ? rupiah(u.value) : 'belum ada data'}. Pilih "UMK kabupaten/kota" untuk nilai tiap wilayah.`;
+    setNote(`UMP ${regionName(state.prov)} ${state.year}: ${u ? rupiah(u.value) : 'belum ada data'}. Pilih "UMK kabupaten/kota" untuk nilai tiap wilayah.`);
     return;
   }
   classer.legend.forEach((l, i) => {
@@ -358,18 +342,36 @@ function renderLegend() {
   const dir = 'Makin ke kanan di legenda, makin tinggi nilainya';
   if (isStat()) {
     const nat = metas.get(dsKey())?.national;
-    note.textContent = `${dsName()}, ${periodText()}, satuan: ${statSpec().unit}${nat != null ? `. Nasional: ${statFmt(nat)}` : ''}. Lima kelas dengan jumlah wilayah yang sama (kuantil); abu-abu berarti belum ada data bersumber. ${dir}${warm() ? ', dan nilai lebih tinggi lebih buruk' : ''}. Sumber: BPS. Catatan: ${caveats(state.stat)}`;
+    setNote(`${dsName()}, ${periodText()}, satuan: ${statSpec().unit}${nat != null ? `. Nasional: ${statFmt(nat)}` : ''}. Lima kelas dengan jumlah wilayah yang sama (kuantil); abu-abu berarti belum ada data bersumber. ${dir}${warm() ? ', dan nilai lebih tinggi lebih buruk' : ''}. Sumber: BPS. Catatan: ${caveats(state.stat)}`);
     return;
   }
-  note.textContent = isFood()
-    ? `${dsName()} per kg, ${periodText()}: harga pasar tradisional, hari pertama berdata di bulan itu, bukan rata-rata bulanan. Sumber: PIHPS Nasional, Bank Indonesia. Lima kelas dengan jumlah provinsi yang sama (kuantil).`
-    : `${state.dataset.toUpperCase()} per bulan, ${state.year}. Lima kelas dengan jumlah wilayah yang sama (kuantil) di antara wilayah yang berdata; abu-abu berarti belum ada data bersumber.`;
+  setNote(isFood()
+    ? `${dsName()} per kg, ${MARKET[state.market]}, ${foodWhen()}: harga provinsi pada satu hari, bukan rata-rata bulanan. Sumber: PIHPS Nasional, Bank Indonesia. Lima kelas dengan jumlah provinsi yang sama (kuantil).`
+    : `${state.dataset.toUpperCase()} per bulan, ${state.year}. Lima kelas dengan jumlah wilayah yang sama (kuantil) di antara wilayah yang berdata; abu-abu berarti belum ada data bersumber.`);
+}
+// The observation day for the food period on screen.
+function foodWhen() {
+  if (state.month !== 'terbaru') return `${periodText()}, hari pertama berdata di bulan itu`;
+  const obs = metas.get(dsKey())?.observed;
+  return obs ? `hari pengamatan ${dateId(obs)}` : 'hari pengamatan terbaru';
+}
+// The note under the legend ends with the dataset caveat and a source link, both from /v1/datasets when it has them.
+function setNote(text) {
+  const d = datasets.get(DS_ID[state.dataset]);
+  const url = d?.source_url ?? metas.get(dsKey())?.source_url;
+  const kids = [text];
+  if (d?.caveat) kids.push(` ${d.caveat}`);
+  if (/^https:\/\//.test(url ?? '')) kids.push(' ', h('a', { href: url, rel: 'noopener' }, d?.source_label ?? 'Sumber resmi'));
+  $('legend-note').replaceChildren(...kids);
 }
 
 function renderHeadline() {
   const idle = mode() === 'idle';
   $('back').hidden = !state.prov;
   $('where').textContent = state.prov ? shortName(regionName(state.prov)) : 'Seluruh Indonesia';
+  const bt = idle ? `Upah minimum ${shortName(regionName(state.prov))}` : state.dataset === 'ump' ? 'Upah minimum provinsi' : state.dataset === 'umk' ? 'Upah minimum kabupaten/kota' : dsLabel();
+  $('band-title').textContent = `${bt}, ${periodText()}`;
+  $('band-desc').textContent = idle ? 'Pilih UMK kabupaten/kota untuk nilai tiap wilayah.' : summary.n ? `Bandingkan ${summary.n} ${noun()}. Arahkan kursor untuk melihat nilainya.` : 'Belum ada data untuk periode ini.';
   $('hl-label').textContent = idle ? `UMP ${shortName(regionName(state.prov))}, ${periodText()}` : `${dsLabel()}, ${periodText()}`;
   const fig = $('hl-fig'), sub = $('hl-sub');
   if (idle) {
@@ -430,7 +432,7 @@ function renderRank() {
   const list = $('rank-list');
   list.replaceChildren();
   const idle = mode() === 'idle';
-  document.querySelector('#rank .seg').hidden = idle || !summary.n;
+  document.querySelector('#rank .ui-seg').hidden = idle || !summary.n;
   $('rank-title').textContent = idle ? `Kabupaten/kota di ${regionName(state.prov)}` : 'Peringkat wilayah';
   $('rank-top').setAttribute('aria-pressed', String(state.rank === 'top'));
   $('rank-low').setAttribute('aria-pressed', String(state.rank === 'low'));
@@ -447,51 +449,6 @@ function renderRank() {
     li.append(h('div', { class: 'bar-t' }, fill));
     list.append(li);
   }
-}
-
-/* ---------- labels on the map: names and short values, hidden where crowded ---------- */
-const labelEls = new Map();
-let labelRaf = 0;
-function scheduleLabels() { if (!labelRaf) labelRaf = requestAnimationFrame(placeLabels); }
-function placeLabels() {
-  labelRaf = 0;
-  const box = $('labels');
-  const ctm = mapEl.getScreenCTM(), wr = mapEl.getBoundingClientRect();
-  if (!ctm || state.view === 'table' || !regions.length || !bboxes.length) { for (const e of labelEls.values()) e.hidden = true; return; }
-  const sc = ctm.a, minW = kabLevel() || state.prov ? 64 : 76;
-  const cand = [];
-  regions.forEach((r, i) => {
-    const bb = bboxes[i], w = bb.width * sc, hgt = bb.height * sc;
-    if (w < minW || hgt < 18) return;
-    const sx = ctm.a * r.x + ctm.e - wr.left, sy = ctm.d * r.y + ctm.f - wr.top;
-    if (sx < 0 || sy < 0 || sx > wr.width || sy > wr.height) return;
-    cand.push({ i, r, sx, sy, area: w * hgt });
-  });
-  cand.sort((a, b) => b.area - a.area);
-  const placed = [], show = new Set();
-  const avoid = [...document.querySelectorAll('.chrome')].filter((e) => e.offsetParent && getComputedStyle(e).position === 'absolute').map((e) => { const b = e.getBoundingClientRect(); return { x0: b.left - wr.left - 6, y0: b.top - wr.top - 6, x1: b.right - wr.left + 6, y1: b.bottom - wr.top + 6 }; });
-  for (const c of cand) {
-    if (placed.length >= 70) break;
-    const row = valueOf(c.r.c), nm = shortName(c.r.n);
-    if (!row && kabLevel() && !state.prov) continue;
-    const w = Math.max(nm.length * 6.1, row ? shortMoney(row.value).length * 6.6 : 0) + 16, hh = row ? 34 : 18;
-    c.sx = Math.min(wr.width - w / 2 - 8, Math.max(w / 2 + 8, c.sx)); c.sy = Math.min(wr.height - hh / 2 - 8, Math.max(hh / 2 + 8, c.sy));
-    const box1 = { x0: c.sx - w / 2, x1: c.sx + w / 2, y0: c.sy - hh / 2, y1: c.sy + hh / 2 };
-    if ([...placed, ...avoid].some((p) => box1.x0 < p.x1 && box1.x1 > p.x0 && box1.y0 < p.y1 && box1.y1 > p.y0)) continue;
-    placed.push(box1);
-    let el = labelEls.get(c.i);
-    if (!el) { el = h('div', { class: 'lab' }); labelEls.set(c.i, el); box.append(el); }
-    const sig = `${c.r.c}|${row?.value ?? ''}|${mode()}`;
-    if (el.dataset.sig !== sig) {
-      el.dataset.sig = sig;
-      el.className = row ? 'lab' : 'lab plain';
-      el.replaceChildren(h('span', {}, nm), ...(row ? [h('b', {}, shortMoney(row.value))] : []));
-    }
-    el.hidden = false;
-    el.style.transform = `translate(${Math.round(c.sx)}px, ${Math.round(c.sy)}px) translate(-50%, -50%)`;
-    show.add(c.i);
-  }
-  for (const [i, e] of labelEls) if (!show.has(i)) e.hidden = true;
 }
 
 async function render() {
@@ -522,10 +479,8 @@ async function render() {
       p.dataset.i = i; p.dataset.c = r.c;
       land.append(p);
     });
-    svg.replaceChildren(land, sv('path', { class: 'ol selected', id: 'ol-sel' }), sv('path', { class: 'ol hover', id: 'ol-hover' }));
+    svg.replaceChildren(land, sv('path', { class: 'ol selected', id: 'ol-sel' }), sv('path', { class: 'ol selected b', id: 'ol-b' }), sv('path', { class: 'ol hover', id: 'ol-hover' }));
     bboxes = [...land.children].map((p) => p.getBBox());
-    for (const e of labelEls.values()) e.remove();
-    labelEls.clear();
     renderedGeo = file;
     setBase(g.viewBox);
     $('skeleton').hidden = true;
@@ -539,7 +494,7 @@ async function render() {
   setStatus(notice || (mode() === 'idle' ? '' : have === 0 ? '' : `${have} dari ${regions.length} ${noun()} punya data.`));
   if (notice && !have) showState(notice, 'Coba lagi', () => render());
   else if (mode() !== 'idle' && have === 0 && (!isFood() || state.month)) showState(`Belum ada data ${dsName()} ${periodText()}.`, 'Pilih data lain', openPicker);
-  if (state.sel) { const r = regions.find((x) => x.c === state.sel); if (r) openSheet(r, { keep: true }); else closeSheet(); }
+  if (state.sel && !state.cmp) { const r = regions.find((x) => x.c === state.sel); if (r) openSheet(r, { keep: true }); else closeSheet(); }
   loadInsights(myRun);
 }
 
@@ -564,7 +519,6 @@ function applyVp() {
   $('zoom-out').disabled = vp.w >= fw - 0.01;
   const ht = home();
   $('zoom-reset').disabled = Math.abs(vp.w - ht.w) < 0.5 && Math.abs(vp.cx - ht.cx) < 0.5 && Math.abs(vp.cy - ht.cy) < 0.5;
-  scheduleLabels();
 }
 // A new geometry: show all of it.
 function setBase(vb) {
@@ -738,8 +692,11 @@ function openSheet(r, opts = {}) {
     more.append(grp(isStat() ? 'Periode' : isFood() ? 'Hari data' : 'Berlaku sejak', h('p', { class: 'txt' }, whenText(row))));
     if (isStat()) more.append(grp('Catatan', h('p', { class: 'txt dim' }, caveats(state.stat))));
     if (row.note) more.append(grp('Catatan', h('p', { class: 'txt dim' }, row.note)));
-    if (/^https:\/\//.test(row.source_url ?? '')) more.append(grp('Dokumen', h('a', { href: row.source_url, rel: 'noopener' }, 'Buka dokumen sumber')));
+    if (/^https:\/\//.test(row.source_url ?? '')) more.append(grp('Dokumen', h('a', { href: row.source_url, rel: 'noopener' }, datasets.get(DS_ID[state.dataset])?.source_label ?? 'Sumber resmi')));
     body.append(more);
+    const cb = h('button', { type: 'button', class: 'ui-btn ui-btn-secondary go', id: 'sheet-compare' }, 'Bandingkan');
+    cb.addEventListener('click', () => startCompare(r.c));
+    body.append(cb);
     countUp(val, from, row.value);
     const pp = prevPeriod();
     if (pp == null) chg.textContent = 'Belum ada pembanding';
@@ -755,7 +712,7 @@ function openSheet(r, opts = {}) {
   }
   const provOf = kabLevel() && !state.prov ? r.c.slice(0, 2) : null;
   if (canDrill() || provOf) {
-    const go = h('button', { type: 'button', class: 'btn solid go' }, provOf ? 'Perbesar ke provinsinya' : 'Buka kabupaten/kota');
+    const go = h('button', { type: 'button', class: 'ui-btn go' }, provOf ? 'Perbesar ke provinsinya' : 'Buka kabupaten/kota');
     go.addEventListener('click', () => drill(provOf ?? r.c));
     body.append(go);
   }
@@ -765,8 +722,97 @@ function openSheet(r, opts = {}) {
   if (!opts.keep && !PHONE.matches) $('sheet-close').focus({ preventScroll: true });
 }
 
+/* ---------- compare two regions ---------- */
+const olB = () => $('ol-b');
+const regionLabel = (c) => { const r = regions.find((x) => x.c === c); return r ? shortName(r.n) : c; };
+const wageSet = () => (state.dataset === 'ump' || state.dataset === 'umk') && state.year === years[state.dataset][0];
+let ppRun = 0;
+async function startCompare(code) {
+  stopPlay();
+  const drilled = !!state.prov;
+  state.cmp = { a: code, b: null };
+  state.prov = null; state.sel = null;
+  closeSheet();
+  if (drilled) await render(); else { renderCmp(); syncHash(); }
+  $('cmp-title').focus({ preventScroll: true });
+}
+function pickB(code) {
+  if (!state.cmp || code === state.cmp.a || !regions.some((r) => r.c === code)) return;
+  state.cmp.b = code;
+  renderCmp(); syncHash();
+  if (!PHONE.matches) $('cmp-title').focus({ preventScroll: true });
+}
+function endCompare() {
+  const a = state.cmp?.a;
+  state.cmp = null;
+  renderCmp(); syncHash();
+  const r = regions.find((x) => x.c === a);
+  if (!r) return;
+  openSheet(r, { keep: true });
+  $('sheet-compare')?.focus({ preventScroll: true });
+}
+function renderCmp() {
+  const box = $('cmp'), c = state.cmp;
+  const ra = c && regions.find((r) => r.c === c.a);
+  if (c && !ra && regions.length) state.cmp = null;
+  const on = !!state.cmp && mode() === 'values';
+  box.hidden = !on;
+  document.body.classList.toggle('cmp-open', on);
+  const b = on && state.cmp.b ? regions.find((r) => r.c === state.cmp.b) : null;
+  if (on && !b) state.cmp.b = null;
+  setOutline(olB(), b ?? null);
+  if (!on) { if ($('sheet').hidden) setOutline(olSel(), null); return; }
+  setOutline(olSel(), ra);
+  const A = state.cmp.a, B = b?.c ?? null;
+  const body = $('cmp-body');
+  body.replaceChildren();
+  $('cmp-eyebrow').textContent = `Bandingkan - ${dsLabel()}, ${periodText()}`;
+  $('cmp-title').textContent = `${regionLabel(A)} dan ${B ? regionLabel(B) : 'wilayah lain'}`;
+  if (!B) {
+    $('cmp-result').textContent = `Pilih wilayah kedua: klik di peta atau cari di kolom pencarian. Esc untuk keluar.`;
+    return;
+  }
+  const rows = [A, B].map((code) => ({ code, row: valueOf(code) }));
+  const [ra1, rb1] = rows;
+  $('cmp-result').textContent = ra1.row && rb1.row
+    ? `Selisih ${regionLabel(A)} terhadap ${regionLabel(B)}: ${changeText(ra1.row.value, rb1.row.value).t}.`
+    : `Belum ada data ${dsName()} ${periodText()} untuk ${rows.filter((x) => !x.row).map((x) => regionLabel(x.code)).join(' dan ')}.`;
+  const tr = (label, cell) => h('tr', {}, h('th', { scope: 'row' }, label), ...rows.map((x) => h('td', {}, x.row ? cell(x) : '-')));
+  const d = datasets.get(DS_ID[state.dataset]);
+  const ppCells = [];
+  const table = h('table', { class: 'cmp-t' }, h('caption', { class: 'vh' }, `Perbandingan ${regionLabel(A)} dan ${regionLabel(B)}, ${dsLabel()}, ${periodText()}`),
+    h('thead', {}, h('tr', {}, h('td', {}), ...rows.map((x) => h('th', { scope: 'col' }, regionLabel(x.code))))),
+    h('tbody', {},
+      tr(`Nilai, ${unitText()}`, (x) => h('strong', {}, valueText(x.row.value))),
+      tr('Peringkat', (x) => `${ranks.get(x.code)} dari ${summary.n}`),
+      tr(isStat() ? 'Periode' : isFood() ? 'Hari data' : 'Berlaku sejak', (x) => whenText(x.row)),
+      ...(wageSet() ? [tr('Beras dari upah ini', (x) => { const p = h('span', { class: 'pp' }, '...'); ppCells.push({ x, p }); return p; })] : []),
+      tr('Sumber', (x) => (/^https:\/\//.test(x.row.source_url ?? '') ? h('a', { href: x.row.source_url, rel: 'noopener' }, d?.source_label ?? 'Sumber resmi') : '-'))));
+  body.append(table);
+  if (wageSet()) {
+    body.append(h('details', { class: 'cmp-m' }, h('summary', {}, 'Cara menghitung beras'), h('p', {}, PP_METHOD), h('p', {}, PP_CAVEAT)), h('p', { class: 'cmp-cav' }, COMPARE_CAVEAT));
+    fillPP(ppCells);
+  }
+}
+// Kilograms of beras the wage buys: the wage over the province's PIHPS traditional-market price on its observation day.
+async function fillPP(cells) {
+  const my = ++ppRun;
+  const spec = (market) => ({ dataset: 'pangan', commodity: 'beras', month: 'terbaru', market });
+  const [trad, mod] = await Promise.all([fillSet(spec('tradisional')), fillSet(spec('modern'))]);
+  const m = trad ?? mod;
+  if (my !== ppRun) return;
+  for (const { x, p } of cells) {
+    const pr = pickRice(trad, mod, x.code.slice(0, 2));
+    const kg = pr ? unitsFor(x.row.value, pr.value) : null;
+    p.replaceChildren(...(kg == null
+      ? [m ? 'Tidak ada data PIHPS untuk provinsinya' : 'Harga belum dapat dimuat']
+      : [h('strong', {}, `${idr.format(kg)} kg`), h('span', { class: 'sm' }, `harga ${rupiah(pr.value)}/kg, pasar ${pr.market === 'modern' ? 'modern' : 'tradisional'}, ${dateId(pr.effective_date)}`)]));
+  }
+}
+$('cmp-close').addEventListener('click', endCompare);
+
 /* ---------- navigation ---------- */
-function drill(code) { state.prov = code; syncView(); render(); }
+function drill(code) { state.cmp = null; state.prov = code; syncView(); render(); }
 function undrill() {
   const was = state.prov;
   state.prov = null;
@@ -778,39 +824,21 @@ function syncView() {
   $('view-map').setAttribute('aria-pressed', String(!t));
   $('view-table').setAttribute('aria-pressed', String(t));
   $('map').hidden = t;
-  $('labels').hidden = t;
   $('table-wrap').hidden = !t;
-  if (t) renderTable(); else scheduleLabels();
+  if (t) renderTable();
   hideTip();
 }
 function syncControls() {
   $('f-commodity').hidden = !isFood();
+  $('f-market').hidden = !isFood() || !foodMarkets.includes('modern');
+  for (const b of $('f-market').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.m === state.market));
   $('ds-label').textContent = dsLabel();
   syncTimeline();
 }
 function syncHash() {
-  const view = state.view === 'table' ? '/tabel' : '';
-  const path = isStat() ? `stat/${state.stat}/${state.period}${state.prov ? `/${state.prov}` : ''}` : isFood() ? `pangan/${state.commodity}/${state.month}` : `${state.dataset}/${state.year}${state.prov ? `/${state.prov}` : ''}`;
-  try { history.replaceState(null, '', `#${path}${view}`); } catch { /* ignore */ }
+  try { history.replaceState(null, '', formatHash(state)); } catch { /* ignore */ }
 }
-function readHash() {
-  const [ds, a, b, c] = location.hash.slice(1).split('/');
-  if (ds === 'ump' || ds === 'umk') {
-    state.dataset = ds;
-    if (/^\d{4}$/.test(a ?? '')) state.year = Number(a);
-    if (/^\d{2}$/.test(b ?? '')) state.prov = b;
-  } else if (ds === 'stat') {
-    state.dataset = 'stat';
-    if (/^[a-z0-9_]+$/.test(a ?? '')) state.stat = a;
-    if (/^\d{4}(-\d{2})?$/.test(b ?? '')) state.period = b;
-    if (/^\d{2}$/.test(c ?? '')) state.prov = c;
-  } else if (ds === 'pangan') {
-    state.dataset = 'pangan';
-    if (/^[a-z_]+$/.test(a ?? '')) state.commodity = a;
-    if (/^\d{4}-\d{2}$/.test(b ?? '')) state.month = b;
-  }
-  if ([a, b, c].includes('tabel')) state.view = 'table';
-}
+function readHash() { Object.assign(state, { cmp: null }, parseHash(location.hash)); }
 
 /* ---------- table ---------- */
 function renderTable() {
@@ -832,7 +860,7 @@ function renderTable() {
   };
   const th = (key, text, cls) => { const e = h('th', { scope: 'col', 'data-k': key, class: cls ?? '' }, sortBtn(key, text)); e.setAttribute('aria-sort', state.sortBy === key ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'); return e; };
   const head = h('tr', {}, th('nama', 'Wilayah'));
-  if (withVal) head.append(th('nilai', isStat() ? `${dsName()}, ${periodText()}` : isFood() ? `Rp/kg, ${periodText()}` : `${state.dataset.toUpperCase()} ${state.year}`, 'num'), h('th', { scope: 'col' }, isStat() ? 'Periode' : isFood() ? 'Hari data' : 'Berlaku sejak'));
+  if (withVal) head.append(th('nilai', isStat() ? `${dsName()}, ${periodText()}` : isFood() ? `Rp/kg, ${MARKET[state.market]}, ${periodText()}` : `${state.dataset.toUpperCase()} ${state.year}`, 'num'), h('th', { scope: 'col' }, isStat() ? 'Periode' : isFood() ? 'Hari data' : 'Berlaku sejak'));
   const body = h('tbody');
   for (const { r, row } of list) {
     const name = canDrill() ? (() => { const b = h('button', { type: 'button' }, r.n); b.className = 'linklike'; b.addEventListener('click', () => drill(r.c)); return b; })() : r.n;
@@ -840,7 +868,7 @@ function renderTable() {
     if (withVal) tr.append(row ? h('td', { class: 'num' }, valueText(row.value)) : h('td', { class: 'num none' }, 'belum ada data'), h('td', { class: 'nowrap' }, row ? whenText(row) : ''));
     body.append(tr);
   }
-  const caption = h('caption', { class: 'muted' }, withVal ? (isStat() ? `${dsName()}, ${periodText()}, satuan: ${statSpec().unit}. Sumber: BPS. Catatan: ${caveats(state.stat)}` : isFood() ?`${dsName()} per kg, ${periodText()}, dalam rupiah. Harga pasar tradisional pada hari pertama berdata di bulan itu. Sumber: PIHPS Nasional, Bank Indonesia.` : `${state.dataset.toUpperCase()} ${state.year}, per bulan, dalam rupiah.`) : `UMP ${regionName(state.prov)} ${state.year}: pilih UMK untuk nilai per wilayah.`);
+  const caption = h('caption', { class: 'muted' }, withVal ? (isStat() ? `${dsName()}, ${periodText()}, satuan: ${statSpec().unit}. Sumber: BPS. Catatan: ${caveats(state.stat)}` : isFood() ? `${dsName()} per kg, ${MARKET[state.market]}, ${foodWhen()}, dalam rupiah. Sumber: PIHPS Nasional, Bank Indonesia.` : `${state.dataset.toUpperCase()} ${state.year}, per bulan, dalam rupiah.`) : `UMP ${regionName(state.prov)} ${state.year}: pilih UMK untuk nilai per wilayah.`);
   wrap.replaceChildren(h('table', {}, caption, h('thead', {}, head), body));
 }
 
@@ -851,7 +879,8 @@ mapEl.addEventListener('pointerleave', hideTip);
 mapEl.addEventListener('click', (e) => {
   if (moved) return;
   const r = regionOf(e.target);
-  if (!r) return closeSheet();
+  if (!r) return state.cmp ? undefined : closeSheet();
+  if (state.cmp) return pickB(r.c);
   if (canDrill() && FINE_POINTER) return drill(r.c);
   openSheet(r);
 });
@@ -867,8 +896,11 @@ mapEl.addEventListener('keydown', (e) => {
   if (e.key === '0') { resetView(); return; }
   const cur = e.target.closest?.('path[data-i]'); if (!cur) return;
   const r = regions[Number(cur.dataset.i)];
-  if (e.key === 'Enter') { e.preventDefault(); if (canDrill()) drill(r.c); else openSheet(r); return; }
-  if (e.key === ' ') { e.preventDefault(); openSheet(r); return; }
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    if (state.cmp) pickB(r.c); else if (e.key === 'Enter' && canDrill()) drill(r.c); else openSheet(r);
+    return;
+  }
   if (e.key === 'Escape') { hideTip(); closeSheet(); return; }
   const dirs = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
   if (!dirs) return;
@@ -926,12 +958,15 @@ $('slider').addEventListener('pointerdown', stopPlay);
 
 function fillFood() {
   const cs = $('commodity');
-  if (!commodities.some((c) => c.code === state.commodity)) state.commodity = commodities[0]?.code ?? 'beras';
-  cs.replaceChildren(...commodities.map((c) => h('option', { value: c.code }, c.name_id)));
+  if (!allComm().some((c) => c.code === state.commodity)) state.commodity = commodities[0]?.code ?? 'beras';
+  if (state.market === 'modern' && !(foodMarkets.includes('modern') && (comm()?.markets ?? foodMarkets).includes('modern'))) state.market = 'tradisional';
+  cs.replaceChildren(...commodities.map((g) => h('optgroup', { label: g.name_id }, h('option', { value: g.code }, `${g.name_id} (kelompok)`), ...(g.items ?? []).map((i) => h('option', { value: i.code }, i.name_id)))));
   cs.value = state.commodity;
-  const ms = monthsOf(comm());
-  if (!ms.includes(state.month)) state.month = ms[0] ?? null;
+  // Items and modern markets have only the newest day; the groups in traditional markets also have the months.
+  const ms = state.market === 'modern' || comm()?.group ? [] : monthsOf(comm());
+  if (state.month !== 'terbaru' && !ms.includes(state.month)) state.month = 'terbaru';
 }
+for (const b of $('f-market').querySelectorAll('button')) b.addEventListener('click', () => { if (state.market === b.dataset.m) return; state.market = b.dataset.m; stopPlay(); fillFood(); render(); });
 $('commodity').addEventListener('change', (e) => { state.commodity = e.target.value; stopPlay(); fillFood(); render(); });
 
 /* ---------- dataset picker (command-menu style) ---------- */
@@ -980,6 +1015,7 @@ async function chooseDataset(v) {
   state.stat = v.startsWith('stat:') ? v.slice(5) : state.stat;
   state.prov = null;
   state.sel = null;
+  state.cmp = null;
   if (isFood()) fillFood(); else if (!isStat()) await loadYears(state.dataset === 'umk' ? 'umk' : 'ump');
   ensurePeriod();
   syncView(); render();
@@ -1006,7 +1042,7 @@ function renderSearch() {
   ul.replaceChildren();
   if (q.length < 2) { closeSearch(); return; }
   const pool = [...provList.map((r) => ({ c: r.c, n: r.n, sub: 'Provinsi' })), ...(canSearchKab() ? (kabIdx ?? []).map((r) => ({ c: r.c, n: r.n, sub: regionName(r.c.slice(0, 2)) })) : [])];
-  qShown = pool.filter((r) => fold(r.n).includes(q)).sort((a, b) => (fold(a.n).startsWith(q) ? 0 : 1) - (fold(b.n).startsWith(q) ? 0 : 1) || a.n.localeCompare(b.n, 'id')).slice(0, 8);
+  qShown = pool.filter((r) => fold(r.n).includes(q) && (!state.cmp || r.c.includes('.') === kabLevel())).sort((a, b) => (fold(a.n).startsWith(q) ? 0 : 1) - (fold(b.n).startsWith(q) ? 0 : 1) || a.n.localeCompare(b.n, 'id')).slice(0, 8);
   qActive = 0;
   if (!qShown.length) ul.append(h('li', { role: 'presentation' }, 'Tidak ada wilayah yang cocok'));
   qShown.forEach((r, i) => ul.append(h('li', { role: 'option', id: `q-o${i}`, 'data-i': String(i) }, h('span', {}, r.n), h('small', {}, r.sub))));
@@ -1036,6 +1072,7 @@ function selectRegion(c) {
 }
 async function goRegion(c) {
   closeSearch(); $('q').value = '';
+  if (state.cmp) return pickB(c);
   if (state.view === 'table') { state.view = 'map'; syncView(); }
   const prov = c.slice(0, 2);
   if (regions.some((r) => r.c === c)) return selectRegion(c);
@@ -1070,7 +1107,7 @@ function exportSvg() {
   const cs = (el, p) => getComputedStyle(el).getPropertyValue(p);
   const bg = getComputedStyle($('mapview')).backgroundColor === 'rgba(0, 0, 0, 0)' ? cs($('mapwrap'), 'background-color') : getComputedStyle($('mapview')).backgroundColor;
   const ink = cs(document.body, 'color'), soft = cs($('legend-note'), 'color');
-  const font = { 'font-family': 'IBM Plex Sans, Arial, sans-serif' };
+  const font = { 'font-family': 'Red Hat Text, Arial, sans-serif' };
   const out = sv('svg', { xmlns: NS, width: W, height: H, viewBox: `0 0 ${W} ${H}` });
   out.append(sv('rect', { width: W, height: H, fill: bg }));
   const t1 = sv('text', { x: 28, y: 36, 'font-size': 24, 'font-weight': 600, fill: ink, ...font }); t1.textContent = `${mode() === 'idle' ? `UMP ${regionName(state.prov)}` : dsLabel()}, ${periodText()}`;
@@ -1119,6 +1156,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!$('dl-menu').hidden) closeMenu();
     else if (!$('sheet').hidden && !typing) $('sheet-close').click();
+    else if (state.cmp && !typing) endCompare();
   }
 });
 document.addEventListener('pointerdown', (e) => {
@@ -1130,10 +1168,11 @@ document.addEventListener('fullscreenchange', () => { $('fullscreen').setAttribu
 
 /* ---------- in-page hash links and back/forward ---------- */
 window.addEventListener('hashchange', async () => {
-  const before = { dataset: state.dataset, stat: state.stat, year: state.year, period: state.period, month: state.month, commodity: state.commodity, prov: state.prov, view: state.view };
+  const snap = () => JSON.stringify([state.dataset, state.stat, state.year, state.period, state.month, state.commodity, state.market, state.prov, state.view, state.cmp]);
+  const before = snap();
   state.prov = null; state.view = 'map'; state.sel = null;
   readHash();
-  if (JSON.stringify(before) === JSON.stringify({ dataset: state.dataset, stat: state.stat, year: state.year, period: state.period, month: state.month, commodity: state.commodity, prov: state.prov, view: state.view })) return;
+  if (before === snap()) return;
   stopPlay();
   if (isStat() && !statMeta()) { state.dataset = 'ump'; state.prov = null; }
   if (isFood()) fillFood(); else if (!isStat()) await loadYears(state.dataset === 'umk' ? 'umk' : 'ump');
@@ -1145,7 +1184,7 @@ window.addEventListener('hashchange', async () => {
   readHash();
   $('legend-box').open = !PHONE.matches;
   setLoading(true); $('skeleton').hidden = false;
-  await Promise.all([loadYears('ump'), loadYears('umk'), loadCommodities(), loadStats()]);
+  await Promise.all([loadYears('ump'), loadYears('umk'), loadCommodities(), loadStats(), loadDatasets()]);
   if (isStat() && !statMeta()) { state.dataset = 'ump'; state.prov = null; }
   if (isStat() && !state.stat) { state.dataset = 'ump'; }
   fillFood();

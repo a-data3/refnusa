@@ -25,6 +25,13 @@ export function credit() {
   return p;
 }
 
+// Footer row of every widget: the source line on the left, the backlink on the right.
+export function foot(text) {
+  const d = el('div', { class: 'foot' });
+  d.append(el('span', { class: 'src' }, text), credit());
+  return d;
+}
+
 // The parent checks the sender, so '*' only means "any embedder may read my height".
 let last = 0;
 function report() {

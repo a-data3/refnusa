@@ -3,33 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title>Refnusa: Indonesian reference data over REST and MCP</title>
 <meta name="description" content="Public holidays, minimum wages, region and postal codes, tax tables, prayer times, and NIK and plate checks for Indonesia, over REST and MCP, every record sourced.">
-<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="__ORIGIN__/">
+<link rel="alternate" hreflang="en" href="__ORIGIN__/">
+<link rel="alternate" hreflang="id" href="__ORIGIN__/id/">
+<link rel="alternate" hreflang="x-default" href="__ORIGIN__/">
+<link rel="alternate" type="application/atom+xml" title="Perubahan data Refnusa" href="/changelog.xml">
+<!--HEAD-->
+<!--SOCIAL-->
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body class="docs">
 <a class="skip" href="#main">Skip to content</a>
-<header class="appbar">
-  <div class="appbar-row">
-    <div class="appbar-left">
-      <a class="wordmark" href="/">Refnusa</a>
-      <span class="appbar-label">API reference</span>
-    </div>
-    <div class="appbar-right">
-      <span class="appbar-baseurl"><code>__ORIGIN__</code></span>
-      <details class="nav-disclosure">
-        <summary>Menu</summary>
-        <nav aria-label="Sections">
-<!--NAV-->
-        </nav>
-      </details>
-    </div>
+<!--HEADER:api-->
+<section class="hero" id="overview">
+  <div class="hero-in">
+    <p class="hero-eyebrow">Reference data API</p>
+    <h1>Indonesian reference data API</h1>
+    <p class="hero-lead">Public holidays, minimum wages, region and postal codes, income tax tables, prayer times, and NIK and plate checks for Indonesia, over REST and MCP. Every record names the regulation it comes from and the date that regulation took effect.</p>
+    <p class="hero-cta"><a class="ui-btn ui-btn-accent" href="#quickstart">Quickstart</a><a class="ui-btn ui-btn-onband" href="#rest">REST reference</a><a class="ui-btn ui-btn-onband" href="#datasets">Datasets</a></p>
+    <p class="hero-lang"><a href="/id/" hreflang="id" lang="id">Ringkasan dalam bahasa Indonesia</a></p>
   </div>
-</header>
+</section>
+<section class="tiles" aria-label="Apps built on the data">
+  <a class="ui-card tile" href="/peta.html"><span class="tile-k">Peta</span><span class="tile-t">Minimum wages and food prices by province and regency, on a map.</span></a>
+  <a class="ui-card tile" href="/grafik.html"><span class="tile-k">Grafik</span><span class="tile-t">Charts of UMP since 1997, tax rates, BPJS, fuel and more, with data tables.</span></a>
+  <a class="ui-card tile" href="/kalkulator-gaji.html"><span class="tile-k">Kalkulator</span><span class="tile-t">Take-home pay, PPh 21 and BPJS, with the rule shown on every line.</span></a>
+  <a class="ui-card tile" href="/widget/"><span class="tile-k">Widget</span><span class="tile-t">Embed prayer times or UMP on your own site with one snippet.</span></a>
+</section>
 <div class="shell">
+  <details class="nav-disclosure">
+    <summary>On this page</summary>
+    <nav aria-label="Sections">
+<!--NAV-->
+    </nav>
+  </details>
   <aside class="drawer">
     <nav aria-label="Sections">
 <!--NAV-->
@@ -37,9 +46,9 @@
   </aside>
   <main id="main">
 
-    <section id="overview">
-      <h1>Indonesian reference data API</h1>
-      <p>Public holidays, minimum wages, region and postal codes, income tax tables, prayer times, and NIK and plate checks for Indonesia, over REST and MCP. Every record names the regulation it comes from and the date that regulation took effect.</p>
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <p>Connect an MCP client or send a first request. No key, no sign-up.</p>
       <div class="code-panel"><div class="code-panel-header"><span class="code-label">Connect from Claude Code</span></div><pre><code>claude mcp add --transport http refnusa __ORIGIN__/mcp</code></pre></div>
       <div class="code-panel"><div class="code-panel-header"><span class="code-label">Base URL</span></div><pre><code>__ORIGIN__</code></pre></div>
 <!--QUICKSTART-->
@@ -80,6 +89,7 @@
     <section id="sources">
       <h2>Sources and changelog</h2>
       <p>Each dataset follows the instrument that sets it. Holidays and cuti bersama come from the yearly joint decree of three ministers (SKB 3 Menteri). Minimum wages come from each governor's decree. Kalimantan Timur publishes its 2026 figure as a governor's announcement (Pengumuman Gubernur), and that row cites it. Region codes follow the Kepmendagri wilayah decree through the <a href="https://github.com/cahyadsn/wilayah">cahyadsn/wilayah</a> dataset, and postal codes come from <a href="https://github.com/cahyadsn/wilayah_kodepos">cahyadsn/wilayah_kodepos</a>, both under the MIT licence. The PPh 21 effective rates follow PP 58/2023 and the PTKP amounts follow PMK 101/PMK.010/2016. Prayer times are computed with a documented hisab method and are not an official Kemenag feed.</p>
+      <p>Each dataset has a page with its publisher, source link, licence, last check, fallback rule and CSV, JSON and XLSX downloads: see the <a href="/data/">data catalogue</a>. Changes are published as an <a href="/changelog.xml">Atom feed</a>, and <a href="/sorotan/">Sorotan data</a> turns the figures into five short stories.</p>
       <ul class="changelog-list">
 <!--CHANGELOG-->
       </ul>
@@ -104,16 +114,9 @@
       </div>
     </section>
 
-    <footer>
-      <p>Refnusa. Built and run with AI assistance. Data from Indonesian government instruments and the open datasets named in Sources.</p>
-      <ul class="footer-links">
-        <li><a href="__ORIGIN__/openapi.json"><code>/openapi.json</code></a></li>
-        <li><a href="__ORIGIN__/changelog.json"><code>/changelog.json</code></a></li>
-        <li><a href="__ORIGIN__/v1/datasets"><code>/v1/datasets</code></a></li>
-      </ul>
-    </footer>
   </main>
 </div>
+<!--FOOTER-->
 <div class="snackbar" role="status" aria-live="polite"></div>
 <script src="/app.js"></script>
 </body>

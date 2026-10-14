@@ -3,30 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title>Grafik data Indonesia | Refnusa</title>
 <meta name="description" content="Grafik UMP sejak 1997, UMK, harga pangan, tarif PPh 21 TER, iuran BPJS, hari libur, BBM dan biaya paspor, dengan tabel data dan sumber di setiap grafik.">
-<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--HEAD-->
+<!--SOCIAL-->
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/charts.css">
 </head>
 <body>
 <a class="skip" href="#panel">Lewati ke grafik</a>
-<header class="appbar">
-  <div class="appbar-row">
-    <div class="appbar-left">
-      <a class="wordmark" href="/">Refnusa</a>
-      <span class="appbar-label">Grafik</span>
-    </div>
-    <div class="appbar-right"><a href="/peta.html">Peta</a><a href="/">Dokumentasi API</a></div>
-  </div>
-</header>
+<!--HEADER:grafik-->
+<header class="hero hero-sm"><div class="hero-in"><p class="hero-eyebrow">Grafik</p><h1>Grafik data Indonesia</h1><p class="hero-lead">Upah, harga pangan, tarif pajak dan hari libur. Setiap grafik punya tabel data dan sumbernya.</p></div></header>
 <main class="gmain">
-  <h1>Grafik data Indonesia</h1>
-  <div id="switcher" class="seg switcher" role="group" aria-label="Pilih data"></div>
-  <div id="panel" class="panel" tabindex="-1" aria-live="polite"><p class="note" role="status">Memuat grafik...</p></div>
-  <noscript><p class="note">Grafik memerlukan JavaScript. Datanya tersedia lewat <a href="/">REST API</a>.</p></noscript>
+  <div id="switcher" class="ui-seg switcher" role="group" aria-label="Pilih data"></div>
+  <div id="panel" class="panel" tabindex="-1" aria-live="polite"><p class="ui-alert" role="status">Memuat grafik...</p></div>
+  <noscript><p class="ui-alert">Grafik memerlukan JavaScript. Datanya tersedia lewat <a href="/">REST API</a>.</p></noscript>
 </main>
+<!--FOOTER-->
 <script src="/charts.js" type="module"></script>
 </body>
 </html>

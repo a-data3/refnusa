@@ -60,6 +60,10 @@ export async function handleMcp(req, res, body, { db, brand, version, instructio
       });
     case 'ping': return result({});
     case 'tools/list': return result({ tools: toolList() });
+    // No resources or prompts are offered; empty lists keep clients that probe them from seeing an error.
+    case 'resources/list': return result({ resources: [] });
+    case 'prompts/list': return result({ prompts: [] });
+    case 'resources/templates/list': return result({ resourceTemplates: [] });
     case 'tools/call': {
       const route = ROUTES.find((r) => r.tool === params.name);
       req.logTag += ` tool=${route ? route.tool : 'unknown'}`;

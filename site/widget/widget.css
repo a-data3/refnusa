@@ -1,46 +1,46 @@
-/* Embeddable widgets. Own tokens so the frame never depends on the host page. */
-@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-display: swap; src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
-:root { --bg: #fff; --fg: #16181c; --muted: #545a63; --line: #c9cdd3; --soft: #f1f2f4; --accent: #a31621; --accent-bg: #fbeaea; --accent-fg: #7f1019;
-  --c0: #edf8b1; --c1: #a1dab4; --c2: #41b6c4; --c3: #2c7fb8; --c4: #1d3b8f; --nd: #d9dce1; }
-:root[data-tema="gelap"] { --bg: #121316; --fg: #e7e9ec; --muted: #a9b0ba; --line: #3a3f47; --soft: #1d2025; --accent: #f2b8b5; --accent-bg: #3b1418; --accent-fg: #ffdad6;
-  --c0: #4b6b3f; --c1: #3f8f7a; --c2: #3aa0b8; --c3: #5b8fe0; --c4: #a9c4ff; --nd: #2f343b; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="terang"]) { --bg: #121316; --fg: #e7e9ec; --muted: #a9b0ba; --line: #3a3f47; --soft: #1d2025; --accent: #f2b8b5; --accent-bg: #3b1418; --accent-fg: #ffdad6;
-    --c0: #4b6b3f; --c1: #3f8f7a; --c2: #3aa0b8; --c3: #5b8fe0; --c4: #a9c4ff; --nd: #2f343b; }
-}
+/* Embeddable widgets, brand book 13 "Embed widget frame": hairline card, 12 px radius, source line left and the Refnusa backlink right in Red Hat Mono.
+   Colours and fonts come from /tokens.css (which also reads ?tema= as data-tema), so the frame never depends on the host page. */
+:root { --c0: var(--seq-2); --c1: var(--seq-4); --c2: var(--seq-6); --c3: var(--seq-8); --c4: var(--seq-10); --nd: var(--map-nodata); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { color-scheme: light dark; }
-:root[data-tema="terang"] { color-scheme: light; }
-:root[data-tema="gelap"] { color-scheme: dark; }
-body { font: 400 14px/1.5 'IBM Plex Sans', system-ui, sans-serif; color: var(--fg); background: var(--bg); padding: 4px; }
-.card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
-h1 { font-size: 15px; font-weight: 600; line-height: 1.3; }
-.sub { color: var(--muted); font-size: 12.5px; }
-.src { color: var(--muted); font-size: 12px; margin-top: 8px; }
-.credit { margin-top: 10px; font-size: 12px; color: var(--muted); }
-.credit a, .src a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.err { color: var(--muted); padding: 8px 0; }
+body { font: 400 14px/1.5 var(--font-text); color: var(--text); background: transparent; padding: 4px; font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-md); }
+.label { font-size: 12px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--text-muted); }
+h1 { font: 700 15px/1.3 var(--font-display); margin-top: 2px; }
+.sub { color: var(--text-muted); font-size: 12.5px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); }
+.src { color: var(--text-muted); }
+.src a { color: var(--primary); }
+.credit a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.err { color: var(--text-muted); padding: 8px 0; }
+.err + .credit { margin-top: 8px; font: 500 12px/1.4 var(--font-mono); }
 /* prayer times */
-.next { margin: 10px 0; padding: 8px 10px; background: var(--accent-bg); color: var(--accent-fg); border-radius: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.next b { font-weight: 600; }
-.next .t { font-variant-numeric: tabular-nums; }
+.next { margin: 12px 0; padding: 10px 12px; background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.next > span:first-child { display: flex; flex-direction: column; }
+.next b { font: 700 16px/1.3 var(--font-display); color: var(--text); }
+.next .t { font: 700 22px/1.2 var(--font-display); color: var(--primary); }
 .times { list-style: none; }
-.times li { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; }
-.times li.on { background: var(--soft); font-weight: 600; }
-.times li.minor { color: var(--muted); }
+.times li { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: var(--radius-md); }
+.times li + li { margin-top: 2px; }
+.times li.on { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+.times li.minor { color: var(--text-muted); }
+.times li.minor.on { color: var(--on-primary); }
 /* UMP */
-.fig { font-size: 28px; font-weight: 600; line-height: 1.2; margin-top: 6px; font-variant-numeric: tabular-nums; }
-.spark { display: block; width: 100%; height: 56px; margin-top: 10px; }
-.spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.spark circle { fill: var(--accent); }
-.spark-axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.fig { font: 700 34px/1.15 var(--font-display); letter-spacing: -.02em; color: var(--primary); margin-top: 6px; }
+.note { color: var(--text-muted); font-size: 12.5px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--primary-hover); }
+.tag.up { background: var(--success-bg); color: var(--success); }
+.tag.dn { background: var(--danger-bg); color: var(--danger); }
+.spark { display: block; width: 100%; height: 64px; margin-top: 12px; }
+.spark polyline { fill: none; stroke: var(--primary); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.spark .area { fill: var(--primary); fill-opacity: .1; stroke: none; }
+.spark-axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); }
 .map { display: block; width: 100%; height: auto; margin-top: 8px; }
-.map path { stroke: var(--bg); stroke-width: 0.6px; vector-effect: non-scaling-stroke; fill-rule: evenodd; fill: var(--nd); }
+.map path { stroke: var(--surface); stroke-width: 0.6px; vector-effect: non-scaling-stroke; fill-rule: evenodd; fill: var(--nd); }
 .map path.c0 { fill: var(--c0); } .map path.c1 { fill: var(--c1); } .map path.c2 { fill: var(--c2); } .map path.c3 { fill: var(--c3); } .map path.c4 { fill: var(--c4); }
-.map path:hover { stroke: var(--fg); }
-.legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.map path:hover { stroke: var(--text); }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
 .legend i { display: inline-block; width: 22px; height: 10px; }
 .legend i.c0 { background: var(--c0); } .legend i.c1 { background: var(--c1); } .legend i.c2 { background: var(--c2); } .legend i.c3 { background: var(--c3); } .legend i.c4 { background: var(--c4); }
 .hover { min-height: 20px; font-size: 13px; margin-top: 6px; }

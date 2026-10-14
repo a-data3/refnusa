@@ -1,4 +1,4 @@
-import { $, q, api, el, credit } from './common.js';
+import { $, q, api, el, credit, foot } from './common.js';
 
 // Terbit is shown but is not a prayer, so it is never "next".
 const ROWS = [['fajr', 'Subuh', true], ['sunrise', 'Terbit', false], ['dzuhur', 'Dzuhur', true], ['ashr', 'Ashar', true], ['maghrib', 'Maghrib', true], ['isha', 'Isya', true]];
@@ -14,6 +14,8 @@ function cityNow() {
 const toSecs = (t) => Number(t.slice(0, 2)) * 3600 + Number(t.slice(3)) * 60;
 const plusDay = (iso) => new Date(Date.parse(iso) + 864e5).toISOString().slice(0, 10);
 const get = (date) => api(`/v1/prayer-times?city_code=${m[1]}.${m[2]}&date=${date}`);
+// Footer: the method note plus a link to the Kemenag page that sets the Subuh angle (new tab, no opener).
+const srcFoot = () => { const f = foot('Hasil hisab, bukan jadwal resmi Kemenag. Dasar metode:'); f.querySelector('.src').append(' ', el('a', { href: 'https://kemenag.go.id/nasional/kriteria-waktu-subuh-20-derajat-benar-secara-fikih-dan-sains-qq3pfh', target: '_blank', rel: 'noopener' }, 'Kemenag')); return f; };
 const p2 = (x) => String(x).padStart(2, '0');
 
 async function load() {
@@ -26,7 +28,7 @@ function build() {
   const card = el('div', { id: 'frame', 'data-date': today.date });
   const day = new Date(today.date + 'T00:00:00Z').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const nx = el('p', { class: 'next' });
-  const lead = el('span'); lead.append('Berikutnya: ', el('b'));
+  const lead = el('span'); lead.append(el('span', { class: 'label' }, 'Berikutnya'), el('b'));
   nx.append(lead, el('span', { class: 't' }));
   const ul = el('ul', { class: 'times' });
   for (const [k, name, pray] of ROWS) {
@@ -34,8 +36,7 @@ function build() {
     li.append(el('span', {}, name), el('span', {}, today[k]));
     ul.append(li);
   }
-  card.append(el('h1', {}, today.city_name), el('p', { class: 'sub' }, `${day}, ${today.timezone}`), nx, ul,
-    el('p', { class: 'src' }, 'Hasil hisab, bukan jadwal resmi Kemenag.'), credit());
+  card.append(el('p', { class: 'label' }, 'Jadwal sholat'), el('h1', {}, today.city_name), el('p', { class: 'sub' }, `${day}, ${today.timezone}`), nx, ul, srcFoot());
   root.replaceChildren(card);
 }
 

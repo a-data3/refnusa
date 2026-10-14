@@ -1,6 +1,6 @@
 {
-  "retrieved": "2026-10-12",
-  "scope": "Provincial minimum wage per year from BPS yearly tables (1997 to 2016, 2018 to 2026; 2017 has no table). Where data/ump-2026.json holds a governor decree for 2026, the decree row is primary and is not repeated here.",
+  "retrieved": "2026-10-14",
+  "scope": "Provincial minimum wage per year from BPS yearly tables (1997 to 2026; 2017 and Jawa Barat 2016 from BPS Statistik Indonesia 2018, Tabel 3.2.23). Where data/ump-2026.json holds a governor decree for 2026, the decree row is primary and is not repeated here.",
   "rows": [
     {
       "province_code": "11",
@@ -181,6 +181,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "11",
+      "province_name": "Aceh",
+      "year": 2017,
+      "amount_idr": 2500000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "11",
@@ -437,6 +446,15 @@
     {
       "province_code": "12",
       "province_name": "Sumatera Utara",
+      "year": 2017,
+      "amount_idr": 1961355,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "12",
+      "province_name": "Sumatera Utara",
       "year": 2018,
       "amount_idr": 2132189,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -685,6 +703,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "13",
+      "province_name": "Sumatera Barat",
+      "year": 2017,
+      "amount_idr": 1949285,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "13",
@@ -950,6 +977,15 @@
     {
       "province_code": "14",
       "province_name": "Riau",
+      "year": 2017,
+      "amount_idr": 2266723,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "14",
+      "province_name": "Riau",
       "year": 2018,
       "amount_idr": 2464154,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -1198,6 +1234,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "15",
+      "province_name": "Jambi",
+      "year": 2017,
+      "amount_idr": 2063949,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "15",
@@ -1463,6 +1508,15 @@
     {
       "province_code": "16",
       "province_name": "Sumatera Selatan",
+      "year": 2017,
+      "amount_idr": 2388000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "16",
+      "province_name": "Sumatera Selatan",
       "year": 2018,
       "amount_idr": 2595995,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -1711,6 +1765,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "17",
+      "province_name": "Bengkulu",
+      "year": 2017,
+      "amount_idr": 1737413,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "17",
@@ -1967,6 +2030,15 @@
     {
       "province_code": "18",
       "province_name": "Lampung",
+      "year": 2017,
+      "amount_idr": 1908448,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "18",
+      "province_name": "Lampung",
       "year": 2018,
       "amount_idr": 2074673,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -2192,6 +2264,15 @@
     {
       "province_code": "19",
       "province_name": "Kepulauan Bangka Belitung",
+      "year": 2017,
+      "amount_idr": 2534674,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "19",
+      "province_name": "Kepulauan Bangka Belitung",
       "year": 2018,
       "amount_idr": 2755444,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -2368,6 +2449,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "21",
+      "province_name": "Kepulauan Riau",
+      "year": 2017,
+      "amount_idr": 2358454,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "21",
@@ -2624,6 +2714,15 @@
     {
       "province_code": "31",
       "province_name": "Daerah Khusus Ibukota Jakarta",
+      "year": 2017,
+      "amount_idr": 3355750,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "31",
+      "province_name": "Daerah Khusus Ibukota Jakarta",
       "year": 2018,
       "amount_idr": 3648036,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -2863,6 +2962,24 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2015. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2015-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "32",
+      "province_name": "Jawa Barat",
+      "year": 2016,
+      "amount_idr": 1312355,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2016-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "32",
+      "province_name": "Jawa Barat",
+      "year": 2017,
+      "amount_idr": 1420624,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "32",
@@ -3110,6 +3227,15 @@
     {
       "province_code": "33",
       "province_name": "Jawa Tengah",
+      "year": 2017,
+      "amount_idr": 1367000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "33",
+      "province_name": "Jawa Tengah",
       "year": 2018,
       "amount_idr": 1486065,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -3349,6 +3475,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2015. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2015-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "34",
+      "province_name": "Daerah Istimewa Yogyakarta",
+      "year": 2017,
+      "amount_idr": 1337645,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "34",
@@ -3596,6 +3731,15 @@
     {
       "province_code": "35",
       "province_name": "Jawa Timur",
+      "year": 2017,
+      "amount_idr": 1388000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "35",
+      "province_name": "Jawa Timur",
       "year": 2018,
       "amount_idr": 1508895,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -3817,6 +3961,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "36",
+      "province_name": "Banten",
+      "year": 2017,
+      "amount_idr": 1931180,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "36",
@@ -4073,6 +4226,15 @@
     {
       "province_code": "51",
       "province_name": "Bali",
+      "year": 2017,
+      "amount_idr": 1956727,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "51",
+      "province_name": "Bali",
       "year": 2018,
       "amount_idr": 2127157,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -4321,6 +4483,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "52",
+      "province_name": "Nusa Tenggara Barat",
+      "year": 2017,
+      "amount_idr": 1631245,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "52",
@@ -4577,6 +4748,15 @@
     {
       "province_code": "53",
       "province_name": "Nusa Tenggara Timur",
+      "year": 2017,
+      "amount_idr": 1525000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "53",
+      "province_name": "Nusa Tenggara Timur",
       "year": 2018,
       "amount_idr": 1660000,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -4825,6 +5005,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "61",
+      "province_name": "Kalimantan Barat",
+      "year": 2017,
+      "amount_idr": 1882900,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "61",
@@ -5090,6 +5279,15 @@
     {
       "province_code": "62",
       "province_name": "Kalimantan Tengah",
+      "year": 2017,
+      "amount_idr": 2227307,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "62",
+      "province_name": "Kalimantan Tengah",
       "year": 2018,
       "amount_idr": 2421305,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -5338,6 +5536,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "63",
+      "province_name": "Kalimantan Selatan",
+      "year": 2017,
+      "amount_idr": 2258000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "63",
@@ -5594,6 +5801,15 @@
     {
       "province_code": "64",
       "province_name": "Kalimantan Timur",
+      "year": 2017,
+      "amount_idr": 2339556,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "64",
+      "province_name": "Kalimantan Timur",
       "year": 2018,
       "amount_idr": 2543332,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -5680,6 +5896,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "65",
+      "province_name": "Kalimantan Utara",
+      "year": 2017,
+      "amount_idr": 2354800,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "65",
@@ -5932,6 +6157,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "71",
+      "province_name": "Sulawesi Utara",
+      "year": 2017,
+      "amount_idr": 2598000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "71",
@@ -6197,6 +6431,15 @@
     {
       "province_code": "72",
       "province_name": "Sulawesi Tengah",
+      "year": 2017,
+      "amount_idr": 1807775,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "72",
+      "province_name": "Sulawesi Tengah",
       "year": 2018,
       "amount_idr": 1965232,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -6445,6 +6688,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "73",
+      "province_name": "Sulawesi Selatan",
+      "year": 2017,
+      "amount_idr": 2435625,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "73",
@@ -6701,6 +6953,15 @@
     {
       "province_code": "74",
       "province_name": "Sulawesi Tenggara",
+      "year": 2017,
+      "amount_idr": 2002625,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "74",
+      "province_name": "Sulawesi Tenggara",
       "year": 2018,
       "amount_idr": 2177052,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -6926,6 +7187,15 @@
     {
       "province_code": "75",
       "province_name": "Gorontalo",
+      "year": 2017,
+      "amount_idr": 2030000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "75",
+      "province_name": "Gorontalo",
       "year": 2018,
       "amount_idr": 2206813,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -7093,6 +7363,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "76",
+      "province_name": "Sulawesi Barat",
+      "year": 2017,
+      "amount_idr": 2017780,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "76",
@@ -7358,6 +7637,15 @@
     {
       "province_code": "81",
       "province_name": "Maluku",
+      "year": 2017,
+      "amount_idr": 1925000,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "81",
+      "province_name": "Maluku",
       "year": 2018,
       "amount_idr": 2222220,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -7597,6 +7885,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "82",
+      "province_name": "Maluku Utara",
+      "year": 2017,
+      "amount_idr": 1975152,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "82",
@@ -7853,6 +8150,15 @@
     {
       "province_code": "91",
       "province_name": "Papua",
+      "year": 2017,
+      "amount_idr": 2663647,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
+    },
+    {
+      "province_code": "91",
+      "province_name": "Papua",
       "year": 2018,
       "amount_idr": 3000000,
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2018. BPS reports one amount per year; the effective date is taken as 1 January.",
@@ -8020,6 +8326,15 @@
       "source_instrument": "BPS table 220, \"Upah Minimum Regional/Propinsi (Rupiah)\", year 2016. BPS reports one amount per year; the effective date is taken as 1 January.",
       "effective_date": "2016-01-01",
       "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html"
+    },
+    {
+      "province_code": "92",
+      "province_name": "Papua Barat",
+      "year": 2017,
+      "amount_idr": 2421500,
+      "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
+      "effective_date": "2017-01-01",
+      "source_url": "https://www.bps.go.id/id/publication/2018/07/03/5a963c1ea9b0fed6497d0845/statistik-indonesia-2018.html"
     },
     {
       "province_code": "92",
@@ -8247,12 +8562,6 @@
       "year": 2001,
       "amount_idr": 421500,
       "reason": "Kepulauan Riau did not exist before 2002; BPS back-fills the parent province figure"
-    },
-    {
-      "province_code": "32",
-      "year": 2016,
-      "amount_idr": 2250000,
-      "reason": "Jawa Barat 2016 prints 2,250,000, identical to Sulawesi Selatan and above the 2018 figure by 46%; transcription error suspected"
     },
     {
       "province_code": "96",
