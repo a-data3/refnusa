@@ -1,0 +1,13 @@
+# Saturday 03:15 WIB: PIHPS then holds Friday's values. Installed by deploy/vps/deploy.sh.
+# If a server's systemd rejects the time zone, use: OnCalendar=Fri *-*-* 20:15:00 UTC
+[Unit]
+Description=Refnusa weekly PIHPS food-price refresh (Saturday 03:15 WIB)
+
+[Timer]
+OnCalendar=Sat *-*-* 03:15:00 Asia/Jakarta
+RandomizedDelaySec=20min
+Persistent=true
+Unit=refnusa-pihps.service
+
+[Install]
+WantedBy=timers.target
