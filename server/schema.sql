@@ -4,7 +4,22 @@ CREATE TABLE datasets (
   row_count INTEGER NOT NULL,
   source_instrument TEXT,
   effective_date TEXT,
-  note TEXT NOT NULL
+  note TEXT NOT NULL,
+  title TEXT,
+  publisher TEXT,
+  source_url TEXT,
+  source_label TEXT,
+  licence TEXT,
+  cadence TEXT,
+  cadence_note TEXT,
+  max_age_days INTEGER,
+  next_expected TEXT,
+  caveat TEXT,
+  fallback TEXT,
+  catalog_path TEXT,
+  last_checked TEXT,
+  period_start TEXT,
+  period_end TEXT
 );
 CREATE TABLE changelog (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -21,3 +21,17 @@ for (const input of document.querySelectorAll('input[data-filter]')) {
     for (const g of groups) g.hidden = q !== '' && !items.some((i) => !i.hidden && g.contains(i));
   });
 }
+
+// Catalogue pages: "dicek N hari lalu" and the status tag are recomputed from the check date, so an old build never claims fresh.
+// [data-checked] alone gets the age text; with data-max-age it is the status tag ("Segar" or "Perlu dicek").
+{
+  const now = Date.now();
+  for (const el of document.querySelectorAll('[data-checked]')) {
+    const age = Math.floor((now - Date.parse(`${el.dataset.checked}T00:00:00+07:00`)) / 864e5);
+    if (el.dataset.maxAge === undefined) { el.textContent = age <= 0 ? 'dicek hari ini' : `dicek ${age} hari lalu`; continue; }
+    const next = el.dataset.next;
+    const bad = age > Number(el.dataset.maxAge) || (next && now > Date.parse(`${next}T23:59:59+07:00`));
+    el.textContent = bad ? 'Perlu dicek' : 'Segar';
+    el.classList.toggle('warn', Boolean(bad));
+  }
+}
