@@ -24,7 +24,7 @@ test('UMP history: no 2017, none before a province existed, every row sourced', 
   for (const r of ump.rows) {
     assert.ok(r.year >= (start[r.province_code] ?? 1997), `${r.province_code} ${r.year}`);
     assert.match(r.source_instrument, /^BPS table (220|2824)/);
-    assert.match(r.source_url, /^https:\/\/\S+bps\.go\.id\//);
+    assert.match(r.source_url, /^https?:\/\/\S+bps\.go\.id\//);
   }
   assert.ok(!ump.rows.some((r) => r.province_code === '32' && r.year === 2016), 'Jawa Barat 2016 is not traceable');
 });
@@ -85,15 +85,58 @@ test('/v1/wages/ump/history without province_code returns every province and yea
   assert.equal(m.body.result.structuredContent.history.length, rows.length);
 });
 
-test('UMK history: every row names a decree and a .go.id file; Jawa Tengah 2022 is complete', () => {
-  assert.equal(umk.dropped.length, 0);
+test('UMK history: every row names a decree or a .go.id open-data portal; Jawa Tengah 2022 is complete', () => {
+  for (const d of umk.dropped) assert.ok(d.reason, 'every dropped row says why');
   for (const r of umk.rows) {
-    assert.match(r.source_instrument, /Keputusan Gubernur/);
-    assert.match(r.source_url, /^https:\/\/\S+\.go\.id\//);
-    assert.ok(r.year >= 2022 && r.year <= 2025);
+    assert.match(r.source_instrument, /^(Keputusan Gubernur|Portal (Satu )?Data)/);
+    assert.match(r.source_url, /^https?:\/\/\S+\.go\.id\//);
+    assert.ok(r.year >= 2007 && r.year <= 2025);
   }
   assert.equal(umk.rows.filter((r) => r.province_code === '33' && r.year === 2022).length, 35);
   assert.equal(umk.rows.find((r) => r.regency_code === '33.74' && r.year === 2022).amount_idr, 2835021.29);
+});
+
+test('UMK history, open-data portals: figures pinned to the saved files, decree wins over portal, no UMK below its UMP', () => {
+  const at = (c, y) => umk.rows.find((r) => r.regency_code === c && r.year === y);
+  assert.equal(at('61.71', 2022).amount_idr, 2579616.01, 'Kota Pontianak 2022, Kalbar portal table');
+  assert.match(at('61.71', 2022).source_instrument, /Nomor 1461\/DISNAKERTRANS\/2021/);
+  assert.equal(at('61.09', 2022), undefined, 'Sekadau 2022 prints 2.486.031,138 and is dropped');
+  assert.ok(umk.dropped.some((d) => /2\.486\.031,138/.test(d.amt) && /three decimal/.test(d.reason)));
+  assert.equal(at('36.71', 2022).amount_idr, 4285798, 'Kota Tangerang 2022, Banten portal (BPS 3.2.25)');
+  assert.equal(umk.rows.filter((r) => r.province_code === '36').length, 40);
+  assert.equal(at('16.71', 2024).amount_idr, 3677592, 'Kota Palembang 2024, Sumsel portal');
+  assert.equal(umk.rows.filter((r) => r.province_code === '16').length, 7, 'zero cells are no value');
+  assert.equal(at('64.09', 2025).amount_idr, 3957587, 'PPU 2025');
+  assert.equal(at('64.09', 2008), undefined, 'PPU 2008 prints below the Kaltim UMP and is dropped');
+  assert.equal(at('64.07', 2023).amount_idr, 3551179.24, 'Kutai Barat 2023: three files agree, the odd one out is dropped');
+  assert.equal(at('64.72', 2020).amount_idr, 3112156);
+  assert.equal(at('64.03', 2025).amount_idr, 4081396.31);
+  assert.equal(at('64.08', 2022).amount_idr, 3175427);
+  assert.equal(at('33.08', 2020).amount_idr, 2042200, 'Kabupaten Magelang 2020');
+  assert.equal(at('33.08', 2018).amount_idr, 1742000, 'Magelang 2018: the two Magelang files agree');
+  assert.equal(at('33.76', 2021).amount_idr, 1982750, 'Kota Tegal 2021');
+  assert.equal(at('33.17', 2019).amount_idr, 1660000, 'Rembang 2019');
+  assert.equal(at('62.71', 2020).amount_idr, 2931674, 'Kota Palangkaraya 2020, Kalteng portal');
+  assert.equal(umk.rows.filter((r) => r.province_code === '62').length, 14);
+  assert.equal(at('35.78', 2020), undefined, 'Jatim portal table is dropped: its year labels run one year behind the decrees');
+  assert.equal(at('32.79', 2021), undefined, 'Kota Banjar portal table is dropped for the same reason');
+  assert.deepEqual(umk.disagreements, [], 'the portal tables agree with every decree row they overlap');
+  const um = new Map(ump.rows.map((r) => [`${r.province_code}|${r.year}`, r.amount_idr]));
+  for (const r of umk.rows) {
+    const u = um.get(`${r.province_code}|${r.year}`);
+    if (u) assert.ok(r.amount_idr >= u - 1, `${r.regency_code} ${r.year} is below the UMP`);
+  }
+});
+
+test('Bengkulu 2026: UMP K.646 and five UMK from decree K.647, read off the saved scans', async () => {
+  const k = await api(s.base, '/v1/wages/umk?regency_code=17.06&year=2026');
+  assert.equal(k.body.umk[0].amount_idr, 3217086);
+  assert.match(k.body.umk[0].source_instrument, /K\.647/);
+  const all = await api(s.base, '/v1/wages/umk?province_code=17&year=2026');
+  assert.deepEqual(all.body.umk.map((x) => [x.regency_code, x.amount_idr]).sort(), [['17.02', 2841749.59], ['17.03', 2906158.92], ['17.06', 3217086], ['17.09', 2945142.2], ['17.71', 3089218.66]]);
+  const p = await api(s.base, '/v1/wages/ump?province_code=17&year=2026');
+  assert.equal(p.body.ump[0].amount_idr, 2827250.9);
+  assert.match(p.body.ump[0].source_instrument, /K\.646/);
 });
 
 test('/v1/wages/umk defaults to the newest year; the history route lists all years', async () => {

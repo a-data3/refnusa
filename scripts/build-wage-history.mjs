@@ -6,7 +6,7 @@
 // UMP: BPS yearly tables (table 220 for 1997-2020, table 2824 for 2021-2026), 2017 excluded (no table).
 // UMK: governor decrees saved as .go.id PDFs; each row's digits were checked against the PDF text or
 // the rendered page image (see HANDOVER/verify-wage-history.md).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -77,7 +77,7 @@ export function buildUmp() {
 }
 
 /* ---------------- UMK ---------------- */
-export const parseCsv = (t) => {
+export const parseCsv = (t, min = 5) => {
   const rows = []; let r = [], f = '', q = false;
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
@@ -88,7 +88,7 @@ export const parseCsv = (t) => {
     else if (c !== '\r') f += c;
   }
   if (f || r.length) { r.push(f); rows.push(r); }
-  return rows.slice(1).filter((x) => x.length > 5);
+  return rows.slice(1).filter((x) => x.length > min);
 };
 // "Rp2.479.106,00", "4,725,479,00", "Rp. 3.867.295,41,-", "5.999.443": a final group of 1-2 digits is the sen.
 export function parseAmount(s) {
@@ -137,6 +137,24 @@ export function buildUmk() {
       effective_date: `${r.year}-01-01`, source_url: URL_OVERRIDE[k] ?? r.url
     });
   }
+  // Portal rows (provincial and kab/kota open-data portals on .go.id hosts), checked by hand and extracted by
+  // _local_state/sources/opendata/extract-umk.py. A decree-sourced row for the same region and year always wins.
+  const portalFile = `${SRC}/opendata/verified-umk-rows.csv`;
+  if (existsSync(portalFile)) {
+    const names = new Map(regencies);
+    for (const r of parseCsv(read(portalFile))) {
+      const [code, year, amt, instr, url] = [r[0], +r[1], r[2], r[3], r[4]];
+      if (!names.has(code)) throw new Error(`portal row: unknown regency ${code}`);
+      const amount = Number(amt);
+      if (!(amount >= 5e5 && amount < 2e7) || !/^https?:\/\/\S+\.go\.id\//.test(url)) throw new Error(`portal row: bad amount or url ${code} ${year}`);
+      const key = `${code}|${year}`;
+      if (year === 2026) { if (existing.get(code) !== amount) disagreements.push({ regency_code: code, year, decree_file_idr: existing.get(code), history_idr: amount }); continue; }
+      if (out.has(key)) { if (out.get(key).amount_idr !== amount) disagreements.push({ regency_code: code, year, decree_idr: out.get(key).amount_idr, portal_idr: amount }); continue; }
+      out.set(key, { regency_code: code, regency_name: names.get(code), province_code: code.slice(0, 2), year, amount_idr: amount, source_instrument: instr, effective_date: `${year}-01-01`, source_url: url });
+    }
+    const dropFile = `${SRC}/opendata/verified-umk-dropped.csv`;
+    if (existsSync(dropFile)) for (const r of parseCsv(read(dropFile), 4)) dropped.push({ prov: r[0], year: r[1], amt: r[2], file: r[3], reason: r[4] });
+  }
   const rows = [...out.values()].sort((a, b) => a.regency_code.localeCompare(b.regency_code) || a.year - b.year);
   return { rows, dropped, disagreements };
 }
@@ -152,7 +170,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }, null, 2) + '\n');
   writeFileSync(`${ROOT}data/umk-history.json`, JSON.stringify({
     retrieved: today,
-    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Regions not listed use the provincial figure or are not sourced yet.',
+    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019, Kalimantan Tengah 2020. Regions not listed use the provincial figure or are not sourced yet.',
     rows: umk.rows, dropped: umk.dropped, disagreements: umk.disagreements
   }, null, 2) + '\n');
   console.log(`ump-history: ${ump.rows.length} rows, ${ump.dropped.length} dropped, ${ump.disagreements.length} 2026 disagreements`);

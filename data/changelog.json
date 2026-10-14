@@ -257,5 +257,19 @@
     "effective_date": "2026-02-21",
     "summary": "SK Ketua BAZNAS 15/2026 (nisab zakat penghasilan dan jasa) is dated 21 February 2026 per the BAZNAS news page; the date is on its rows. The SK 14/2026 (zakat fitrah) date is not published on the pages read, so those rows keep the year.",
     "recorded_at": "2026-10-12"
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Keputusan Gubernur Bengkulu Nomor K.647.DKKTRANS Tahun 2025 tentang Upah Minimum Kabupaten/Kota Provinsi Bengkulu Tahun 2026",
+    "effective_date": "2026-01-01",
+    "summary": "Added the five Bengkulu kabupaten/kota that decree K.647 lists for 2026 (Mukomuko, Kota Bengkulu, Bengkulu Tengah, Bengkulu Utara, Rejang Lebong; 128 rows in all), read off the scanned decree on data.bengkuluprov.go.id. The UMP decree K.646 (Rp2.827.250,90) was re-read from its scan: number and amount confirmed.",
+    "recorded_at": "2026-10-14"
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Portal Satu Data tables of Kalimantan Barat (Keputusan Gubernur numbers per row for 2019 and 2022), Banten (BPS table 3.2.25), Sumatera Selatan, Berau, Kutai Barat, Kutai Timur, Penajam Paser Utara and Samarinda",
+    "effective_date": "2026-10-14",
+    "summary": "History: 187 more kabupaten/kota minimum wage rows from regional open-data portals on .go.id hosts: Kalimantan Barat 2019 (14), 2022 (13) and 2025 (14), Banten 2020 to 2024 (40), Sumatera Selatan 2024 (7 of 17), Penajam Paser Utara 2007 to 2025 (18), Berau 2019 to 2025 (7), Kutai Barat 2021 to 2025 (5), Kutai Timur 2022 to 2025 (4), Samarinda 2020 to 2025 (6), Kabupaten Magelang, Kota Magelang, Wonosobo, Purworejo, Temanggung and Kebumen 2014 to 2020 (42), Kota Tegal 2021 (1; 2022 and 2023 agree with the Jawa Tengah decree rows), Rembang 2010 and 2019 (2), Kalimantan Tengah 2020 (14). Only the Kalbar 2019 and 2022 rows carry a decree number; the others name the publishing agency and year and say so. Dropped: Sekadau 2022 (three-decimal amount), Sumsel zero cells, PPU 2008 (below the UMP), one Kutai Barat 2023 figure that disagrees with three other files, the Jawa Timur (228 rows), Kota Banjar and Bandung Barat portal tables (their year labels run one year behind the decrees), and the Aceh datasets (no usable UMK).",
+    "recorded_at": "2026-10-14"
   }
 ]
