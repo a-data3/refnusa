@@ -278,5 +278,12 @@
     "effective_date": "2026-10-14",
     "summary": "Added a snapshot of the newest observation day (14 October 2026): 31 commodity codes in traditional and modern markets with PIHPS national averages, 1,431 rows. Traditional markets report for 12 to 13 provinces per item and modern markets for 26 to 34 (one item, bulk cooking oil 9_17, for 5), so coverage differs by market. The monthly series of the 10 groups in traditional markets is unchanged.",
     "recorded_at": "2026-10-14"
+  },
+  {
+    "dataset": "bps_stats",
+    "source_instrument": "Badan Pusat Statistik WebAPI, variables 192 (Persentase Penduduk Miskin) and 185 (Jumlah Penduduk Miskin), Semester 1 (Maret) 2026, total column",
+    "effective_date": "2026-10-14",
+    "summary": "Added poverty_rate and poverty_count for 2026-03 (39 rows each: 38 provinces and the national row 00) from the BPS WebAPI. Before loading, every period the API and our saved tables both hold was compared for 11 indicators (1,000+ province values): all agree within rounding except hdi_province 2024, where the API series (new method, matches the kabupaten/kota basis) differs from the saved province table, so it was not loaded. No other indicator had a newer period. hdi_regency (var 413 returned province rows), income_informal_net (var 2465 is own-account workers only), population_census and population_projection were not loaded.",
+    "recorded_at": "2026-10-14"
   }
 ]

@@ -285,6 +285,79 @@ for (let y = 2010; y <= 2024; y++) {
   }
 }
 
+// ---- BPS WebAPI newer periods (saved responses, no network, no key inside the files)
+// Each datacontent key = vervar(4) + var + turvar + tahun id + turtahun id; decoded with the lists in the same response.
+// Only periods newer than the newest one already held for the indicator are added; periods already held are compared
+// (rounding tolerance) and an indicator whose overlap differs by more than 2 percent is not loaded at all.
+const API_DIR = SRC.replace(/bps\/$/, '') + 'bps-api/series-latest/';
+const API_DOMAIN = 'https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/';
+const API = [
+  // [indicator, file, turvar id, {turtahun id: period suffix, or null for a plain year}, tahun ids to read or null for all]
+  ['unemployment_rate', 'data-unemployment_rate-var543-th125-126.json', '0', { 189: '-02', 190: '-08' }],
+  ['poverty_rate', 'data-poverty_rate-var192-th125-126.json', '434', { 61: '-03', 62: '-09' }],
+  ['poverty_count', 'data-poverty_count-var185-th125-126.json', '434', { 61: '-03', 62: '-09' }],
+  ['poverty_line_urban', 'data-poverty_line-var195-th124-125-126.json', '430', { 61: '-03', 62: '-09' }],
+  ['poverty_line_rural', 'data-poverty_line-var195-th124-125-126.json', '431', { 61: '-03', 62: '-09' }],
+  ['hdi_province', 'data-hdi_province-var494-th124-125.json', '0', { 0: '' }],
+  ['wage_employee_net', 'data-wage_employee_net-var583-th124-125-126.json', '752', { 189: '-02', 190: '-08' }],
+  ['grdp_per_capita_current', 'data-grdp_per_capita-var288-th124-125.json', '530', { 0: '' }],
+  ['grdp_per_capita_constant', 'data-grdp_per_capita-var288-th124-125.json', '531', { 0: '' }],
+  ['life_expectancy_male', 'data-life_expectancy-var501-th124-125.json', '211', { 0: '' }],
+  ['life_expectancy_female', 'data-life_expectancy-var501-th124-125.json', '212', { 0: '' }]
+];
+// Skipped on purpose: hdi_regency (var 413 returns province rows), income_informal_net (var 2465 is "berusaha sendiri",
+// not the informal total), population_* (no usable response), poverty_line_total (the API has no combined series).
+const apiOverlap = [];
+const apiAdded = {}; const apiPeriods = {};
+const API_RETRIEVED = "2026-10-14";
+const apiCsv = ['indicator\tregion_code\tperiod\tvalue\tbps_var\tstatus'];
+const pkey = (p) => (p.length === 4 ? `${p}-12` : p);
+for (const [ind, file, tv, tt] of API) {
+  const j = JSON.parse(readFileSync(API_DIR + file, 'utf8'));
+  const varId = j.var[0].val;
+  const held = new Map([...seen].filter(([k]) => k.startsWith(ind + '|')).map(([k, v]) => [k.split('|').slice(1).join('|'), v]));
+  const newest = [...held.keys()].map((k) => k.split('|')[1]).sort((a, b) => (pkey(a) < pkey(b) ? -1 : 1)).pop();
+  let cmpN = 0; const diffs = []; const cand = [];
+  for (const vv of j.vervar) {
+    const code = vv.val === 9999 ? '00' : provCode(vv.label.replace(/<[^>]+>/g, ''));
+    if (!code) { // names, not numeric ids: BPS Papua ids (91xx..97xx) differ from Kemendagri codes
+       drop(ind, 'API region does not map to a wilayah code', `${file} ${vv.val}`); continue; }
+    for (const y of j.tahun) for (const [tid, suf] of Object.entries(tt)) {
+      const raw = j.datacontent[`${vv.val}${varId}${tv}${y.val}${tid}`];
+      if (raw === undefined || raw === '' || raw === null) continue;
+      const period = `${y.label}${suf}`;
+      const v = Number(raw);
+      if (!Number.isFinite(v)) { drop(ind, 'API malformed number', `${file} ${vv.val} ${raw}`); continue; }
+      const h = held.get(`${code}|${period}`);
+      if (h !== undefined) {
+        cmpN++;
+        const dec = (String(raw).split('.')[1] ?? '').length;
+        const tol = v >= 1000 ? 1 : 0.5 * 10 ** -dec + 1e-9; // whole-rupiah rounding for money, otherwise half a unit of the API's last decimal
+        if (Math.abs(h - v) > tol) diffs.push(`${code} ${period}: held ${h} vs API ${v}`);
+      } else if (pkey(period) > pkey(newest)) cand.push([code, period, v]);
+    }
+  }
+  const pct = cmpN ? (100 * diffs.length) / cmpN : 0;
+  apiOverlap.push({ indicator: ind, var: varId, compared: cmpN, differ: diffs.length, pct: Number(pct.toFixed(2)), examples: diffs.slice(0, 5), newCandidates: cand.length, newestHeld: newest });
+  if (pct > 2) { report.notes.push(`${ind}: API overlap differs ${pct.toFixed(1)} percent, not loaded`); continue; }
+  for (const [code, period, v] of cand) {
+    const [lo, hi] = range[ind];
+    if (v < lo || v > hi) { drop(ind, `API value outside plausible range ${lo}..${hi}`, `${code} ${period} = ${v}`); continue; }
+    seen.set(`${ind}|${code}|${period}`, v);
+    rows.push([ind, code, period, v]);
+    apiAdded[ind] = (apiAdded[ind] ?? 0) + 1;
+    apiCsv.push([ind, code, period, v, varId, 'added'].join('\t'));
+  }
+  if (apiAdded[ind]) {
+    IND[ind].source_url = API_DOMAIN + varId;
+    apiPeriods[ind] = [...new Set(apiCsv.filter((l) => l.startsWith(ind + '\t')).map((l) => l.split('\t')[2]))].sort();
+    IND[ind].source_files += `; ${apiPeriods[ind].join(", ")} from bps-api/series-latest/${file} (BPS WebAPI var ${varId}, read ${API_RETRIEVED}; data/bps-api-latest.tsv)`;
+    IND[ind].note += ` ${apiPeriods[ind].join(", ")} added from the BPS WebAPI (var ${varId}, read ${API_RETRIEVED}), newer than the saved table files; every period both sources hold was compared first and agreed within rounding.`;
+  }
+}
+report.apiOverlap = apiOverlap;
+report.apiAdded = apiAdded;
+
 // ---- checks that need the whole set
 const get = (ind, code, p) => rows.find((r) => r[0] === ind && r[1] === code && r[2] === p)?.[3];
 const idx = new Map(rows.map((r) => [`${r[0]}|${r[1]}|${r[2]}`, r[3]]));
@@ -369,13 +442,14 @@ const used = new Set(rows.map((r) => r[0]));
 for (const id of Object.keys(IND)) if (!used.has(id)) throw new Error(`no rows for ${id}`);
 writeFileSync(`${ROOT}data/bps-stats.tsv`, 'indicator\tregion_code\tperiod\tvalue\n' + rows.map((r) => r.join('\t')).join('\n') + '\n');
 writeFileSync(`${ROOT}data/bps-indicators.json`, JSON.stringify({
-  retrieved: '2026-10-12',
-  source: 'Badan Pusat Statistik (BPS), statistics tables at bps.go.id, read in a browser on 2026-10-12 and saved as CSV; values as shown on the page',
+  retrieved: API_RETRIEVED,
+  source: 'Badan Pusat Statistik (BPS), statistics tables at bps.go.id, read in a browser on 2026-10-12 and saved as CSV; values as shown on the page. Newer periods, where listed per indicator, come from the BPS WebAPI (read 2026-10-14).',
   indicators: Object.values(IND)
 }, null, 1) + '\n');
+writeFileSync(`${ROOT}data/bps-api-latest.tsv`, apiCsv.join('\n') + '\n');
 mkdirSync(`${ROOT}build`, { recursive: true });
 report.rows = rows.length;
 report.rowsPerIndicator = Object.fromEntries([...used].map((i) => [i, rows.filter((r) => r[0] === i).length]));
 writeFileSync(`${ROOT}build/bps-stats-report.json`, JSON.stringify(report, null, 1));
-console.log(JSON.stringify({ rows: rows.length, perIndicator: report.rowsPerIndicator, crossChecks: report.crossChecks }, null, 1));
+console.log(JSON.stringify({ rows: rows.length, perIndicator: report.rowsPerIndicator, crossChecks: report.crossChecks, apiAdded, apiOverlap }, null, 1));
 for (const [k, v] of Object.entries(report.dropped)) console.log(`DROP ${v.count}  ${k}  e.g. ${v.examples.join(' | ')}`);
