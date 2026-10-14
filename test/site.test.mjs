@@ -131,6 +131,20 @@ for (const [width, height, theme] of [[375, 812, 'light'], [1024, 768, 'light'],
   });
 }
 
+// Pages that fetch the API (map, widgets) still load their fonts when the fetch fails, so no API server is needed here.
+for (const path of ['/', '/peta.html', '/grafik.html', '/kalkulator-gaji.html', '/widget/', '/widget/ump.html?provinsi=31', '/umk/2026/kota-bandung/', '/404.html']) {
+  test('only the Red Hat families load on ' + path, async () => {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1024, height: 768 });
+    await page.goto(base + path, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const families = await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')))]);
+    await page.close();
+    assert.ok(families.length > 0, 'no web font loaded');
+    assert.deepEqual(families.filter((f) => !['Red Hat Display', 'Red Hat Text', 'Red Hat Mono'].includes(f)), []);
+  });
+}
+
 test('with JavaScript disabled every tab panel still shows, each under its own visible label', async () => {
   const page = await browser.newPage();
   await page.setJavaScriptEnabled(false);

@@ -1,9 +1,10 @@
 // Brand tokens: every text/background pair meets WCAG AA in both themes, and no stylesheet outside the token file hard-codes a colour.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { headLinks } from '../scripts/shell.mjs';
 
 const SITE = join(fileURLToPath(new URL('..', import.meta.url)), 'site');
 const css = readFileSync(join(SITE, 'tokens.css'), 'utf8');
@@ -43,11 +44,35 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
   });
 }
 
+const ROOT = join(SITE, '..');
+const walk = (dir, ext) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name), ext) : e.name.endsWith(ext) ? [join(dir, e.name)] : []));
+const code = [...walk(SITE, '.css'), ...walk(SITE, '.js'), ...walk(SITE, '.html'), ...walk(join(ROOT, 'scripts'), '.mjs'), ...walk(join(ROOT, 'server'), '.mjs')];
+
 test('stylesheets other than tokens.css hold no hard-coded colour', () => {
-  for (const f of ['site.css', 'pages.css', 'calc.css', 'charts.css', 'widget/widget.css', 'widget/builder.css', 'map.css']) {
-    const text = readFileSync(join(SITE, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const sheets = walk(SITE, '.css').filter((f) => !f.endsWith('tokens.css'));
+  assert.ok(sheets.length >= 7);
+  for (const f of sheets) {
+    const text = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(text, /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/, f);
   }
+});
+
+test('the pre-brand alias tokens are gone from styles, scripts and pages', () => {
+  const alias = /--(space-(xs|sm|md|lg|xl|2xl)|on-surface(-variant)?|outline(-variant)?|surface-container(-low)?|primary-container|on-primary-container|code-surface|on-code)(?![\w-])/;
+  for (const f of code) assert.doesNotMatch(readFileSync(f, 'utf8'), alias, f);
+});
+
+test('no IBM Plex or Newsreader reference in site, scripts or server', () => {
+  for (const f of code) assert.doesNotMatch(readFileSync(f, 'utf8'), /plex|newsreader/i, f);
+});
+
+test('every static page takes the brand head, and the head links the tokens and preloads the Red Hat fonts', () => {
+  for (const f of walk(SITE, '.html')) {
+    const t = readFileSync(f, 'utf8');
+    assert.ok(t.includes('<!--HEAD-->') || t.includes('/tokens.css'), f);
+  }
+  const head = headLinks();
+  for (const need of ['href="/tokens.css"', 'red-hat-display-var.woff2', 'red-hat-text-var.woff2']) assert.ok(head.includes(need), need);
 });
 
 test('no IBM Plex left, and the brand fonts and licence ship', () => {

@@ -115,7 +115,7 @@ function prettyTruncated(value, indent = 0) {
   return JSON.stringify(value);
 }
 // Two-tone JSON highlighting: keys get --code-key, punctuation and the truncation comment get
-// --code-muted, everything else (strings, numbers, literals) stays the default --on-code text
+// --code-muted, everything else (strings, numbers, literals) stays the default --code-text text
 // colour, so it needs no span. Escape HTML first; the tokenizer below depends on literal quotes.
 function highlightJSON(value) {
   const text = escCode(prettyTruncated(value));
