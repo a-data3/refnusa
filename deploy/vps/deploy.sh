@@ -11,6 +11,7 @@
 #   deploy/vps/deploy.sh pihps-off  HOST     disable the timer and stop a run (before deploying an older version)
 #
 # Environment:
+#   PIHPS_FIRST_RUN     0 skips the background PIHPS run after a deploy (default 1)
 #   REDIRECT_HOSTS      comma-separated names that answer 301 to https://HOST, for example www.HOST
 #                       and a previous HOST. A name without its own certificate is added to HOST's
 #                       certificate. Pass the same list on every deploy: a name left out stops being served.
@@ -28,6 +29,7 @@ SSH_TARGET="${SSH_TARGET:-ubuntu@43.156.92.70}"
 SSH_KEY="${SSH_KEY:-${HOME:-}/.ssh/playgroundserver_ed25519}"
 ALLOW_APT_UPGRADES="${ALLOW_APT_UPGRADES:-1}"
 REDIRECT_HOSTS="${REDIRECT_HOSTS:-}"
+PIHPS_FIRST_RUN="${PIHPS_FIRST_RUN:-1}"   # 0 skips the background PIHPS run after a deploy (when the shipped snapshot is fresh)
 
 NODE_VERSION="v24.14.0"
 UNITS="refnusa-api.service refnusa-pihps.service refnusa-pihps.timer"
@@ -805,8 +807,12 @@ cmd_deploy() {
 
   step "local: IndexNow"
   indexnow_ping
+  if [[ $PIHPS_FIRST_RUN == 0 ]]; then
+    step "local: weekly PIHPS job, first run skipped (PIHPS_FIRST_RUN=0)"
+  else
   step "local: weekly PIHPS job, first run in the background"
   (remote remote-pihps-start "$HOST" "$REDIRECTS") || say "the first PIHPS run could not be started; the timer still runs on Saturday (deploy.sh pihps-now $HOST)"
+  fi
   step "deploy finished: https://$HOST/"
 }
 
@@ -921,7 +927,7 @@ cmd_selftest() {
     say "pihps-swap.sh does not take the shared deploy lock $LOCK"; bad=1
   fi
   bash -n "$swap" || { say "pihps-swap.sh has a syntax error"; bad=1; }
-  for frag in 'User=refnusa-sync' 'ReadWritePaths=/var/lib/refnusa-sync' 'MemoryMax=600M' 'MemorySwapMax=0' 'CPUQuota=50%' 'ProtectSystem=strict' \
+  for frag in 'User=refnusa-sync' 'ReadWritePaths=/var/lib/refnusa-sync' 'MemoryMax=900M' 'MemorySwapMax=0' 'CPUQuota=50%' 'ProtectSystem=strict' \
     'SyslogIdentifier=refnusa-pihps' 'TimeoutStartSec=45min' 'ExecStartPost=+/bin/bash /opt/refnusa/app/deploy/vps/pihps-swap.sh'; do
     grep -qxF "$frag" "$svc" || { say "refnusa-pihps.service lacks $frag"; bad=1; }
   done

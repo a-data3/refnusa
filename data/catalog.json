@@ -526,8 +526,9 @@
     "cadence_note": "Diperbarui bila Badan Pangan Nasional atau gubernur menerbitkan HET baru.",
     "max_age_days": 180,
     "next_expected": null,
-    "fallback": "Wilayah dan komoditas di luar dokumen tidak ditampilkan; HET tidak diperkirakan.",
-    "caveat": "Pers melaporkan Keputusan Kepala Bapanas 299/2025 menggantikan Perbadan 5/2024; dokumen primernya belum kami baca, jadi angka lama tampil.",
+    "fallback": "Wilayah dan komoditas di luar dokumen tidak ditampilkan; HET tidak diperkirakan. Baris dipertahankan sebagai riwayat Perbadan 5/2024 dan jangan dibaca sebagai HET yang berlaku sekarang.",
+    "needs_check": true,
+    "caveat": "Perlu dicek: kata pers, Kepka Bapanas 299/2025 (Agt 2025) menggantikan Perbadan 5/2024; belum diverifikasi dari dokumen primer.",
     "files": [
       "het-prices.json"
     ],

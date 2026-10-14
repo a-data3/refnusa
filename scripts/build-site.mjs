@@ -188,15 +188,17 @@ function datasetsRows(datasets) {
     const srcCell = src
       ? `<span class="source-clamp" title="${esc(src)}">${esc(src)}</span><details><summary>Full source</summary><p>${esc(src)}</p></details>`
       : '<span class="source-clamp">Not sourced yet</span>';
-    return `<tr><td data-label="Dataset"><p class="dataset-label">${esc(LABEL[d.dataset] ?? d.dataset)}</p><code class="dataset-code">${esc(d.dataset)}</code></td><td data-label="Source">${srcCell}</td><td data-label="Coverage"><div class="meter"><progress class="meter-bar" value="${cov.pct}" max="100"></progress><span class="meter-label">${esc(cov.label)}</span></div></td><td data-label="Status"><span class="status">${STATUS_TEXT[d.status]}</span></td></tr>`;
+    return `<tr><td data-label="Dataset"><p class="dataset-label">${esc(LABEL[d.dataset] ?? d.dataset)}</p><code class="dataset-code">${esc(d.dataset)}</code></td><td data-label="Source">${srcCell}</td><td data-label="Coverage"><div class="meter"><progress class="meter-bar" value="${cov.pct}" max="100"></progress><span class="meter-label">${esc(cov.label)}</span></div></td><td data-label="Status"><span class="status">${NEEDS_CHECK.has(d.dataset) ? 'Needs checking' : STATUS_TEXT[d.status]}</span></td></tr>`;
   }).join('');
 }
 
 const STATUS_ID = { loaded: 'Dimuat', partial: 'Sebagian', not_loaded: 'Belum dimuat' };
+// A dataset flagged needs_check in data/catalog.json shows 'Perlu dicek' instead of its load status.
+const NEEDS_CHECK = new Set(Object.entries(JSON.parse(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'))).filter(([, e]) => e.needs_check).map(([k]) => k));
 const nfId = new Intl.NumberFormat('id-ID');
 // The /id/ datasets table: catalogue title (linked to its /data/ page), the one-line caveat, status and row count.
 function datasetsRowsId(datasets) {
-  return datasets.map((d) => `<tr><td data-label="Dataset"><a href="${esc(d.catalog_path)}">${esc(d.title)}</a></td><td data-label="Catatan">${esc(d.caveat)}</td><td data-label="Status"><span class="status">${STATUS_ID[d.status]}</span></td><td data-label="Baris">${nfId.format(d.row_count)}</td></tr>`).join('');
+  return datasets.map((d) => `<tr><td data-label="Dataset"><a href="${esc(d.catalog_path)}">${esc(d.title)}</a></td><td data-label="Catatan">${esc(d.caveat)}</td><td data-label="Status"><span class="status">${NEEDS_CHECK.has(d.dataset) ? 'Perlu dicek' : STATUS_ID[d.status]}</span></td><td data-label="Baris">${nfId.format(d.row_count)}</td></tr>`).join('');
 }
 
 function navHtml() {

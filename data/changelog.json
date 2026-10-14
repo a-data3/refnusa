@@ -3,294 +3,344 @@
     "dataset": "holidays",
     "source_instrument": "Keputusan Bersama Menteri Agama, Menteri Ketenagakerjaan, dan Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi Republik Indonesia Nomor 1497 Tahun 2025, Nomor 2 Tahun 2025, dan Nomor 5 Tahun 2025 tentang Hari Libur Nasional dan Cuti Bersama Tahun 2026",
     "effective_date": "2025-09-19",
+    "recorded_at": "2026-09-23",
     "summary": "Loaded the 2026 national holidays and cuti bersama from the decree.",
-    "recorded_at": "2026-09-23"
+    "summary_id": "Memuat hari libur nasional dan cuti bersama 2026 dari SKB tiga menteri."
   },
   {
     "dataset": "holidays",
     "source_instrument": "Keputusan Bersama Menteri Agama, Menteri Ketenagakerjaan, dan Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi Republik Indonesia Nomor 1205 Tahun 2026, Nomor 3 Tahun 2026, dan Nomor 2 Tahun 2026 tentang Hari Libur Nasional dan Cuti Bersama Tahun 2027",
     "effective_date": "2026-09-15",
+    "recorded_at": "2026-09-23",
     "summary": "Loaded the 2027 national holidays and cuti bersama from the decree.",
-    "recorded_at": "2026-09-23"
+    "summary_id": "Memuat hari libur nasional dan cuti bersama 2027 dari SKB tiga menteri."
   },
   {
     "dataset": "wilayah",
     "source_instrument": "Kepmendagri No 300.2.2-2138 Tahun 2025 as stated in the header of cahyadsn/wilayah db/wilayah.sql (the repository README cites No 300.2.2-2430 Tahun 2025), commit 55a496d, MIT",
     "effective_date": "2026-02-13",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded the Kemendagri administrative region codes: 91,599 regions (38 provinces, 514 kabupaten/kota, 7,285 kecamatan, 83,762 kelurahan/desa), with coordinates and UTC offsets for provinces and kabupaten/kota from cahyadsn/wilayah db/wilayah_level_1_2.sql.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat kode wilayah administrasi Kemendagri: 91.599 wilayah (38 provinsi, 514 kabupaten/kota, 7.285 kecamatan, 83.762 kelurahan/desa), lengkap dengan koordinat dan selisih zona waktu UTC untuk provinsi dan kabupaten/kota dari cahyadsn/wilayah db/wilayah_level_1_2.sql."
   },
   {
     "dataset": "postal_codes",
     "source_instrument": "cahyadsn/wilayah_kodepos json/wilayah_kodepos.json, commit ba84971, MIT",
     "effective_date": "2026-07-17",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded postal codes for all 83,762 kelurahan and desa, matched to the wilayah table by code.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat kode pos untuk 83.762 kelurahan dan desa, dicocokkan dengan tabel wilayah lewat kode."
   },
   {
     "dataset": "prayer_times",
     "source_instrument": "Subuh at 20 degrees as stated by the Dirjen Bimas Islam, Kementerian Agama (kemenag.go.id, 2020-12-21). Isya at 18 degrees, Ashar at shadow ratio 1 and ihtiyat 2 minutes are labelled estimates commonly published for Indonesia. Checked against the Bimas Islam jadwal shalat for Kota Jakarta: within 1 minute on six dates in February and March 2026.",
     "effective_date": "2026-09-23",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded the prayer-time calculation method (Refnusa hisab v1): a solar-position hisab computing Subuh, Terbit, Dzuhur, Ashar, Maghrib and Isya per request from each kabupaten/kota's coordinates and UTC offset. Checked against the Bimas Islam jadwal shalat for Kota Jakarta on six dates in February and March 2026, every time within 1 minute.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat metode hitung waktu salat (hisab Refnusa v1): hisab posisi matahari yang menghitung Subuh, Terbit, Dzuhur, Ashar, Maghrib, dan Isya pada setiap permintaan dari koordinat dan selisih UTC tiap kabupaten/kota. Dibandingkan dengan jadwal salat Bimas Islam untuk Kota Jakarta pada enam tanggal di Februari dan Maret 2026; selisihnya selalu di bawah 1 menit."
   },
   {
     "dataset": "tax_ptkp",
     "source_instrument": "Peraturan Menteri Keuangan Nomor 101/PMK.010/2016 tentang Penyesuaian Besarnya Penghasilan Tidak Kena Pajak",
     "effective_date": "2016-01-01",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded the annual PTKP (penghasilan tidak kena pajak) amount for all 12 taxpayer statuses, TK/0 to TK/3, K/0 to K/3 and K/I/0 to K/I/3.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat PTKP (penghasilan tidak kena pajak) tahunan untuk 12 status wajib pajak: TK/0 sampai TK/3, K/0 sampai K/3, dan K/I/0 sampai K/I/3."
   },
   {
     "dataset": "tax_pph21_ter",
     "source_instrument": "Peraturan Pemerintah Nomor 58 Tahun 2023 tentang Tarif Pemotongan Pajak Penghasilan Pasal 21 atas Penghasilan Sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Wajib Pajak Orang Pribadi, Lampiran huruf A, B, dan C (Tarif Efektif Bulanan)",
     "effective_date": "2024-01-01",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded the monthly PPh 21 effective rate (TER) brackets: 44 brackets in category A, 40 in B and 41 in C, top rate 34 percent in each.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat tabel tarif efektif bulanan PPh 21 (TER): 44 lapisan untuk kategori A, 40 untuk B, dan 41 untuk C, tarif tertinggi 34 persen di tiap kategori."
   },
   {
     "dataset": "wages_ump",
     "source_instrument": "Keputusan Gubernur per province for 2026 (a Pengumuman Gubernur for Kalimantan Timur); data/ump-2026.json names each province's own decree.",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded UMP (upah minimum provinsi) 2026 for 19 of 38 provinces, each sourced from its own governor's decree; the other 19 are not yet sourced.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat UMP (upah minimum provinsi) 2026 untuk 19 dari 38 provinsi, masing-masing dari keputusan gubernurnya; 19 provinsi lain belum kami temukan sumbernya."
   },
   {
     "dataset": "plate_prefixes",
     "source_instrument": "Peraturan Kepolisian Negara Republik Indonesia Nomor 7 Tahun 2021 tentang Registrasi dan Identifikasi Kendaraan Bermotor, Lampiran huruf A (Penentuan kode wilayah berdasarkan wilayah Regident Ranmor)",
     "effective_date": "2021-05-05",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded vehicle plate prefixes for 57 regions from the Perpol Lampiran; the note flags that Papua prefixes predate the 2022 province split.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat awalan pelat nomor kendaraan untuk 57 wilayah dari lampiran Perpol; catatan menandai bahwa awalan Papua dibuat sebelum pemekaran provinsi 2022."
   },
   {
     "dataset": "wilayah",
     "source_instrument": "Peraturan Pemerintah Republik Indonesia Nomor 40 Tahun 2019 tentang Pelaksanaan Undang-Undang Nomor 23 Tahun 2006 tentang Administrasi Kependudukan sebagaimana telah diubah dengan Undang-Undang Nomor 24 Tahun 2013 tentang Perubahan atas Undang-Undang Nomor 23 Tahun 2006 tentang Administrasi Kependudukan, Pasal 31 ayat (1)",
     "effective_date": "2019-05-24",
+    "recorded_at": "2026-09-24",
     "summary": "The NIK validator now cites PP 40/2019 Pasal 31 ayat (1) for the digit layout.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Validator NIK kini mengutip PP 40/2019 Pasal 31 ayat (1) untuk susunan digitnya."
   },
   {
     "dataset": "wages_ump",
     "source_instrument": "Keputusan Gubernur per province for 2026; data/ump-2026.json names each province's own decree.",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-09-24",
     "summary": "Added the 2026 UMP for eight more provinces (12, 14, 16, 35, 53, 63, 72, 74), each from its own governor's decree: 27 of 38 provinces are now loaded. The other 11 are not yet sourced.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Menambah UMP 2026 untuk delapan provinsi lagi (12, 14, 16, 35, 53, 63, 72, 74), masing-masing dari keputusan gubernurnya: 27 dari 38 provinsi kini termuat. 11 lainnya belum ada sumbernya."
   },
   {
     "dataset": "wages_umk",
     "source_instrument": "Keputusan Gubernur per province on the 2026 UMK; data/umk-2026.json names each kabupaten/kota's own decree.",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-09-24",
     "summary": "Loaded the 2026 UMK starter set for 9 of 10 large industrial kabupaten/kota (Medan, Kabupaten Bogor, Karawang, Kabupaten Bekasi, Bandung, Kota Bekasi, Depok, Semarang, Surabaya), each from the governor's decree. Kota Makassar is not yet sourced.",
-    "recorded_at": "2026-09-24"
+    "summary_id": "Memuat UMK 2026 tahap awal untuk 9 dari 10 kabupaten/kota industri besar (Medan, Kabupaten Bogor, Karawang, Kabupaten Bekasi, Bandung, Kota Bekasi, Depok, Semarang, Surabaya), masing-masing dari keputusan gubernur. Kota Makassar belum ada sumbernya."
   },
   {
     "dataset": "wages_ump",
     "source_instrument": "SK Gubernur No.434/34/XII/2025 tentang penetapan Upah Minimum Provinsi Gorontalo Tahun 2026",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-11",
     "summary": "Added the 2026 UMP for Gorontalo (75) from SK Gubernur No.434/34/XII/2025: 28 of 38 provinces are now loaded. The other 10 are not yet sourced.",
-    "recorded_at": "2026-10-11"
+    "summary_id": "Menambah UMP 2026 Gorontalo (75) dari SK Gubernur No.434/34/XII/2025: 28 dari 38 provinsi kini termuat. 10 lainnya belum ada sumbernya."
   },
   {
     "dataset": "bpjs_rates",
     "source_instrument": "PP 46/2015, PP 45/2015, PP 44/2015, PP 6/2025, Perpres 64/2020 (cap restated by Perpres 59/2024)",
     "effective_date": "2025-02-07",
+    "recorded_at": "2026-10-12",
     "summary": "Added BPJS contribution rates: JHT, JP, JKK bands (PP 6/2025 recomposition, with the PP 44/2015 bands as history), JKM, JKP and BPJS Kesehatan 5% with the Rp12.000.000 cap. The 2026 JP wage cap is left out because no decree states it.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah tarif iuran BPJS: JHT, JP, pita JKK (rekomposisi PP 6/2025, dengan pita PP 44/2015 sebagai riwayat), JKM, JKP, dan BPJS Kesehatan 5% dengan batas Rp12.000.000. Batas upah JP 2026 belum dimuat karena belum ada keputusan yang menyebutnya."
   },
   {
     "dataset": "bank_codes",
     "source_instrument": "OJK, List of Commercial Banks and Sharia Banks Head Offices - June 2026 (sheet Daftar Bank Umum)",
     "effective_date": "2026-06",
+    "recorded_at": "2026-10-12",
     "summary": "Added 105 bank codes (Sandi Bank) from sheet 1 of the OJK head-office workbook. Sheet 2 of the same file lists code 213 under another name; sheet 1 is served and the row says so.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah 105 kode bank (Sandi Bank) dari lembar 1 buku kerja kantor pusat OJK. Lembar 2 pada berkas yang sama memuat kode 213 dengan nama lain; yang dipakai lembar 1, dan barisnya menyebutkannya."
   },
   {
     "dataset": "fuel_prices",
     "source_instrument": "Keputusan Menteri ESDM Nomor 218.K/MG.01/MEM.M/2022 (as printed on the ESDM Migas page)",
     "effective_date": "2022-09-03",
+    "recorded_at": "2026-10-12",
     "summary": "Added the subsidised and special-assignment fuel prices: Solar Rp6.800, RON 90 Rp10.000 and minyak tanah Rp2.500 per litre. Non-subsidised prices are left out because the published table has an unreliable validity date.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah harga BBM bersubsidi dan penugasan khusus: Solar Rp6.800, RON 90 Rp10.000, dan minyak tanah Rp2.500 per liter. BBM nonsubsidi tidak dimuat karena tanggal berlaku pada tabel terbitannya tidak dapat dipercaya."
   },
   {
     "dataset": "passport_fees",
     "source_instrument": "Peraturan Pemerintah Nomor 45 Tahun 2024, Lampiran III (Pelayanan Keimigrasian)",
     "effective_date": "2024-12-17",
+    "recorded_at": "2026-10-12",
     "summary": "Added the Imigrasi PNBP fees for passports (biasa 5 and 10 years, electronic and non-electronic, SPLP, same-day service) and visa kunjungan (single and multiple trip), read from the BPK PDF.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah tarif PNBP Imigrasi untuk paspor (biasa 5 dan 10 tahun, elektronik dan nonelektronik, SPLP, layanan di hari yang sama) dan visa kunjungan (sekali dan beberapa kali perjalanan), dibaca dari PDF di BPK."
   },
   {
     "dataset": "wages_umk",
     "source_instrument": "Keputusan Gubernur per province on the 2026 UMK (Pengumuman Gubernur for Kalimantan Timur); data/umk-2026.json names each kabupaten/kota's own instrument.",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "National scope: added 114 kabupaten/kota for 2026 (123 rows in all) from the governors' decrees: Jawa Barat, Jawa Tengah, Jawa Timur, Banten, Bali, Lampung, Kepulauan Riau, Kalimantan Barat, Kalimantan Timur, Sulawesi Selatan, Sulawesi Tenggara, plus the existing Sumatera Utara row. Regions without a confirmed UMK on an official document are left out.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Cakupan nasional: menambah 114 kabupaten/kota untuk 2026 (kini 123 baris) dari keputusan gubernur: Jawa Barat, Jawa Tengah, Jawa Timur, Banten, Bali, Lampung, Kepulauan Riau, Kalimantan Barat, Kalimantan Timur, Sulawesi Selatan, Sulawesi Tenggara, ditambah baris Sumatera Utara yang sudah ada. Wilayah tanpa UMK yang terkonfirmasi pada dokumen resmi tidak dimuat."
   },
   {
     "dataset": "wages_ump",
     "source_instrument": "Keputusan Gubernur Maluku Utara Nomor 524/KPTS/MU/2025 tentang Penetapan Besaran Upah Minimum Provinsi (UMP) Provinsi Maluku Utara Tahun 2026",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "Added Maluku Utara (82) UMP 2026 at Rp3.510.240 from a Kemenkeu KPPN Ternate page naming the decree. Rows 72, 73 and 74 re-checked against the saved decrees and left unchanged.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah UMP Maluku Utara (82) 2026 sebesar Rp3.510.240 dari halaman KPPN Ternate, Kemenkeu, yang menyebut keputusannya. Baris 72, 73, dan 74 dicek ulang terhadap keputusan yang tersimpan dan tidak berubah."
   },
   {
     "dataset": "wages_ump",
     "source_instrument": "BPS table 220 (Upah Minimum Regional/Propinsi) for 1997 to 2020 and BPS table 2824 (Upah Minimum Provinsi per Bulan menurut Provinsi) for 2021 to 2026; the NTT 2022 to 2025 rows and the Jawa Tengah 2023 row agree with the provincial decrees checked.",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "History: provincial minimum wage for every year from 1997 to 2026 except 2017, which no table covers (908 rows from BPS, plus the 2026 decree rows). get_ump and /v1/wages/ump take an optional year (default newest); new /v1/wages/ump/history and MCP get_ump_history list all years for one province. Nine provinces without a 2026 decree on file now carry the BPS 2026 figure. Rows BPS back-fills before a province existed are left out, as are Jawa Barat 2016 and Papua Barat Daya 2024, which fail the checks.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Riwayat: UMP setiap tahun dari 1997 sampai 2026 kecuali 2017, yang belum tercakup tabel mana pun saat itu (908 baris dari BPS, ditambah baris keputusan 2026; 2017 ditambahkan kemudian, lihat catatan 14 Oktober 2026). get_ump dan /v1/wages/ump menerima parameter year (bawaannya tahun terbaru); /v1/wages/ump/history dan alat MCP get_ump_history yang baru menampilkan semua tahun untuk satu provinsi. Sembilan provinsi tanpa keputusan 2026 kini memakai angka BPS 2026. Baris yang diisi BPS sebelum suatu provinsi ada tidak dimuat, begitu juga Jawa Barat 2016 dan Papua Barat Daya 2024 yang tidak lolos pemeriksaan."
   },
   {
     "dataset": "wages_umk",
     "source_instrument": "Keputusan Gubernur of Jawa Barat (Nomor 561.7/Kep.776-Kesra/2022, 804-Kesra/2023, 798-Kesra/2024), Jawa Tengah (561/39 Tahun 2021, 561/54 Tahun 2022, 561/57 Tahun 2023, 561/45 Tahun 2024), Jawa Timur (188/656/KPTS/013/2023, 100.3.3.1/775/KPTS/013/2024), Riau (Kpts.7618/XI/2023) and Bali (999/03-M/HK/2023 as quoted in a Disnaker notice)",
     "effective_date": "2025-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "History: 311 kabupaten/kota minimum wage rows for earlier years (Jawa Barat 2023 to 2025, Jawa Tengah 2022 to 2025, Jawa Timur 2024 and 2025, Riau 2024, Bali 2024), each traced to a decree PDF on a .go.id host. get_umk and /v1/wages/umk take an optional year; new /v1/wages/umk/history and MCP get_umk_history list all years for one region.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Riwayat: 311 baris UMK kabupaten/kota untuk tahun-tahun sebelumnya (Jawa Barat 2023 sampai 2025, Jawa Tengah 2022 sampai 2025, Jawa Timur 2024 dan 2025, Riau 2024, Bali 2024), masing-masing ditelusuri ke PDF keputusan di situs .go.id. get_umk dan /v1/wages/umk menerima parameter year; /v1/wages/umk/history dan alat MCP get_umk_history yang baru menampilkan semua tahun untuk satu wilayah."
   },
   {
     "dataset": "kbli",
     "source_instrument": "Peraturan Badan Pusat Statistik Nomor 2 Tahun 2020 tentang KBLI 2020",
     "effective_date": "2020-09-24",
+    "recorded_at": "2026-10-12",
     "summary": "Added KBLI 2020: 2,710 entries across the five levels (21 kategori, 88 golongan pokok, 245 golongan, 567 subgolongan, 1,789 kelompok), with description and parent, parsed from the BPS PDF and checked against it.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah KBLI 2020: 2.710 entri di lima tingkat (21 kategori, 88 golongan pokok, 245 golongan, 567 subgolongan, 1.789 kelompok), lengkap dengan uraian dan induk, diurai dari PDF BPS dan dicocokkan dengan PDF itu."
   },
   {
     "dataset": "tax_rates",
     "source_instrument": "PMK 131/2024 (PPN), UU 10/2020 (Bea Meterai), PMK 97/2024 Lampiran I (cukai hasil tembakau)",
     "effective_date": "2025-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "Added PPN 12% with the 11/12 DPP rule, the Bea Meterai tariff of Rp10.000 and its Rp5.000.000 threshold, and the 2025 domestic cukai hasil tembakau table (20 rows).",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah PPN 12% dengan aturan DPP 11/12, tarif bea meterai Rp10.000 dengan batas Rp5.000.000, dan tabel cukai hasil tembakau dalam negeri 2025 (20 baris)."
   },
   {
     "dataset": "ojol_tariffs",
     "source_instrument": "Keputusan Menteri Perhubungan Nomor KP 667 Tahun 2022, Lampiran II",
     "effective_date": "2022-09-07",
+    "recorded_at": "2026-10-12",
     "summary": "Added the three ride-hailing motorbike zone tariffs (per-km bounds and minimum fare). A 2026 Kemenhub decision was not found; the table may be superseded.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah tiga tarif zona ojek online roda dua (batas per km dan tarif minimum). Keputusan Kemenhub 2026 belum ditemukan; tabel ini mungkin sudah digantikan."
   },
   {
     "dataset": "zakat",
     "source_instrument": "SK Ketua BAZNAS Nomor 14 Tahun 2026 dan Nomor 15 Tahun 2026",
     "effective_date": "2026-02-21",
+    "recorded_at": "2026-10-12",
     "summary": "Added the 2026 zakat fitrah (Rp50.000 per jiwa) and the nisab of zakat penghasilan dan jasa (Rp7.640.144 per month) with its 2.5 percent rate.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah zakat fitrah 2026 (Rp50.000 per jiwa) dan nisab zakat penghasilan dan jasa (Rp7.640.144 per bulan) beserta tarif 2,5 persen."
   },
   {
     "dataset": "het_prices",
     "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024; Keputusan Gubernur Jawa Timur Nomor 100.3.3.1/801/KPTS/013/2024",
     "effective_date": "2024-12-24",
+    "recorded_at": "2026-10-12",
     "summary": "Added rice HET (medium and premium, 8 wilayah) and the LPG 3 kg HET of Jawa Timur (Rp18.000).",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah HET beras (medium dan premium, 8 wilayah) dan HET LPG 3 kg Jawa Timur (Rp18.000)."
   },
   {
     "dataset": "food_prices",
     "source_instrument": "PIHPS Nasional, Bank Indonesia (bi.go.id/hargapangan), GetGridData1 grid, commodities 1 to 10, priceType traditional market",
     "effective_date": "2026-10",
+    "recorded_at": "2026-10-12",
     "summary": "Added staple food prices per province: 10 commodities, 34 provinces, monthly snapshots from May 2017 to October 2026 (33,210 rows). Each point is the price on the first day of the month with data, not a monthly average.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah harga pangan pokok per provinsi: 10 komoditas, 34 provinsi, potret bulanan dari Mei 2017 sampai Oktober 2026 (33.210 baris). Tiap titik adalah harga pada hari pertama bulan yang punya data, bukan rata-rata bulanan."
   },
   {
     "dataset": "wages_ump",
     "source_instrument": "BPS table 2824 (2026); SK Gubernur Kalimantan Utara 100.3.3.1/698/2025",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "Kalimantan Utara UMP 2026 corrected to Rp3.775.243 (BPS); the provincial web page printed Rp3.755.243, taken as a typo.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "UMP Kalimantan Utara 2026 dikoreksi menjadi Rp3.775.243 (BPS); halaman web provinsi menulis Rp3.755.243, yang kami anggap salah ketik."
   },
   {
     "dataset": "wages_umk",
     "source_instrument": "Keputusan Gubernur Bali Nomor 999/03-M/HK/2023",
     "effective_date": "2024-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "Bali UMK 2024 rows now cite the decree itself (ditetapkan 28 November 2023). get_umk without regency_code lists every kabupaten/kota of the year in one response.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Baris UMK Bali 2024 kini mengutip keputusannya langsung (ditetapkan 28 November 2023). get_umk tanpa regency_code menampilkan semua kabupaten/kota pada tahun itu dalam satu respons."
   },
   {
     "dataset": "tax_rates",
     "source_instrument": "Peraturan Menteri Keuangan Nomor 131 Tahun 2024 tentang Pajak Pertambahan Nilai",
     "effective_date": "2025-01-01",
+    "recorded_at": "2026-10-12",
     "summary": "PPN rows now cite the PMK PDF (Pasal 2 ayat 2, Pasal 3 ayat 2 dan 3) instead of the JDIH summary.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Baris PPN kini mengutip PDF PMK (Pasal 2 ayat 2, Pasal 3 ayat 2 dan 3), bukan ringkasan JDIH."
   },
   {
     "dataset": "food_prices",
     "source_instrument": "PIHPS Nasional, Bank Indonesia",
     "effective_date": "2026-10-01",
+    "recorded_at": "2026-10-12",
     "summary": "get_food_prices_latest accepts month (YYYY-MM) to return that month for every province.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "get_food_prices_latest menerima parameter month (YYYY-MM) untuk menampilkan bulan itu bagi setiap provinsi."
   },
   {
     "dataset": "stats",
     "source_instrument": "Badan Pusat Statistik, statistics tables (unemployment, poverty, poverty line, HDI, wages, population, GRDP per capita, life expectancy)",
     "effective_date": "2026-10-12",
+    "recorded_at": "2026-10-12",
     "summary": "Added 16 regional indicators from saved BPS tables (12,464 values): TPT 1986-2026, poverty rate and count 2015-2025, poverty lines 2013-2026, HDI by province 2012-2025 and by kabupaten/kota 2014-2024, employee wage, informal income, population, GRDP per capita 2010-2025 and life expectancy 2010-2024. Three routes: indicator list, all regions for one period, and one region over time.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah 16 indikator regional dari tabel BPS yang tersimpan (12.464 nilai): TPT 1986-2026, tingkat dan jumlah penduduk miskin 2015-2025, garis kemiskinan 2013-2026, IPM provinsi 2012-2025 dan kabupaten/kota 2014-2024, upah karyawan, pendapatan informal, penduduk, PDRB per kapita 2010-2025, dan angka harapan hidup 2010-2024. Tiga rute: daftar indikator, semua wilayah untuk satu periode, dan satu wilayah dari waktu ke waktu."
   },
   {
     "dataset": "calc",
     "source_instrument": "PP 58/2023 and PMK 168/2023 (PPh 21 TER), PP 44/2015, PP 45/2015, PP 46/2015, PP 6/2025 and Perpres 64/2020 (BPJS), PMK 101/PMK.010/2016 (PTKP)",
     "effective_date": "2026-10-12",
+    "recorded_at": "2026-10-12",
     "summary": "New take-home pay calculator: GET /v1/calc/net-salary (MCP calculate_net_salary) and three browser calculators (gaji bersih, PPh 21, BPJS). It reads only the loaded TER, PTKP, BPJS and UMK rows and cites the decree on every line. The JP wage cap defaults to Rp10.547.400 for 2026 and can be overridden.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Kalkulator gaji bersih baru: GET /v1/calc/net-salary (MCP calculate_net_salary) dan tiga kalkulator di peramban (gaji bersih, PPh 21, BPJS). Kalkulator hanya membaca baris TER, PTKP, BPJS, dan UMK yang sudah termuat, dan menyebut keputusan sumbernya pada setiap baris. Batas upah JP bawaannya Rp10.547.400 untuk 2026 dan bisa diganti."
   },
   {
     "dataset": "bpjs_rates",
     "source_instrument": "bpjsketenagakerjaan.go.id penerima-upah page (JP maximum wage, 2026)",
     "effective_date": "2026-10-12",
+    "recorded_at": "2026-10-12",
     "summary": "Added the 2026 JP wage cap, Rp10.547.400 a month, on the JP rows. The same site article 18913 prints Rp10.547.000, a Rp400 difference; the penerima-upah page is served. Dataset status is now loaded.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Menambah batas upah JP 2026, Rp10.547.400 per bulan, pada baris JP. Artikel situs yang sama (18913) menulis Rp10.547.000, selisih Rp400; yang ditampilkan halaman penerima upah. Status dataset kini termuat."
   },
   {
     "dataset": "wages_ump",
     "source_instrument": "Keputusan Gubernur per province (2026); BPS table 2824 for nine provinces without a decree on file",
     "effective_date": "2026-10-12",
+    "recorded_at": "2026-10-12",
     "summary": "Coverage for 2026 is 38 of 38 provinces: 29 from governor decrees and 9 from BPS tables. get_ump_history without province_code now returns every province and year in one response (about 1,000 rows), replacing 30 calls for a chart or an analysis.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Cakupan 2026 kini 38 dari 38 provinsi: 29 dari keputusan gubernur dan 9 dari tabel BPS. get_ump_history tanpa province_code kini menampilkan semua provinsi dan tahun dalam satu respons (sekitar 1.000 baris), menggantikan 30 panggilan untuk satu grafik atau analisis."
   },
   {
     "dataset": "ojol_tariffs",
     "source_instrument": "Permenhub PM 1/2026 (JDIH Kemenhub), checked against KP 667/2022",
     "effective_date": "2026-10-12",
+    "recorded_at": "2026-10-12",
     "summary": "Checked Permenhub PM 1/2026: it sets licensing standards for the transport sector and does not change the three zone tariffs of KP 667/2022. The earlier caveat that the table may be superseded is removed.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "Memeriksa Permenhub PM 1/2026: aturan itu menetapkan standar perizinan sektor transportasi dan tidak mengubah tiga tarif zona KP 667/2022. Catatan sebelumnya bahwa tabel ini mungkin sudah digantikan dihapus."
   },
   {
     "dataset": "zakat",
     "source_instrument": "Surat Keputusan Ketua BAZNAS Nomor 15 Tahun 2026",
     "effective_date": "2026-02-21",
+    "recorded_at": "2026-10-12",
     "summary": "SK Ketua BAZNAS 15/2026 (nisab zakat penghasilan dan jasa) is dated 21 February 2026 per the BAZNAS news page; the date is on its rows. The SK 14/2026 (zakat fitrah) date is not published on the pages read, so those rows keep the year.",
-    "recorded_at": "2026-10-12"
+    "summary_id": "SK Ketua BAZNAS 15/2026 (nisab zakat penghasilan dan jasa) bertanggal 21 Februari 2026 menurut halaman berita BAZNAS; tanggal itu dicantumkan pada barisnya. Tanggal SK 14/2026 (zakat fitrah) tidak terbit pada halaman yang kami baca, jadi barisnya hanya mencantumkan tahun."
   },
   {
     "dataset": "wages_umk",
     "source_instrument": "Keputusan Gubernur Bengkulu Nomor K.647.DKKTRANS Tahun 2025 tentang Upah Minimum Kabupaten/Kota Provinsi Bengkulu Tahun 2026",
     "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-14",
     "summary": "Added the five Bengkulu kabupaten/kota that decree K.647 lists for 2026 (Mukomuko, Kota Bengkulu, Bengkulu Tengah, Bengkulu Utara, Rejang Lebong; 128 rows in all), read off the scanned decree on data.bengkuluprov.go.id. The UMP decree K.646 (Rp2.827.250,90) was re-read from its scan: number and amount confirmed.",
-    "recorded_at": "2026-10-14"
+    "summary_id": "Menambah lima kabupaten/kota Bengkulu yang tercantum di keputusan K.647 untuk 2026 (Mukomuko, Kota Bengkulu, Bengkulu Tengah, Bengkulu Utara, Rejang Lebong; kini 128 baris), dibaca dari pindaian keputusan di data.bengkuluprov.go.id. Keputusan UMP K.646 (Rp2.827.250,90) dibaca ulang dari pindaiannya: nomor dan angkanya terkonfirmasi."
   },
   {
     "dataset": "wages_umk",
     "source_instrument": "Portal Satu Data tables of Kalimantan Barat (Keputusan Gubernur numbers per row for 2019 and 2022), Banten (BPS table 3.2.25), Sumatera Selatan, Berau, Kutai Barat, Kutai Timur, Penajam Paser Utara and Samarinda",
     "effective_date": "2026-10-14",
+    "recorded_at": "2026-10-14",
     "summary": "History: 173 more kabupaten/kota minimum wage rows from regional open-data portals on .go.id hosts: Kalimantan Barat 2019 (14), 2022 (13) and 2025 (14), Banten 2020 to 2024 (40), Sumatera Selatan 2024 (7 of 17), Penajam Paser Utara 2007 to 2025 (18), Berau 2019 to 2025 (7), Kutai Barat 2021 to 2025 (5), Kutai Timur 2022 to 2025 (4), Samarinda 2020 to 2025 (6), Kabupaten Magelang, Kota Magelang, Wonosobo, Purworejo, Temanggung and Kebumen 2014 to 2020 (42), Kota Tegal 2021 (1; 2022 and 2023 agree with the Jawa Tengah decree rows), Rembang 2010 and 2019 (2). Banten figures are BPS whole-rupiah roundings, so a Rp1 move between years is shown as no change. Only the Kalbar 2019 and 2022 rows carry a decree number; the others name the publishing agency and year and say so. Dropped: Sekadau 2022 (three-decimal amount), Sumsel zero cells, PPU 2008 (below the UMP), one Kutai Barat 2023 figure that disagrees with three other files, the Jawa Timur portal table (228 rows; its 2023-2025 labels run one year behind, so the table does not hold the real 2023), Kota Banjar and Bandung Barat portal tables (their year labels run one year behind the decrees), Kalimantan Tengah 2020 (14 rows; year label not confirmed), and the Aceh datasets (no usable UMK).",
-    "recorded_at": "2026-10-14"
+    "summary_id": "Riwayat: 173 baris UMK kabupaten/kota tambahan dari portal data terbuka daerah di situs .go.id: Kalimantan Barat 2019 (14), 2022 (13), dan 2025 (14), Banten 2020 sampai 2024 (40), Sumatera Selatan 2024 (7 dari 17), Penajam Paser Utara 2007 sampai 2025 (18), Berau 2019 sampai 2025 (7), Kutai Barat 2021 sampai 2025 (5), Kutai Timur 2022 sampai 2025 (4), Samarinda 2020 sampai 2025 (6), Kabupaten Magelang, Kota Magelang, Wonosobo, Purworejo, Temanggung, dan Kebumen 2014 sampai 2020 (42), Kota Tegal 2021 (1; 2022 dan 2023 sama dengan baris keputusan Jawa Tengah), Rembang 2010 dan 2019 (2). Angka Banten adalah pembulatan rupiah penuh BPS, jadi selisih Rp1 antartahun tampil sebagai tidak berubah. Hanya baris Kalbar 2019 dan 2022 yang memuat nomor keputusan; sisanya menyebut instansi penerbit dan tahunnya, dan baris itu mengatakannya. Tidak dimuat: Sekadau 2022 (angka dengan tiga desimal), sel nol Sumsel, PPU 2008 (di bawah UMP), satu angka Kutai Barat 2023 yang berbeda dari tiga berkas lain, tabel portal Jawa Timur (228 baris; label 2023-2025 bergeser satu tahun sehingga tabelnya tidak memuat 2023 yang sebenarnya), tabel portal Kota Banjar dan Bandung Barat (label tahunnya bergeser satu tahun dari keputusan), Kalimantan Tengah 2020 (14 baris; label tahun belum terkonfirmasi), dan dataset Aceh (tidak ada UMK yang dapat dipakai)."
   },
   {
     "dataset": "food_prices",
     "source_instrument": "PIHPS Nasional (Pusat Informasi Harga Pangan Strategis), Bank Indonesia: GetGridData1, 10 commodity groups and 21 items, traditional and modern markets",
     "effective_date": "2026-10-14",
+    "recorded_at": "2026-10-14",
     "summary": "Added a snapshot of the newest observation day (14 October 2026): 31 commodity codes in traditional and modern markets with PIHPS national averages, 1,431 rows. Traditional markets report for 12 to 13 provinces per item and modern markets for 26 to 34 (one item, bulk cooking oil 9_17, for 5), so coverage differs by market. The monthly series of the 10 groups in traditional markets is unchanged.",
-    "recorded_at": "2026-10-14"
+    "summary_id": "Menambah snapshot hari pengamatan terbaru (14 Oktober 2026): 31 kode komoditas di pasar tradisional dan modern beserta rata-rata nasional PIHPS, 1.431 baris. Pasar tradisional melapor untuk 12 sampai 13 provinsi per jenis dan pasar modern untuk 26 sampai 34 (satu jenis, minyak goreng curah 9_17, untuk 5), jadi cakupan berbeda menurut pasar. Deret bulanan 10 kelompok di pasar tradisional tidak berubah."
   },
   {
     "dataset": "bps_stats",
     "source_instrument": "Badan Pusat Statistik WebAPI, variables 192 (Persentase Penduduk Miskin) and 185 (Jumlah Penduduk Miskin), Semester 1 (Maret) 2026, total column",
     "effective_date": "2026-10-14",
+    "recorded_at": "2026-10-14",
     "summary": "Added poverty_rate and poverty_count for 2026-03 (39 rows each: 38 provinces and the national row 00) from the BPS WebAPI. Before loading, every period the API and our saved tables both hold was compared for 11 indicators (1,000+ province values): all agree within rounding except hdi_province 2024, where the API series (new method, matches the kabupaten/kota basis) differs from the saved province table, so it was not loaded. No other indicator had a newer period. hdi_regency (var 413 returned province rows), income_informal_net (var 2465 is own-account workers only), population_census and population_projection were not loaded.",
-    "recorded_at": "2026-10-14"
+    "summary_id": "Menambah poverty_rate dan poverty_count untuk 2026-03 (masing-masing 39 baris: 38 provinsi dan baris nasional 00) dari WebAPI BPS. Sebelum dimuat, setiap periode yang dimiliki API dan tabel tersimpan kami dibandingkan untuk 11 indikator (lebih dari 1.000 nilai provinsi): semuanya cocok dalam batas pembulatan kecuali hdi_province 2024, yang deret API-nya (metode baru, sejalan dengan basis kabupaten/kota) berbeda dari tabel provinsi tersimpan, jadi tidak dimuat. Tidak ada indikator lain dengan periode lebih baru. hdi_regency (var 413 mengembalikan baris provinsi), income_informal_net (var 2465 hanya pekerja mandiri), population_census, dan population_projection tidak dimuat."
   },
   {
     "dataset": "ump_history",
     "source_instrument": "BPS, Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129",
     "effective_date": "2017-01-01",
+    "recorded_at": "2026-10-14",
     "summary": "Added the provincial minimum wage (UMP) for 2017 for all 34 provinces, and Jawa Barat 2016 (1,312,355; the earlier 2,250,000 was a transcription error and is gone from the dropped list). BPS prints one amount per year without an effective date. The yearbook prints Riau 2016 as 2,093,970; the history keeps 2,095,000 from the BPS web table.",
-    "recorded_at": "2026-10-14"
+    "summary_id": "Menambah UMP 2017 untuk 34 provinsi, dan Jawa Barat 2016 (1.312.355; angka 2.250.000 sebelumnya salah salin dan sudah dihapus dari daftar yang dibuang). BPS mencetak satu angka per tahun tanpa tanggal berlaku. Buku tahunan mencetak Riau 2016 sebesar 2.093.970; riwayat tetap memakai 2.095.000 dari tabel web BPS."
+  },
+  {
+    "dataset": "food_prices",
+    "source_instrument": "PIHPS Nasional, Bank Indonesia (bi.go.id/hargapangan)",
+    "effective_date": "2026-10-14",
+    "recorded_at": "2026-10-14",
+    "summary": "get_food_prices_latest without market now reads the latest daily snapshot: one row per province and commodity, the traditional-market price when it exists, otherwise the modern-market price; each row names its market. Pass market to get one market only.",
+    "summary_id": "Snapshot harian terbaru kini jadi bawaan: get_food_prices_latest tanpa parameter market mengembalikan satu baris per provinsi dan komoditas, yaitu harga pasar tradisional bila ada dan pasar modern bila tidak, dan tiap baris menyebut pasarnya. Isi parameter market untuk satu pasar saja."
   }
 ]

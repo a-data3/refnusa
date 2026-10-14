@@ -54,13 +54,19 @@ test('latest: one commodity in one province is a single row with period, observe
   assert.equal(r.body.source, 'PIHPS Nasional, Bank Indonesia');
 });
 
-test('latest with no filter lists the 10 groups once per province and market (the newest-day snapshot)', async () => {
+test('latest with no filter lists the 10 groups once per province and commodity (tradisional first, else modern)', async () => {
   const r = await api(s.base, '/v1/food-prices/latest');
-  const keys = r.body.prices.map((p) => `${p.province_code}|${p.commodity}|${p.market}`);
+  const keys = r.body.prices.map((p) => `${p.province_code}|${p.commodity}`);
   assert.equal(new Set(keys).size, keys.length);
   assert.equal(new Set(r.body.prices.map((p) => p.commodity)).size, 10);
   assert.deepEqual([...new Set(r.body.prices.map((p) => p.market))].sort(), ['modern', 'tradisional']);
-  assert.ok(keys.length > 300 && keys.length < 500);
+  assert.ok(keys.length > 250 && keys.length < 400);
+  // the same province-and-commodity set as the union of both markets, and tradisional wins where it exists
+  const trad = new Map((await api(s.base, '/v1/food-prices/latest?market=tradisional')).body.prices.map((p) => [`${p.province_code}|${p.commodity}`, p.price_idr_per_kg]));
+  const mod = (await api(s.base, '/v1/food-prices/latest?market=modern')).body.prices.map((p) => `${p.province_code}|${p.commodity}`);
+  assert.equal(keys.length, new Set([...trad.keys(), ...mod]).size);
+  for (const p of r.body.prices) if (trad.has(`${p.province_code}|${p.commodity}`)) assert.equal(p.market, 'tradisional');
+  assert.equal((await api(s.base, '/v1/food-prices/latest?commodity=beras&province_code=31')).body.prices[0].market, 'modern');
   assert.ok(r.body.prices.every((p) => p.observed_on <= r.body.observed_on_max));
 });
 

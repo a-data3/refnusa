@@ -79,16 +79,18 @@ export function latest(db, { commodity, province_code, month, market }) {
     if (!rows.length) throw new ApiError(404, 'not_found', 'PIHPS has no price for that province, commodity and month');
     return { ...stated('tradisional'), market: 'tradisional', prices: rows };
   }
-  // Snapshot: the newest observation day. Without market both markets come back and each row names its own,
-  // because the traditional markets cover far fewer provinces than the modern ones.
+  // Snapshot: the newest observation day. Without market there is one row per province and commodity:
+  // tradisional when it exists, else modern (tradisional covers far fewer provinces); each row names its market.
   const where = [commodity ? 's.commodity = ?' : 'c.parent IS NULL'];
   const args = commodity ? [commodity] : [];
   if (market) { where.push('s.market = ?'); args.push(market); }
   const w = where.join(' AND ');
+  // province rows only: the national averages keep one row per market
+  const onePer = market ? '' : " AND (s.market = 'tradisional' OR NOT EXISTS (SELECT 1 FROM food_prices_latest t WHERE t.province_code = s.province_code AND t.commodity = s.commodity AND t.market = 'tradisional'))";
   const order = 'ORDER BY s.province_code, c.rowid, s.market';
   const prices = db.prepare(`SELECT s.province_code, wi.name AS province_name, s.commodity, s.market, substr(s.observed_on, 1, 7) AS period, s.observed_on, s.price_idr AS price_idr_per_kg, c.unit
     FROM food_prices_latest s JOIN food_commodities c ON c.code = s.commodity JOIN wilayah wi ON wi.code = s.province_code
-    WHERE ${province_code ? 's.province_code = ?' : "s.province_code <> '00'"} AND ${w} ${order}`).all(...(province_code ? [province_code] : []), ...args);
+    WHERE ${province_code ? 's.province_code = ?' : "s.province_code <> '00'"} AND ${w}${onePer} ${order}`).all(...(province_code ? [province_code] : []), ...args);
   if (!prices.length) throw new ApiError(404, 'not_found', 'PIHPS has no price for that province, commodity and market on the newest day');
   const national = db.prepare(`SELECT s.commodity, s.market, s.price_idr AS price_idr_per_kg, s.observed_on
     FROM food_prices_latest s JOIN food_commodities c ON c.code = s.commodity WHERE s.province_code = '00' AND ${w} ${order}`).all(...args);

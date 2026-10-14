@@ -1,7 +1,7 @@
 // Map page. No library, no inline script (CSP script-src 'self'). Geometry comes from /map/*.json
 // (built by scripts/build-map.mjs); values come from the same-origin REST API.
 import { parseHash, formatHash } from './map-state.js';
-import { unitsFor, PP_METHOD, PP_CAVEAT, COMPARE_CAVEAT } from './purchasing.js';
+import { unitsFor, pickRice, PP_METHOD, PP_CAVEAT, COMPARE_CAVEAT } from './purchasing.js';
 const $ = (id) => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const idr = new Intl.NumberFormat('id-ID');
@@ -797,14 +797,16 @@ function renderCmp() {
 // Kilograms of beras the wage buys: the wage over the province's PIHPS traditional-market price on its observation day.
 async function fillPP(cells) {
   const my = ++ppRun;
-  const m = await fillSet({ dataset: 'pangan', commodity: 'beras', month: 'terbaru', market: 'tradisional' });
+  const spec = (market) => ({ dataset: 'pangan', commodity: 'beras', month: 'terbaru', market });
+  const [trad, mod] = await Promise.all([fillSet(spec('tradisional')), fillSet(spec('modern'))]);
+  const m = trad ?? mod;
   if (my !== ppRun) return;
   for (const { x, p } of cells) {
-    const pr = m?.get(x.code.slice(0, 2));
+    const pr = pickRice(trad, mod, x.code.slice(0, 2));
     const kg = pr ? unitsFor(x.row.value, pr.value) : null;
     p.replaceChildren(...(kg == null
       ? [m ? 'Tidak ada data PIHPS untuk provinsinya' : 'Harga belum dapat dimuat']
-      : [h('strong', {}, `${idr.format(kg)} kg`), h('span', { class: 'sm' }, `harga ${rupiah(pr.value)}/kg, ${dateId(pr.effective_date)}`)]));
+      : [h('strong', {}, `${idr.format(kg)} kg`), h('span', { class: 'sm' }, `harga ${rupiah(pr.value)}/kg, pasar ${pr.market === 'modern' ? 'modern' : 'tradisional'}, ${dateId(pr.effective_date)}`)]));
   }
 }
 $('cmp-close').addEventListener('click', endCompare);

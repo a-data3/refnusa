@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 // Public by design; must equal INDEXNOW_KEY in deploy/vps/deploy.sh (the deploy-kit test checks).
 const INDEXNOW_KEY = 'b47cb41bdceefa41d1212d515ea837c4';
-const NODE = [process.execPath, '--disable-warning=ExperimentalWarning'];
+const NODE = [process.execPath, '--max-old-space-size=400', '--disable-warning=ExperimentalWarning']; // the children run one at a time beside the parent, so 400M each fits MemoryMax=900M
 const log = (m) => console.log(m);
 const warn = (m) => console.error(`warning: ${m}`);
 const wibToday = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);

@@ -27,6 +27,7 @@ CREATE TABLE changelog (
   source_instrument TEXT NOT NULL,
   effective_date TEXT NOT NULL,
   summary TEXT NOT NULL,
+  summary_id TEXT,
   recorded_at TEXT NOT NULL
 );
 CREATE TABLE holidays (

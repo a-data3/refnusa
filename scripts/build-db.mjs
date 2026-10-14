@@ -52,12 +52,12 @@ for (const [dataset, e] of Object.entries(catalog)) {
 }
 
 const entries = JSON.parse(readFileSync(`${ROOT}data/changelog.json`, 'utf8'));
-const log = db.prepare('INSERT INTO changelog (dataset, source_instrument, effective_date, summary, recorded_at) VALUES (?, ?, ?, ?, ?)');
+const log = db.prepare('INSERT INTO changelog (dataset, source_instrument, effective_date, summary, summary_id, recorded_at) VALUES (?, ?, ?, ?, ?, ?)');
 for (const e of entries) {
   for (const k of ['dataset', 'source_instrument', 'effective_date', 'summary', 'recorded_at']) {
     if (!e[k]) throw new Error(`data/changelog.json: an entry lacks ${k}`);
   }
-  log.run(e.dataset, e.source_instrument, e.effective_date, e.summary, e.recorded_at);
+  log.run(e.dataset, e.source_instrument, e.effective_date, e.summary, e.summary_id ?? null, e.recorded_at);
 }
 db.exec('VACUUM');
 db.close();

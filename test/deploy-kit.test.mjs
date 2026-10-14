@@ -17,7 +17,7 @@ test('deploy kit selftest passes', () => {
 test('refnusa-pihps.service: own user, one writable path, resource limits, the root swap line, journald', () => {
   const svc = read('deploy/vps/systemd/refnusa-pihps.service').split('\n');
   for (const line of ['Type=oneshot', 'User=refnusa-sync', 'ReadWritePaths=/var/lib/refnusa-sync', 'ProtectSystem=strict', 'ProtectHome=yes', 'PrivateTmp=yes', 'PrivateDevices=yes',
-    'MemoryMax=600M', 'MemorySwapMax=0', 'CPUQuota=50%', 'Nice=15', 'IOSchedulingClass=idle', 'OOMScoreAdjust=800', 'TimeoutStartSec=45min', 'SyslogIdentifier=refnusa-pihps',
+    'MemoryMax=900M', 'MemorySwapMax=0', 'CPUQuota=50%', 'Nice=15', 'IOSchedulingClass=idle', 'OOMScoreAdjust=800', 'TimeoutStartSec=45min', 'SyslogIdentifier=refnusa-pihps',
     'EnvironmentFile=/etc/refnusa/env', 'ExecStartPost=+/bin/bash /opt/refnusa/app/deploy/vps/pihps-swap.sh']) assert.ok(svc.includes(line), line);
   assert.equal(svc.filter((l) => l.startsWith('ExecStartPost=+')).length, 1, 'the swap is the only root line');
   assert.equal(svc.filter((l) => /^(ExecStart|ExecStartPre)=\+/.test(l)).length, 0);
@@ -91,6 +91,23 @@ test('pihps-swap.sh installs the new DB, data and site, keeps .prev, restarts th
   } finally { rmSync(s.dir, { recursive: true, force: true }); }
 });
 
+test('pihps-swap.sh keeps exactly the last live copy as .prev across two swaps', () => {
+  const s = swapEnv();
+  try {
+    assert.equal(s.run().status, 0);
+    s.f(`${s.dir}/state/work/app/build/refnusa.db`, 'newer'); s.f(`${s.dir}/state/work/READY`, 'b1\nx\n');
+    assert.equal(s.run().status, 0);
+    assert.equal(readFileSync(`${s.dir}/app/build/refnusa.db`, 'utf8'), 'newer');
+    assert.equal(readFileSync(`${s.dir}/app/build/refnusa.db.prev`, 'utf8'), 'new');
+  } finally { rmSync(s.dir, { recursive: true, force: true }); }
+});
+
+test('deploy.sh: PIHPS_FIRST_RUN=0 skips the first background run and the default keeps it', () => {
+  const sh = readFileSync(`${ROOT}deploy/vps/deploy.sh`, 'utf8');
+  assert.ok(sh.includes('PIHPS_FIRST_RUN="${PIHPS_FIRST_RUN:-1}"'));
+  assert.ok(sh.indexOf('if [[ $PIHPS_FIRST_RUN == 0 ]]') > 0 && sh.indexOf('if [[ $PIHPS_FIRST_RUN == 0 ]]') < sh.indexOf('remote remote-pihps-start'));
+});
+
 test('pihps-swap.sh restores everything when /health fails after the swap', () => {
   const s = swapEnv();
   try {
@@ -112,9 +129,12 @@ test('pihps-swap.sh skips without READY, after a deploy changed BUILD_ID, and on
     assert.ok(!s.ready(), 'a stale READY is dropped');
     assert.equal(s.run().status, 0, 'no READY is not an error');
     s.f(`${s.dir}/app/BUILD_ID`, 'b1'); s.f(`${s.dir}/state/work/READY`, 'b1\nx\n');
+    s.f(`${s.dir}/app/build/refnusa.db.prev`, 'prev0');
     try { symlinkSync('/etc/passwd', `${s.dir}/state/work/site/link`); } catch { return; } // symlinks need a privilege on Windows
     const r = s.run();
     assert.equal(r.status, 1);
     assert.deepEqual(s.seen(), { db: 'old', site: 'old', tsv: 'old' });
+    assert.equal(readFileSync(`${s.dir}/app/build/refnusa.db.prev`, 'utf8'), 'prev0', 'a refused swap keeps the last restore point');
+    assert.ok(!existsSync(`${s.dir}/www/site.new`) && !existsSync(`${s.dir}/app/build/refnusa.db.new`), 'no staged copy is left behind');
   } finally { rmSync(s.dir, { recursive: true, force: true }); }
 });

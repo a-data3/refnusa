@@ -461,7 +461,7 @@
     },
     "/v1/food-prices/latest": {
       "get": {
-        "summary": "Latest PIHPS Nasional price per province and staple food, in Rp/kg, for traditional and modern markets.",
+        "summary": "Latest PIHPS Nasional price per province and staple food, in Rp/kg: tradisional if reported, else modern (each row names its market); market= picks one.",
         "responses": {
           "200": {
             "description": "OK"

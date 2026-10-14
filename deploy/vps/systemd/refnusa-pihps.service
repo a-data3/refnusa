@@ -21,7 +21,7 @@ SyslogIdentifier=refnusa-pihps
 TimeoutStartSec=45min
 
 # Resource limits
-MemoryMax=600M
+MemoryMax=900M
 MemorySwapMax=0
 CPUQuota=50%
 TasksMax=64

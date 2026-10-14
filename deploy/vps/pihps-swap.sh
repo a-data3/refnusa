@@ -28,10 +28,6 @@ same_build || { say "BUILD_ID changed while waiting for the lock, skipping"; rm 
 
 [[ -f $WORK/app/build/refnusa.db && -f $WORK/site/index.html ]] || { say "work folder is incomplete"; rm -f "$WORK/READY"; exit 1; }
 for f in $DATA_FILES; do [[ -f $WORK/app/data/$f ]] || { say "missing data file $f"; rm -f "$WORK/READY"; exit 1; }; done
-# The work folder belongs to the unprivileged user: no link may lead root anywhere else.
-if [[ -n $(find "$WORK/site" "$WORK/app/data" "$WORK/app/build" -type l -print -quit) ]]; then
-  say "symlink in the work folder, refusing"; rm -f "$WORK/READY"; exit 1
-fi
 
 wait_health() {
   local body re='"status"[[:space:]]*:[[:space:]]*"ok"' _
@@ -55,22 +51,30 @@ restore() {
   wait_health || say "WARNING: refnusa-api does not answer /health after the restore"
 }
 
-# Any command failing from here on (disk full, a missing file) restores the previous files.
-on_error() { trap - ERR; say "a step failed"; restore || true; rm -f "$WORK/READY"; exit 1; }
+# Any command failing from here on (disk full, a missing file) cleans up. Once the new .prev copies exist (swapping=1) it also
+# restores them; before that the .prev copies from the last swap are still the only restore point and stay untouched.
+swapping=0
+clean_new() { rm -rf "$SITE.new" "$APP/build/refnusa.db.new"; for f in $DATA_FILES; do rm -f "$APP/data/$f.new"; done; }
+on_error() { trap - ERR; say "a step failed"; if (( swapping )); then restore; else clean_new; fi; rm -f "$WORK/READY"; exit 1; }
 trap on_error ERR
 
-# Keep the previous copies, then put the new ones in place (rename within one directory is atomic).
-rm -f "$APP/build/refnusa.db.prev" "$APP/build/refnusa.db.new"
-rm -rf "$SITE.prev" "$SITE.new"
-for f in $DATA_FILES; do rm -f "$APP/data/$f.prev" "$APP/data/$f.new"; done
-
-cp "$WORK/app/build/refnusa.db" "$APP/build/refnusa.db.new"
-for f in $DATA_FILES; do cp "$WORK/app/data/$f" "$APP/data/$f.new"; done
+# Stage root-owned copies first (cp -P and cp -a never follow a link). The work folder belongs to the unprivileged user,
+# so the symlink check runs on these copies, which that user can no longer change.
+clean_new
+cp -P "$WORK/app/build/refnusa.db" "$APP/build/refnusa.db.new"
+for f in $DATA_FILES; do cp -P "$WORK/app/data/$f" "$APP/data/$f.new"; done
 cp -a "$WORK/site" "$SITE.new"
+if [[ -n $(find "$SITE.new" "$APP/build/refnusa.db.new" "$APP"/data/*.new -type l -print -quit) ]]; then
+  say "symlink in the staged copies, refusing"; clean_new; rm -f "$WORK/READY"; exit 1
+fi
 chmod -R u=rwX,go=rX "$SITE.new" "$APP/build/refnusa.db.new"
 chown -R root:root "$SITE.new" "$APP/build/refnusa.db.new"
 for f in $DATA_FILES; do chmod 644 "$APP/data/$f.new"; chown root:root "$APP/data/$f.new"; done
 
+# The new copies are staged and checked: only now drop the previous .prev copies and keep the live ones as the new restore point.
+rm -f "$APP/build/refnusa.db.prev"; rm -rf "$SITE.prev"
+for f in $DATA_FILES; do rm -f "$APP/data/$f.prev"; done
+swapping=1
 cp -p "$APP/build/refnusa.db" "$APP/build/refnusa.db.prev"
 mv "$APP/build/refnusa.db.new" "$APP/build/refnusa.db"
 for f in $DATA_FILES; do cp -p "$APP/data/$f" "$APP/data/$f.prev"; mv "$APP/data/$f.new" "$APP/data/$f"; done

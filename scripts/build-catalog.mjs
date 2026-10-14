@@ -24,7 +24,7 @@ const API = {
 };
 
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-const stale = (e, today) => days(e.last_checked, today) > e.max_age_days || Boolean(e.next_expected && today > e.next_expected);
+const stale = (e, today) => e.needs_check || days(e.last_checked, today) > e.max_age_days || Boolean(e.next_expected && today > e.next_expected);
 const ago = (n) => (n <= 0 ? 'dicek hari ini' : `dicek ${n} hari lalu`);
 const fmt = (v) => (v.length === 4 ? v : v.length === 7 ? `${MONTHS[Number(v.slice(5)) - 1]} ${v.slice(0, 4)}` : dateId(v));
 const period = (e) => (!e.period_start ? 'Dihitung saat diminta, tanpa data tersimpan' : e.period_start === e.period_end ? fmt(e.period_start) : `${fmt(e.period_start)} sampai ${fmt(e.period_end)}`);
@@ -54,8 +54,8 @@ function tableData(db, table) {
 export async function build({ db, origin, out, today }) {
   const catalog = JSON.parse(readFileSync(join(ROOT, 'data/catalog.json'), 'utf8'));
   const meta = JSON.parse(readFileSync(join(ROOT, 'data/food-prices.meta.json'), 'utf8'));
-  const rows = db.prepare('SELECT * FROM datasets').all();
-  const changelog = db.prepare('SELECT dataset, source_instrument, effective_date, summary, recorded_at FROM changelog ORDER BY recorded_at DESC, id DESC').all();
+  const rows = db.prepare('SELECT * FROM datasets').all().map((r) => ({ ...r, needs_check: Boolean(catalog[r.dataset]?.needs_check) }));
+  const changelog = db.prepare('SELECT dataset, source_instrument, effective_date, summary, summary_id, recorded_at FROM changelog ORDER BY recorded_at DESC, id DESC').all();
   const title = new Map(rows.map((r) => [r.dataset, r.title]));
   const slug = new Map(Object.entries(catalog).map(([id, e]) => [id, e.slug]));
   // A changelog entry can name a feature that is not a dataset (such as calc): it falls back to its id and the hub.
@@ -69,7 +69,7 @@ export async function build({ db, origin, out, today }) {
   const age = (e) => `<span data-checked="${e.last_checked}">${ago(days(e.last_checked, today))}</span>`;
   const src = (e) => `<a href="${esc(e.source_url)}" rel="noopener">${esc(e.source_label)}</a>`;
   const head = '<link rel="alternate" type="application/atom+xml" title="Perubahan data Refnusa" href="/changelog.xml">\n<link rel="stylesheet" href="/data.css">';
-  const logLi = (c) => `<li><span class="muted">${dateId(c.recorded_at)}</span> <a href="${pathOf(c.dataset)}">${esc(nameOf(c.dataset))}</a>: ${esc(cut(c.summary, 260))}</li>`;
+  const logLi = (c) => `<li><span class="muted">${dateId(c.recorded_at)}</span> <a href="${pathOf(c.dataset)}">${esc(nameOf(c.dataset))}</a>: ${esc(cut(c.summary_id || c.summary, 260))}</li>`;
 
   /* ---------- downloads ---------- */
   const files = new Map(); // dataset -> [{ name, table, columns, total, bytes: { csv, json, xlsx } }]
@@ -146,7 +146,7 @@ ${rel}${talesHtml}${mine.length ? `<h2>Perubahan terakhir</h2><ul class="changel
   const entry = (id, ttl, updated, link, summary) => `  <entry>\n    <id>${esc(id)}</id>\n    <title>${esc(ttl)}</title>\n    <updated>${updated}</updated>\n    <link rel="alternate" href="${esc(link)}"/>\n    <summary>${esc(summary)}</summary>\n  </entry>`;
   const items = changelog.slice(0, 49).map((c) => ({
     updated: `${c.recorded_at}T00:00:00+07:00`,
-    xml: entry(`tag:refnusa.dev,${c.recorded_at}:${c.dataset}/${sha10(c.summary)}`, cut(`${nameOf(c.dataset)}: ${c.summary}`, 140), `${c.recorded_at}T00:00:00+07:00`, `${origin}${pathOf(c.dataset)}`, `${c.summary} Dasar: ${c.source_instrument}. Berlaku sejak ${fmt(c.effective_date)}.`)
+    xml: entry(`tag:refnusa.dev,${c.recorded_at}:${c.dataset}/${sha10(c.summary)}`, cut(`${nameOf(c.dataset)}: ${c.summary_id || c.summary}`, 140), `${c.recorded_at}T00:00:00+07:00`, `${origin}${pathOf(c.dataset)}`, `${c.summary_id || c.summary} Dasar: ${c.source_instrument}. Berlaku sejak ${fmt(c.effective_date)}.`)
   }));
   items.push({
     updated: `${meta.retrieved}T00:00:00+07:00`,
