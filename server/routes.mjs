@@ -11,6 +11,7 @@ import * as bpjs from './handlers/bpjs.mjs';
 import * as banks from './handlers/banks.mjs';
 import * as fuel from './handlers/fuel.mjs';
 import * as food from './handlers/food.mjs';
+import { FOOD_CODES, FOOD_GROUP_CODES, FOOD_MARKETS } from './handlers/food.mjs';
 import * as passport from './handlers/passport.mjs';
 import * as kbli from './handlers/kbli.mjs';
 import * as tables from './handlers/tables.mjs';
@@ -122,16 +123,17 @@ export const ROUTES = [
   { method: 'GET', path: '/v1/fuel-prices', tool: 'get_fuel_prices', description: 'Retail price per litre of the subsidised and special-assignment fuels (Solar, minyak tanah, RON 90) from Kepmen ESDM 218.K/MG.01/MEM.M/2022. Non-subsidised fuels are not included.',
     params: { fuel: { type: 'string', enum: ['kerosene', 'gas_oil', 'ron90'], description: 'kerosene, gas_oil (Solar) or ron90; omit for all three' } },
     handler: fuel.prices },
-  { method: 'GET', path: '/v1/food-prices/commodities', tool: 'list_food_commodities', description: 'The 10 staple foods PIHPS Nasional (Bank Indonesia) reports per province, with code, Indonesian and English name, unit (Rp/kg) and the first and last month on file.',
+  { method: 'GET', path: '/v1/food-prices/commodities', tool: 'list_food_commodities', description: 'The 10 staple food groups and their 21 items that PIHPS Nasional (Bank Indonesia) reports per province, with code, Indonesian and English name, unit (Rp/kg), the markets (tradisional, modern) that have a price on the newest day, and for the groups the first and last month of the monthly series.',
     params: {},
     handler: food.commodities },
-  { method: 'GET', path: '/v1/food-prices/latest', tool: 'get_food_prices_latest', description: 'Latest PIHPS Nasional (Bank Indonesia) market price of a staple food per province, in Rp/kg: the newest month on file for each province and commodity. It is the price on one observation day, not a monthly average. Filter by commodity and/or province. With month (YYYY-MM): the price of that month instead of the newest, for the provinces that have one.',
-    params: { commodity: { type: 'string', enum: ['beras', 'daging_ayam', 'daging_sapi', 'telur_ayam', 'bawang_merah', 'bawang_putih', 'cabai_merah', 'cabai_rawit', 'minyak_goreng', 'gula_pasir'], description: 'Commodity code from list_food_commodities, optional' },
+  { method: 'GET', path: '/v1/food-prices/latest', tool: 'get_food_prices_latest', description: 'Latest PIHPS Nasional (Bank Indonesia) price of a staple food per province, in Rp/kg, on the newest observation day, plus PIHPS national averages. Covers the 10 groups and 21 items in traditional (tradisional) and modern markets; each row names its market and day. Traditional markets report for fewer provinces than modern ones, so a province can be missing in one market. Filter by commodity, province and market. With month (YYYY-MM): the monthly series price instead, for the 10 groups in traditional markets only.',
+    params: { commodity: { type: 'string', enum: FOOD_CODES, description: 'Commodity code from list_food_commodities (a group or an item), optional; with month, groups only' },
+      market: { type: 'string', enum: FOOD_MARKETS, description: 'tradisional or modern; omit for both (with month: tradisional only)' },
       province_code: { type: 'string', pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code, optional (Papua and Papua Barat only: 91, 92)' },
       month: { ...MONTH, description: 'Return this month instead of the newest on file, optional' } },
     handler: food.latest },
   { method: 'GET', path: '/v1/food-prices/series', tool: 'get_food_price_series', description: 'Monthly PIHPS Nasional (Bank Indonesia) price series, in Rp/kg, for one province and one staple food from May 2017; each point is the price on the first day of the month with data (observed_on). Optional from and to months.',
-    params: { commodity: { type: 'string', required: true, enum: ['beras', 'daging_ayam', 'daging_sapi', 'telur_ayam', 'bawang_merah', 'bawang_putih', 'cabai_merah', 'cabai_rawit', 'minyak_goreng', 'gula_pasir'], description: 'Commodity code from list_food_commodities' },
+    params: { commodity: { type: 'string', required: true, enum: FOOD_GROUP_CODES, description: 'Commodity code from list_food_commodities' },
       province_code: { type: 'string', required: true, pattern: /^\d{2}$/, format: 'two digits like 31', description: 'Kemendagri province code' },
       from: { ...MONTH, description: 'First month, optional' }, to: { ...MONTH, description: 'Last month, optional' } },
     handler: food.series },

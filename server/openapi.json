@@ -442,7 +442,7 @@
     },
     "/v1/food-prices/commodities": {
       "get": {
-        "summary": "The 10 staple foods PIHPS Nasional reports, with unit and months on file.",
+        "summary": "The 10 staple food groups and 21 items PIHPS Nasional reports, with unit, markets and months on file.",
         "responses": {
           "200": {
             "description": "OK"
@@ -461,7 +461,7 @@
     },
     "/v1/food-prices/latest": {
       "get": {
-        "summary": "Latest PIHPS Nasional price per province and staple food, in Rp/kg.",
+        "summary": "Latest PIHPS Nasional price per province and staple food, in Rp/kg, for traditional and modern markets.",
         "responses": {
           "200": {
             "description": "OK"

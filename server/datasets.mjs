@@ -17,7 +17,7 @@ export const DATASETS = [
   ['ojol_tariffs', 'Tarif ojek online per zona (KP 667/2022)'],
   ['zakat', 'Zakat fitrah dan nisab zakat penghasilan 2026 (SK BAZNAS 14 dan 15/2026)'],
   ['het_prices', 'HET beras (Perbadan Bapanas 5/2024) dan LPG 3 kg Jawa Timur (Kepgub 801/2024)'],
-  ['food_prices', 'Harga pangan pokok per provinsi, PIHPS Nasional (Bank Indonesia), 10 komoditas sejak Mei 2017'],
+  ['food_prices', 'Harga pangan pokok per provinsi, PIHPS Nasional (Bank Indonesia): 10 kelompok dan 21 komoditas, pasar tradisional dan modern, hari terbaru; deret bulanan sejak Mei 2017'],
   ['bpjs_rates', 'Iuran BPJS Ketenagakerjaan dan BPJS Kesehatan (PP 44, 45, 46/2015; PP 6/2025; Perpres 64/2020)'],
   ['stats', 'Statistik wilayah BPS: pengangguran, kemiskinan, IPM, upah, penduduk, PDRB per kapita, harapan hidup']
 ];
