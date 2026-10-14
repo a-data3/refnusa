@@ -4,9 +4,9 @@
 // REST route with a real request/response example, the MCP tools/call example, the tools list and
 // the changelog. Every example runs through the real runTool at build time, so the page never
 // drifts from the code or the data it ships with.
-import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { ROUTES, runTool, ApiError } from '../server/routes.mjs';
 import { buildPages } from './build-pages.mjs';
@@ -115,7 +115,7 @@ function prettyTruncated(value, indent = 0) {
   return JSON.stringify(value);
 }
 // Two-tone JSON highlighting: keys get --code-key, punctuation and the truncation comment get
-// --code-muted, everything else (strings, numbers, literals) stays the default --on-code text
+// --code-muted, everything else (strings, numbers, literals) stays the default --code-text text
 // colour, so it needs no span. Escape HTML first; the tokenizer below depends on literal quotes.
 function highlightJSON(value) {
   const text = escCode(prettyTruncated(value));
@@ -255,7 +255,6 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
   };
   // The calculator pages compute in the browser from these rows (site/calc.js), so they need no API call.
   const calcData = { ...calcRows(db), umk: db.prepare("SELECT u.regency_code, u.regency_name, u.province_code, w.name AS province_name, u.year, u.amount_idr, u.source_instrument, u.effective_date, u.source_url FROM wages_umk u JOIN wilayah w ON w.code = u.province_code WHERE u.year = (SELECT MAX(year) FROM wages_umk x WHERE x.regency_code = u.regency_code) ORDER BY u.province_code, u.regency_name").all() };
-  db.close();
   rmSync(out, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), out, { recursive: true });
   for (const f of [...readdirSync(out).filter((n) => /.(html|txt|xml)$/.test(n)), 'widget/index.html']) {
@@ -265,7 +264,15 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
     for (const [marker, value] of Object.entries(blocks)) text = text.replaceAll(marker, value);
     writeFileSync(join(out, f), text);
   }
-  buildPages(origin, out);
+  // Family builders (catalog, stories) are optional files that each return sitemap groups: build({ db, origin, out, today }) -> { name: [{ loc, lastmod }] }.
+  const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // WIB date, as buildPages computes it
+  const extra = {};
+  for (const name of ['catalog', 'stories']) {
+    const file = join(ROOT, `scripts/build-${name}.mjs`);
+    if (existsSync(file)) Object.assign(extra, await (await import(pathToFileURL(file).href)).build({ db, origin, out, today }));
+  }
+  db.close();
+  buildPages(origin, out, { extra });
   writeFileSync(join(out, 'calc-data.json'), JSON.stringify(calcData));
   return out;
 }
