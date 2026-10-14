@@ -31,7 +31,8 @@ domain" below for moving to a real one later.
 | nginx from Ubuntu's apt, only if missing, enabled under systemd | system package |
 | certbot from Ubuntu's apt, only if missing | system package |
 | Standalone Node 24 (v24.14.0, checksum verified against nodejs.org SHASUMS256.txt) | `/opt/refnusa/node` |
-| API code (`server/`), `package.json` and the built database | `/opt/refnusa/app` |
+| API code (`server/`), `package.json`, the built database, and `scripts/`, `data/`, `site/` so the server can rebuild | `/opt/refnusa/app` |
+| Weekly PIHPS job: system user (no login), state, units | `refnusa-sync`, `/var/lib/refnusa-sync` (750), `refnusa-pihps.service` and `.timer` |
 | Static site built by `npm run site -- https://HOST` | `/var/www/refnusa/site` |
 | Environment file, mode 600, written only if absent | `/etc/refnusa/env` |
 | System user and group (no login shell, no outbound network) | `refnusa` |
@@ -127,6 +128,39 @@ later (certbot is skipped once the certificate exists), or switch to a real doma
 
 Run the same command again to ship changes to the site or the API. A second run with nothing
 changed restarts nothing and reloads nothing.
+
+## Weekly food prices (PIHPS)
+
+One automatic job, the only scheduled job on Refnusa: `refnusa-pihps.timer` starts `refnusa-pihps.service`
+every Saturday at 03:15 WIB (randomised by up to 20 minutes, `Persistent=true`). It refreshes the food-price
+data from Bank Indonesia's PIHPS and rebuilds the DB and the site. Design: plan section 3.6.
+
+1. `scripts/weekly-pihps.mjs run`, as the unprivileged user `refnusa-sync`: checks 800 MB of free disk, copies
+   the app tree to `/var/lib/refnusa-sync/work`, fetches the newest snapshot (a failure is logged and the newest
+   stored snapshot is used), builds the data files, `build-db` and `build-site`, runs smoke checks against the live
+   DB and site, lists the changed pages and writes `work/READY`. "no new data" ends the run quietly.
+2. `deploy/vps/pihps-swap.sh`, the only root step (`ExecStartPost=+`): under the shared deploy lock, installs the
+   DB, the three food data files and the site, keeping `.prev` copies, restarts `refnusa-api`, waits for `/health`,
+   and restores the `.prev` copies if it fails. It skips if a deploy changed `BUILD_ID` meanwhile. It touches only
+   `/opt/refnusa/app`, `/var/www/refnusa/site`, the work folder and `refnusa-api`; never nginx or another site.
+3. `scripts/weekly-pihps.mjs ping`: sends IndexNow for the changed pages only. A failure is a warning.
+
+Any failure before step 2 leaves the live data untouched. Everything logs to journald (`refnusa-pihps`). The raw
+PIHPS responses stay in `/var/lib/refnusa-sync/pihps-latest` (newest 8 snapshots) and `pihps-history`.
+
+| Command | What it does |
+| --- | --- |
+| `deploy.sh pihps-now HOST` | start a run now, wait, print the log |
+| `deploy.sh pihps-log HOST` | read-only: timer, last-run.json, journal |
+| `deploy.sh pihps-pull HOST DIR` | copy the raw store into DIR, so a commit can carry the exact figures the live site used |
+| `deploy.sh pihps-off HOST` | disable the timer and stop a run (before deploying an older version; the next deploy enables it again) |
+
+`deploy` installs and enables the units and, after the final checks, starts one run in the background. The repo
+snapshot can be older than the server's, so that run restores the newest data from the server's raw store even if
+PIHPS is down. `rollback` also disables the timer. `check` prints whether PIHPS answers from the server and whether
+systemd accepts the `Asia/Jakarta` calendar (information only; if it does not, use `Fri *-*-* 20:15:00 UTC`).
+The weekly rebuild also rolls the prayer-time pages to the current month. Live food figures can be newer than git
+between deploys; `pihps-pull` brings them back.
 
 ## Rolling back
 

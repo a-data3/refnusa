@@ -5,6 +5,10 @@
 #   deploy/vps/deploy.sh deploy   HOST   install or update (idempotent)
 #   deploy/vps/deploy.sh rollback HOST   take Refnusa out of nginx, stop its unit, keep data
 #   deploy/vps/deploy.sh selftest        local checks only, no SSH
+#   deploy/vps/deploy.sh pihps-now  HOST     start the weekly PIHPS job now, wait, print its log
+#   deploy/vps/deploy.sh pihps-log  HOST     read-only: journal, timer and last-run.json of the job
+#   deploy/vps/deploy.sh pihps-pull HOST DIR copy the raw PIHPS store from the server into DIR
+#   deploy/vps/deploy.sh pihps-off  HOST     disable the timer and stop a run (before deploying an older version)
 #
 # Environment:
 #   REDIRECT_HOSTS      comma-separated names that answer 301 to https://HOST, for example www.HOST
@@ -26,7 +30,8 @@ ALLOW_APT_UPGRADES="${ALLOW_APT_UPGRADES:-1}"
 REDIRECT_HOSTS="${REDIRECT_HOSTS:-}"
 
 NODE_VERSION="v24.14.0"
-UNITS="refnusa-api.service"
+UNITS="refnusa-api.service refnusa-pihps.service refnusa-pihps.timer"
+SYNC_HOME="/var/lib/refnusa-sync"
 STAGE="/var/tmp/refnusa-stage"
 STATE="/var/backups/refnusa"
 ACME="/var/www/refnusa/acme"
@@ -45,7 +50,8 @@ die()  { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat >&2 <<'EOF'
-usage: deploy/vps/deploy.sh check|deploy|rollback HOST
+usage: deploy/vps/deploy.sh check|deploy|rollback|pihps-now|pihps-log|pihps-off HOST
+       deploy/vps/deploy.sh pihps-pull HOST DIR
        deploy/vps/deploy.sh selftest
 HOST is the public hostname, for example refnusa.43-156-92-70.sslip.io
 Extra names that redirect to HOST: REDIRECT_HOSTS=www.example.com,old.example.net deploy/vps/deploy.sh deploy example.com
@@ -173,7 +179,7 @@ apt_upgrades() { # $@ packages. stdout: installed packages that installing them 
 }
 
 r_check() { # $1 allow apt upgrades (0|1)
-  local fails=() out conf mem disk listener r tk_code
+  local fails=() out conf mem disk listener r tk_code pihps_code
   step "server: $(hostname)"
   say "sudo -n: works (running as $(id -un))"
   say "OS: $(. /etc/os-release && printf '%s' "$PRETTY_NAME"), $(uname -m), kernel $(uname -r)"
@@ -262,6 +268,15 @@ r_check() { # $1 allow apt upgrades (0|1)
     "api $(systemctl is-active refnusa-api 2>/dev/null || true)"
   say "default server probe: $(default_probe | tr '\n' ' ')"
 
+  # Weekly PIHPS job: information only, never a reason to fail.
+  pihps_code=$(curl -s -o /dev/null -w '%{http_code} in %{time_total}s' --max-time 20 https://www.bi.go.id/hargapangan/WebSite/Home/GetCommoditiesTree || true)
+  say "PIHPS GetCommoditiesTree from this server: $pihps_code"
+  if systemd-analyze calendar 'Sat *-*-* 03:15:00 Asia/Jakarta' >/dev/null 2>&1; then
+    say "systemd accepts the timer calendar 'Sat *-*-* 03:15:00 Asia/Jakarta'"
+  else
+    say "systemd REJECTS the Asia/Jakarta calendar; use 'Fri *-*-* 20:15:00 UTC' in refnusa-pihps.timer"
+  fi
+
   if (( ${#fails[@]} )); then
     step "CHECK FAILED, nothing was changed"
     printf ' - %s\n' "${fails[@]}"
@@ -327,9 +342,14 @@ ensure_user_dirs() {
   getent group refnusa >/dev/null || groupadd --system refnusa
   getent passwd refnusa >/dev/null ||
     useradd --system --gid refnusa --home-dir /opt/refnusa --no-create-home --shell /usr/sbin/nologin refnusa
+  # The weekly PIHPS job runs as its own user: it owns only its state directory and writes nothing else.
+  getent group refnusa-sync >/dev/null || groupadd --system refnusa-sync
+  getent passwd refnusa-sync >/dev/null ||
+    useradd --system --gid refnusa-sync --home-dir "$SYNC_HOME" --no-create-home --shell /usr/sbin/nologin refnusa-sync
   install -d -m 755 -o root -g root /opt/refnusa /var/www/refnusa "$ACME"
   install -d -m 700 -o root -g root /etc/refnusa
-  say "user refnusa; /opt/refnusa, /var/www/refnusa, $ACME 755 root:root; /etc/refnusa 700 root:root"
+  install -d -m 750 -o refnusa-sync -g refnusa-sync "$SYNC_HOME"
+  say "users refnusa, refnusa-sync; /opt/refnusa, /var/www/refnusa, $ACME 755 root:root; /etc/refnusa 700 root:root; $SYNC_HOME 750 refnusa-sync"
 }
 
 # Replace a live directory with a staged copy when the content differs. Sets SYNC_CHANGED.
@@ -391,7 +411,7 @@ install_units() { # sets UNITS_CHANGED
   done
   if (( UNITS_CHANGED )); then
     systemctl daemon-reload
-    systemd-analyze verify /etc/systemd/system/refnusa-api.service
+    systemd-analyze verify /etc/systemd/system/refnusa-api.service /etc/systemd/system/refnusa-pihps.service /etc/systemd/system/refnusa-pihps.timer
   fi
 }
 
@@ -446,9 +466,15 @@ install_site() { # $1 template path
 
 r_install() { # $1 allow apt upgrades (0|1)
   take_lock
+  # A running weekly job must not swap files under this deploy. The swap waits for this lock too.
+  if systemctl cat refnusa-pihps.service >/dev/null 2>&1; then
+    systemctl stop refnusa-pihps.service
+    say "weekly PIHPS job stopped if it was running"
+  fi
 
   step "upload"
-  [[ -f $STAGE/server/server.mjs && -f $STAGE/package.json && -f $STAGE/build/refnusa.db && -d $STAGE/build/site ]] ||
+  [[ -f $STAGE/server/server.mjs && -f $STAGE/package.json && -f $STAGE/build/refnusa.db && -d $STAGE/build/site &&
+    -d $STAGE/scripts && -d $STAGE/data && -d $STAGE/site && -f $STAGE/deploy/vps/pihps-swap.sh ]] ||
     die "the upload in $STAGE is incomplete"
   say "upload in $STAGE is complete"
 
@@ -467,17 +493,22 @@ r_install() { # $1 allow apt upgrades (0|1)
 
   step "system user and directories"
   ensure_user_dirs
-  runuser -u refnusa -- test -x /opt/refnusa/node/bin/node ||
-    die "the refnusa user cannot execute /opt/refnusa/node/bin/node; check the permissions of /opt/refnusa/node"
-  say "the refnusa user can execute /opt/refnusa/node/bin/node"
+  for u in refnusa refnusa-sync; do
+    runuser -u "$u" -- test -x /opt/refnusa/node/bin/node ||
+      die "the $u user cannot execute /opt/refnusa/node/bin/node; check the permissions of /opt/refnusa/node"
+  done
+  say "the refnusa and refnusa-sync users can execute /opt/refnusa/node/bin/node"
 
   step "app and site"
   install -d -m 700 "$STAGE/app" "$STAGE/app/build"
-  mv "$STAGE/server" "$STAGE/package.json" "$STAGE/app/"
+  # The whole source tree travels so the weekly job can rebuild on the server; server/handlers/calc.mjs imports ../../site/calc.js.
+  mv "$STAGE/server" "$STAGE/package.json" "$STAGE/scripts" "$STAGE/data" "$STAGE/site" "$STAGE/app/"
   mv "$STAGE/build/refnusa.db" "$STAGE/app/build/"
-  # server/handlers/calc.mjs imports ../../site/calc.js, the same file the calculator pages load.
-  install -d -m 700 "$STAGE/app/site"
-  cp "$STAGE/build/site/calc.js" "$STAGE/app/site/calc.js"
+  install -d -m 700 "$STAGE/app/deploy" "$STAGE/app/deploy/vps"
+  mv "$STAGE/deploy/vps/pihps-swap.sh" "$STAGE/app/deploy/vps/"
+  # BUILD_ID: a hash of what is installed. The weekly job records it and the swap refuses to run if it changed.
+  (cd "$STAGE/app" && find . -type f ! -name BUILD_ID -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16) >"$STAGE/app/BUILD_ID"
+  say "BUILD_ID $(cat "$STAGE/app/BUILD_ID")"
   sync_dir "$STAGE/app" /opt/refnusa/app
   local app_changed=$SYNC_CHANGED
   sync_dir "$STAGE/build/site" /var/www/refnusa/site
@@ -488,6 +519,9 @@ r_install() { # $1 allow apt upgrades (0|1)
   step "API service"
   install_units
   systemctl enable refnusa-api.service
+  systemctl enable --now refnusa-pihps.timer
+  if (( UNITS_CHANGED )); then systemctl restart refnusa-pihps.timer; fi
+  say "refnusa-pihps.timer enabled: $(systemctl list-timers refnusa-pihps.timer --no-legend | head -1)"
   if (( app_changed || ENV_CHANGED || UNITS_CHANGED )) || ! systemctl is-active --quiet refnusa-api; then
     systemctl reset-failed refnusa-api 2>/dev/null || true
     systemctl restart refnusa-api
@@ -596,6 +630,11 @@ r_rollback() {
     say "Refnusa is not enabled in nginx"
   fi
   step "systemd"
+  if systemctl cat refnusa-pihps.timer >/dev/null 2>&1; then
+    systemctl disable --now refnusa-pihps.timer
+    systemctl stop refnusa-pihps.service
+    say "stopped and disabled the weekly PIHPS timer"
+  fi
   if systemctl cat refnusa-api.service >/dev/null 2>&1; then
     systemctl disable --now refnusa-api.service
     say "stopped and disabled refnusa-api.service"
@@ -604,6 +643,32 @@ r_rollback() {
   say "certificate: /etc/letsencrypt/live/$HOST (remove with: sudo certbot delete --cert-name $HOST)"
   say "files: $SITE_AVAIL, /opt/refnusa, /var/www/refnusa, /etc/refnusa/env, unit file"
   say "deploy.sh deploy $HOST brings it back"
+}
+
+r_pihps_start() { # after a deploy: one run in the background
+  systemctl start --no-block refnusa-pihps.service
+  say "weekly PIHPS job started in the background: deploy.sh pihps-log $HOST shows it"
+}
+
+r_pihps_now() {
+  local rc=0
+  systemctl start refnusa-pihps.service || rc=$?
+  journalctl -u refnusa-pihps -n 80 --no-pager || true
+  (( rc == 0 )) || die "the weekly PIHPS job failed (exit $rc); the live data was not changed unless the log says installed"
+}
+
+r_pihps_log() {
+  systemctl list-timers refnusa-pihps.timer --no-pager || true
+  systemctl status refnusa-pihps.service --no-pager -n 0 || true
+  cat "$SYNC_HOME/last-run.json" 2>/dev/null || say "no last-run.json yet"
+  journalctl -u refnusa-pihps -n 200 --no-pager || true
+}
+
+r_pihps_off() {
+  take_lock
+  systemctl disable --now refnusa-pihps.timer
+  systemctl stop refnusa-pihps.service
+  say "weekly PIHPS timer disabled and no run active; the next deploy enables it again"
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -637,7 +702,7 @@ cmd_check() {
 upload() {
   step "upload app, site and kit to $STAGE"
   tar -cf - -C "$REPO" --exclude=node_modules --exclude=.DS_Store \
-    server build/refnusa.db build/site package.json deploy/vps/nginx deploy/vps/systemd |
+    server build/refnusa.db build/site package.json scripts data site deploy/vps/nginx deploy/vps/systemd deploy/vps/pihps-swap.sh |
     ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "sudo -n bash -c 'set -euo pipefail; umask 077; rm -rf $STAGE; mkdir $STAGE; tar -xf - -C $STAGE --no-same-owner --no-same-permissions; du -sh $STAGE'" ||
     die "upload failed"
 }
@@ -740,12 +805,29 @@ cmd_deploy() {
 
   step "local: IndexNow"
   indexnow_ping
+  step "local: weekly PIHPS job, first run in the background"
+  (remote remote-pihps-start "$HOST" "$REDIRECTS") || say "the first PIHPS run could not be started; the timer still runs on Saturday (deploy.sh pihps-now $HOST)"
   step "deploy finished: https://$HOST/"
 }
 
 cmd_rollback() {
   ssh_ready
   remote remote-rollback "$HOST" "$REDIRECTS"
+}
+
+cmd_pihps_now() { ssh_ready; remote remote-pihps-now "$HOST" "$REDIRECTS"; }
+cmd_pihps_log() { ssh_ready; remote remote-pihps-log "$HOST" "$REDIRECTS"; }
+cmd_pihps_off() { ssh_ready; remote remote-pihps-off "$HOST" "$REDIRECTS"; }
+
+# Copies the raw PIHPS store (/var/lib/refnusa-sync/pihps-latest and pihps-history) into DIR, so a later commit can carry the
+# exact figures the live site used. Read-only on the server.
+cmd_pihps_pull() {
+  [[ -n ${DIR:-} ]] || usage
+  ssh_ready
+  mkdir -p "$DIR"
+  ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "sudo -n tar -cf - --exclude='*.part' -C $SYNC_HOME pihps-latest pihps-history" | tar -xf - -C "$DIR" ||
+    die "could not copy the raw store"
+  say "copied to $DIR"
 }
 
 cmd_selftest() {
@@ -830,6 +912,27 @@ cmd_selftest() {
     bad=1
   fi
 
+  # Weekly PIHPS job: the swap is the only root step and must stay out of nginx, other projects and apt.
+  local swap="$REPO/deploy/vps/pihps-swap.sh" svc="$REPO/deploy/vps/systemd/refnusa-pihps.service" tmr="$REPO/deploy/vps/systemd/refnusa-pihps.timer"
+  if grep -vE '^[[:space:]]*#' "$swap" | grep -qiE 'nginx|tiadakesan|kitajar|cellfolk|apt-get|apt |certbot'; then
+    say "pihps-swap.sh mentions nginx, another project, apt or certbot"; bad=1
+  fi
+  if ! grep -qF "LOCK=\"\${SWAP_LOCK:-$LOCK}\"" "$swap" || ! grep -q 'flock -w 300 9' "$swap"; then
+    say "pihps-swap.sh does not take the shared deploy lock $LOCK"; bad=1
+  fi
+  bash -n "$swap" || { say "pihps-swap.sh has a syntax error"; bad=1; }
+  for frag in 'User=refnusa-sync' 'ReadWritePaths=/var/lib/refnusa-sync' 'MemoryMax=600M' 'MemorySwapMax=0' 'CPUQuota=50%' 'ProtectSystem=strict' \
+    'SyslogIdentifier=refnusa-pihps' 'TimeoutStartSec=45min' 'ExecStartPost=+/bin/bash /opt/refnusa/app/deploy/vps/pihps-swap.sh'; do
+    grep -qxF "$frag" "$svc" || { say "refnusa-pihps.service lacks $frag"; bad=1; }
+  done
+  if grep -q '^SystemCallFilter' "$svc"; then say "refnusa-pihps.service must not set SystemCallFilter"; bad=1; fi
+  for frag in 'OnCalendar=Sat *-*-* 03:15:00 Asia/Jakarta' 'Persistent=true' 'RandomizedDelaySec=20min'; do
+    grep -qxF "$frag" "$tmr" || { say "refnusa-pihps.timer lacks $frag"; bad=1; }
+  done
+  if ! grep -qF "INDEXNOW_KEY = '$INDEXNOW_KEY'" "$REPO/scripts/weekly-pihps.mjs"; then
+    say "scripts/weekly-pihps.mjs does not hold the same IndexNow key as this kit"; bad=1
+  fi
+
   (( bad == 0 )) || die "selftest failed"
   say "selftest passed"
 }
@@ -853,10 +956,14 @@ main() {
         remote-certify) [[ ${4:-} =~ ^[0-9a-f]{32}$ ]] || die "bad token"; r_certify "$4" "${5:-0}" "${6:-0}" ;;
         remote-finish) r_finish ;;
         remote-rollback) r_rollback ;;
+        remote-pihps-start) r_pihps_start ;;
+        remote-pihps-now) r_pihps_now ;;
+        remote-pihps-log) r_pihps_log ;;
+        remote-pihps-off) r_pihps_off ;;
         *) die "unknown phase $cmd" ;;
       esac
       ;;
-    check | deploy | rollback | selftest)
+    check | deploy | rollback | selftest | pihps-now | pihps-log | pihps-off | pihps-pull)
       SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
       REPO="$(cd "$(dirname "$SELF")/../.." && pwd)"
       if [[ $ALLOW_APT_UPGRADES != 1 ]]; then ALLOW_APT_UPGRADES=0; fi
@@ -868,7 +975,8 @@ main() {
         SSH_OPTS=(-i "$SSH_KEY" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15
           -o ServerAliveInterval=15 -o StrictHostKeyChecking=accept-new)
       fi
-      "cmd_$cmd"
+      DIR="${3:-}"
+      "cmd_${cmd//-/_}"
       ;;
     *) usage ;;
   esac
