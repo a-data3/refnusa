@@ -1,0 +1,462 @@
+{
+  "retrieved": "2026-10-14",
+  "snapshot_dir": "2026-10-14",
+  "observed_on_max": "2026-10-14",
+  "markets": [
+    "tradisional",
+    "modern"
+  ],
+  "items": [
+    {
+      "pihps_id": "1",
+      "code": "beras",
+      "name_id": "Beras",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "2",
+      "code": "daging_ayam",
+      "name_id": "Daging Ayam",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "3",
+      "code": "daging_sapi",
+      "name_id": "Daging Sapi",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "4",
+      "code": "telur_ayam",
+      "name_id": "Telur Ayam",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "5",
+      "code": "bawang_merah",
+      "name_id": "Bawang Merah",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "6",
+      "code": "bawang_putih",
+      "name_id": "Bawang Putih",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "7",
+      "code": "cabai_merah",
+      "name_id": "Cabai Merah",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "8",
+      "code": "cabai_rawit",
+      "name_id": "Cabai Rawit",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "9",
+      "code": "minyak_goreng",
+      "name_id": "Minyak Goreng",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "10",
+      "code": "gula_pasir",
+      "name_id": "Gula Pasir",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "1_1",
+      "code": "beras_bawah_1",
+      "name_id": "Beras Kualitas Bawah I",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 12,
+        "modern": 26
+      }
+    },
+    {
+      "pihps_id": "1_2",
+      "code": "beras_bawah_2",
+      "name_id": "Beras Kualitas Bawah II",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 12,
+        "modern": 27
+      }
+    },
+    {
+      "pihps_id": "1_3",
+      "code": "beras_medium_1",
+      "name_id": "Beras Kualitas Medium I",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 32
+      }
+    },
+    {
+      "pihps_id": "1_4",
+      "code": "beras_medium_2",
+      "name_id": "Beras Kualitas Medium II",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 12,
+        "modern": 28
+      }
+    },
+    {
+      "pihps_id": "1_5",
+      "code": "beras_super_1",
+      "name_id": "Beras Kualitas Super I",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 30
+      }
+    },
+    {
+      "pihps_id": "1_6",
+      "code": "beras_super_2",
+      "name_id": "Beras Kualitas Super II",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 12,
+        "modern": 31
+      }
+    },
+    {
+      "pihps_id": "2_7",
+      "code": "daging_ayam_ras",
+      "name_id": "Daging Ayam Ras Segar",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "3_8",
+      "code": "daging_sapi_1",
+      "name_id": "Daging Sapi Kualitas 1",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 31
+      }
+    },
+    {
+      "pihps_id": "3_9",
+      "code": "daging_sapi_2",
+      "name_id": "Daging Sapi Kualitas 2",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 12,
+        "modern": 29
+      }
+    },
+    {
+      "pihps_id": "4_10",
+      "code": "telur_ayam_ras",
+      "name_id": "Telur Ayam Ras Segar",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "5_11",
+      "code": "bawang_merah_sedang",
+      "name_id": "Bawang Merah Ukuran Sedang",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "6_12",
+      "code": "bawang_putih_sedang",
+      "name_id": "Bawang Putih Ukuran Sedang",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "7_13",
+      "code": "cabai_merah_besar",
+      "name_id": "Cabai Merah Besar",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 12,
+        "modern": 30
+      }
+    },
+    {
+      "pihps_id": "7_14",
+      "code": "cabai_merah_keriting",
+      "name_id": "Cabai Merah Keriting",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    },
+    {
+      "pihps_id": "8_15",
+      "code": "cabai_rawit_hijau",
+      "name_id": "Cabai Rawit Hijau",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 12,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "8_16",
+      "code": "cabai_rawit_merah",
+      "name_id": "Cabai Rawit Merah",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 32
+      }
+    },
+    {
+      "pihps_id": "9_17",
+      "code": "minyak_goreng_curah",
+      "name_id": "Minyak Goreng Curah",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 5
+      }
+    },
+    {
+      "pihps_id": "9_18",
+      "code": "minyak_goreng_kemasan_1",
+      "name_id": "Minyak Goreng Kemasan Bermerk 1",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "9_19",
+      "code": "minyak_goreng_kemasan_2",
+      "name_id": "Minyak Goreng Kemasan Bermerk 2",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "10_20",
+      "code": "gula_pasir_premium",
+      "name_id": "Gula Pasir Kualitas Premium",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 33
+      }
+    },
+    {
+      "pihps_id": "10_21",
+      "code": "gula_pasir_lokal",
+      "name_id": "Gula Pasir Lokal",
+      "unit": "kg",
+      "markets": [
+        "tradisional",
+        "modern"
+      ],
+      "provinces": {
+        "tradisional": 13,
+        "modern": 34
+      }
+    }
+  ],
+  "request": {
+    "endpoint": "WebSite/Home/GetGridData1",
+    "params": {
+      "tanggal": "the fetch day",
+      "commodity": "pihps_id",
+      "priceType": {
+        "tradisional": 1,
+        "modern": 2
+      },
+      "isPasokan": 1,
+      "jenis": 1,
+      "periode": 1,
+      "provId": 0
+    },
+    "national_province_code": "00 = SemuaProvinsi (PIHPS national average)",
+    "note": "Each province value is the latest on or before the fetch day; observed_on is the day PIHPS priced it."
+  }
+}

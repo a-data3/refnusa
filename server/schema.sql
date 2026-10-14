@@ -225,7 +225,9 @@ CREATE TABLE het_prices (
 );
 CREATE TABLE food_commodities (
   code TEXT PRIMARY KEY,
-  pihps_code INTEGER NOT NULL UNIQUE,
+  pihps_code INTEGER UNIQUE,
+  pihps_id TEXT NOT NULL UNIQUE,
+  parent TEXT REFERENCES food_commodities (code),
   name_id TEXT NOT NULL,
   name_en TEXT NOT NULL,
   unit TEXT NOT NULL
@@ -239,6 +241,14 @@ CREATE TABLE food_prices (
   PRIMARY KEY (month, province_code, commodity)
 ) WITHOUT ROWID;
 CREATE INDEX food_prices_province_commodity_month ON food_prices (province_code, commodity, month);
+CREATE TABLE food_prices_latest (
+  observed_on TEXT NOT NULL,
+  province_code TEXT NOT NULL,
+  commodity TEXT NOT NULL REFERENCES food_commodities (code),
+  market TEXT NOT NULL CHECK (market IN ('tradisional', 'modern')),
+  price_idr INTEGER NOT NULL CHECK (price_idr > 0),
+  PRIMARY KEY (province_code, commodity, market)
+) WITHOUT ROWID;
 CREATE TABLE stats_indicators (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
