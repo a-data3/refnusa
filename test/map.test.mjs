@@ -47,3 +47,45 @@ test('the map has a spec and caveat for every BPS indicator, and states the IPM 
   assert.match(js, /patahan deret pada 2020/);
   assert.match(js, /Papua Selatan \(93\)/);
 });
+
+test('map-state: every hash form in Appendix C parses and formats back to itself', async () => {
+  const { parseHash, formatHash } = await import('../site/map-state.js');
+  const base = { dataset: 'ump', stat: 'poverty_rate', year: 2026, period: '2025-09', prov: null, commodity: 'beras', month: 'terbaru', market: 'tradisional', view: 'map', cmp: null };
+  const forms = [
+    '#ump/2026', '#ump/2026/31', '#umk/2026', '#umk/2026/32/tabel', '#stat/poverty_rate/2025-09', '#stat/hdi_regency/2024/32', '#stat/unemployment_rate/2026-02/tabel',
+    '#pangan/beras/2026-10', '#pangan/beras/terbaru', '#pangan/beras_medium_1/terbaru/modern', '#pangan/beras/2026-10/tabel',
+    '#umk/2026/banding/32.73/35.78', '#ump/2026/banding/31/35', '#umk/2026/banding/32.73', '#stat/poverty_rate/2025-09/banding/31/35',
+    '#pangan/beras_medium_1/terbaru/modern/banding/31/32'
+  ];
+  for (const f of forms) {
+    const p = parseHash(f);
+    assert.ok(p.dataset, f);
+    assert.equal(formatHash({ ...base, ...p }), f, f);
+  }
+  assert.deepEqual(parseHash('#umk/2026/banding/32.73/35.78').cmp, { a: '32.73', b: '35.78' });
+  assert.deepEqual(parseHash('#ump/2026/banding/31').cmp, { a: '31', b: null });
+  assert.equal(parseHash('#pangan/beras/2026-10/tradisional').market, 'tradisional');
+});
+
+test('map-state: malformed hashes fall back to the default view and never throw', async () => {
+  const { parseHash } = await import('../site/map-state.js');
+  for (const bad of ['', '#', '#nonsense', '#ump', '#//', '#stat/%%%/x', undefined, null, 5]) {
+    let p;
+    assert.doesNotThrow(() => { p = parseHash(bad); }, String(bad));
+    assert.ok(!p.cmp && !p.year && !p.month && !p.prov && !p.commodity && !p.stat, String(bad));
+  }
+  for (const part of ['#ump/20x6', '#umk/2026/banding', '#umk/2026/banding/zz/yy', '#pangan/BERAS/2026-1']) { const p = parseHash(part); assert.ok(!p.cmp && !p.month && !p.commodity, part); }
+  assert.equal(parseHash('#ump/20x6').year, undefined);
+  assert.deepEqual(parseHash('#nonsense'), {});
+  assert.equal(parseHash('#umk/2026/banding/32.73/32.73').cmp.b, null);
+});
+
+test('the map page offers compare, the market switch and the Terbaru period', () => {
+  const html = readFileSync(join(ROOT, 'site/peta.html'), 'utf8');
+  for (const id of ['cmp', 'cmp-result', 'f-market']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.match(html, /id="cmp-result"[^>]*aria-live="polite"/);
+  const js = readFileSync(join(ROOT, 'site/map.js'), 'utf8');
+  assert.match(js, /from '\.\/map-state\.js'/);
+  assert.match(js, /unitsFor/);
+  assert.match(js, /COMPARE_CAVEAT/);
+});
