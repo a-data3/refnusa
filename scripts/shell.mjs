@@ -12,7 +12,7 @@ export const dateId = (iso) => { const [y, m, d] = iso.split('-').map(Number); r
 // Section tabs under the title band of a generated page.
 export const SECTIONS = [['/ump/', 'UMP'], ['/umk/', 'UMK'], ['/jadwal-sholat/', 'Jadwal sholat'], ['/libur-nasional/', 'Libur nasional'], ['/kode-pos/', 'Kode pos'], ['/peta.html', 'Peta upah'], ['/', 'API']];
 
-export const NAV = [['peta', '/peta.html', 'Peta'], ['grafik', '/grafik.html', 'Grafik'], ['kalkulator', '/kalkulator-gaji.html', 'Kalkulator'], ['widget', '/widget/', 'Widget'], ['api', '/', 'Dokumentasi API']];
+export const NAV = [['peta', '/peta.html', 'Peta'], ['grafik', '/grafik.html', 'Grafik'], ['kalkulator', '/kalkulator-gaji.html', 'Kalkulator'], ['data', '/data/', 'Data'], ['widget', '/widget/', 'Widget'], ['api', '/', 'Dokumentasi API']];
 
 // Favicon set, manifest, theme colour, brand fonts (the two most used, preloaded) and the token sheet. Goes before site.css.
 export function headLinks() {
@@ -67,7 +67,7 @@ export function footer(lang = 'id') {
   return `<footer class="site-footer">
   <div class="site-footer-row">
     <p>${t}</p>
-    <ul class="footer-links"><li><a href="/peta.html">Peta</a></li><li><a href="/grafik.html">Grafik</a></li><li><a href="/kalkulator-gaji.html">Kalkulator</a></li><li><a href="/widget/">Widget</a></li>${lang === 'en' ? '<li><a href="/openapi.json"><code>/openapi.json</code></a></li><li><a href="/changelog.json"><code>/changelog.json</code></a></li>' : ''}</ul>
+    <ul class="footer-links"><li><a href="/peta.html">Peta</a></li><li><a href="/grafik.html">Grafik</a></li><li><a href="/kalkulator-gaji.html">Kalkulator</a></li><li><a href="/widget/">Widget</a></li><li><a href="/data/">Katalog data</a></li><li><a href="/sorotan/">Sorotan data</a></li><li><a href="/changelog.xml">Feed perubahan</a></li>${lang === 'en' ? '<li><a href="/openapi.json"><code>/openapi.json</code></a></li><li><a href="/changelog.json"><code>/changelog.json</code></a></li>' : ''}</ul>
   </div>
 </footer>`;
 }
@@ -110,7 +110,7 @@ ${head ? `${head}\n` : ''}<script type="application/ld+json">${ld}</script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke isi</a>
-${header()}
+${header(/^\/(data|sorotan)\//.test(path) ? 'data' : '')}
 <div class="pgband"><div class="pgband-in">
 <nav class="crumbs" aria-label="Jejak halaman"><ol>${crumbHtml}</ol></nav>
 ${band}

@@ -68,7 +68,7 @@ export function buildPages(origin, out, { now = new Date(), extra = {} } = {}) {
 
   // ds = catalog key: the dataset's one-line caveat goes right under the lead paragraph.
   function layout({ type, path, lastmod, ds, ...page }) {
-    if (ds) page.body = page.body.replace(/<p class="lead">[\s\S]*?<\/p>/, (m) => `${m}<p class="note"><b>Catatan:</b> ${esc(CAT[ds].caveat)}</p>`);
+    if (ds) page.body = page.body.replace(/<p class="lead">[\s\S]*?<\/p>/, (m) => `${m}<p class="note"><b>Catatan:</b> ${esc(CAT[ds].caveat)} <a href="/data/${CAT[ds].slug}/">Data lengkap: ${esc(CAT[ds].title)}</a></p>`);
     write(type, path, pageHtml({ path, ...page }), lastmod);
   }
 

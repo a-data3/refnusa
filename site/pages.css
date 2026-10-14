@@ -1,4 +1,4 @@
-/* Static data pages (/ump, /umk, /jadwal-sholat, /libur-nasional, /kode-pos). Builds on site.css; colours come from tokens only. */
+/* Static data pages (/ump, /umk, /jadwal-sholat, /libur-nasional, /kode-pos) and the /data/ and /sorotan/ families, which share this frame. Builds on site.css; colours come from tokens only. */
 [hidden] { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
