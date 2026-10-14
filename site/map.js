@@ -138,14 +138,13 @@ async function geo(file) {
   if (!geoCache.has(file)) geoCache.set(file, fetch(`/map/${file}.json`).then((r) => { if (!r.ok) throw new Error(file); return r.json(); }).catch((e) => { geoCache.delete(file); throw e; }));
   return geoCache.get(file);
 }
-// The set of years comes from the API, never from a constant: a deliberately out-of-range probe
-// answers 404 with "loaded years: ..." today, and a `years` array if the route adds one.
+// The set of years comes from the API, never from a constant: /v1/datasets lists them per wage dataset.
+let datasetsReq;
+const getDatasets = () => (datasetsReq ??= getJSON('/v1/datasets'));
 async function loadYears(ds) {
-  const { body } = await getJSON(`/v1/wages/${ds}?year=2099`);
-  let list = Array.isArray(body?.years) ? body.years.map(Number) : null;
-  const m = /loaded years:\s*([\d,\s]+)/.exec(body?.message ?? '');
-  if (!list && m) list = m[1].split(',').map((x) => Number(x.trim())).filter(Boolean);
-  years[ds] = list?.length ? list.sort((a, b) => b - a) : [2026];
+  const { body } = await getDatasets();
+  const list = body?.datasets?.find((d) => d.dataset === 'wages_' + ds)?.years;
+  years[ds] = list?.length ? list.map(Number).sort((a, b) => b - a) : [2026];
 }
 async function loadCommodities() {
   const { body } = await getJSON('/v1/food-prices/commodities');

@@ -62,7 +62,7 @@ const MONTH = { type: 'string', pattern: /^\d{4}-(0[1-9]|1[0-2])$/, format: 'YYY
 export const ROUTES = [
   { method: 'GET', path: '/v1/datasets', tool: 'list_datasets', description: 'Coverage and status of every dataset: status, row count, source instrument, effective date, publisher, official source URL, last check, data period, cadence, maximum age, next expected update, and the catalogue page. The licence, caveat and fallback fields are Indonesian text.',
     params: {},
-    handler: (db) => ({ datasets: db.prepare('SELECT dataset, status, row_count, source_instrument, effective_date, note, title, publisher, source_url, source_label, licence, cadence, cadence_note, max_age_days, next_expected, caveat, fallback, catalog_path, last_checked, period_start, period_end FROM datasets').all() }) },
+    handler: (db) => ({ datasets: db.prepare('SELECT dataset, status, row_count, source_instrument, effective_date, note, title, publisher, source_url, source_label, licence, cadence, cadence_note, max_age_days, next_expected, caveat, fallback, catalog_path, last_checked, period_start, period_end FROM datasets').all().map((d) => (d.dataset === 'wages_ump' || d.dataset === 'wages_umk' ? { ...d, years: db.prepare(`SELECT DISTINCT year FROM ${d.dataset} ORDER BY year`).all().map((r) => r.year) } : d)) }) },
   { method: 'GET', path: '/v1/holidays', tool: 'get_holidays', description: 'Public holidays (libur nasional) and joint leave days (cuti bersama) for one year, from that year\'s SKB 3 Menteri decree.',
     params: { year: YEAR },
     handler: holidays.list },
