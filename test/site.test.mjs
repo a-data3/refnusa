@@ -207,3 +207,24 @@ for (const theme of ['light', 'dark']) {
     await page.close();
   });
 }
+
+test('at 375 px the header strip fades only its clipped edge, and flips at its end; the current link is scrolled into view', async () => {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 375, height: 812 });
+  await page.goto(`${base}/peta.html`, { waitUntil: 'load' });
+  const edges = () => page.evaluate(() => { const n = document.querySelector('.topnav'); return [n.hasAttribute('data-fade-start'), n.hasAttribute('data-fade-end')]; });
+  assert.deepEqual(await edges(), [false, true]);
+  await page.evaluate(() => { const n = document.querySelector('.topnav'); n.scrollLeft = n.scrollWidth; });
+  await new Promise((ok) => setTimeout(ok, 100));
+  assert.deepEqual(await edges(), [true, false]);
+  await page.close();
+});
+
+test('at 375 px the last nav link, when current, is scrolled into view', async () => {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 375, height: 812 });
+  await page.goto(`${base}/index.html`, { waitUntil: 'load' });
+  const r = await page.evaluate(() => { const n = document.querySelector('.topnav'), c = n.querySelector('[aria-current]').getBoundingClientRect(); return [n.hasAttribute('data-fade-start'), n.hasAttribute('data-fade-end'), c.right <= innerWidth + 1]; });
+  await page.close();
+  assert.deepEqual(r, [true, false, true]);
+});

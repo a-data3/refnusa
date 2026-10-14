@@ -76,3 +76,18 @@ test('the browser can recompute a stale month: prayer.js is shipped and the tabl
   assert.match(h, /<table class="flat sholat"[^>]* data-lat="[-\d.]+" data-lng="[\d.]+" data-el="[-\d.]+" data-method="\{&quot;method_name/);
   assert.equal(readFileSync(join(out, 'prayer.js'), 'utf8'), readFileSync(join(ROOT, 'server/prayer.mjs'), 'utf8'));
 });
+
+test('wage pages without a decree say so; an unchanged amount reads Tetap', () => {
+  const page = (p) => readFileSync(join(out, p, 'index.html'), 'utf8');
+  const portal = page('umk/2024/kota-palembang');
+  assert.match(portal, /Periode/);
+  assert.match(portal, /portal tidak menyebut keputusan atau tanggal berlaku/);
+  assert.doesNotMatch(portal, /Berlaku sejak/);
+  const same = page('umk/2022/kabupaten-pandeglang');
+  assert.match(same, /Tetap/);
+  assert.doesNotMatch(same, /[+-]0[,%]/);
+  const bps = page('ump/2010/aceh');
+  assert.match(bps, /Periode/);
+  assert.match(bps, /tabel BPS tidak menyebut tanggal berlaku/);
+  assert.match(page('umk/2026'), /portal data resmi/);
+});
