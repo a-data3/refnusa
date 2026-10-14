@@ -4,7 +4,10 @@ const root = $('#root');
 const SVG = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs = {}) => { const e = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 const year = /^\d{4}$/.test(q.get('tahun') || '') ? q.get('tahun') : null;
-const source = (r) => foot(`Sumber: ${r.source_instrument}, berlaku ${r.effective_date}.`);
+// The footer names the source and links the official table (new tab, no opener).
+const BPS = 'https://www.bps.go.id/id/statistics-table/2/MjIwIzI=/upah-minimum-regional-propinsi.html';
+const withSrc = (text) => { const f = foot(text); f.querySelector('.src').append(' ', el('a', { href: BPS, target: '_blank', rel: 'noopener' }, 'Sumber resmi')); return f; };
+const source = (r) => withSrc(`Sumber: ${r.source_instrument}, berlaku ${r.effective_date}.`);
 
 // One province: the figure, its source and a sparkline of every loaded year up to the one shown.
 async function card(code) {
@@ -45,7 +48,7 @@ async function peta() {
   }
   const legend = el('p', { class: 'legend' });
   legend.append(rupiah(sorted[0]), ...[0, 1, 2, 3, 4].map((i) => el('i', { class: 'c' + i })), rupiah(sorted[sorted.length - 1]));
-  root.replaceChildren(el('p', { class: 'label' }, `UMP ${d.year}`), el('h1', {}, 'UMP per provinsi'), map, legend, hover, foot('Sumber: keputusan gubernur tiap provinsi.'));
+  root.replaceChildren(el('p', { class: 'label' }, `UMP ${d.year}`), el('h1', {}, 'UMP per provinsi'), map, legend, hover, withSrc('Sumber: keputusan gubernur tiap provinsi.'));
 }
 
 const code = /^\d{2}$/.test(q.get('provinsi') || '') ? q.get('provinsi') : null;

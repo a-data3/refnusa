@@ -42,6 +42,12 @@ td.dn { color: var(--danger); }
 .hl-facts dt { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--text-muted); }
 .hl-facts dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 
+/* dataset caveat, purchasing power and in-province comparison */
+.pg .note { font-size: var(--fs-small); color: var(--text-muted); max-width: 70ch; }
+.pg .note b { color: var(--text); }
+.pg table.pp td:nth-child(3) { white-space: nowrap; }
+.pg table.cmp tr[aria-current] td { color: var(--text); }
+
 /* line chart */
 .spark { margin: 0 0 var(--space-2); padding: var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .spark svg { display: block; width: 100%; height: auto; }

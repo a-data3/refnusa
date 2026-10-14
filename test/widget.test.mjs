@@ -60,3 +60,11 @@ test('API answers CORS GET so the widgets also work cross-origin', async () => {
     assert.equal(r.headers.get('access-control-allow-origin'), '*');
   } finally { await s.stop(); }
 });
+
+test('widget footers link the official source in a new tab without opener', () => {
+  const ump = read('site/widget/ump.js'), sholat = read('site/widget/sholat.js');
+  assert.match(ump, /const BPS = 'https:\/\/www\.bps\.go\.id\/id\/statistics-table[^']*';[\s\S]*href: BPS, target: '_blank', rel: 'noopener'/);
+  assert.match(sholat, /href: 'https:\/\/kemenag\.go\.id\/nasional\/kriteria-waktu-subuh[^']*', target: '_blank', rel: 'noopener'/);
+  assert.ok((ump.match(/withSrc\(/g) || []).length >= 2);
+  assert.doesNotMatch(ump, /\bfoot\('/);
+});
