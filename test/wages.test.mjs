@@ -26,7 +26,7 @@ test('one province; a year with no figures names the loaded years', async () => 
   const code = ump.rows[0].province_code;
   const one = await api(s.base, `/v1/wages/ump?year=2026&province_code=${code}`);
   assert.equal(one.body.ump.length, 1);
-  const none = await api(s.base, '/v1/wages/ump?year=2017');
+  const none = await api(s.base, '/v1/wages/ump?year=2020&province_code=96');
   assert.equal(none.status, 404);
   assert.match(none.body.message, /2026/);
 });
