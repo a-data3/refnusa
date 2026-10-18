@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.refnusa/refnusa",
   "title": "Refnusa",
-  "description": "Indonesia: holidays, wages, regions, postal codes, tax, prayer, NIK/plate checks",
-  "version": "0.1.0",
+  "description": "Indonesia reference data: holidays, wages, regions, postal codes, tax, food prices, KBLI, BPS stats",
+  "version": "0.2.0",
   "websiteUrl": "https://refnusa.dev",
   "remotes": [
     {
