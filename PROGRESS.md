@@ -270,3 +270,7 @@ Nothing reached the data files or the live site tonight. The results sit in `_lo
   Live checks passed (pages, API, MCP 32 tools, empty resources, Red Hat fonts, TiadaKesan 200 before and after).
   Timer enabled, next run Sat 2026-10-17 04:25 CST. First job (`pihps-now`, 13:03 to 13:06): "no new data", swap
   skipped, API untouched; the log shows no peak memory.
+
+## 2026-10-18 Glama claim
+
+- Shipped 1c02815: `site/.well-known/glama.json` (Glama ownership claim) is live at https://refnusa.dev/.well-known/glama.json, 200 application/json; test/glama-claim.test.mjs guards it. No nginx change was needed. TiadaKesan 200 after.
