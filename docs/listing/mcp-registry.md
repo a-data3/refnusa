@@ -2,7 +2,7 @@
 
 Registry: registry.modelcontextprotocol.io (preview). Draft file: `server.json` at the repo root.
 Schema used: `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json` (the
-version the registry docs state on 2026-10-11). `description` is capped at 100 characters; ours is 80.
+version the registry docs state on 2026-10-11). `description` is capped at 100 characters; ours is 99.
 
 Remote-only server: no `packages` entry, so there is no npm or PyPI ownership check. The registry
 verifies the namespace in `name` only, not the remote URL.
@@ -62,3 +62,19 @@ refnusa.dev brand. To use it instead: change `name` to `io.github.a-data3/refnus
 
 Sources: modelcontextprotocol/registry docs `authentication.mdx`, `quickstart.mdx`,
 `official-registry-requirements.md`.
+
+## Published 2026-10-18 (HTTP method) and how to re-publish
+
+Live as `dev.refnusa/refnusa` 0.2.0 via the HTTP proof, not DNS. The public key is served from
+`site/.well-known/mcp-registry-auth` (`v=MCPv1; k=ed25519; p=...`). The private key lives outside the
+repo at `_local_state/mcp-registry-key.pem`; never commit or print it. mcp-publisher v1.8.1 (Windows)
+came from the GitHub releases of modelcontextprotocol/registry.
+
+To re-publish: bump `version` in `server.json` (and `package.json`), deploy so the well-known file
+stays live, then in Git Bash:
+
+    HEX="$(openssl pkey -in ../_local_state/mcp-registry-key.pem -outform DER | tail -c 32 | od -An -v -tx1 | tr -d ' \n')"
+    mcp-publisher login http --domain refnusa.dev --private-key "$HEX"
+    mcp-publisher publish
+
+The publisher caches no token in the home folder on Windows (checked 2026-10-18).

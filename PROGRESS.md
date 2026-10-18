@@ -274,3 +274,4 @@ Nothing reached the data files or the live site tonight. The results sit in `_lo
 ## 2026-10-18 Glama claim
 
 - Shipped 1c02815: `site/.well-known/glama.json` (Glama ownership claim) is live at https://refnusa.dev/.well-known/glama.json, 200 application/json; test/glama-claim.test.mjs guards it. No nginx change was needed. TiadaKesan 200 after.
+- **2026-10-18 MCP registry:** published `dev.refnusa/refnusa` 0.2.0 to registry.modelcontextprotocol.io (HTTP proof at /.well-known/mcp-registry-auth, deployed). Steps in docs/listing/mcp-registry.md. Key in _local_state/mcp-registry-key.pem (outside repo).
