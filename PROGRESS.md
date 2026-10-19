@@ -275,3 +275,5 @@ Nothing reached the data files or the live site tonight. The results sit in `_lo
 
 - Shipped 1c02815: `site/.well-known/glama.json` (Glama ownership claim) is live at https://refnusa.dev/.well-known/glama.json, 200 application/json; test/glama-claim.test.mjs guards it. No nginx change was needed. TiadaKesan 200 after.
 - **2026-10-18 MCP registry:** published `dev.refnusa/refnusa` 0.2.0 to registry.modelcontextprotocol.io (HTTP proof at /.well-known/mcp-registry-auth, deployed). Steps in docs/listing/mcp-registry.md. Key in _local_state/mcp-registry-key.pem (outside repo).
+
+- 2026-10-19: GSC Dataset structured data fix, commit 9545d84, deployed. All 1,656 Dataset blocks (ump 1002, umk 612, libur 2, data 20 pages incl. hub list items) now carry description, creator, publisher, license (publisher URL, else /data/<slug>/#lisensi), isAccessibleForFree. New test/dataset-ld.test.mjs. Root cause of 'missing description': hub DataCatalog list items had only name and url. Sorotan pages have no Dataset blocks.
