@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prayerTimes } from '../server/prayer.mjs';
 import { PP_ITEMS, unitsFor, timesFor, PP_METHOD, PP_CAVEAT, COMPARE_CAVEAT } from '../site/purchasing.js';
-import { pageHtml, esc, rp, pct, MONTHS, dateId } from './shell.mjs';
+import { pageHtml, esc, rp, pct, MONTHS, dateId, orgLd, REFNUSA_ORG, BPS_ORG, licenceOf } from './shell.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const json = (f) => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'));
@@ -223,7 +223,7 @@ ${faqHtml(qa)}
 ${extra ?? ''}`;
     layout({
       type: kind, ds: isUmp ? 'wages_ump' : 'wages_umk', path, title, desc, crumbs, body, lastmod: isUmp ? retrieved : umkRetrieved,
-      graph: [{ '@type': 'Dataset', name: `${long} ${region.name} ${year}`, description: desc, url: `__ORIGIN__${path}`, inLanguage: 'id', temporalCoverage: String(year), spatialCoverage: region.name, isBasedOn: row.source_url, creator: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' }, distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: apiCmd.match(/"([^"]+)"/)[1] }] }, faqLd(qa)]
+      graph: [{ '@type': 'Dataset', name: `${long} ${region.name} ${year}`, description: desc, url: `__ORIGIN__${path}`, inLanguage: 'id', temporalCoverage: String(year), spatialCoverage: region.name, isBasedOn: row.source_url, creator: bps ? BPS_ORG : orgLd(`Pemerintah ${isUmp ? region.name : region.prov.name}`), publisher: REFNUSA_ORG, license: licenceOf(CAT[isUmp ? 'wages_ump' : 'wages_umk']), isAccessibleForFree: true, distribution: [{ '@type': 'DataDownload', name: 'API JSON', encodingFormat: 'application/json', contentUrl: apiCmd.match(/"([^"]+)"/)[1] }] }, faqLd(qa)]
     });
   }
 
@@ -243,7 +243,7 @@ ${extra ?? ''}`;
     const desc = `Daftar UMP ${y} untuk ${list.length} provinsi, dari ${rp(Math.min(...vals))} sampai ${rp(Math.max(...vals))} per bulan, dengan sumber dan tautan di setiap provinsi.`;
     layout({ type: 'ump', ds: 'wages_ump', path: `/ump/${y}/`, title: `UMP ${y} semua provinsi: daftar upah minimum provinsi`, desc, crumbs: [['Beranda', '/'], ['UMP', '/ump/'], [`UMP ${y}`, `/ump/${y}/`]], lastmod: retrieved,
       body: `<h1>UMP ${y} per provinsi</h1><p class="lead">${list.length} dari ${provs.length} provinsi punya UMP ${y} yang tercatat. Terendah ${rp(Math.min(...vals))}, tertinggi ${rp(Math.max(...vals))}.</p><div class="table-scroll"><table class="flat"><thead><tr><th scope="col">Provinsi</th><th scope="col" class="num">UMP per bulan</th><th scope="col">Dibanding ${prevY ?? 'tahun lalu'}</th><th scope="col"><span class="vh">Skala</span></th><th scope="col">Sumber</th></tr></thead><tbody>${rows}</tbody></table></div><p>Sumber setiap angka dibuka dari halaman provinsinya.</p><h2>Tahun lain</h2><nav class="yeargrid" aria-label="Tahun lain">${umpYears.map((t) => (t === y ? `<b aria-current="page">${t}</b>` : `<a href="/ump/${t}/">${t}</a>`)).join('')}</nav>${apiBlock(`curl "__ORIGIN__/v1/wages/ump?year=${y}"`)}`,
-      graph: [{ '@type': 'Dataset', name: `Upah Minimum Provinsi ${y}`, description: desc, url: `__ORIGIN__/ump/${y}/`, inLanguage: 'id', temporalCoverage: String(y), creator: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' } }] });
+      graph: [{ '@type': 'Dataset', name: `Upah Minimum Provinsi ${y}`, description: desc, url: `__ORIGIN__/ump/${y}/`, inLanguage: 'id', temporalCoverage: String(y), spatialCoverage: 'Indonesia', creator: [orgLd('Pemerintah provinsi (keputusan gubernur)'), BPS_ORG], publisher: REFNUSA_ORG, license: licenceOf(CAT.wages_ump), isAccessibleForFree: true, distribution: [{ '@type': 'DataDownload', name: 'API JSON', encodingFormat: 'application/json', contentUrl: `__ORIGIN__/v1/wages/ump?year=${y}` }] }] });
   }
   layout({ type: 'ump', ds: 'wages_ump', path: '/ump/', title: 'UMP semua provinsi 1997 sampai 2026: upah minimum provinsi', lastmod: retrieved,
     desc: `Upah minimum provinsi (UMP) ${umpYears[0]} sampai ${umpYears.at(-1)} untuk setiap provinsi, dari keputusan gubernur dan tabel BPS, dengan tautan sumber.`,
@@ -354,7 +354,7 @@ ${faqHtml(qa)}`;
 <div class="table-scroll"><table class="flat"><thead><tr><th scope="col">Periode</th><th scope="col">Lama</th></tr></thead><tbody>${longs.map((r) => `<tr><td>${rng(r)}</td><td>${r.length} hari</td></tr>`).join('')}</tbody></table></div>
 <h2>Dasar hukum</h2><p>${srcLink(h.source_instrument, h.source_url)}. Berlaku sejak ${dateId(h.effective_date)}.</p>
 ${apiBlock(`curl "__ORIGIN__/v1/holidays?year=${y}"`)}${faqHtml(qa)}<h2>Tahun lain</h2><nav class="yeargrid" aria-label="Tahun lain">${[2026, 2027].map((t) => (t === y ? `<b aria-current="page">${t}</b>` : `<a href="/libur-nasional/${t}/">${t}</a>`)).join('')}</nav>`,
-      graph: [{ '@type': 'Dataset', name: `Hari libur nasional dan cuti bersama ${y}`, description: desc, url: `__ORIGIN__/libur-nasional/${y}/`, inLanguage: 'id', temporalCoverage: String(y), isBasedOn: h.source_url, creator: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' } }, faqLd(qa)] });
+      graph: [{ '@type': 'Dataset', name: `Hari libur nasional dan cuti bersama ${y}`, description: desc, url: `__ORIGIN__/libur-nasional/${y}/`, inLanguage: 'id', temporalCoverage: String(y), spatialCoverage: 'Indonesia', isBasedOn: h.source_url, creator: [orgLd('Kementerian Agama', 'https://kemenag.go.id/'), orgLd('Kementerian Ketenagakerjaan', 'https://kemnaker.go.id/'), orgLd('Kementerian PANRB', 'https://www.menpan.go.id/')], publisher: REFNUSA_ORG, license: licenceOf(CAT.holidays), isAccessibleForFree: true, distribution: [{ '@type': 'DataDownload', name: 'API JSON', encodingFormat: 'application/json', contentUrl: `__ORIGIN__/v1/holidays?year=${y}` }] }, faqLd(qa)] });
   }
   layout({ type: 'libur-nasional', ds: 'holidays', path: '/libur-nasional/', lastmod: hols[2026].retrieved, title: 'Libur nasional 2026 dan 2027', desc: 'Daftar hari libur nasional dan cuti bersama 2026 dan 2027 sesuai SKB 3 Menteri, dengan jumlah libur panjang.',
     crumbs: [['Beranda', '/'], ['Libur nasional', '/libur-nasional/']],

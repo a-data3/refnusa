@@ -126,3 +126,11 @@ ${script}</body>
 </html>
 `.replaceAll('—', '-');
 }
+
+// Dataset JSON-LD helpers. Creator = original publisher; license = the source's licence URL when one exists,
+// otherwise our own catalogue page section (#lisensi) that states the source's terms as checked.
+export const orgLd = (name, url) => ({ '@type': 'Organization', name, ...(url ? { url } : {}) });
+export const REFNUSA_ORG = orgLd('Refnusa', '__ORIGIN__/');
+export const BPS_ORG = orgLd('Badan Pusat Statistik', 'https://www.bps.go.id/');
+export const originOf = (u) => { try { return `${new URL(u).origin}/`; } catch { return undefined; } };
+export const licenceOf = (e) => e.licence_url || `__ORIGIN__/data/${e.slug}/#lisensi`;

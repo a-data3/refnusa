@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { esc, dateId, MONTHS, pageHtml } from './shell.mjs';
+import { esc, dateId, MONTHS, pageHtml, orgLd, REFNUSA_ORG, originOf, licenceOf } from './shell.mjs';
 import { xlsx } from './xlsx.mjs';
 import { STORIES } from './build-stories.mjs';
 
@@ -101,12 +101,12 @@ export async function build({ db, origin, out, today }) {
     const exts = ['csv', 'json', 'xlsx'];
     const ld = {
       '@type': 'Dataset', name: r.title, description: e.description, url, identifier: r.dataset, keywords: e.keywords, inLanguage: 'id', isAccessibleForFree: true,
-      creator: { '@type': 'Organization', name: r.publisher }, isBasedOn: r.source_url, temporalCoverage: cover, spatialCoverage: { '@type': 'Place', name: 'Indonesia' },
+      creator: orgLd(r.publisher, originOf(r.source_url)), publisher: REFNUSA_ORG, isBasedOn: r.source_url, temporalCoverage: cover, spatialCoverage: { '@type': 'Place', name: 'Indonesia' },
       dateModified: r.last_checked, includedInDataCatalog: { '@type': 'DataCatalog', name: 'Katalog data Refnusa', url: `${origin}/data/` },
-      ...(e.licence_url ? { license: e.licence_url } : {}),
+      license: licenceOf(e),
       ...(fl.length ? { distribution: fl.flatMap((f) => exts.map((x) => ({ '@type': 'DataDownload', name: `${f.name}.${x}`, encodingFormat: MIME[x], contentUrl: `${origin}/data/${f.name}.${x}`, contentSize: `${f.bytes[x]} B` }))) } : {})
     };
-    hubGraphItems.push({ '@type': 'Dataset', name: r.title, url });
+    hubGraphItems.push({ '@type': 'Dataset', name: r.title, description: e.description, url, creator: ld.creator, license: ld.license, isAccessibleForFree: true });
     const first = fl[0];
     const preview = first ? `<h2>Contoh data</h2><p class="muted">10 baris pertama dari ${nf.format(first.total)} baris${Object.keys(first.constants).length ? '; kolom yang nilainya sama di semua baris ada di tabel "Sumber" pada unduhan' : ''}.</p><div class="table-scroll"><table class="flat"><thead><tr>${first.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${first.preview.map((row) => `<tr>${row.map((v) => `<td${typeof v === 'number' ? ' class="num"' : ''}>${esc(cut(v, 120))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
     const downloads = fl.length ? `<h2>Unduh</h2><div class="table-scroll"><table class="flat"><thead><tr><th scope="col">Berkas</th><th scope="col" class="num">Baris</th><th scope="col">Format</th></tr></thead><tbody>${fl.map((f) => `<tr><td><code>${esc(f.name)}</code></td><td class="num">${nf.format(f.total)}</td><td>${exts.map((x) => `<a href="/data/${f.name}.${x}" download>${x.toUpperCase()}</a> <span class="muted">${size(f.bytes[x])}</span>`).join(' &nbsp; ')}</td></tr>`).join('')}</tbody></table></div><p class="muted">CSV memakai koma, UTF-8. Buka berkas XLSX bila Excel Anda memakai titik koma sebagai pemisah. Sel yang diawali tanda rumus diberi awalan petik.</p>` : '<h2>Unduh</h2><p>Dataset ini dihitung saat diminta, jadi tidak ada berkas unduhan. Gunakan API di bawah.</p>';
@@ -115,7 +115,7 @@ export async function build({ db, origin, out, today }) {
     const talesHtml = tales.length ? `<h2>Sorotan data</h2><ul>${tales.map((x) => `<li><a href="${x.path}">${esc(x.title)}</a></li>`).join('')}</ul>` : '';
     const rel = e.hub ? `<h2>Halaman terkait</h2><p><a href="${e.hub}">Lihat halaman ${esc(r.title)}</a> atau kembali ke <a href="/data/">katalog data</a>.</p>` : '<p><a href="/data/">Kembali ke katalog data</a>.</p>';
     const body = `<h1>${esc(r.title)}</h1><p class="lead">${esc(e.description)}</p>
-<dl class="ui-card hl-facts" aria-label="Fakta dataset"><div><dt>Penerbit</dt><dd>${esc(r.publisher)} (${src(r)})</dd></div><div><dt>Lisensi</dt><dd>${esc(r.licence)}</dd></div><div><dt>Periode data</dt><dd>${esc(period(r))}</dd></div><div><dt>Terakhir dicek</dt><dd>${dateId(r.last_checked)}, ${age(r)}</dd></div><div><dt>Pembaruan</dt><dd>${CADENCE[r.cadence]}. ${esc(r.cadence_note)}</dd></div>${r.source_instrument ? `<div><dt>Dasar${r.effective_date ? ' dan berlaku sejak' : ''}</dt><dd>${esc(r.source_instrument)}${r.effective_date ? `, ${fmt(r.effective_date)}` : ''}</dd></div>` : ''}<div><dt>Jumlah baris</dt><dd>${nf.format(r.row_count)}</dd></div><div><dt>Status</dt><dd>${tag(r)}</dd></div></dl>
+<dl class="ui-card hl-facts" aria-label="Fakta dataset"><div><dt>Penerbit</dt><dd>${esc(r.publisher)} (${src(r)})</dd></div><div id="lisensi"><dt>Lisensi</dt><dd>${esc(r.licence)}</dd></div><div><dt>Periode data</dt><dd>${esc(period(r))}</dd></div><div><dt>Terakhir dicek</dt><dd>${dateId(r.last_checked)}, ${age(r)}</dd></div><div><dt>Pembaruan</dt><dd>${CADENCE[r.cadence]}. ${esc(r.cadence_note)}</dd></div>${r.source_instrument ? `<div><dt>Dasar${r.effective_date ? ' dan berlaku sejak' : ''}</dt><dd>${esc(r.source_instrument)}${r.effective_date ? `, ${fmt(r.effective_date)}` : ''}</dd></div>` : ''}<div><dt>Jumlah baris</dt><dd>${nf.format(r.row_count)}</dd></div><div><dt>Status</dt><dd>${tag(r)}</dd></div></dl>
 <h2>Catatan</h2><p>${esc(r.caveat)}</p>
 <h2>Bila data belum ada</h2><p>${esc(r.fallback)}</p>
 ${preview}${downloads}

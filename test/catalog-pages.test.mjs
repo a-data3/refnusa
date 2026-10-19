@@ -30,7 +30,7 @@ test('each dataset page has Dataset JSON-LD, a licence line, a source link, a ca
     assert.ok(ld, id);
     assert.ok(ld.name && ld.description.length >= 50 && ld.url && ld.temporalCoverage && ld.isAccessibleForFree === true, id);
     assert.equal(ld.url, `https://example.test/data/${e.slug}/`);
-    assert.equal(Boolean(ld.license), Boolean(e.licence_url), `${id} license only when the publisher names one`);
+    assert.equal(ld.license, e.licence_url || `https://example.test/data/${e.slug}/#lisensi`, `${id} license is the publisher URL, else our own #lisensi section`);
     assert.equal((ld.distribution ?? []).length, e.downloads.length * 3, id);
     for (const d of ld.distribution ?? []) assert.ok(existsSync(join(TEST_SITE, new URL(d.contentUrl).pathname)), d.contentUrl);
     assert.match(html, /<dt>Lisensi<\/dt><dd>[^<]{10,}/, id);
