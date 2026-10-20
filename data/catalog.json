@@ -642,5 +642,39 @@
       }
     ],
     "hub": null
+  },
+  "faostat_idn": {
+    "slug": "fao-indonesia",
+    "title": "FAOSTAT Indonesia: ketahanan pangan dan neraca pangan",
+    "description": "49 deret FAOSTAT untuk Indonesia: prevalensi kekurangan gizi, kerawanan pangan, kecukupan energi dan protein, serta pasokan beras, gandum, jagung, singkong, gula, minyak nabati, kedelai, ayam, telur dan ikan, dari berkas massal FAO yang diunduh pada 20 Oktober 2026. Memakai metodologi dan perkiraan penduduk FAO, jadi tidak sebanding dengan angka BPS.",
+    "keywords": [
+      "FAOSTAT",
+      "kekurangan gizi",
+      "neraca pangan",
+      "ketahanan pangan",
+      "pasokan beras"
+    ],
+    "publisher": "Food and Agriculture Organization of the United Nations (FAO), FAOSTAT",
+    "source_url": "https://www.fao.org/faostat/en/#data/FS",
+    "source_label": "Sumber resmi",
+    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), dengan ketentuan penggunaan basis data statistik FAO. Cantumkan FAO sebagai penerbit.",
+    "licence_url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/",
+    "cadence": "yearly",
+    "cadence_note": "FAO memperbarui indikator ketahanan pangan sekali setahun (terakhir 21 Juli 2026) dan neraca pangan sekali setahun (terakhir 28 Oktober 2025); Refnusa mengunduh ulang berkas massal secara manual.",
+    "max_age_days": 400,
+    "next_expected": null,
+    "fallback": "Tahun yang tidak dilaporkan FAO dibiarkan kosong, tidak diisi. Bila deret yang diminta tidak ada, API menjawab 404 dan daftar deret.",
+    "caveat": "Metodologi FAO berbeda dari BPS; jangan dicampur. Indikator ketahanan pangan adalah rata-rata tiga tahun. Flag FAO: A resmi, E perkiraan, X pihak lain.",
+    "files": [
+      "faostat-idn.json"
+    ],
+    "checked": null,
+    "downloads": [
+      {
+        "table": "faostat_idn",
+        "file": "fao-indonesia"
+      }
+    ],
+    "hub": null
   }
 }

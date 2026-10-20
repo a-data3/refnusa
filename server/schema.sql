@@ -283,3 +283,14 @@ CREATE TABLE stats (
   PRIMARY KEY (indicator, period, region_code)
 ) WITHOUT ROWID;
 CREATE INDEX idx_stats_region ON stats(indicator, region_code);
+CREATE TABLE faostat_idn (
+  series TEXT NOT NULL,
+  source TEXT NOT NULL,
+  item TEXT NOT NULL,
+  element TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  period TEXT NOT NULL,
+  value REAL NOT NULL,
+  flag TEXT NOT NULL,
+  PRIMARY KEY (series, period)
+) WITHOUT ROWID;
