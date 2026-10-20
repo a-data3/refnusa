@@ -56,6 +56,8 @@ td.dn { color: var(--danger); }
 .ch-txt { fill: var(--text-muted); font: 400 13px var(--font-text); }
 .ch-area { fill: var(--primary); fill-opacity: .1; }
 .ch-line { stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.ch-nat { stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 6 5; }
+.ch-zero { stroke: var(--text-muted); stroke-width: 1; }
 .ch-pt { fill: var(--surface); stroke: var(--primary); stroke-width: 2; }
 .ch-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 .ch-val { fill: var(--text); font: 700 15px var(--font-display); }

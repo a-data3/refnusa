@@ -379,6 +379,34 @@ async function renderFood(root) {
   draw(); watchResize(host, draw);
 }
 
+// ---------- 3b. inflation ----------
+const INFL_DEFAULT = ['31', '32', '35'];
+const INFL = { inflation_yoy: ['Tahunan (YoY)', 'Inflasi tahunan (year on year)', '%'], inflation_mom: ['Bulanan (MtM)', 'Inflasi bulanan (month to month)', '%'], cpi: ['IHK', 'Indeks Harga Konsumen, 2022=100', ''] };
+async function renderInflation(root) {
+  const provs = await provinces();
+  const ind = INFL[state.get('i', 'inflation_yoy')] ? state.get('i', 'inflation_yoy') : 'inflation_yoy';
+  const [btn, longName, suf] = INFL[ind];
+  const codes = codeList(state.get('ip', INFL_DEFAULT.join(',')));
+  const all = ['00', ...codes];
+  const res = await Promise.all(all.map((c) => api(`/v1/stats/series?indicator=${ind}&region_code=${c}`)));
+  const t = (period) => { const [y, m] = period.split('-').map(Number); return y + (m - 1) / 12; };
+  const series = all.map((c, i) => ({ name: c === '00' ? 'Indonesia' : provs.find((p) => p.code === c)?.name ?? c, cls: c === '00' ? 'sm' : `s${i - 1}`, dash: c === '00', pts: (res[i]?.series ?? []).map((r) => [t(r.period), r.value]), rows: res[i]?.series ?? [] }));
+  const periods = [...new Set(series.flatMap((x) => x.rows.map((r) => r.period)))].sort();
+  const fmt = (v) => (ind === 'cpi' ? Number(v).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : pct(v, 2));
+  const controls = h('div', { class: 'controls' }, seg('Ukuran', Object.entries(INFL).map(([k, v]) => [k, v[0]]), ind, (v) => { state.set({ i: v }); renderInflation(root); }),
+    picker(provs, codes, (c) => { state.set({ ip: c.join(',') || 'none' }); renderInflation(root); }, 'provinsi'));
+  const dt = dataTable([{ t: 'Bulan' }, ...series.map((x) => ({ t: x.name, num: true }))], periods.slice().reverse().map((p) => [p, ...series.map((x) => { const r = x.rows.find((q) => q.period === p); return r ? fmt(r.value) : '-'; })]), `${longName}, per bulan`);
+  const host = view(root, {
+    title: 'Inflasi dan IHK per provinsi',
+    desc: `${longName}, Januari 2024 sampai ${MONTHS[Number(periods.at(-1).slice(5)) - 1]} ${periods.at(-1).slice(0, 4)}. Garis putus-putus adalah angka nasional; pilih sampai lima provinsi untuk dibandingkan. Tahun dasar 2022=100.`,
+    controls, chart: { legend: legend(series.map((x) => ({ name: x.name, cls: x.cls, dash: x.dash }))) }, table: dt,
+    source: ['Sumber: Badan Pusat Statistik, tabel Inflasi dan IHK 38 provinsi (WebAPI, variabel 2262, 2263 dan 2261), dibaca 20 Oktober 2026. Diperbarui manual setiap bulan.'],
+    call: `GET /v1/stats/series?indicator=${ind}&region_code=${codes[0] ?? '00'}`,
+  });
+  const draw = () => lineChart(host, { series, label: `Grafik garis ${longName.toLowerCase()} per provinsi`, xfmt: (v) => String(Math.round(v)), yfmt: (v) => (ind === 'cpi' ? String(v) : `${String(v).replace('.', ',')}${suf}`), zero: ind !== 'cpi', tipTitle: (x) => { const y = Math.floor(x + 1e-6), m = Math.round((x - y) * 12); return `${MONTHS[m]} ${y}`; }, tipValue: (v) => fmt(v) });
+  draw(); watchResize(host, draw);
+}
+
 // ---------- 4. PPh 21 TER ----------
 const terAll = () => api('/v1/tax/pph21-ter/brackets');
 async function renderTer(root) {
@@ -490,7 +518,7 @@ async function renderFees(root) {
 }
 
 // ---------- shell ----------
-const DATASETS = [['ump', 'UMP', renderUmp], ['umk', 'UMK', renderUmk], ['pangan', 'Harga pangan', renderFood], ['ter', 'PPh 21 TER', renderTer], ['bpjs', 'BPJS', renderBpjs], ['libur', 'Hari libur', renderHolidays], ['biaya', 'BBM dan paspor', renderFees]];
+const DATASETS = [['ump', 'UMP', renderUmp], ['umk', 'UMK', renderUmk], ['pangan', 'Harga pangan', renderFood], ['inflasi', 'Inflasi', renderInflation], ['ter', 'PPh 21 TER', renderTer], ['bpjs', 'BPJS', renderBpjs], ['libur', 'Hari libur', renderHolidays], ['biaya', 'BBM dan paspor', renderFees]];
 let ro, roTimer;
 function watchResize(host, draw) {
   ro?.disconnect();

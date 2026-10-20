@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageHtml, esc, rp, dateId } from './shell.mjs';
 import { lineChart } from './build-pages.mjs';
+import * as infl from './build-inflation.mjs';
 import { unitsFor, timesFor, COMPARE_CAVEAT } from '../site/purchasing.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -16,7 +17,9 @@ export const STORIES = [
   { path: '/sorotan/kenaikan-ump-1997-2026/', title: 'Kenaikan UMP 1997 sampai 2026', uses: ['wages_ump'] },
   { path: '/sorotan/harga-beras-per-provinsi/', title: 'Harga beras per provinsi', uses: ['food_prices'] },
   { path: '/sorotan/daya-beli-ump-2026/', title: 'Daya beli UMP 2026', uses: ['wages_ump', 'food_prices', 'stats'] },
-  { path: '/sorotan/selisih-umk-dalam-provinsi-2026/', title: 'Selisih UMK dalam satu provinsi, 2026', uses: ['wages_umk'] }
+  { path: '/sorotan/selisih-umk-dalam-provinsi-2026/', title: 'Selisih UMK dalam satu provinsi, 2026', uses: ['wages_umk'] },
+  // The path and title follow the newest month in data/bps-inflation.tsv, so a monthly refresh moves the story without editing this file.
+  { path: `/sorotan/inflasi-${infl.latestPeriod()}/`, title: `Inflasi Indonesia ${infl.label(infl.latestPeriod())}`, uses: ['stats'], published: '2026-10-20' }
 ];
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ALIAS = { 'Daerah Khusus Ibukota Jakarta': 'DKI Jakarta', 'Daerah Istimewa Yogyakarta': 'DI Yogyakarta' };
@@ -173,6 +176,40 @@ ${apiBlock('curl "__ORIGIN__/v1/wages/umk?year=2026"')}`;
     add({ path: '/sorotan/selisih-umk-dalam-provinsi-2026/', title: 'Selisih UMK dalam satu provinsi, 2026', desc: `Selisih UMK 2026 tertinggi dan terendah di ${rows.length} provinsi, terbesar ${rp(big.gap)} per bulan di ${big.name}.`, body, dataDate: PUBLISHED, hub: `Selisih terbesar ${rp(big.gap)} per bulan, di ${big.name}.` });
   }
 
+  /* ---- 6. Inflasi bulan terbaru ---- */
+  {
+    const d = infl.load(db), P = d.latest, first = d.periods[0], yoy = (c, p = P) => d.get('inflation_yoy', c, p);
+    const path = `/sorotan/inflasi-${P}/`;
+    if (STORIES.at(-1).path !== path) throw new Error(`STORIES is out of date for ${path}`);
+    const prov = d.provinces.map((p) => ({ ...p, v: yoy(p.code), mom: d.get('inflation_mom', p.code, P) })).sort((a, b) => b.v - a.v || a.name.localeCompare(b.name));
+    const hi = prov[0], lo = prov.at(-1), hi5 = prov.slice(0, 5), lo5 = prov.slice(-5).reverse();
+    const nat = yoy('00'), natMom = d.get('inflation_mom', '00', P), natYtd = d.get('inflation_ytd', '00', P);
+    const ser = d.periods.map((p) => ({ p, v: yoy('00', p) }));
+    const peak = ser.reduce((a, b) => (b.v > a.v ? b : a)), low = ser.reduce((a, b) => (b.v < a.v ? b : a));
+    const yearAgo = ser.find((s) => s.p === `${Number(P.slice(0, 4)) - 1}${P.slice(4)}`);
+    const above = prov.filter((p) => p.v > nat).length, neg = prov.filter((p) => p.v < 0);
+    const max = Math.max(...prov.map((p) => p.v));
+    const pcs = infl.pc, lab = infl.label;
+    const cpiF = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const body = `<h1>Inflasi Indonesia ${lab(P)}</h1>
+<p class="lead">Inflasi tahunan Indonesia ${lab(P)} sebesar ${pcs(nat)}, dengan ${pcs(natMom)} dari bulan sebelumnya. Yang tertinggi di ${esc(hi.name)} (${pcs(hi.v)}) dan yang terendah di ${esc(lo.name)} (${pcs(lo.v)}); ${above} dari ${prov.length} provinsi berada di atas angka nasional.</p>
+${figs(fig('Nasional, tahunan', pcs(nat), `${lab(P)}, year on year`), fig('Nasional, bulanan', pcs(natMom), `${lab(P)}, month to month`), fig('Tertinggi', pcs(hi.v), esc(hi.name)), fig('Terendah', pcs(lo.v), esc(lo.name)))}
+<h2>Arah inflasi nasional</h2>
+<p>Inflasi tahunan nasional bergerak dari ${pcs(ser[0].v)} pada ${lab(first)} ke ${pcs(nat)} pada ${lab(P)}. Puncaknya ${pcs(peak.v)} pada ${lab(peak.p)}, titik terendahnya ${pcs(low.v)} pada ${lab(low.p)}${yearAgo ? `, dan setahun sebelumnya ${pcs(yearAgo.v)}` : ''}. Sejak Desember ${Number(P.slice(0, 4)) - 1} harga naik ${pcs(natYtd)} (year to date).</p>
+${infl.monthChart({ pts: ser.map((s) => [s.p, s.v]), aria: `Grafik inflasi tahunan nasional ${lab(first)} sampai ${lab(P)}: dari ${pcs(ser[0].v)} ke ${pcs(nat)}` })}
+<details><summary>Tabel inflasi nasional per bulan</summary>${table([['Bulan'], ['Tahunan (YoY)', 'num'], ['Bulanan (MtM)', 'num'], ['IHK', 'num']], [...d.periods].reverse().map((p) => `<tr><td>${lab(p)}</td><td class="num">${pcs(yoy('00', p))}</td><td class="num">${pcs(d.get('inflation_mom', '00', p))}</td><td class="num">${cpiF.format(d.get('cpi', '00', p))}</td></tr>`))}</details>
+<h2>Lima provinsi tertinggi dan terendah</h2>
+${table([['Peringkat', 'num'], ['Provinsi'], ['Tahunan (YoY)', 'num'], ['Bulanan (MtM)', 'num']], [...hi5.map((p, i) => `<tr><td class="num">${i + 1}</td><td><a href="/inflasi/${p.slug}/">${esc(p.name)}</a></td><td class="num">${pcs(p.v)}</td><td class="num">${pcs(p.mom)}</td></tr>`), ...lo5.map((p, i) => `<tr><td class="num">${prov.length - i}</td><td><a href="/inflasi/${p.slug}/">${esc(p.name)}</a></td><td class="num">${pcs(p.v)}</td><td class="num">${pcs(p.mom)}</td></tr>`)])}
+<h2>Semua ${prov.length} provinsi</h2>
+${table([['Peringkat', 'num'], ['Provinsi'], ['Tahunan (YoY)', 'num'], ['Skala'], ['Selisih dari nasional', 'num']], prov.map((p, i) => `<tr><td class="num">${i + 1}</td><td><a href="/inflasi/${p.slug}/">${esc(p.name)}</a></td><td class="num">${pcs(p.v)}</td>${bar(Math.max(p.v, 0), max)}<td class="num">${p.v - nat > 0 ? '+' : p.v - nat < 0 ? '-' : ''}${infl.pc(Math.abs(p.v - nat)).replace('%', '')} poin</td></tr>`))}
+${method('Angka tahunan (year on year) adalah perubahan Indeks Harga Konsumen (IHK) dibanding bulan yang sama setahun sebelumnya; angka bulanan dibanding bulan sebelumnya; year to date dibanding Desember tahun lalu. Semuanya angka BPS yang kami salin tanpa diolah. Peringkat mengurutkan provinsi dari inflasi tahunan tertinggi; selisih dari nasional adalah angka provinsi dikurangi angka nasional BPS, dalam poin persentase. Yang kami hitung sendiri hanya peringkat, jumlah provinsi di atas nasional, serta puncak dan titik terendah dalam deret.')}
+${notes(esc(infl.NOTE), 'Angka provinsi mencerminkan keranjang konsumsi provinsi itu sendiri, jadi inflasi tinggi di satu provinsi tidak berarti harga di sana paling mahal.', `Angka nasional adalah baris INDONESIA dari BPS, bukan rata-rata provinsi. ${neg.length ? `Ada ${neg.length} provinsi dengan inflasi tahunan negatif (deflasi) pada ${lab(P)}.` : 'Tidak ada provinsi dengan deflasi tahunan pada bulan ini.'}`, esc(caveat('stats')))}
+<h2>Sumber resmi</h2><ul>${sourceItem('stats')}<li>Variabel 2262, 2263, 2387 dan 2261 pada WebAPI BPS, dibaca 20 Oktober 2026.</li></ul>
+<p>Lihat juga <a href="/inflasi/">inflasi per provinsi</a>, <a href="/peta.html#stat/inflation_yoy/${P}">peta inflasi</a> dan <a href="/grafik.html#d=inflasi">grafik inflasi</a>.</p>
+${apiBlock('curl "__ORIGIN__/v1/stats/values?indicator=inflation_yoy"')}`;
+    add({ path, title: `Inflasi Indonesia ${lab(P)}`, desc: `Inflasi tahunan nasional ${lab(P)} sebesar ${pcs(nat)}; ${hi.name} tertinggi (${pcs(hi.v)}) dan ${lo.name} terendah (${pcs(lo.v)}). Tren ${lab(first)} sampai ${lab(P)} dengan sumber BPS.`, body, dataDate: '2026-10-20', published: '2026-10-20', hub: `Nasional ${pcs(nat)}; tertinggi ${hi.name} ${pcs(hi.v)}, terendah ${lo.name} ${pcs(lo.v)}.` });
+  }
+
   /* ---- write ---- */
   const write = (path, html) => { const file = join(out, path, 'index.html'); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html.replaceAll('__ORIGIN__', origin)); };
   const crumbs = (s) => [['Beranda', '/'], ['Sorotan data', '/sorotan/'], ...(s ? [[s.title, s.path]] : [])];
@@ -180,15 +217,15 @@ ${apiBlock('curl "__ORIGIN__/v1/wages/umk?year=2026"')}`;
     const meta = STORIES.find((x) => x.path === s.path);
     if (meta?.title !== s.title) throw new Error(`STORIES is out of date for ${s.path}`);
     s.body = s.body.replace('<h2>Ambil lewat API</h2>', `<h2>Data yang dipakai</h2><p>${meta.uses.map((id) => `<a href="/data/${CATALOG[id].slug}/">${esc(CATALOG[id].title)}</a>`).join(', ')}. Semua dataset ada di <a href="/data/">katalog data</a>.</p><h2>Ambil lewat API</h2>`);
-    const modified = s.dataDate > PUBLISHED ? s.dataDate : PUBLISHED;
-    const article = { '@type': 'Article', headline: s.title, description: s.desc, inLanguage: 'id', datePublished: PUBLISHED, dateModified: modified, mainEntityOfPage: `__ORIGIN__${s.path}`, author: { '@type': 'Organization', name: 'Refnusa' }, publisher: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' } };
+    const modified = s.dataDate > (s.published ?? PUBLISHED) ? s.dataDate : (s.published ?? PUBLISHED);
+    const article = { '@type': 'Article', headline: s.title, description: s.desc, inLanguage: 'id', datePublished: s.published ?? PUBLISHED, dateModified: modified, mainEntityOfPage: `__ORIGIN__${s.path}`, author: { '@type': 'Organization', name: 'Refnusa' }, publisher: { '@type': 'Organization', name: 'Refnusa', url: '__ORIGIN__/' } };
     s.html = pageHtml({ path: s.path, title: `${s.title} | Refnusa`, desc: s.desc, crumbs: crumbs(s), body: s.body, graph: [article], head: '<link rel="stylesheet" href="/sorotan.css">' });
     write(s.path, s.html);
   }
   const hubBody = `<h1>Sorotan data</h1>
-<p class="lead">Lima temuan dari data resmi di Refnusa: upah minimum, harga pangan dan garis kemiskinan. Setiap angka punya sumber, cara hitung dan catatan keterbatasannya.</p>
+<p class="lead">Enam temuan dari data resmi di Refnusa: upah minimum, harga pangan, garis kemiskinan dan inflasi. Setiap angka punya sumber, cara hitung dan catatan keterbatasannya.</p>
 <div class="rels">${stories.map((s) => `<a class="ui-card rel" href="${s.path}"><span class="label">Sorotan</span><b>${esc(s.title)}</b><span class="muted">${esc(s.hub)}</span></a>`).join('')}</div>
 <p>Data lengkapnya tersedia di <a href="/data/">katalog data</a>, <a href="/ump/">UMP</a>, <a href="/umk/">UMK</a> dan <a href="/peta.html">peta upah</a>.</p>`;
-  write('/sorotan/', pageHtml({ path: '/sorotan/', title: 'Sorotan data | Refnusa', desc: 'Lima temuan dari data upah minimum, harga pangan dan garis kemiskinan, dengan cara hitung dan sumber resmi.', crumbs: crumbs(), body: hubBody, graph: [{ '@type': 'CollectionPage', name: 'Sorotan data', inLanguage: 'id', url: '__ORIGIN__/sorotan/' }], head: '<link rel="stylesheet" href="/sorotan.css">' }));
+  write('/sorotan/', pageHtml({ path: '/sorotan/', title: 'Sorotan data | Refnusa', desc: 'Enam temuan dari data upah minimum, harga pangan, garis kemiskinan dan inflasi, dengan cara hitung dan sumber resmi.', crumbs: crumbs(), body: hubBody, graph: [{ '@type': 'CollectionPage', name: 'Sorotan data', inLanguage: 'id', url: '__ORIGIN__/sorotan/' }], head: '<link rel="stylesheet" href="/sorotan.css">' }));
   return { sorotan: [{ loc: `${origin}/sorotan/`, lastmod: today }, ...stories.map((s) => ({ loc: `${origin}${s.path}`, lastmod: s.dataDate > PUBLISHED ? s.dataDate : PUBLISHED }))] };
 }

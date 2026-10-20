@@ -613,12 +613,14 @@
   "stats": {
     "slug": "statistik-wilayah-bps",
     "title": "Statistik wilayah BPS",
-    "description": "16 indikator BPS per wilayah: pengangguran, kemiskinan, garis kemiskinan, IPM, upah dan pendapatan, penduduk, PDRB per kapita dan harapan hidup, dari tabel yang dibaca pada 12 Oktober 2026.",
+    "description": "21 indikator BPS per wilayah: pengangguran, kemiskinan, garis kemiskinan, IPM, upah dan pendapatan, penduduk, PDRB per kapita, harapan hidup, serta inflasi bulanan dan IHK (2022=100) 38 provinsi dan 149 kota IHK sejak Januari 2024. Tabel dibaca pada 12 Oktober 2026, inflasi dari WebAPI BPS pada 20 Oktober 2026.",
     "keywords": [
       "statistik BPS",
       "tingkat pengangguran",
       "garis kemiskinan",
-      "IPM"
+      "IPM",
+      "inflasi",
+      "IHK"
     ],
     "publisher": "Badan Pusat Statistik (BPS)",
     "source_url": "https://www.bps.go.id/id/statistics-table",
@@ -626,13 +628,14 @@
     "licence": "Halaman pengembang BPS yang tersimpan tidak memuat pernyataan lisensi atau ketentuan penggunaan, dan ketentuan pusat tidak ditemukan (dicek 14 Oktober 2026). Cuplikan hasil pencarian untuk halaman ketentuan BPS daerah menyebut konten bebas dipakai dengan mencantumkan BPS, tetapi halaman itu belum dibuka.",
     "licence_url": null,
     "cadence": "on_issue",
-    "cadence_note": "BPS memperbarui tiap indikator pada jadwalnya sendiri; Refnusa membaca ulang tabel secara manual.",
-    "max_age_days": 200,
+    "cadence_note": "BPS memperbarui tiap indikator pada jadwalnya sendiri; Refnusa membaca ulang tabel secara manual. Inflasi dan IHK: diperbarui manual setiap bulan, setelah BPS merilis angka bulan itu pada awal bulan berikutnya.",
+    "max_age_days": 60,
     "next_expected": null,
     "fallback": "Periode atau wilayah yang BPS tidak laporkan dibiarkan kosong, tidak diisi.",
-    "caveat": "Cakupan dan periode berbeda per indikator; angka nasional memakai kode wilayah 00. Nilai ditulis seperti di halaman BPS.",
+    "caveat": "Periode berbeda per indikator; nasional = kode 00. Inflasi dan IHK bulanan, 2022=100, mulai Januari 2024; Kota Jakarta hanya di angka provinsi.",
     "files": [
-      "bps-indicators.json"
+      "bps-indicators.json",
+      "bps-inflation-indicators.json"
     ],
     "checked": null,
     "downloads": [

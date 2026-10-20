@@ -342,5 +342,13 @@
     "recorded_at": "2026-10-14",
     "summary": "get_food_prices_latest without market now reads the latest daily snapshot: one row per province and commodity, the traditional-market price when it exists, otherwise the modern-market price; each row names its market. Pass market to get one market only.",
     "summary_id": "Snapshot harian terbaru kini jadi bawaan: get_food_prices_latest tanpa parameter market mengembalikan satu baris per provinsi dan komoditas, yaitu harga pasar tradisional bila ada dan pasar modern bila tidak, dan tiap baris menyebut pasarnya. Isi parameter market untuk satu pasar saja."
+  },
+  {
+    "dataset": "stats",
+    "source_instrument": "Badan Pusat Statistik, WebAPI domain 0000, variables 2262, 2263, 2387, 2261 and 2249 (inflation and consumer price index, 2022=100)",
+    "effective_date": "2026-10-01",
+    "recorded_at": "2026-10-20",
+    "summary": "Added 5 monthly inflation indicators, January 2024 to September 2026 (9,999 values): month-to-month, year-on-year and year-to-date inflation and the CPI for 38 provinces plus the national row, and year-on-year inflation for 149 kabupaten/kota CPI cities. The CPI levels agree with the three inflation series within rounding. Refreshed by hand every month. The March 2026 poverty line was already held and matched the WebAPI table.",
+    "summary_id": "Menambah 5 indikator inflasi bulanan Januari 2024 sampai September 2026 (9.999 nilai): inflasi bulanan, tahunan dan tahun kalender serta IHK untuk 38 provinsi dan angka nasional, ditambah inflasi tahunan 149 kota IHK tingkat kabupaten/kota. Angka IHK sesuai dengan ketiga deret inflasi dalam batas pembulatan. Diperbarui manual setiap bulan. Garis kemiskinan Maret 2026 sudah ada dan cocok dengan tabel WebAPI."
   }
 ]
