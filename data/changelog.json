@@ -342,5 +342,13 @@
     "recorded_at": "2026-10-14",
     "summary": "get_food_prices_latest without market now reads the latest daily snapshot: one row per province and commodity, the traditional-market price when it exists, otherwise the modern-market price; each row names its market. Pass market to get one market only.",
     "summary_id": "Snapshot harian terbaru kini jadi bawaan: get_food_prices_latest tanpa parameter market mengembalikan satu baris per provinsi dan komoditas, yaitu harga pasar tradisional bila ada dan pasar modern bila tidak, dan tiap baris menyebut pasarnya. Isi parameter market untuk satu pasar saja."
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "BPS provincial-office tables 1200-188 (Sumatera Utara), 2100-427 (Kepulauan Riau), 3300-708 (Jawa Tengah), 3600-491 (Banten), 5300-1419 (Nusa Tenggara Timur), 1800-687 (Lampung), 3400-272 (DI Yogyakarta), read through the BPS WebAPI",
+    "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-21",
+    "summary": "Added 971 kabupaten/kota minimum wage (UMK) rows from seven BPS provincial tables: 937 history rows (Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 without 2019, Lampung 2017-2025, DI Yogyakarta 2016-2025) and 34 UMK 2026 rows (Nusa Tenggara Timur 22, Lampung 12) that have no decree row yet. A decree or portal row always wins over a BPS row. BPS prints one amount per year without a decree number or effective date. UMK 2026 now covers 162 of 514 kabupaten/kota (was 128).",
+    "summary_id": "Menambah 971 baris UMK kabupaten/kota dari tujuh tabel BPS provinsi: 937 baris riwayat (Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 tanpa 2019, Lampung 2017-2025, DI Yogyakarta 2016-2025) dan 34 baris UMK 2026 (Nusa Tenggara Timur 22, Lampung 12) yang belum punya baris keputusan. Baris keputusan atau portal selalu menang atas baris BPS. BPS mencetak satu angka per tahun tanpa nomor keputusan atau tanggal berlaku. Cakupan UMK 2026 kini 162 dari 514 kabupaten/kota (sebelumnya 128)."
   }
 ]

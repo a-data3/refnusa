@@ -5,6 +5,8 @@
 //
 // UMP: BPS yearly tables (table 220 for 1997-2020, table 2824 for 2021-2026). 2017 and Jawa Barat 2016 come
 // from the committed data/ump-yearbook-2018.csv (BPS Statistik Indonesia 2018, Tabel 3.2.23, hlm. 129).
+// UMK: BPS provincial-office tables (data/umk-bps-tables.csv, written by scripts/extract-bps-umk.mjs from the saved
+// WebAPI responses, key-free) fill the region-years no decree or portal row covers; BPS 2026 rows go to data/umk-2026.json.
 // UMK: governor decrees saved as .go.id PDFs; each row's digits were checked against the PDF text or
 // the rendered page image (see HANDOVER/verify-wage-history.md).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -126,7 +128,7 @@ export function buildUmk() {
   for (const r of parseCsv(read(`${dir}/umk-history-rows-2.csv`))) raw.push({ prov: r[1], year: +r[0], name: r[2], amt: r[3], url: r[5] });
   // rows-3 has unquoted commas inside the decree text: the amount is field 3, the URL is second from last.
   for (const r of parseCsv(read(`${dir}/umk-history-rows-3.csv`))) raw.push({ prov: r[1], year: +r[0], name: r[2], amt: r[3], url: r[r.length - 2] });
-  const existing = new Map(json(`${ROOT}data/umk-2026.json`).rows.map((r) => [r.regency_code, r.amount_idr]));
+  const existing = new Map(json(`${ROOT}data/umk-2026.json`).rows.filter((r) => !/^BPS table/.test(r.source_instrument)).map((r) => [r.regency_code, r.amount_idr]));
   const out = new Map(), dropped = [], disagreements = [];
   for (const r of raw) {
     const k = `${r.prov}|${r.year}`;
@@ -169,8 +171,78 @@ export function buildUmk() {
     const dropFile = `${SRC}/opendata/verified-umk-dropped.csv`;
     if (existsSync(dropFile)) for (const r of parseCsv(read(dropFile), 4)) dropped.push({ prov: r[0], year: r[1], amt: r[2], file: r[3], reason: r[4] });
   }
+  // BPS provincial-office tables fill what decrees and portals do not cover (data/umk-bps-tables.csv, from scripts/extract-bps-umk.mjs).
+  const bps = bpsFill(out, existing, dropped);
   const rows = [...out.values()].sort((a, b) => a.regency_code.localeCompare(b.regency_code) || a.year - b.year);
-  return { rows, dropped, disagreements };
+  return { rows, dropped, disagreements, bps_overlap: bps.overlap, bps2026: bps.rows2026 };
+}
+
+
+/* ---------------- UMK from BPS provincial tables ---------------- */
+const bpsT = (id, pc, host, title) => [id, { pc, title, url: `https://${host}.bps.go.id/` }];
+const BPS_TABLES = new Map([
+  bpsT('1200-188', '12', 'sumut', 'Upah Minimum Provinsi (UMP) dan Upah Minimum Kabupaten/Kota (UMK) menurut Kabupaten/Kota'),
+  bpsT('2100-427', '21', 'kepri', 'Upah Minimum menurut Kabupaten/Kota'),
+  bpsT('3300-708', '33', 'jateng', 'Upah Minimum Kabupaten/Kota Menurut Kabupaten/Kota di Provinsi Jawa Tengah'),
+  bpsT('3600-491', '36', 'banten', 'Upah Minimum Menurut Kabupaten/Kota di Provinsi Banten'),
+  bpsT('5300-1419', '53', 'ntt', 'Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota'),
+  bpsT('1800-687', '18', 'lampung', 'UMP dan UMK di Provinsi Lampung'),
+  bpsT('3400-272', '34', 'yogyakarta', 'Upah Minimum Kabupaten/Upah Minimum Provinsi di DI Yogyakarta')
+]);
+// Tables not loaded: more than 2% disagreement with the decree rows they overlap, or labels shifted by a year.
+const BPS_REJECT = new Set();
+const SAME = 1; // within Rp1 is sen rounding
+
+function bpsFill(out, existing, dropped) {
+  const regNames = new Map(regencies);
+  const ump = new Map(buildUmp().rows.map((r) => [`${r.province_code}|${r.year}`, r.amount_idr]));
+  for (const r of json(`${ROOT}data/ump-2026.json`).rows) ump.set(`${r.province_code}|2026`, r.amount_idr);
+  const prior = new Map(out);
+  for (const [c, a] of existing) prior.set(`${c}|2026`, { amount_idr: a, source_instrument: 'Keputusan Gubernur' });
+  const isDecree = (r) => !/^Portal/.test(r.source_instrument);
+  const bpsRows = parseCsv(read(`${ROOT}data/umk-bps-tables.csv`), 3).map((r) => ({ table: r[0], code: r[1], year: +r[2], amount: Number(r[3]) }));
+  // Year labels: a BPS province row for year Y must equal that year's UMP, not the year before or after.
+  const shift = {};
+  for (const r of parseCsv(read(`${ROOT}data/umk-bps-tables-province-rows.csv`), 2)) {
+    const pc = BPS_TABLES.get(r[0]).pc, y = +r[1], a = Number(r[2]);
+    const s = (shift[r[0]] ??= { same: 0, shifted: 0, off: [] });
+    const eq = (yy) => Math.abs((ump.get(`${pc}|${yy}`) ?? -1e9) - a) < 2;
+    if (eq(y)) s.same++; else { if (eq(y - 1) || eq(y + 1)) s.shifted++; s.off.push(y); }
+  }
+  for (const [id, s] of Object.entries(shift)) if (s.shifted > s.same) throw new Error(`BPS table ${id} looks shifted by a year: ${JSON.stringify(s)}`);
+  const overlap = {};
+  for (const id of BPS_TABLES.keys()) overlap[id] = { overlap: 0, agree: 0, decree_overlap: 0, decree_agree: 0, province_row_matches_ump: shift[id]?.same ?? 0, province_row_off_years: shift[id]?.off ?? [], disagreements: [] };
+  for (const r of bpsRows) {
+    const t = BPS_TABLES.get(r.table), o = overlap[r.table], key = `${r.code}|${r.year}`;
+    if (!t || !regNames.has(r.code) || !r.code.startsWith(`${t.pc}.`)) throw new Error(`bps row: bad table or region ${r.table} ${r.code}`);
+    const p = prior.get(key);
+    if (!p) continue;
+    const ok = Math.abs(p.amount_idr - r.amount) <= SAME;
+    o.overlap++; if (ok) o.agree++;
+    if (isDecree(p)) { o.decree_overlap++; if (ok) o.decree_agree++; }
+    if (!ok) o.disagreements.push({ regency_code: r.code, year: r.year, kept_idr: p.amount_idr, kept_source: isDecree(p) ? 'decree' : 'portal', bps_idr: r.amount });
+  }
+  for (const [id, o] of Object.entries(overlap)) {
+    const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
+    o.agree_pct = pct(o.agree, o.overlap);
+    o.decree_agree_pct = pct(o.decree_agree, o.decree_overlap);
+    if (o.decree_overlap && o.decree_agree / o.decree_overlap < 0.98 && !BPS_REJECT.has(id)) throw new Error(`BPS table ${id}: only ${o.decree_agree_pct}% agrees with the decree rows; add it to BPS_REJECT or fix the source`);
+  }
+  const rows2026 = [];
+  for (const r of bpsRows) {
+    if (BPS_REJECT.has(r.table)) continue;
+    const t = BPS_TABLES.get(r.table), key = `${r.code}|${r.year}`;
+    if (prior.has(key)) continue; // the decree or portal row wins
+    const u = ump.get(`${t.pc}|${r.year}`);
+    if (!(r.amount > 0) || (u && r.amount < u - SAME)) { dropped.push({ prov: t.pc, year: r.year, amt: String(r.amount), file: `BPS table ${r.table}`, reason: `${regNames.get(r.code)}: amount is below the UMP of the year (${u})` }); continue; }
+    const row = {
+      regency_code: r.code, regency_name: regNames.get(r.code), province_code: t.pc, year: r.year, amount_idr: r.amount,
+      source_instrument: `BPS table ${r.table}, "${t.title}", year ${r.year}. BPS reports one amount per year; the effective date is taken as 1 January.`,
+      effective_date: `${r.year}-01-01`, source_url: t.url
+    };
+    if (r.year === 2026) rows2026.push(row); else out.set(key, row);
+  }
+  return { overlap, rows2026 };
 }
 
 /* ---------------- write ---------------- */
@@ -182,10 +254,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     scope: 'Provincial minimum wage per year from BPS yearly tables (1997 to 2026; 2017 and Jawa Barat 2016 from BPS Statistik Indonesia 2018, Tabel 3.2.23). Where data/ump-2026.json holds a governor decree for 2026, the decree row is primary and is not repeated here.',
     rows: ump.rows, dropped: ump.dropped, disagreements: ump.disagreements
   }, null, 2) + '\n');
+  const d26 = json(`${ROOT}data/umk-2026.json`);
+  d26.rows = [...d26.rows.filter((r) => !/^BPS table/.test(r.source_instrument)), ...umk.bps2026.sort((a, b) => a.regency_code.localeCompare(b.regency_code))];
+  d26.scope = 'Every kabupaten/kota whose 2026 UMK is confirmed on an official document; regions without one are left out. Regions with no decree row yet but a figure in a BPS provincial table (Nusa Tenggara Timur, Lampung) carry that figure, labelled BPS table; a decree row always wins.';
+  d26.retrieved = today;
+  writeFileSync(`${ROOT}data/umk-2026.json`, JSON.stringify(d26, null, 2) + String.fromCharCode(10));
   writeFileSync(`${ROOT}data/umk-history.json`, JSON.stringify({
     retrieved: today,
-    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019. Held back: Kalimantan Tengah 2020 (year label not confirmed). Regions not listed use the provincial figure or are not sourced yet.',
-    rows: umk.rows, dropped: umk.dropped, disagreements: umk.disagreements
+    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019. Held back: Kalimantan Tengah 2020 (year label not confirmed). Regions not listed use the provincial figure or are not sourced yet. BPS rows (provincial BPS offices, one amount per year, no decree number) fill only the region-years above that have no decree or portal row: Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 (2019 is not in the BPS table), Lampung 2017-2025, DI Yogyakarta 2016-2025. bps_overlap reports how each table compares with the rows it overlaps.',
+    rows: umk.rows, dropped: umk.dropped, disagreements: umk.disagreements, bps_overlap: umk.bps_overlap
   }, null, 2) + '\n');
   console.log(`ump-history: ${ump.rows.length} rows, ${ump.dropped.length} dropped, ${ump.disagreements.length} 2026 disagreements`);
   console.log(`umk-history: ${umk.rows.length} rows, ${umk.dropped.length} dropped, ${umk.disagreements.length} 2026 disagreements`);

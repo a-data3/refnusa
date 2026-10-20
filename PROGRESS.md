@@ -16,7 +16,7 @@ The newest dated log lines are at the bottom of this file (2026-10-14 to 2026-10
   - about 2,740 region pages: UMP, UMK, jadwal sholat, kode pos, libur.
 - **Data:**
   - UMP 1997-2026 is complete. 2017 comes from Statistik Indonesia 2018, Tabel 3.2.23, and Jabar 2016 is filled.
-  - UMK 2026: 128 of 514. UMK history: 484 rows.
+  - UMK 2026: 162 of 514 (128 decree or portal, 34 BPS table rows for NTT and Lampung). UMK history: 1,421 rows (937 from BPS provincial tables, branch build/bps-umk, not yet merged).
   - 31 PIHPS food items in two markets (latest 2026-10-20), plus the monthly series from 2017.
   - BPS stats, 16 indicators, including poverty for 2026-03.
   - Also: KBLI, tax rates, ojol, zakat, HET (marked "Perlu dicek"), BPJS, fuel, passport, bank codes, wilayah and postal codes.

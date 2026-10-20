@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "retrieved": "2026-10-14",
-  "scope": "Every kabupaten/kota whose 2026 UMK is confirmed on an official document; regions without one are left out.",
+  "retrieved": "2026-10-20",
+  "scope": "Every kabupaten/kota whose 2026 UMK is confirmed on an official document; regions without one are left out. Regions with no decree row yet but a figure in a BPS provincial table (Nusa Tenggara Timur, Lampung) carry that figure, labelled BPS table; a decree row always wins.",
   "rows": [
     {
       "regency_code": "12.71",
@@ -1282,6 +1282,346 @@
       "effective_date": "2026-01-01",
       "source_url": "https://jdih.sultraprov.go.id/common/dokumen/2025kepgub00740584.pdf",
       "note": "Diktum KESATU: \"ditetapkan sebesar Rp 3.516.070,42 (Tiga Juta Lima Ratus Enam Belas Ribu Tujuh Puluh Rupiah Empat Puluh Dua Sen)\"; digits and words agree. Read from the scanned decree PDF on jdih.sultraprov.go.id at zoom (saved locally). The last Diktum sets effect from 1 Januari sampai dengan 31 Desember 2026; Ditetapkan di Kendari 24-12-2025."
+    },
+    {
+      "regency_code": "18.02",
+      "regency_name": "Kabupaten Lampung Tengah",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.03",
+      "regency_name": "Kabupaten Lampung Utara",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.04",
+      "regency_name": "Kabupaten Lampung Barat",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.05",
+      "regency_name": "Kabupaten Tulang Bawang",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.06",
+      "regency_name": "Kabupaten Tanggamus",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.07",
+      "regency_name": "Kabupaten Lampung Timur",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.08",
+      "regency_name": "Kabupaten Way Kanan",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3125764,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.09",
+      "regency_name": "Kabupaten Pesawaran",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.10",
+      "regency_name": "Kabupaten Pringsewu",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.11",
+      "regency_name": "Kabupaten Mesuji",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3227333,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.12",
+      "regency_name": "Kabupaten Tulang Bawang Barat",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "18.13",
+      "regency_name": "Kabupaten Pesisir Barat",
+      "province_code": "18",
+      "year": 2026,
+      "amount_idr": 3047734,
+      "source_instrument": "BPS table 1800-687, \"UMP dan UMK di Provinsi Lampung\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://lampung.bps.go.id/"
+    },
+    {
+      "regency_code": "53.01",
+      "regency_name": "Kabupaten Kupang",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.02",
+      "regency_name": "Kabupaten Timor Tengah Selatan",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.03",
+      "regency_name": "Kabupaten Timor Tengah Utara",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.04",
+      "regency_name": "Kabupaten Belu",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.05",
+      "regency_name": "Kabupaten Alor",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.06",
+      "regency_name": "Kabupaten Flores Timur",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.07",
+      "regency_name": "Kabupaten Sikka",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.08",
+      "regency_name": "Kabupaten Ende",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.09",
+      "regency_name": "Kabupaten Ngada",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.10",
+      "regency_name": "Kabupaten Manggarai",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.11",
+      "regency_name": "Kabupaten Sumba Timur",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.12",
+      "regency_name": "Kabupaten Sumba Barat",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.13",
+      "regency_name": "Kabupaten Lembata",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.14",
+      "regency_name": "Kabupaten Rote Ndao",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.15",
+      "regency_name": "Kabupaten Manggarai Barat",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.16",
+      "regency_name": "Kabupaten Nagekeo",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.17",
+      "regency_name": "Kabupaten Sumba Tengah",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.18",
+      "regency_name": "Kabupaten Sumba Barat Daya",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.19",
+      "regency_name": "Kabupaten Manggarai Timur",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.20",
+      "regency_name": "Kabupaten Sabu Raijua",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.21",
+      "regency_name": "Kabupaten Malaka",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2455898,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
+    },
+    {
+      "regency_code": "53.71",
+      "regency_name": "Kota Kupang",
+      "province_code": "53",
+      "year": 2026,
+      "amount_idr": 2532852,
+      "source_instrument": "BPS table 5300-1419, \"Upah Minimum Regional (UMR) Sebulan Menurut Kabupaten/Kota\", year 2026. BPS reports one amount per year; the effective date is taken as 1 January.",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ntt.bps.go.id/"
     }
   ]
 }

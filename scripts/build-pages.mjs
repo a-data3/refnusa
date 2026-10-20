@@ -23,7 +23,7 @@ const isBps = (r) => /^BPS/.test(r.source_instrument);
 const isPortal = (r) => /^Portal/.test(r.source_instrument);
 // BPS-style tables round to whole rupiah, so a move under Rp2 is rounding, not a change.
 const isSame = (a, b) => Math.abs(a - b) < 2;
-const bpsLabel = (t) => { const m = /^BPS table (\d+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
+const bpsLabel = (t) => { const m = /^BPS table ([\d-]+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
 const dayOf = (iso) => DAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const shortName = (n) => n.replace(/^(Kabupaten|Kota) /, '');
 
@@ -113,7 +113,7 @@ export function buildPages(origin, out, { now = new Date(), extra = {} } = {}) {
   const povUrl = json('bps-indicators.json').indicators.find((i) => i.id === 'poverty_line_total').source_url;
   const perLabel = (p) => `${MONTHS[+p.slice(5) - 1]} ${p.slice(0, 4)}`;
   const median = (a) => { const v = [...a].sort((x, y) => x - y), m = v.length >> 1; return v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2); };
-  const shortSrc = (r) => (isBps(r) ? `Tabel BPS ${/^BPS table (\d+)/.exec(r.source_instrument)?.[1] ?? ''}`.trim() : isPortal(r) ? 'Portal data resmi' : 'Dokumen keputusan');
+  const shortSrc = (r) => (isBps(r) ? `Tabel BPS ${/^BPS table ([\d-]+)/.exec(r.source_instrument)?.[1] ?? ''}`.trim() : isPortal(r) ? 'Portal data resmi' : 'Dokumen keputusan');
 
   // Wage in kg of five staples (traditional market; modern market where the province has no traditional figure) and as a poverty-line multiple.
   function powerBlock(wage, label, prov) {

@@ -69,13 +69,13 @@
   "wages_umk": {
     "slug": "upah-minimum-kabupaten-kota",
     "title": "Upah minimum kabupaten/kota (UMK)",
-    "description": "UMK 2026 untuk 128 kabupaten/kota yang angkanya terkonfirmasi pada dokumen resmi, ditambah riwayat tahun sebelumnya. Daerah tanpa dokumen sumber tidak ditampilkan. Tautan katalog menuju satu keputusan gubernur sebagai contoh.",
+    "description": "UMK 2026 untuk 162 kabupaten/kota yang angkanya terkonfirmasi pada dokumen resmi atau, untuk Nusa Tenggara Timur dan sebagian Lampung, pada tabel BPS provinsi, ditambah riwayat tahun sebelumnya (keputusan gubernur, portal data daerah, dan tabel BPS untuk tahun yang belum punya dokumen). Daerah tanpa dokumen sumber tidak ditampilkan. Tautan katalog menuju satu keputusan gubernur sebagai contoh.",
     "keywords": [
       "UMK",
       "upah minimum kabupaten",
       "upah minimum kota"
     ],
-    "publisher": "Gubernur setiap provinsi; portal data resmi pemerintah daerah",
+    "publisher": "Gubernur setiap provinsi; portal data resmi pemerintah daerah; BPS provinsi",
     "source_url": "https://files.jdih.jatimprov.go.id/jdih-prod/uploads/topics/2025kg00350937.pdf",
     "source_label": "Sumber resmi",
     "licence": "Keputusan gubernur: peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026). Portal data daerah menulis lisensi berbeda per set data (dicek 14 Oktober 2026): Creative Commons Attribution (Penajam Paser Utara, Kutai Timur, Magelang, Kalimantan Barat 2019 dan 2022); tanpa lisensi (Banten, Berau, Kutai Barat); lisensi tidak dinyatakan (Kalimantan Barat 2025, Sumatera Selatan). Portal lain belum diperiksa.",
@@ -85,7 +85,7 @@
     "max_age_days": 400,
     "next_expected": "2026-11-30",
     "fallback": "Daerah tanpa dokumen sumber dibiarkan kosong. Tidak ada angka perkiraan atau salinan dari daerah lain.",
-    "caveat": "Hanya 128 dari 514 kabupaten/kota yang punya angka UMK 2026 bersumber dokumen resmi; sisanya belum dimuat.",
+    "caveat": "Hanya 162 dari 514 kabupaten/kota punya UMK 2026: 128 dari dokumen resmi, 34 dari tabel BPS provinsi. Sisanya belum dimuat.",
     "files": [
       "umk-2026.json",
       "umk-history.json"
