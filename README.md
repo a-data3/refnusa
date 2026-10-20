@@ -75,7 +75,7 @@ recomputed in the browser from the last-checked date.
 |---|---|---|---|---|
 | Hari libur nasional dan cuti bersama | Menteri Agama, Menteri Ketenagakerjaan dan Menteri PANRB (SKB 3 Menteri) | 51 | Loaded | `/data/hari-libur-nasional/` |
 | Upah minimum provinsi (UMP) | Gubernur setiap provinsi; Badan Pusat Statistik untuk tabel tahunan | 38 | Loaded | `/data/upah-minimum-provinsi/` |
-| Upah minimum kabupaten/kota (UMK) | Gubernur setiap provinsi; portal data resmi pemerintah daerah | 128 | Partial | `/data/upah-minimum-kabupaten-kota/` |
+| Upah minimum kabupaten/kota (UMK) | Gubernur setiap provinsi; portal data resmi pemerintah daerah | 136 | Partial | `/data/upah-minimum-kabupaten-kota/` |
 | Kode wilayah administrasi | cahyadsn/wilayah (GitHub), mengikuti Kepmendagri tentang kode wilayah | 91,599 | Loaded | `/data/kode-wilayah/` |
 | Kode pos per kelurahan dan desa | cahyadsn/wilayah_kodepos (GitHub), dari data Kemendagri dan Pos Indonesia | 83,762 | Loaded | `/data/kode-pos/` |
 | Tarif efektif rata-rata PPh 21 (TER) | Pemerintah Republik Indonesia (PP 58/2023); Kementerian Keuangan (PMK 168/2023) | 125 | Loaded | `/data/tarif-efektif-pph21/` |

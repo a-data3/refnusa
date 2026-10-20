@@ -143,6 +143,12 @@ test('Bengkulu 2026: UMP K.646 and five UMK from decree K.647, read off the save
   assert.match(p.body.ump[0].source_instrument, /K\.646/);
 });
 
+test('Banten 2026: eight UMK from Kepgub 703/2025, read off the saved PDF', async () => {
+  const all = await api(s.base, '/v1/wages/umk?province_code=36&year=2026');
+  assert.deepEqual(all.body.umk.map((x) => [x.regency_code, x.amount_idr]).sort(), [['36.01', 3360078.06], ['36.02', 3330010.62], ['36.03', 5210377], ['36.04', 5178521.19], ['36.71', 5399405.69], ['36.72', 5469922.59], ['36.73', 4665927.94], ['36.74', 5247870]]);
+  assert.match(all.body.umk[0].source_instrument, /Nomor 703 Tahun 2025/);
+});
+
 test('/v1/wages/umk defaults to the newest year; the history route lists all years', async () => {
   const latest = await api(s.base, '/v1/wages/umk?regency_code=33.74');
   assert.equal(latest.body.year, 2026);

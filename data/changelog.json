@@ -342,5 +342,13 @@
     "recorded_at": "2026-10-14",
     "summary": "get_food_prices_latest without market now reads the latest daily snapshot: one row per province and commodity, the traditional-market price when it exists, otherwise the modern-market price; each row names its market. Pass market to get one market only.",
     "summary_id": "Snapshot harian terbaru kini jadi bawaan: get_food_prices_latest tanpa parameter market mengembalikan satu baris per provinsi dan komoditas, yaitu harga pasar tradisional bila ada dan pasar modern bila tidak, dan tiap baris menyebut pasarnya. Isi parameter market untuk satu pasar saja."
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+    "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-20",
+    "summary": "Added all eight Banten kabupaten/kota for 2026 (Pandeglang, Lebak, Tangerang, Serang, Kota Tangerang, Cilegon, Serang, Tangerang Selatan; 136 rows in all) from the decree PDF on ppid.bantenprov.go.id, signed 24 December 2025, in force 1 January 2026. Kalimantan Timur (9) and the three Sulawesi Tenggara decrees (Kolaka, Kendari, Konawe Utara) were already loaded and re-checked against the saved sources; the Kaltim rows cite the Pengumuman Gubernur 500.15.14.1/5096/DTKT.Srk-IV/2025, not a Keputusan.",
+    "summary_id": "Menambah kedelapan kabupaten/kota Banten untuk 2026 (Pandeglang, Lebak, Tangerang, Serang, Kota Tangerang, Cilegon, Serang, Tangerang Selatan; kini 136 baris) dari PDF keputusan di ppid.bantenprov.go.id, ditetapkan 24 Desember 2025, berlaku 1 Januari 2026. Kalimantan Timur (9) dan tiga keputusan Sulawesi Tenggara (Kolaka, Kendari, Konawe Utara) sudah termuat dan dicek ulang terhadap sumber tersimpan; baris Kaltim mengutip Pengumuman Gubernur 500.15.14.1/5096/DTKT.Srk-IV/2025, bukan Keputusan."
   }
 ]
