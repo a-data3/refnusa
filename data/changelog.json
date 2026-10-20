@@ -374,5 +374,21 @@
     "recorded_at": "2026-10-21",
     "summary": "Added 697 kabupaten/kota minimum wage (UMK) rows from seven BPS provincial tables: 694 history rows (Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 without 2019, Lampung 2017-2025, DI Yogyakarta 2016-2025) and 3 UMK 2026 rows (Lampung 2, Nusa Tenggara Timur 1) that have no decree row yet. BPS cells equal to that year's provincial UMP (280 region-years, 31 of them for 2026) are left out and listed in umk-history.json under bps_excluded_equal_ump: those kabupaten most likely set no UMK and BPS lists the UMP. A decree or portal row always wins over a BPS row. BPS prints one amount per year without a decree number or effective date. UMK 2026 now covers 139 of 514 kabupaten/kota (128 decree or portal rows, 8 Banten decree rows, 3 BPS rows).",
     "summary_id": "Menambah 697 baris UMK kabupaten/kota dari tujuh tabel BPS provinsi: 694 baris riwayat (Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 tanpa 2019, Lampung 2017-2025, DI Yogyakarta 2016-2025) dan 3 baris UMK 2026 (Lampung 2, Nusa Tenggara Timur 1) yang belum punya baris keputusan. Sel BPS yang sama dengan UMP provinsi tahun itu (280 daerah-tahun, 31 di antaranya 2026) tidak dimuat dan dicatat di umk-history.json pada bps_excluded_equal_ump: kabupaten itu kemungkinan tidak menetapkan UMK dan BPS mencantumkan UMP. Baris keputusan atau portal selalu menang atas baris BPS. BPS mencetak satu angka per tahun tanpa nomor keputusan atau tanggal berlaku. Cakupan UMK 2026 kini 139 dari 514 kabupaten/kota (128 baris keputusan atau portal, 8 baris Banten, 3 baris BPS)."
+  },
+  {
+    "dataset": "faostat_idn",
+    "source_instrument": "FAOSTAT bulk files: Food_Security_Data_E_All_Data_(Normalized).zip (updated 2026-07-21), FoodBalanceSheets_E_All_Data_(Normalized).zip (updated 2025-10-28)",
+    "effective_date": "2026-07-21",
+    "recorded_at": "2026-10-20",
+    "summary": "Loaded 49 FAOSTAT series for Indonesia (food security indicators and staple supply), FAO methodology.",
+    "summary_id": "Memuat 49 deret FAOSTAT untuk Indonesia (indikator ketahanan pangan dan pasokan pangan pokok), metodologi FAO."
+  },
+  {
+    "dataset": "stats",
+    "source_instrument": "Badan Pusat Statistik, WebAPI and statistics tables (economy, employment, food); FAOSTAT bulk files for dataset faostat_idn",
+    "effective_date": "2026-10-21",
+    "recorded_at": "2026-10-21",
+    "summary": "Added 44 BPS indicators to the 16 already loaded, 60 in all: economy (GRDP and growth, Gini, poverty depth and severity), employment (labour force participation, underemployment, informal work, net wages by education, age and occupation) and food (calorie and protein intake, household spending, rice area, yield and production). FAOSTAT for Indonesia (49 series, dataset faostat_idn) is listed at /data/fao-indonesia/ and served by /v1/faostat/indonesia and the get_fao_indonesia tool.",
+    "summary_id": "Menambah 44 indikator BPS pada 16 yang sudah ada, jadi 60: ekonomi (PDRB dan pertumbuhannya, rasio Gini, kedalaman dan keparahan kemiskinan), ketenagakerjaan (partisipasi angkatan kerja, setengah pengangguran, pekerja informal, upah bersih menurut pendidikan, umur dan jenis pekerjaan) dan pangan (asupan kalori dan protein, pengeluaran rumah tangga, luas panen, hasil dan produksi padi). FAOSTAT untuk Indonesia (49 deret, dataset faostat_idn) tersedia di /data/fao-indonesia/, /v1/faostat/indonesia dan alat get_fao_indonesia."
   }
 ]

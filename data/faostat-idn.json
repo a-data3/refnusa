@@ -1,0 +1,354 @@
+{
+ "retrieved": "2026-10-20",
+ "publisher": "Food and Agriculture Organization of the United Nations (FAO), FAOSTAT",
+ "area": "Indonesia (FAOSTAT area code 101)",
+ "source_files": [
+  "Food_Security_Data_E_All_Data_(Normalized).zip, updated 2026-07-21",
+  "FoodBalanceSheets_E_All_Data_(Normalized).zip, updated 2025-10-28"
+ ],
+ "series": [
+  {
+   "id": "undernourishment_pct",
+   "source": "FS",
+   "item": "Prevalence of undernourishment (percent) (3-year average)",
+   "element": "Value",
+   "unit": "%"
+  },
+  {
+   "id": "undernourished_million",
+   "source": "FS",
+   "item": "Number of people undernourished (million) (3-year average)",
+   "element": "Value",
+   "unit": "million No"
+  },
+  {
+   "id": "energy_adequacy_pct",
+   "source": "FS",
+   "item": "Average dietary energy supply adequacy (percent) (3-year average)",
+   "element": "Value",
+   "unit": "%"
+  },
+  {
+   "id": "protein_supply_g_day",
+   "source": "FS",
+   "item": "Average protein supply (g/cap/day) (3-year average)",
+   "element": "Value",
+   "unit": "g/cap/d"
+  },
+  {
+   "id": "animal_protein_g_day",
+   "source": "FS",
+   "item": "Average supply of protein of animal origin (g/cap/day) (3-year average)",
+   "element": "Value",
+   "unit": "g/cap/d"
+  },
+  {
+   "id": "cereal_import_dependency_pct",
+   "source": "FS",
+   "item": "Cereal import dependency ratio (percent) (3-year average)",
+   "element": "Value",
+   "unit": "%"
+  },
+  {
+   "id": "food_insecurity_moderate_severe_pct",
+   "source": "FS",
+   "item": "Prevalence of moderate or severe food insecurity in the total population (percent) (3-year average)",
+   "element": "Value",
+   "unit": "%"
+  },
+  {
+   "id": "child_stunting_pct",
+   "source": "FS",
+   "item": "Percentage of children under 5 years of age who are stunted (modelled estimates) (percent)",
+   "element": "Value",
+   "unit": "%"
+  },
+  {
+   "id": "food_supply_kcal_day",
+   "source": "FBS",
+   "item": "Grand Total",
+   "element": "Food supply (kcal/capita/day)",
+   "unit": "kcal/cap/d"
+  },
+  {
+   "id": "protein_supply_g_day_fbs",
+   "source": "FBS",
+   "item": "Grand Total",
+   "element": "Protein supply quantity (g/capita/day)",
+   "unit": "g/cap/d"
+  },
+  {
+   "id": "rice_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Rice and products",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "rice_production_kt",
+   "source": "FBS",
+   "item": "Rice and products",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "rice_imports_kt",
+   "source": "FBS",
+   "item": "Rice and products",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "rice_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Rice and products",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "wheat_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Wheat and products",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "wheat_imports_kt",
+   "source": "FBS",
+   "item": "Wheat and products",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "wheat_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Wheat and products",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "maize_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Maize and products",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "maize_production_kt",
+   "source": "FBS",
+   "item": "Maize and products",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "maize_imports_kt",
+   "source": "FBS",
+   "item": "Maize and products",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "maize_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Maize and products",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "cassava_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Cassava and products",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "cassava_production_kt",
+   "source": "FBS",
+   "item": "Cassava and products",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "cassava_imports_kt",
+   "source": "FBS",
+   "item": "Cassava and products",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "cassava_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Cassava and products",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "sugar_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Sugar (Raw Equivalent)",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "sugar_production_kt",
+   "source": "FBS",
+   "item": "Sugar (Raw Equivalent)",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "sugar_imports_kt",
+   "source": "FBS",
+   "item": "Sugar (Raw Equivalent)",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "sugar_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Sugar (Raw Equivalent)",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "vegetable_oils_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Vegetable Oils",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "vegetable_oils_production_kt",
+   "source": "FBS",
+   "item": "Vegetable Oils",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "vegetable_oils_imports_kt",
+   "source": "FBS",
+   "item": "Vegetable Oils",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "vegetable_oils_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Vegetable Oils",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "soyabeans_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Soyabeans",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "soyabeans_production_kt",
+   "source": "FBS",
+   "item": "Soyabeans",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "soyabeans_imports_kt",
+   "source": "FBS",
+   "item": "Soyabeans",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "soyabeans_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Soyabeans",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "poultry_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Poultry Meat",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "poultry_production_kt",
+   "source": "FBS",
+   "item": "Poultry Meat",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "poultry_imports_kt",
+   "source": "FBS",
+   "item": "Poultry Meat",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "poultry_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Poultry Meat",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "eggs_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Eggs",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "eggs_production_kt",
+   "source": "FBS",
+   "item": "Eggs",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "eggs_imports_kt",
+   "source": "FBS",
+   "item": "Eggs",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "eggs_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Eggs",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "fish_seafood_supply_kg_cap_yr",
+   "source": "FBS",
+   "item": "Fish, Seafood",
+   "element": "Food supply quantity (kg/capita/yr)",
+   "unit": "kg/cap"
+  },
+  {
+   "id": "fish_seafood_production_kt",
+   "source": "FBS",
+   "item": "Fish, Seafood",
+   "element": "Production",
+   "unit": "1000 t"
+  },
+  {
+   "id": "fish_seafood_imports_kt",
+   "source": "FBS",
+   "item": "Fish, Seafood",
+   "element": "Import quantity",
+   "unit": "1000 t"
+  },
+  {
+   "id": "fish_seafood_domestic_supply_kt",
+   "source": "FBS",
+   "item": "Fish, Seafood",
+   "element": "Domestic supply quantity",
+   "unit": "1000 t"
+  }
+ ]
+}

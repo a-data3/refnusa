@@ -235,13 +235,30 @@ const STATS = {
   grdp_per_capita_constant: { label: 'PDRB per kapita, harga konstan 2010', unit: 'ribu rupiah per orang per tahun', kind: 'ribu' },
   inflation_yoy: { label: 'Inflasi (YoY)', unit: 'persen, dibanding bulan yang sama tahun lalu', kind: 'pct', bad: true },
   cpi: { label: 'IHK (2022=100)', unit: 'poin indeks, 2022=100', kind: 'num2' },
-  inflation_yoy_regency: { label: 'Inflasi (YoY) kabupaten/kota', unit: 'persen, dibanding bulan yang sama tahun lalu', kind: 'pct', bad: true }
+  inflation_yoy_regency: { label: 'Inflasi (YoY) kabupaten/kota', unit: 'persen, dibanding bulan yang sama tahun lalu', kind: 'pct', bad: true },
+  poverty_depth_p1: { label: 'Indeks kedalaman kemiskinan (P1)', unit: 'persen', kind: 'pct', bad: true },
+  poverty_severity_p2: { label: 'Indeks keparahan kemiskinan (P2)', unit: 'persen', kind: 'pct', bad: true },
+  gini_ratio: { label: 'Rasio Gini', unit: 'rasio, 0 sampai 1', kind: 'num3', bad: true },
+  grdp_growth: { label: 'Pertumbuhan PDRB (harga konstan 2010)', unit: 'persen per tahun', kind: 'pct' },
+  grdp_current: { label: 'PDRB harga berlaku', unit: 'miliar rupiah', kind: 'ribu' },
+  grdp_constant: { label: 'PDRB harga konstan 2010', unit: 'miliar rupiah', kind: 'ribu' },
+  labour_force_participation: { label: 'Partisipasi angkatan kerja (TPAK)', unit: 'persen', kind: 'pct' },
+  underemployment_rate: { label: 'Setengah pengangguran', unit: 'persen', kind: 'pct', bad: true },
+  informal_employment_share: { label: 'Pekerja informal', unit: 'persen dari yang bekerja', kind: 'pct', bad: true },
+  calorie_intake_per_capita: { label: 'Konsumsi kalori per hari', unit: 'kkal per orang per hari', kind: 'ribu' },
+  protein_intake_per_capita: { label: 'Konsumsi protein per hari', unit: 'gram per orang per hari', kind: 'num2' },
+  rice_harvested_area: { label: 'Luas panen padi', unit: 'hektare', kind: 'ribu' },
+  rice_yield: { label: 'Produktivitas padi', unit: 'kuintal per hektare', kind: 'num2' },
+  rice_production: { label: 'Produksi padi', unit: 'ton', kind: 'ribu' },
+  spending_food_per_capita: { label: 'Pengeluaran makanan per kapita', unit: 'rupiah per orang per bulan', kind: 'idr' },
+  spending_nonfood_per_capita: { label: 'Pengeluaran bukan makanan per kapita', unit: 'rupiah per orang per bulan', kind: 'idr' },
+  spending_total_per_capita: { label: 'Pengeluaran total per kapita', unit: 'rupiah per orang per bulan', kind: 'idr' }
 };
 const statFmt = (v) => {
   const k = statSpec().kind;
-  return k === 'pct' ? `${nf(2).format(v)}%` : k === 'idr' ? rupiah(v) : k === 'ribu' ? nf(0).format(v) : nf(2).format(v);
+  return k === 'pct' ? `${nf(2).format(v)}%` : k === 'idr' ? rupiah(v) : k === 'ribu' ? nf(0).format(v) : k === 'num3' ? nf(3).format(v) : nf(2).format(v);
 };
-const PAPUA = 'Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) dan Papua Barat Daya (96) tidak punya nilai sebelum provinsinya terbentuk. Setelah pemekaran, angka Papua (91) dan Papua Barat (92) hanya mencakup wilayah yang lebih kecil, sehingga deret keduanya tidak sebanding antara 2021, 2022 dan 2023. Kalimantan Utara (65) mulai dari data 2013.';
+const PAPUA = 'Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) dan Papua Barat Daya (96) tidak punya nilai sebelum provinsinya terbentuk. Setelah pemekaran, angka Papua (91) dan Papua Barat (92) hanya mencakup wilayah yang lebih kecil, sehingga deret keduanya tidak sebanding antara 2021, 2022 dan 2023. Kalimantan Utara (65) mulai antara 2012 dan 2015 menurut indikator, atau pada tahun pertama indikator itu bila lebih baru.';
 const CAVEAT = {
   unemployment_rate: 'Satu angka per wilayah per tahun: survei Agustus bila ada, selain itu angka tahunan (1986 sampai 2004) atau Februari (2026 hanya Februari). 1995 tidak ditawarkan tabel BPS.',
   poverty_rate: 'Survei Maret (2015 sampai 2025) dan September 2025; survei September lainnya tidak tersimpan.',
@@ -261,7 +278,24 @@ const CAVEAT = {
   grdp_per_capita_constant: 'Seri 2010, 2010 sampai 2025.',
   inflation_yoy: 'Bulanan, Januari 2024 sampai bulan terbaru, tahun dasar 2022=100. Angka nasional memakai baris INDONESIA BPS. Diperbarui manual setiap bulan.',
   cpi: 'Bulanan, Januari 2024 sampai bulan terbaru, tahun dasar 2022=100. Setiap provinsi punya indeks sendiri dengan 2022=100, jadi nilainya menunjukkan kenaikan harga sejak 2022, bukan perbandingan tingkat harga antarprovinsi.',
-  inflation_yoy_regency: 'BPS mengukur 150 kota IHK; 149 dicocokkan ke kode kabupaten/kota (Kota Jakarta mencakup seluruh DKI Jakarta dan tidak punya satu kode). Wilayah di luar kota IHK tidak berdata.'
+  inflation_yoy_regency: 'BPS mengukur 150 kota IHK; 149 dicocokkan ke kode kabupaten/kota (Kota Jakarta mencakup seluruh DKI Jakarta dan tidak punya satu kode). Wilayah di luar kota IHK tidak berdata.',
+  poverty_depth_p1: 'Survei Maret dan September (tahun tanpa angka semester memakai angka tahunan, 2007 sampai 2009). Ukuran seberapa jauh rata-rata pengeluaran penduduk miskin di bawah garis kemiskinan. Perkotaan dan perdesaan digabung.',
+  poverty_severity_p2: 'Survei Maret dan September (tahun tanpa angka semester memakai angka tahunan). Ukuran ketimpangan di antara penduduk miskin. Perkotaan dan perdesaan digabung.',
+  gini_ratio: 'Survei Maret dan September; tahun tanpa angka semester memakai angka tahunan (2002 sampai 2009). Perkotaan dan perdesaan digabung. Nol berarti sama rata, satu berarti satu rumah tangga menguasai semuanya.',
+  grdp_growth: 'Tahunan, 2011 sampai 2025, seri 2010.',
+  grdp_current: 'Tahunan, 2010 sampai 2025, seri 2010. Satuan miliar rupiah seperti dalam tabel BPS.',
+  grdp_constant: 'Tahunan, 2010 sampai 2025, seri 2010. Satuan miliar rupiah seperti dalam tabel BPS.',
+  labour_force_participation: 'Februari dan Agustus, 2021 sampai 2026 (BPS hanya menyediakan tabel provinsi ini sejak 2021).',
+  underemployment_rate: 'Tahunan, 2015 sampai 2025 (Sakernas).',
+  informal_employment_share: 'Tahunan, 2018 sampai 2025 (Sakernas, indikator TPB 8.3.1). BPS tidak mencantumkan satuan; nilainya persentase.',
+  calorie_intake_per_capita: 'Tahunan, 2007 sampai 2025 (Susenas). Angka konsumsi, bukan ketersediaan.',
+  protein_intake_per_capita: 'Tahunan, 2007 sampai 2025 (Susenas).',
+  rice_harvested_area: 'Tahunan, 2018 sampai 2024 (padi gabah, survei kerangka sampel area).',
+  rice_yield: 'Tahunan, 2018 sampai 2024, kuintal per hektare seperti dalam tabel BPS.',
+  rice_production: 'Tahunan, 2018 sampai 2024, ton gabah kering giling seperti dalam tabel BPS.',
+  spending_food_per_capita: 'Tahunan, 2011 sampai 2025 (Susenas), perkotaan dan perdesaan digabung.',
+  spending_nonfood_per_capita: 'Tahunan, 2011 sampai 2025 (Susenas), perkotaan dan perdesaan digabung.',
+  spending_total_per_capita: 'Tahunan, 2011 sampai 2025 (Susenas), perkotaan dan perdesaan digabung.'
 };
 const PAPUA_OK = new Set(Object.keys(STATS).filter((k) => !['hdi_regency', 'population_census', 'inflation_yoy', 'cpi', 'inflation_yoy_regency'].includes(k)));
 const caveats = (id) => [CAVEAT[id], PAPUA_OK.has(id) ? PAPUA : ''].filter(Boolean).join(' ');

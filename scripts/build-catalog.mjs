@@ -20,7 +20,8 @@ const API = {
   bank_codes: '/v1/bank-codes?code=014', fuel_prices: '/v1/fuel-prices?fuel=gas_oil', passport_fees: '/v1/passport-fees?category=passport',
   kbli: '/v1/kbli/62019', tax_rates: '/v1/tax-rates?category=ppn', ojol_tariffs: '/v1/ojol-tariffs?zone_code=zona_2', zakat: '/v1/zakat?category=fitrah',
   het_prices: '/v1/het-prices?commodity=beras_medium&region=Kalimantan', food_prices: '/v1/food-prices/latest?commodity=beras&province_code=31',
-  bpjs_rates: '/v1/bpjs-rates?program=JKK', stats: '/v1/stats/values?indicator=unemployment_rate&period=2025-08'
+  bpjs_rates: '/v1/bpjs-rates?program=JKK', stats: '/v1/stats/values?indicator=unemployment_rate&period=2025-08',
+  faostat_idn: '/v1/faostat/indonesia?series=undernourishment_pct'
 };
 
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);

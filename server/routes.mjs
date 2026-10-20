@@ -16,6 +16,7 @@ import * as passport from './handlers/passport.mjs';
 import * as kbli from './handlers/kbli.mjs';
 import * as tables from './handlers/tables.mjs';
 import * as stats from './handlers/stats.mjs';
+import * as faostat from './handlers/faostat.mjs';
 import * as calc from './handlers/calc.mjs';
 export { ApiError, requireLoaded };
 
@@ -175,6 +176,9 @@ export const ROUTES = [
     params: { indicator: { type: 'string', required: true, pattern: /^[a-z0-9_]+$/, format: 'an id from list_stat_indicators, like unemployment_rate', description: 'Indicator id' },
       region_code: { type: 'string', required: true, pattern: /^(00|\d{2}(\.\d{2})?)$/, format: '00, a two-digit province code like 31, or a kabupaten/kota code like 32.73', description: 'Kemendagri region code, or 00 for Indonesia' } },
     handler: stats.series },
+  { method: 'GET', path: '/v1/faostat/indonesia', tool: 'get_fao_indonesia', description: 'FAOSTAT series for Indonesia: undernourishment, food insecurity, dietary energy and protein supply, and the supply of main staples (rice, wheat, maize, cassava, sugar, vegetable oils, soyabeans, poultry, eggs, fish). FAO methodology and population estimates, not comparable with BPS figures. Call without series for the list, then with series for the values.',
+    params: { series: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'a series id from the list, like undernourishment_pct or rice_supply_kg_cap_yr', description: 'Series id; omit for the list of series' } },
+    handler: faostat.indonesia },
   { method: 'POST', path: '/v1/validate/nik', tool: 'validate_nik', description: 'Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.',
     params: { nik: { type: 'string', required: true, maxLength: 32, description: 'The 16-digit NIK' } },
     handler: validators.nik },

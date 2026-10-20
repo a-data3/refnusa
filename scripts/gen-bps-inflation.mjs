@@ -1,3 +1,4 @@
+// Generator order (each rewrites data files from its own indicator set): gen-bps-stats.mjs, then gen-bps-econ.mjs, then gen-bps-inflation.mjs (separate files, no overlap). Run: npm run gen-bps
 // node scripts/gen-bps-inflation.mjs [sourcesDir] -> data/bps-inflation.tsv, data/bps-inflation-indicators.json, build/bps-inflation-report.json
 // Developer tool, not part of the build: reads the saved BPS WebAPI responses (no network, no key inside the files)
 // and writes the monthly inflation indicators the stats loader reads. Each datacontent key = vervar + var + turvar + tahun id + turtahun id,
