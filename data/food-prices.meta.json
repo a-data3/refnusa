@@ -1,7 +1,7 @@
 {
-  "retrieved": "2026-10-17",
-  "snapshot_dir": "2026-10-17",
-  "observed_on_max": "2026-10-16",
+  "retrieved": "2026-10-20",
+  "snapshot_dir": "2026-10-20",
+  "observed_on_max": "2026-10-20",
   "markets": [
     "tradisional",
     "modern"
@@ -17,7 +17,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 33
       }
     },
@@ -31,7 +31,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 33
       }
     },
@@ -45,7 +45,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 33
       }
     },
@@ -59,7 +59,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -73,7 +73,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -87,7 +87,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -101,7 +101,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -115,7 +115,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -129,7 +129,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -143,7 +143,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -157,7 +157,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 33,
+        "tradisional": 30,
         "modern": 26
       }
     },
@@ -171,7 +171,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 33,
+        "tradisional": 30,
         "modern": 27
       }
     },
@@ -185,7 +185,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 32
       }
     },
@@ -199,7 +199,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 33,
+        "tradisional": 30,
         "modern": 28
       }
     },
@@ -213,7 +213,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 30
       }
     },
@@ -227,7 +227,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 33,
+        "tradisional": 30,
         "modern": 31
       }
     },
@@ -241,7 +241,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 33
       }
     },
@@ -255,7 +255,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 31
       }
     },
@@ -269,7 +269,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 32,
+        "tradisional": 29,
         "modern": 29
       }
     },
@@ -283,7 +283,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -297,7 +297,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -311,7 +311,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -325,7 +325,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 27,
+        "tradisional": 25,
         "modern": 30
       }
     },
@@ -339,7 +339,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     },
@@ -353,7 +353,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 32,
+        "tradisional": 30,
         "modern": 33
       }
     },
@@ -367,7 +367,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 32,
+        "tradisional": 29,
         "modern": 32
       }
     },
@@ -381,7 +381,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 31,
+        "tradisional": 29,
         "modern": 5
       }
     },
@@ -395,7 +395,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 33
       }
     },
@@ -409,7 +409,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 33
       }
     },
@@ -423,7 +423,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 33
       }
     },
@@ -437,7 +437,7 @@
         "modern"
       ],
       "provinces": {
-        "tradisional": 34,
+        "tradisional": 31,
         "modern": 34
       }
     }
