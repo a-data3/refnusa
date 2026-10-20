@@ -1104,6 +1104,86 @@
       "note": "Lampiran table (column 'NILAI UMK TAHUN 2026 (Rp)'): Kota Batu 3.562.484. Read from the text layer of the e-signed decree PDF on files.jdih.jatimprov.go.id (saved locally). Diktum KELIMA sets effect from 1 Januari 2026; Ditetapkan di Surabaya 24 Desember 2025."
     },
     {
+      "regency_code": "36.01",
+      "regency_name": "Kabupaten Pandeglang",
+      "province_code": "36",
+      "amount_idr": 3360078.06,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 1: Kabupaten Pandeglang Rp3.360.078,06, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
+      "regency_code": "36.02",
+      "regency_name": "Kabupaten Lebak",
+      "province_code": "36",
+      "amount_idr": 3330010.62,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 2: Kabupaten Lebak Rp3.330.010,62, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
+      "regency_code": "36.03",
+      "regency_name": "Kabupaten Tangerang",
+      "province_code": "36",
+      "amount_idr": 5210377,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 3: Kabupaten Tangerang Rp5.210.377,00, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
+      "regency_code": "36.04",
+      "regency_name": "Kabupaten Serang",
+      "province_code": "36",
+      "amount_idr": 5178521.19,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 4: Kabupaten Serang Rp5.178.521,19, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
+      "regency_code": "36.71",
+      "regency_name": "Kota Tangerang",
+      "province_code": "36",
+      "amount_idr": 5399405.69,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 5: Kota Tangerang Rp5.399.405,69, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
+      "regency_code": "36.72",
+      "regency_name": "Kota Cilegon",
+      "province_code": "36",
+      "amount_idr": 5469922.59,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 6: Kota Cilegon Rp5.469.922,59, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
+      "regency_code": "36.73",
+      "regency_name": "Kota Serang",
+      "province_code": "36",
+      "amount_idr": 4665927.94,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 7: Kota Serang Rp4.665.927,94, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
+      "regency_code": "36.74",
+      "regency_name": "Kota Tangerang Selatan",
+      "province_code": "36",
+      "amount_idr": 5247870,
+      "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+      "effective_date": "2026-01-01",
+      "source_url": "https://ppid.bantenprov.go.id/storage/document/kepgub-banten-upah-minimum-kabupaten-dan-kota-tahun-2026-202512241557.pdf",
+      "note": "Lampiran table (column 'UMK 2026'), row 8: Kota Tangerang Selatan Rp5.247.870,00, read from the saved PDF (text layer, and the rendered page 6 image checked digit by digit). Ditetapkan di Serang 24 Desember 2025; Diktum KELIMA: berlaku 1 Januari 2026. PDF from ppid.bantenprov.go.id."
+    },
+    {
       "regency_code": "51.02",
       "regency_name": "Kabupaten Tabanan",
       "province_code": "51",

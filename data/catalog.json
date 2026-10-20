@@ -69,7 +69,7 @@
   "wages_umk": {
     "slug": "upah-minimum-kabupaten-kota",
     "title": "Upah minimum kabupaten/kota (UMK)",
-    "description": "UMK 2026 untuk 128 kabupaten/kota yang angkanya terkonfirmasi pada dokumen resmi, ditambah riwayat tahun sebelumnya. Daerah tanpa dokumen sumber tidak ditampilkan. Tautan katalog menuju satu keputusan gubernur sebagai contoh.",
+    "description": "UMK 2026 untuk 136 kabupaten/kota yang angkanya terkonfirmasi pada dokumen resmi, ditambah riwayat tahun sebelumnya. Daerah tanpa dokumen sumber tidak ditampilkan. Tautan katalog menuju satu keputusan gubernur sebagai contoh.",
     "keywords": [
       "UMK",
       "upah minimum kabupaten",
@@ -85,7 +85,7 @@
     "max_age_days": 400,
     "next_expected": "2026-11-30",
     "fallback": "Daerah tanpa dokumen sumber dibiarkan kosong. Tidak ada angka perkiraan atau salinan dari daerah lain.",
-    "caveat": "Hanya 128 dari 514 kabupaten/kota yang punya angka UMK 2026 bersumber dokumen resmi; sisanya belum dimuat.",
+    "caveat": "Hanya 136 dari 514 kabupaten/kota yang punya angka UMK 2026 bersumber dokumen resmi; sisanya belum dimuat.",
     "files": [
       "umk-2026.json",
       "umk-history.json"
