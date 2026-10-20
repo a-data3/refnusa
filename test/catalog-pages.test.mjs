@@ -1,4 +1,4 @@
-// The catalogue family built into TEST_SITE: hub, 20 dataset pages, downloads, sitemap, Atom feed, and the API/MCP twins.
+// The catalogue family built into TEST_SITE: hub, 21 dataset pages, downloads, sitemap, Atom feed, and the API/MCP twins.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -14,11 +14,11 @@ let s;
 before(async () => { s = await startServer(); });
 after(() => s.stop());
 
-test('the hub lists all 20 datasets with source links and a status tag each', () => {
+test('the hub lists all 21 datasets with source links and a status tag each', () => {
   const html = read('data/index.html');
   assert.match(html, /<h1>Katalog data dan status sumber<\/h1>/);
-  assert.equal((html.match(/data-status /g) ?? []).length, 20);
-  assert.ok(ldOf(html).some((n) => n['@type'] === 'DataCatalog' && n.dataset.length === 20));
+  assert.equal((html.match(/data-status /g) ?? []).length, 21);
+  assert.ok(ldOf(html).some((n) => n['@type'] === 'DataCatalog' && n.dataset.length === 21));
   assert.match(html, /href="\/changelog\.xml"/);
   for (const e of Object.values(catalog)) assert.ok(html.includes(`href="/data/${e.slug}/"`), e.slug);
 });
@@ -66,8 +66,8 @@ test('every download is at most 12 MB and all downloads together at most 30 MB',
   assert.ok(total > 0 && total <= 30e6, `downloads ${(total / 1e6).toFixed(1)} MB`);
 });
 
-test('sitemap-data.xml lists the hub and the 20 dataset pages, and the index names it', () => {
-  assert.equal((read('sitemap-data.xml').match(/<loc>/g) ?? []).length, 21);
+test('sitemap-data.xml lists the hub and the 21 dataset pages, and the index names it', () => {
+  assert.equal((read('sitemap-data.xml').match(/<loc>/g) ?? []).length, 22);
   assert.match(read('sitemap.xml'), /sitemap-data\.xml/);
 });
 
@@ -82,7 +82,7 @@ test('changelog.xml is Atom with the feed id, at most 50 unique, escaped entries
   assert.equal((xml.match(/<entry>/g) ?? []).length, (xml.match(/<\/entry>/g) ?? []).length);
 });
 
-test('/v1/datasets carries last_checked, licence and catalog_path for all 20, and MCP list_datasets answers the same rows', async () => {
+test('/v1/datasets carries last_checked, licence and catalog_path for all 21, and MCP list_datasets answers the same rows', async () => {
   const r = await api(s.base, '/v1/datasets');
   assert.deepEqual(r.body.datasets.map((d) => d.dataset), ids);
   for (const d of r.body.datasets) {

@@ -100,7 +100,7 @@ for region lookup; the digit-layout source is PP 40/2019 Pasal 31 ayat (1), cite
 
 ## What are the endpoints and MCP tools?
 
-34 REST endpoints and 32 MCP tools, generated from one route table (`server/routes.mjs`). A
+35 REST endpoints and 33 MCP tools, generated from one route table (`server/routes.mjs`). A
 machine-readable spec is at `/openapi.json`. `resources/list`, `prompts/list` and
 `resources/templates/list` answer with empty lists.
 

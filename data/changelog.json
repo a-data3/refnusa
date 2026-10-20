@@ -342,5 +342,13 @@
     "recorded_at": "2026-10-14",
     "summary": "get_food_prices_latest without market now reads the latest daily snapshot: one row per province and commodity, the traditional-market price when it exists, otherwise the modern-market price; each row names its market. Pass market to get one market only.",
     "summary_id": "Snapshot harian terbaru kini jadi bawaan: get_food_prices_latest tanpa parameter market mengembalikan satu baris per provinsi dan komoditas, yaitu harga pasar tradisional bila ada dan pasar modern bila tidak, dan tiap baris menyebut pasarnya. Isi parameter market untuk satu pasar saja."
+  },
+  {
+    "dataset": "faostat_idn",
+    "source_instrument": "FAOSTAT bulk files: Food_Security_Data_E_All_Data_(Normalized).zip (updated 2026-07-21), FoodBalanceSheets_E_All_Data_(Normalized).zip (updated 2025-10-28)",
+    "effective_date": "2026-07-21",
+    "recorded_at": "2026-10-20",
+    "summary": "Loaded 49 FAOSTAT series for Indonesia (food security indicators and staple supply), FAO methodology.",
+    "summary_id": "Memuat 49 deret FAOSTAT untuk Indonesia (indikator ketahanan pangan dan pasokan pangan pokok), metodologi FAO."
   }
 ]

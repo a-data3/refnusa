@@ -36,10 +36,11 @@ const LABEL = {
   ojol_tariffs: 'Ride-hailing motorbike fare zones (ojol)',
   zakat: 'Zakat fitrah and nisab, BAZNAS 2026',
   het_prices: 'Retail price ceilings: rice and LPG 3 kg (HET)',
-  stats: 'Regional statistics (BPS): unemployment, poverty, HDI, wages, population, GRDP, life expectancy'
+  stats: 'Regional statistics (BPS): unemployment, poverty, HDI, wages, population, GRDP, life expectancy',
+  faostat_idn: 'FAOSTAT Indonesia: food security indicators and staple supply (FAO)'
 };
 // Partial datasets that are not counted against a fixed total say in words what is left out.
-const PARTIAL_LABEL = { food_prices: '31 staple items; latest day in two markets, monthly series since May 2017 (traditional markets)', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator' };
+const PARTIAL_LABEL = { food_prices: '31 staple items; latest day in two markets, monthly series since May 2017 (traditional markets)', fuel_prices: 'Subsidised and assigned fuels only', passport_fees: 'Passport and visa kunjungan rows only', tax_rates: 'PPN, bea meterai, domestic tobacco excise', ojol_tariffs: '2022 zone table; 2026 decision not found', zakat: 'Fitrah and penghasilan nisab only', het_prices: 'Rice by wilayah; LPG 3 kg in Jawa Timur only', stats: '16 BPS indicators; years differ by indicator', faostat_idn: 'Selected FAO series; FAO methodology' };
 const STATUS_TEXT = { loaded: 'Loaded', partial: 'Partial', not_loaded: 'Not loaded yet' };
 const HTTP_STATUS = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 413: 'Payload Too Large', 429: 'Too Many Requests', 500: 'Internal Server Error' };
 
@@ -78,6 +79,7 @@ const EXAMPLES = {
   '/v1/stats/values': { indicator: 'unemployment_rate', period: '2025-08' },
   '/v1/stats/series': { indicator: 'unemployment_rate', region_code: '31' },
   '/v1/calc/net-salary': { gross: 10000000, ptkp: 'TK/0' },
+  '/v1/faostat/indonesia': { series: 'undernourishment_pct' },
   '/v1/validate/nik': { nik: '3171010101900001' },
   '/v1/validate/plate': { plate: 'B 1234 XYZ' }
 };
