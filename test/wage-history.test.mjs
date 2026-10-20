@@ -182,7 +182,7 @@ test('UMK from BPS provincial tables: decree and portal rows win, overlap is rep
   }
   const o = umk.bps_overlap;
   assert.deepEqual(Object.keys(o).sort(), ['1200-188', '1800-687', '2100-427', '3300-708', '3400-272', '3600-491', '5300-1419']);
-  assert.equal(o['3300-708'].overlap, 201);
+  assert.equal(o['3300-708'].overlap, 195);
   assert.equal(o['3300-708'].decree_agree_pct, 98.9);
   assert.equal(o['3600-491'].agree_pct, 100);
   for (const t of Object.values(o)) if (t.decree_overlap) assert.ok(t.decree_agree / t.decree_overlap >= 0.98);
@@ -193,9 +193,18 @@ test('UMK from BPS provincial tables: decree and portal rows win, overlap is rep
   }
   const d26 = JSON.parse(readFileSync(`${ROOT}data/umk-2026.json`, 'utf8')).rows;
   const b26 = d26.filter((r) => /^BPS table/.test(r.source_instrument));
-  assert.equal(b26.length, 34);
-  assert.equal(d26.length, 170);
+  assert.equal(b26.length, 3);
+  assert.equal(d26.length, 139);
   assert.deepEqual([...new Set(b26.map((r) => r.province_code))].sort(), ['18', '53']);
+  // BPS cells equal to the UMP are excluded, with the reason on file.
+  const ex = JSON.parse(readFileSync(`${ROOT}data/umk-history.json`, 'utf8')).bps_excluded_equal_ump;
+  assert.equal(ex.filter((x) => x.year === 2026).length, 31);
+  assert.ok(ex.every((x) => /sama dengan UMP/.test(x.reason)));
+  for (const r of b26) assert.ok(!ex.some((x) => x.regency_code === r.regency_code && x.year === 2026));
+  // Jateng 2017: the portal labels are rotated; BPS 3300-708 is right.
+  const pw = JSON.parse(readFileSync(`${ROOT}data/umk-history.json`, 'utf8')).rows.find((x) => x.regency_code === '33.06' && x.year === 2017);
+  assert.equal(pw.amount_idr, 1445000);
+  assert.match(pw.source_instrument, /^BPS table 3300-708/);
   for (const r of b26) assert.equal(d26.filter((x) => x.regency_code === r.regency_code).length, 1, `${r.regency_code} has a decree row too`);
   const k = await api(s.base, '/v1/wages/umk?regency_code=53.71&year=2026');
   assert.equal(k.body.umk[0].amount_idr, 2532852);

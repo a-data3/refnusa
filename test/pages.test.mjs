@@ -91,3 +91,13 @@ test('wage pages without a decree say so; an unchanged amount reads Tetap', () =
   assert.match(bps, /tabel BPS tidak menyebut tanggal berlaku/);
   assert.match(page('umk/2026'), /portal data resmi/);
 });
+
+test('UMK vs UMP line never says "lebih tinggi Rp0"; equal amounts read "sama dengan UMP"', () => {
+  let equal = 0;
+  for (const f of pages.umk) {
+    const h = readFileSync(f, 'utf8');
+    assert.ok(!/lebih (tinggi|rendah) Rp\s?0\b/.test(h), f);
+    if (/UMK [^<]*? sama dengan UMP\./.test(h)) equal++;
+  }
+  console.log(`# UMK pages equal to UMP: ${equal}`);
+});

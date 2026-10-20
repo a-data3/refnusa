@@ -199,7 +199,7 @@ export function buildPages(origin, out, { now = new Date(), extra = {} } = {}) {
         : `<h2>UMK di ${esc(region.name)}</h2><p>UMK ${year} untuk provinsi ini belum tercatat di Refnusa. Daftar UMK yang sudah ada ada di <a href="/umk/">indeks UMK</a>.</p>`;
     } else {
       const up = ump.get(year)?.get(region.prov.code);
-      related = `<h2>Perbandingan dengan UMP</h2><p>${up ? `UMP ${esc(region.prov.name)} ${year} adalah ${rp(up.amount_idr)}; UMK ${esc(region.name)} ${amt >= up.amount_idr ? 'lebih tinggi' : 'lebih rendah'} ${rp(Math.abs(amt - up.amount_idr))}. Lihat <a href="/ump/${year}/${region.prov.slug}/">UMP ${esc(region.prov.name)} ${year}</a>.` : `UMP ${esc(region.prov.name)} ${year} belum tercatat. Lihat <a href="/ump/">daftar UMP</a>.`}</p>`;
+      related = `<h2>Perbandingan dengan UMP</h2><p>${up ? `UMP ${esc(region.prov.name)} ${year} adalah ${rp(up.amount_idr)}; UMK ${esc(region.name)} ${Math.abs(amt - up.amount_idr) < 1 ? 'sama dengan UMP' : `${amt > up.amount_idr ? 'lebih tinggi' : 'lebih rendah'} ${rp(Math.abs(amt - up.amount_idr))}`}. Lihat <a href="/ump/${year}/${region.prov.slug}/">UMP ${esc(region.prov.name)} ${year}</a>.` : `UMP ${esc(region.prov.name)} ${year} belum tercatat. Lihat <a href="/ump/">daftar UMP</a>.`}</p>`;
     }
     const last = (isUmp ? umpYears : umkYears).at(-1), mine = series.at(-1).year;
     const power = year === last ? powerBlock(amt, `${label} ${region.name}`, isUmp ? region : region.prov) : '';

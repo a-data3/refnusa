@@ -174,7 +174,7 @@ export function buildUmk() {
   // BPS provincial-office tables fill what decrees and portals do not cover (data/umk-bps-tables.csv, from scripts/extract-bps-umk.mjs).
   const bps = bpsFill(out, existing, dropped);
   const rows = [...out.values()].sort((a, b) => a.regency_code.localeCompare(b.regency_code) || a.year - b.year);
-  return { rows, dropped, disagreements, bps_overlap: bps.overlap, bps2026: bps.rows2026 };
+  return { rows, dropped, disagreements, bps_overlap: bps.overlap, bps2026: bps.rows2026, bps_excluded: bps.excluded };
 }
 
 
@@ -191,6 +191,7 @@ const BPS_TABLES = new Map([
 ]);
 // Tables not loaded: more than 2% disagreement with the decree rows they overlap, or labels shifted by a year.
 const BPS_REJECT = new Set();
+const BPS_EQ_UMP = "Tabel BPS mencatat angka sama dengan UMP; daerah ini kemungkinan tidak menetapkan UMK";
 const SAME = 1; // within Rp1 is sen rounding
 
 function bpsFill(out, existing, dropped) {
@@ -228,12 +229,14 @@ function bpsFill(out, existing, dropped) {
     o.decree_agree_pct = pct(o.decree_agree, o.decree_overlap);
     if (o.decree_overlap && o.decree_agree / o.decree_overlap < 0.98 && !BPS_REJECT.has(id)) throw new Error(`BPS table ${id}: only ${o.decree_agree_pct}% agrees with the decree rows; add it to BPS_REJECT or fix the source`);
   }
-  const rows2026 = [];
+  const rows2026 = [], excluded = [];
   for (const r of bpsRows) {
     if (BPS_REJECT.has(r.table)) continue;
     const t = BPS_TABLES.get(r.table), key = `${r.code}|${r.year}`;
     if (prior.has(key)) continue; // the decree or portal row wins
     const u = ump.get(`${t.pc}|${r.year}`);
+    // A BPS "UMK" cell equal to the province UMP means the kabupaten most likely sets no UMK and BPS lists the UMP.
+    if (u && Math.abs(r.amount - u) <= SAME) { excluded.push({ regency_code: r.code, regency_name: regNames.get(r.code), year: r.year, amount_idr: r.amount, bps_table: r.table, reason: BPS_EQ_UMP }); continue; }
     if (!(r.amount > 0) || (u && r.amount < u - SAME)) { dropped.push({ prov: t.pc, year: r.year, amt: String(r.amount), file: `BPS table ${r.table}`, reason: `${regNames.get(r.code)}: amount is below the UMP of the year (${u})` }); continue; }
     const row = {
       regency_code: r.code, regency_name: regNames.get(r.code), province_code: t.pc, year: r.year, amount_idr: r.amount,
@@ -242,7 +245,7 @@ function bpsFill(out, existing, dropped) {
     };
     if (r.year === 2026) rows2026.push(row); else out.set(key, row);
   }
-  return { overlap, rows2026 };
+  return { overlap, rows2026, excluded };
 }
 
 /* ---------------- write ---------------- */
@@ -256,13 +259,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }, null, 2) + '\n');
   const d26 = json(`${ROOT}data/umk-2026.json`);
   d26.rows = [...d26.rows.filter((r) => !/^BPS table/.test(r.source_instrument)), ...umk.bps2026.sort((a, b) => a.regency_code.localeCompare(b.regency_code))];
-  d26.scope = 'Every kabupaten/kota whose 2026 UMK is confirmed on an official document; regions without one are left out. Regions with no decree row yet but a figure in a BPS provincial table (Nusa Tenggara Timur, Lampung) carry that figure, labelled BPS table; a decree row always wins.';
+  d26.scope = 'Every kabupaten/kota whose 2026 UMK is confirmed on an official document; regions without one are left out. Regions with no decree row yet but a figure in a BPS provincial table (three in Lampung and Nusa Tenggara Timur) carry that figure, labelled BPS table; a decree row always wins. BPS cells equal to the provincial UMP are left out: those regions most likely set no UMK and UMP applies there.';
   d26.retrieved = today;
   writeFileSync(`${ROOT}data/umk-2026.json`, JSON.stringify(d26, null, 2) + String.fromCharCode(10));
   writeFileSync(`${ROOT}data/umk-history.json`, JSON.stringify({
     retrieved: today,
-    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019. Held back: Kalimantan Tengah 2020 (year label not confirmed). Regions not listed use the provincial figure or are not sourced yet. BPS rows (provincial BPS offices, one amount per year, no decree number) fill only the region-years above that have no decree or portal row: Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 (2019 is not in the BPS table), Lampung 2017-2025, DI Yogyakarta 2016-2025. bps_overlap reports how each table compares with the rows it overlaps.',
-    rows: umk.rows, dropped: umk.dropped, disagreements: umk.disagreements, bps_overlap: umk.bps_overlap
+    scope: 'Kabupaten/kota minimum wage in earlier years, only where a governor decree saved from a .go.id host names the number and the amount: Jawa Barat 2023-2025, Jawa Tengah 2022-2025, Jawa Timur 2024-2025, Riau 2024 (10 of 12), Bali 2024 (4 of 9). Portal rows follow (provincial and kab/kota open-data portals on .go.id hosts, tabulated by the publishing agency, most without a decree number): Kalimantan Barat 2019, 2022 and 2025, Banten 2020-2024, Sumatera Selatan 2024 (7 regions), Kalimantan Timur Penajam Paser Utara 2007-2025, Berau 2019-2025, Kutai Barat 2021-2025, Kutai Timur 2022-2025, Samarinda 2020-2025, Magelang area 2014-2020, Kota Tegal 2021, Rembang 2010 and 2019. Held back: Kalimantan Tengah 2020 (year label not confirmed). Regions not listed use the provincial figure or are not sourced yet. BPS rows (provincial BPS offices, one amount per year, no decree number) fill only the region-years above that have no decree or portal row: Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 (2019 is not in the BPS table), Lampung 2017-2025, DI Yogyakarta 2016-2025. bps_overlap reports how each table compares with the rows it overlaps. bps_excluded_equal_ump lists BPS cells left out because they equal the UMP of that year.',
+    rows: umk.rows, dropped: umk.dropped, disagreements: umk.disagreements, bps_overlap: umk.bps_overlap, bps_excluded_equal_ump: umk.bps_excluded
   }, null, 2) + '\n');
   console.log(`ump-history: ${ump.rows.length} rows, ${ump.dropped.length} dropped, ${ump.disagreements.length} 2026 disagreements`);
   console.log(`umk-history: ${umk.rows.length} rows, ${umk.dropped.length} dropped, ${umk.disagreements.length} 2026 disagreements`);
