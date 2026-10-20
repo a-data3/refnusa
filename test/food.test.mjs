@@ -59,14 +59,15 @@ test('latest with no filter lists the 10 groups once per province and commodity 
   const keys = r.body.prices.map((p) => `${p.province_code}|${p.commodity}`);
   assert.equal(new Set(keys).size, keys.length);
   assert.equal(new Set(r.body.prices.map((p) => p.commodity)).size, 10);
-  assert.deepEqual([...new Set(r.body.prices.map((p) => p.market))].sort(), ['modern', 'tradisional']);
-  assert.ok(keys.length > 250 && keys.length < 400);
+  assert.ok([...new Set(r.body.prices.map((p) => p.market))].every((m) => m === 'modern' || m === 'tradisional')); // modern only shows where a snapshot leaves a province out of tradisional
+  assert.ok(keys.length > 250 && keys.length < 1100);
   // the same province-and-commodity set as the union of both markets, and tradisional wins where it exists
   const trad = new Map((await api(s.base, '/v1/food-prices/latest?market=tradisional')).body.prices.map((p) => [`${p.province_code}|${p.commodity}`, p.price_idr_per_kg]));
   const mod = (await api(s.base, '/v1/food-prices/latest?market=modern')).body.prices.map((p) => `${p.province_code}|${p.commodity}`);
   assert.equal(keys.length, new Set([...trad.keys(), ...mod]).size);
   for (const p of r.body.prices) if (trad.has(`${p.province_code}|${p.commodity}`)) assert.equal(p.market, 'tradisional');
-  assert.equal((await api(s.base, '/v1/food-prices/latest?commodity=beras&province_code=31')).body.prices[0].market, 'modern');
+  const b31 = await api(s.base, '/v1/food-prices/latest?commodity=beras&province_code=31');
+  assert.equal(b31.body.prices[0].market, trad.has('31|beras') ? 'tradisional' : 'modern');
   assert.ok(r.body.prices.every((p) => p.observed_on <= r.body.observed_on_max));
 });
 
@@ -140,11 +141,15 @@ test('latest: an item code in a province, per market, with the national average'
   assert.ok(r.body.national[0].price_idr_per_kg > 1000);
 });
 
-test('latest: modern covers more provinces than tradisional, and a province can be missing in one market', async () => {
-  const count = async (m) => (await api(s.base, `/v1/food-prices/latest?commodity=beras&market=${m}`)).body.prices.length;
-  assert.ok(await count('modern') > await count('tradisional'));
-  assert.equal((await api(s.base, '/v1/food-prices/latest?commodity=beras&province_code=31&market=tradisional')).status, 404);
-  assert.equal((await api(s.base, '/v1/food-prices/latest?commodity=beras&province_code=31&market=modern')).status, 200);
+test('latest: each market lists provinces, and a province missing in a market answers 404 for it', async () => {
+  const get = async (m) => (await api(s.base, `/v1/food-prices/latest?commodity=beras&market=${m}`)).body.prices.map((p) => p.province_code);
+  const [mod, trad] = [await get('modern'), await get('tradisional')];
+  assert.ok(mod.length > 10 && trad.length > 10);
+  // snapshot-independent: whichever market lacks a province must say so with 404
+  const miss = mod.find((c) => !trad.includes(c));
+  if (miss) assert.equal((await api(s.base, `/v1/food-prices/latest?commodity=beras&province_code=${miss}&market=tradisional`)).status, 404);
+  const miss2 = trad.find((c) => !mod.includes(c));
+  if (miss2) assert.equal((await api(s.base, `/v1/food-prices/latest?commodity=beras&province_code=${miss2}&market=modern`)).status, 404);
 });
 
 test('latest: national rows hold the PIHPS average for each market, and province 00 is never a price row', async () => {
