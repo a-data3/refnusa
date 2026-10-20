@@ -1,3 +1,78 @@
+# Refnusa handover, 2026-10-20 (read this first after a compaction)
+
+The newest dated log lines are at the bottom of this file (2026-10-14 to 2026-10-20). The sections under this one are history.
+
+## Live now: https://refnusa.dev (master fc71083, pushed to private a-data3/refnusa, 307 tests)
+
+- **Brand:** mark "Matriks pudar", palette "Laut Batik dan Jingga" (#0F5EB4 / #FF731D), Red Hat Display, Text and Mono. The old look is removed. The brand book and assets are in `_local_state/brand/book/`; the site tokens are in `site/tokens.css`.
+- **Pages:**
+  - docs home `/` (EN) and `/id/` (ID);
+  - the map `/peta.html`, with compare and purchasing power;
+  - charts `/grafik.html`;
+  - three calculators;
+  - widgets `/widget/`;
+  - the `/data/` catalogue: 20 dataset pages with CSV, JSON and XLSX downloads, a status page and the Atom feed `/changelog.xml`;
+  - `/sorotan/`, 5 data stories;
+  - about 2,740 region pages: UMP, UMK, jadwal sholat, kode pos, libur.
+- **Data:**
+  - UMP 1997-2026 is complete. 2017 comes from Statistik Indonesia 2018, Tabel 3.2.23, and Jabar 2016 is filled.
+  - UMK 2026: 128 of 514. UMK history: 484 rows.
+  - 31 PIHPS food items in two markets (latest 2026-10-20), plus the monthly series from 2017.
+  - BPS stats, 16 indicators, including poverty for 2026-03.
+  - Also: KBLI, tax rates, ojol, zakat, HET (marked "Perlu dicek"), BPJS, fuel, passport, bank codes, wilayah and postal codes.
+- **API and MCP:** 34 REST endpoints, 32 MCP tools, version 0.2.0. `resources/list` and `prompts/list` return empty lists. The Dataset JSON-LD on all 1,656 blocks has description, creator, license and publisher (the Google Search Console fix of 2026-10-19).
+- **Weekly job:** a systemd timer on the VPS, Saturday 03:15 WIB, refreshes PIHPS and pings IndexNow for changed pages. The first scheduled run on 2026-10-17 succeeded. This is the only allowed scheduled job.
+
+## Listings
+
+| Channel | State |
+|---|---|
+| Smithery | live, aip-data3/refnusa |
+| Glama | live and owner-verified (via `/.well-known/glama.json`). Thumbnail and publisher profile set; support contact (internal only) is aip.data3@gmail.com |
+| Official MCP Registry | live, `dev.refnusa/refnusa` 0.2.0. Proof at `/.well-known/mcp-registry-auth`. The key is in `_local_state/mcp-registry-key.pem`, outside the repo. Re-publish steps are in `docs/listing/mcp-registry.md` |
+| public-apis PRs #8002 (Government) and #8003 (MCP, Glama install link) | open, waiting for the maintainers |
+| Hugging Face, awesome-public-datasets | skipped by the operator. The kit is in `_local_state/listing/` |
+
+## Deploy rules (learned the hard way)
+
+1. **Pull the server's food data into the repo before every deploy.** The weekly job writes newer food data on the server. Run:
+   - `bash deploy/vps/deploy.sh pihps-pull`;
+   - `node scripts/fetch-pihps.mjs --no-fetch`;
+   - then commit the `data/food-*` files.
+
+   `food_guard` aborts a deploy that would roll the data back; override with `FORCE_OLDER_FOOD=1` only on purpose.
+2. **Never deploy with `PIHPS_FIRST_RUN=0`.**
+3. **Deploy command,** run from a clean `git archive HEAD` export: `REDIRECT_HOSTS=www.refnusa.dev,refnusa.43-156-92-70.sslip.io bash deploy/vps/deploy.sh deploy refnusa.dev`.
+4. **Check TiadaKesan before and after;** the kit does this.
+
+## Working rules
+
+- **Who does what:**
+  - Haiku gathers;
+  - Sonnet verifies and builds;
+  - Opus reviews before every deploy group;
+  - Opus plans at max effort when the operator asks for planning;
+  - at most 4 agents at once, at medium effort, each builder in its own git worktree.
+- **BPS WebAPI:** the key is in `_local_state/bps-key.txt`. Rules for using it are in `_local_state/BPS-API-NOTES.md`: send a browser user agent, make at most 1 request every 3 seconds, and never print the key.
+- **Logos:** only Kuwayama vols 1-3, per the root README rule 7.
+- **Email:** internal contacts use aip.data3@gmail.com. Public contacts must be an @refnusa.dev address, and none exists yet.
+
+## Open items
+
+- **@refnusa.dev email, undecided.** Sav has no email forwarding. The NamesLink/Alibaba mailbox (adi@tiadakesan) is a user account: the admin console needs the postmaster login, and the bundle may not take a second domain. The cheapest working route is forwarding to Gmail, via Cloudflare Email Routing (DNS moves to Cloudflare) or ImprovMX (operator account). Sending is optional later (Resend or Mailjet SMTP). SnappyMail is only a client: it needs an IMAP mailbox, and none is installed on playgroundserver. Proposed addresses: `halo@` and `data@`.
+- **Google Search Console:** the operator may click "Validate fix" on the Datasets report.
+- **Data gaps:**
+  - UMK 2026 for most provinces outside Java;
+  - Kalteng UMK 2020 (14 rows held back, year unconfirmed);
+  - Jatim UMK 2020-2022 (the dates hold, but each year needs a decree check);
+  - the current beras HET decree (Kepka Bapanas 299/2025, press only);
+  - the zakat SK 14/2026 date;
+  - the 2025 JP cap.
+- **Restyle from the operator's UI sample image:** the operator said they would send one. Not received yet; the brand restyle shipped in its place.
+- **Memory:** about 520 MB peak was expected for the weekly job, with MemoryMax 900M. The 2026-10-17 run used 9.5 s of CPU, and no OOM was seen.
+
+---
+
 # Refnusa 2026-10-14: open-data portal wages (branch build/opendata, not merged)
 
 - **2026-10-14 deployed:** build/opendata merged (31cfe07) and live at refnusa.dev: 173 portal UMK history rows (Kalteng 2020 held back, year unconfirmed), 5 Bengkulu UMK 2026 rows, 484 UMK history rows in all. Live checks and IndexNow 200, TiadaKesan 200.
