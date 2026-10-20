@@ -138,3 +138,12 @@ test('pihps-swap.sh skips without READY, after a deploy changed BUILD_ID, and on
     assert.ok(!existsSync(`${s.dir}/www/site.new`) && !existsSync(`${s.dir}/app/build/refnusa.db.new`), 'no staged copy is left behind');
   } finally { rmSync(s.dir, { recursive: true, force: true }); }
 });
+
+test('deploy refuses to roll live food prices back to an older repo snapshot', () => {
+  const sh = read('deploy/vps/deploy.sh');
+  assert.match(sh, /food_guard\(\) \{/);
+  assert.ok(code(sh).indexOf('  food_guard\n') < code(sh).indexOf('npm run build)'), 'guard runs before the build and upload');
+  assert.match(sh, /FORCE_OLDER_FOOD/);
+  const meta = JSON.parse(read('data/food-prices.meta.json'));
+  assert.match(meta.observed_on_max, /^\d{4}-\d{2}-\d{2}$/, 'the guard reads this field');
+});

@@ -750,6 +750,17 @@ indexnow_ping() {
   rm -f "$list" "$bodyf" "$list".part.*
 }
 
+# A deploy ships the repo's data/food-* files. Refuse when the server already holds a newer PIHPS snapshot (the weekly
+# job writes it there, not into git): pihps-pull it, rebuild the data files, commit, then deploy. FORCE_OLDER_FOOD=1 overrides.
+food_guard() {
+  local live repo
+  live=$(ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "sudo -n grep observed_on_max /opt/refnusa/app/data/food-prices.meta.json" </dev/null 2>/dev/null | grep -o '[0-9]\{4\}-[0-9][0-9]-[0-9][0-9]' | head -1 || true)
+  repo=$(grep observed_on_max "$REPO/data/food-prices.meta.json" | grep -o '[0-9]\{4\}-[0-9][0-9]-[0-9][0-9]' | head -1)
+  say "food prices: server $live, repo $repo"
+  [[ ! $live =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ || ! $live > $repo || ${FORCE_OLDER_FOOD:-0} == 1 ]] ||
+    die "the server holds food prices from $live, newer than the repo's $repo; deploying would roll them back. Run deploy.sh pihps-pull $HOST DIR, rebuild data/food-* with scripts/fetch-pihps.mjs --no-fetch, commit, deploy again (FORCE_OLDER_FOOD=1 overrides)"
+}
+
 cmd_deploy() {
   local token got probe_ok=0 r code mcp_code
   if [[ -d $REPO/.git ]] && [[ -n $(git -C "$REPO" status --porcelain) ]]; then
@@ -762,6 +773,7 @@ cmd_deploy() {
   cmd_selftest
   [[ -f $REPO/server/server.mjs ]] || die "server/server.mjs is missing in $REPO; nothing was sent"
   cmd_check
+  food_guard
   (cd "$REPO" && npm run build)
   (cd "$REPO" && npm run site -- "https://$HOST")
   upload
