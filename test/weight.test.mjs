@@ -11,7 +11,7 @@ import { TEST_SITE } from './helpers.mjs';
 
 const BASELINE_MB = 46.24;
 const AVG_KB_MAX = { ump: 23, umk: 16, 'jadwal-sholat': 21, 'kode-pos': 31, 'libur-nasional': 21 };
-const FAMILIES = [...Object.keys(AVG_KB_MAX), 'data', 'sorotan', 'id'];
+const FAMILIES = [...Object.keys(AVG_KB_MAX), 'data', 'sorotan', 'id', 'inflasi'];
 
 function pages(dir) {
   if (!existsSync(dir)) return [];

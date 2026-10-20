@@ -358,5 +358,13 @@
     "recorded_at": "2026-10-20",
     "summary": "Added all eight Banten kabupaten/kota for 2026 (Pandeglang, Lebak, Tangerang, Serang, Kota Tangerang, Cilegon, Serang, Tangerang Selatan; 136 rows in all) from the decree PDF on ppid.bantenprov.go.id, signed 24 December 2025, in force 1 January 2026. Kalimantan Timur (9) and the three Sulawesi Tenggara decrees (Kolaka, Kendari, Konawe Utara) were already loaded and re-checked against the saved sources; the Kaltim rows cite the Pengumuman Gubernur 500.15.14.1/5096/DTKT.Srk-IV/2025, not a Keputusan.",
     "summary_id": "Menambah kedelapan kabupaten/kota Banten untuk 2026 (Pandeglang, Lebak, Tangerang, Serang, Kota Tangerang, Cilegon, Serang, Tangerang Selatan; kini 136 baris) dari PDF keputusan di ppid.bantenprov.go.id, ditetapkan 24 Desember 2025, berlaku 1 Januari 2026. Kalimantan Timur (9) dan tiga keputusan Sulawesi Tenggara (Kolaka, Kendari, Konawe Utara) sudah termuat dan dicek ulang terhadap sumber tersimpan; baris Kaltim mengutip Pengumuman Gubernur 500.15.14.1/5096/DTKT.Srk-IV/2025, bukan Keputusan."
+  },
+  {
+    "dataset": "stats",
+    "source_instrument": "Badan Pusat Statistik, WebAPI domain 0000, variables 2262, 2263, 2387, 2261 and 2249 (inflation and consumer price index, 2022=100)",
+    "effective_date": "2026-10-01",
+    "recorded_at": "2026-10-20",
+    "summary": "Added 5 monthly inflation indicators, January 2024 to September 2026 (9,999 values): month-to-month, year-on-year and year-to-date inflation and the CPI for 38 provinces plus the national row, and year-on-year inflation for 149 kabupaten/kota CPI cities. The CPI levels agree with the three inflation series within rounding. Refreshed by hand every month. The March 2026 poverty line was already held and matched the WebAPI table.",
+    "summary_id": "Menambah 5 indikator inflasi bulanan Januari 2024 sampai September 2026 (9.999 nilai): inflasi bulanan, tahunan dan tahun kalender serta IHK untuk 38 provinsi dan angka nasional, ditambah inflasi tahunan 149 kota IHK tingkat kabupaten/kota. Angka IHK sesuai dengan ketiga deret inflasi dalam batas pembulatan. Diperbarui manual setiap bulan. Garis kemiskinan Maret 2026 sudah ada dan cocok dengan tabel WebAPI."
   }
 ]

@@ -1,0 +1,56 @@
+{
+ "retrieved": "2026-10-20",
+ "source": "Badan Pusat Statistik (BPS) WebAPI, domain 0000, variables 2262, 2263, 2387, 2261 and 2249, read on 2026-10-20 and saved as JSON (no key inside the files).",
+ "indicators": [
+  {
+   "id": "inflation_mom",
+   "title": "Inflation, month to month, provinces",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2262, \"Inflasi Bulanan (M-to-M) 38 Provinsi (2022=100)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2262",
+   "source_files": "bps-api/inflasi/data-var2262-th124.json, -th125.json, -th126.json (BPS WebAPI var 2262, read 2026-10-20, last_update 2026-10-01 11:23:38)",
+   "note": "Base year 2022=100: from 2024 BPS computes the CPI from the 2022 consumption survey (SBH) of the 38 provinces; the base year is stated on the BPS variable and every series here begins January 2024. Monthly, period YYYY-MM. Read from the BPS WebAPI (domain 0000) on 2026-10-20; values as BPS returns them, two decimals. The monthly refresh is manual. Change of the CPI from the previous month. The national row (00) is the BPS INDONESIA row. Province split: the new Papua provinces are listed by BPS under their own names; BPS ids differ from Kemendagri codes, so regions are matched by name."
+  },
+  {
+   "id": "inflation_yoy",
+   "title": "Inflation, year on year, provinces",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2263, \"Inflasi Tahunan (Y-on-Y) 38 Provinsi (2022=100)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2263",
+   "source_files": "bps-api/inflasi/data-var2263-th124.json, -th125.json, -th126.json (BPS WebAPI var 2263, read 2026-10-20, last_update 2026-10-01 11:24:01)",
+   "note": "Base year 2022=100: from 2024 BPS computes the CPI from the 2022 consumption survey (SBH) of the 38 provinces; the base year is stated on the BPS variable and every series here begins January 2024. Monthly, period YYYY-MM. Read from the BPS WebAPI (domain 0000) on 2026-10-20; values as BPS returns them, two decimals. The monthly refresh is manual. Change of the CPI from the same month a year earlier. The national row (00) is the BPS INDONESIA row."
+  },
+  {
+   "id": "inflation_ytd",
+   "title": "Inflation, calendar year to date, provinces",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2387, \"Inflasi Tahun Kalender (Y-to-D) 38 Provinsi (2022=100)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2387",
+   "source_files": "bps-api/inflasi/data-var2387-th124.json, -th125.json, -th126.json (BPS WebAPI var 2387, read 2026-10-20, last_update 2026-10-01 11:24:30)",
+   "note": "Base year 2022=100: from 2024 BPS computes the CPI from the 2022 consumption survey (SBH) of the 38 provinces; the base year is stated on the BPS variable and every series here begins January 2024. Monthly, period YYYY-MM. Read from the BPS WebAPI (domain 0000) on 2026-10-20; values as BPS returns them, two decimals. The monthly refresh is manual. Change of the CPI from December of the previous year. The national row (00) is the BPS INDONESIA row."
+  },
+  {
+   "id": "cpi",
+   "title": "Consumer price index (IHK), provinces, 2022=100",
+   "unit": "index, 2022=100",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2261, \"Indeks Harga Konsumen 38 Provinsi (2022=100)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2261",
+   "source_files": "bps-api/inflasi/data-var2261-th124.json, -th125.json, -th126.json (BPS WebAPI var 2261, read 2026-10-20, last_update 2026-10-01 11:26:17)",
+   "note": "Base year 2022=100: from 2024 BPS computes the CPI from the 2022 consumption survey (SBH) of the 38 provinces; the base year is stated on the BPS variable and every series here begins January 2024. Monthly, period YYYY-MM. Read from the BPS WebAPI (domain 0000) on 2026-10-20; values as BPS returns them, two decimals. The monthly refresh is manual. General CPI level. The national row (00) is the BPS INDONESIA row."
+  },
+  {
+   "id": "inflation_yoy_regency",
+   "title": "Inflation, year on year, 150 kabupaten and kota",
+   "unit": "percent",
+   "level": "kabupaten",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2249, \"Inflasi Tahunan (Y-on-Y) 150 Kabupaten/Kota (2022=100)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2249",
+   "source_files": "bps-api/inflasi/data-var2249-th124.json, -th125.json, -th126.json (BPS WebAPI var 2249, read 2026-10-20, last_update 2026-10-01 12:02:13)",
+   "note": "Base year 2022=100: from 2024 BPS computes the CPI from the 2022 consumption survey (SBH) of the 38 provinces; the base year is stated on the BPS variable and every series here begins January 2024. Monthly, period YYYY-MM. Read from the BPS WebAPI (domain 0000) on 2026-10-20; values as BPS returns them, two decimals. The monthly refresh is manual. BPS measures 150 CPI cities; each is matched by name to its kabupaten/kota code and 149 of them map (the Kota Jakarta row covers the whole of DKI Jakarta and has no kabupaten/kota code; use the province series for it). Only year on year is published per city here."
+  }
+ ]
+}

@@ -232,7 +232,10 @@ const STATS = {
   population_census: { label: 'Penduduk (sensus dan SUPAS)', unit: 'ribu jiwa', kind: 'ribu' },
   population_projection: { label: 'Penduduk (proyeksi BPS)', unit: 'ribu jiwa', kind: 'ribu' },
   grdp_per_capita_current: { label: 'PDRB per kapita, harga berlaku', unit: 'ribu rupiah per orang per tahun', kind: 'ribu' },
-  grdp_per_capita_constant: { label: 'PDRB per kapita, harga konstan 2010', unit: 'ribu rupiah per orang per tahun', kind: 'ribu' }
+  grdp_per_capita_constant: { label: 'PDRB per kapita, harga konstan 2010', unit: 'ribu rupiah per orang per tahun', kind: 'ribu' },
+  inflation_yoy: { label: 'Inflasi (YoY)', unit: 'persen, dibanding bulan yang sama tahun lalu', kind: 'pct', bad: true },
+  cpi: { label: 'IHK (2022=100)', unit: 'poin indeks, 2022=100', kind: 'num2' },
+  inflation_yoy_regency: { label: 'Inflasi (YoY) kabupaten/kota', unit: 'persen, dibanding bulan yang sama tahun lalu', kind: 'pct', bad: true }
 };
 const statFmt = (v) => {
   const k = statSpec().kind;
@@ -255,9 +258,12 @@ const CAVEAT = {
   population_census: 'Hanya tahun sensus dan SUPAS: 1971, 1980, 1990, 1995, 2000 dan 2010. Provinsi yang belum ada tidak punya nilai.',
   population_projection: 'Proyeksi BPS untuk 2015 sampai 2020, laki-laki dan perempuan.',
   grdp_per_capita_current: 'Seri 2010, 2010 sampai 2025.',
-  grdp_per_capita_constant: 'Seri 2010, 2010 sampai 2025.'
+  grdp_per_capita_constant: 'Seri 2010, 2010 sampai 2025.',
+  inflation_yoy: 'Bulanan, Januari 2024 sampai bulan terbaru, tahun dasar 2022=100. Angka nasional memakai baris INDONESIA BPS. Diperbarui manual setiap bulan.',
+  cpi: 'Bulanan, Januari 2024 sampai bulan terbaru, tahun dasar 2022=100. Setiap provinsi punya indeks sendiri dengan 2022=100, jadi nilainya menunjukkan kenaikan harga sejak 2022, bukan perbandingan tingkat harga antarprovinsi.',
+  inflation_yoy_regency: 'BPS mengukur 150 kota IHK; 149 dicocokkan ke kode kabupaten/kota (Kota Jakarta mencakup seluruh DKI Jakarta dan tidak punya satu kode). Wilayah di luar kota IHK tidak berdata.'
 };
-const PAPUA_OK = new Set(Object.keys(STATS).filter((k) => !['hdi_regency', 'population_census'].includes(k)));
+const PAPUA_OK = new Set(Object.keys(STATS).filter((k) => !['hdi_regency', 'population_census', 'inflation_yoy', 'cpi', 'inflation_yoy_regency'].includes(k)));
 const caveats = (id) => [CAVEAT[id], PAPUA_OK.has(id) ? PAPUA : ''].filter(Boolean).join(' ');
 
 /* ---------- colour classes ---------- */

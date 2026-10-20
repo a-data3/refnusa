@@ -10,7 +10,7 @@ export const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
 export const dateId = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
 // Section tabs under the title band of a generated page.
-export const SECTIONS = [['/ump/', 'UMP'], ['/umk/', 'UMK'], ['/jadwal-sholat/', 'Jadwal sholat'], ['/libur-nasional/', 'Libur nasional'], ['/kode-pos/', 'Kode pos'], ['/peta.html', 'Peta upah'], ['/', 'API']];
+export const SECTIONS = [['/ump/', 'UMP'], ['/umk/', 'UMK'], ['/jadwal-sholat/', 'Jadwal sholat'], ['/libur-nasional/', 'Libur nasional'], ['/kode-pos/', 'Kode pos'], ['/inflasi/', 'Inflasi'], ['/peta.html', 'Peta upah'], ['/', 'API']];
 
 export const NAV = [['peta', '/peta.html', 'Peta'], ['grafik', '/grafik.html', 'Grafik'], ['kalkulator', '/kalkulator-gaji.html', 'Kalkulator'], ['data', '/data/', 'Data'], ['widget', '/widget/', 'Widget'], ['api', '/', 'Dokumentasi API']];
 

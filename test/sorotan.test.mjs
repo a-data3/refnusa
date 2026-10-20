@@ -20,7 +20,7 @@ test('hub and five stories: one h1, Article JSON-LD, method, caveat, official so
   for (const p of paths) {
     const html = page(p);
     assert.equal(html.match(/<h1>/g).length, 1, p);
-    if (p === '/sorotan/') { assert.equal(html.match(/class="ui-card rel"/g).length, 5); continue; }
+    if (p === '/sorotan/') { assert.equal(html.match(/class="ui-card rel"/g).length, 6); continue; }
     assert.match(html, /"@type":"Article"/, p);
     assert.match(html, /"datePublished":"2026-10-15"/, p);
     assert.match(html, /<h2>Cara menghitung<\/h2>/, p);
@@ -33,7 +33,7 @@ test('hub and five stories: one h1, Article JSON-LD, method, caveat, official so
     assert.ok(existsSync(t), `${p} links to missing ${href}`);
   }
   assert.ok(readFileSync(join(TEST_SITE, 'sitemap.xml'), 'utf8').includes('sitemap-sorotan.xml'));
-  assert.equal(readFileSync(join(TEST_SITE, 'sitemap-sorotan.xml'), 'utf8').match(/<loc>/g).length, 6);
+  assert.equal(readFileSync(join(TEST_SITE, 'sitemap-sorotan.xml'), 'utf8').match(/<loc>/g).length, 7);
 });
 
 test('UMK story: top row is the maximum UMK 2026', () => {
