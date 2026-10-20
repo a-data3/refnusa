@@ -277,3 +277,10 @@ Nothing reached the data files or the live site tonight. The results sit in `_lo
 - **2026-10-18 MCP registry:** published `dev.refnusa/refnusa` 0.2.0 to registry.modelcontextprotocol.io (HTTP proof at /.well-known/mcp-registry-auth, deployed). Steps in docs/listing/mcp-registry.md. Key in _local_state/mcp-registry-key.pem (outside repo).
 
 - 2026-10-19: GSC Dataset structured data fix, commit 9545d84, deployed. All 1,656 Dataset blocks (ump 1002, umk 612, libur 2, data 20 pages incl. hub list items) now carry description, creator, publisher, license (publisher URL, else /data/<slug>/#lisensi), isAccessibleForFree. New test/dataset-ld.test.mjs. Root cause of 'missing description': hub DataCatalog list items had only name and url. Sorotan pages have no Dataset blocks.
+
+- 2026-10-20: the live food prices had been rolled back to 14 Oct by three deploys that shipped git's older `data/food-*` with
+  `PIHPS_FIRST_RUN=0`. Fix: pulled the server's raw store (`pihps-pull`), rebuilt `data/food-*` with
+  `scripts/fetch-pihps.mjs --no-fetch` (snapshot 2026-10-16), and `deploy.sh deploy` now refuses when the server's
+  `observed_on_max` is newer than the repo's (`food_guard`, `FORCE_OLDER_FOOD=1` overrides; test in deploy-kit.test.mjs).
+  Never deploy with `PIHPS_FIRST_RUN=0`; the default first run restores the server's newest data. After a weekly run,
+  `pihps-pull` then `fetch-pihps.mjs <dir>/pihps-latest --latest --no-fetch` and `<dir>/pihps-history --no-fetch` before committing.
