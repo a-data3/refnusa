@@ -9,11 +9,11 @@ after(() => s.stop());
 
 const get = async (path) => (await api(s.base, path));
 
-test('indicator list: 16 indicators, each with unit, level, source table, periods and a note', async () => {
+test('indicator list: 60 indicators, each with unit, level, source table, periods and a note', async () => {
   const r = await get('/v1/stats/indicators');
   assert.equal(r.status, 200);
   const list = r.body.indicators;
-  assert.equal(list.length, 16);
+  assert.equal(list.length, 60);
   for (const i of list) {
     for (const k of ['id', 'title', 'unit', 'level', 'source_instrument', 'source_url', 'source_files', 'note']) assert.ok(i[k], `${i.id} ${k}`);
     assert.ok(i.periods.length > 0 && i.first_period === i.periods[0] && i.last_period === i.periods.at(-1));
@@ -96,8 +96,81 @@ test('data file: every row obeys the value range of its unit and no kab/kota rep
   assert.equal(new Set(rows.map((r) => r.slice(0, 3).join('|'))).size, rows.length);
   for (const [ind, , , v] of rows) {
     const n = Number(v);
-    assert.ok(Number.isFinite(n) && n > 0, `${ind} ${v}`);
+    assert.ok(Number.isFinite(n) && (n > 0 || (n === 0 && ['poverty_depth_p1', 'poverty_severity_p2'].includes(ind)) || (n < 0 && ['grdp_growth', 'inflation_yoy_national'].includes(ind))), `${ind} ${v}`);
     if (['unemployment_rate', 'poverty_rate'].includes(ind)) assert.ok(n < 60, `${ind} ${v}`);
     if (ind.startsWith('hdi_')) assert.ok(n > 20 && n < 95, `${ind} ${v}`);
   }
+});
+
+// Economy, employment and food indicators from the BPS WebAPI (read 2026-10-20). Known values below are copied from the saved
+// responses under _local_state/sources/bps-2026-10-20/ (v<var>.json for variables, st<id>.json for statictables).
+const one = async (indicator, period, code) => {
+  const r = await get(`/v1/stats/values?indicator=${indicator}&period=${period}`);
+  return code === '00' ? r.body.national : r.body.values.find((v) => v.region_code === code)?.value;
+};
+
+test('economy, employment and food indicators: row counts and periods as saved from the BPS WebAPI', async () => {
+  const list = (await get('/v1/stats/indicators')).body.indicators;
+  const by = Object.fromEntries(list.map((i) => [i.id, i]));
+  const want = {
+    poverty_depth_p1: [1171, '2007', '2026-03'], poverty_severity_p2: [1164, '2007', '2026-03'], gini_ratio: [1257, '2002', '2026-03'],
+    grdp_growth: [533, '2011', '2025'], grdp_current: [569, '2010', '2025'], grdp_constant: [569, '2010', '2025'], inflation_yoy_national: [249, '2006-01', '2026-09'],
+    labour_force_participation: [405, '2021-02', '2026-02'], underemployment_rate: [393, '2015', '2025'], informal_employment_share: [288, '2018', '2025'],
+    calorie_intake_per_capita: [665, '2007', '2025'], protein_intake_per_capita: [665, '2007', '2025'],
+    rice_harvested_area: [253, '2018', '2024'], rice_yield: [253, '2018', '2024'], rice_production: [253, '2018', '2024'],
+    spending_food_per_capita: [529, '2011', '2025'], spending_nonfood_per_capita: [529, '2011', '2025'], spending_total_per_capita: [529, '2011', '2025'],
+    wage_net_edu_university: [7, '2016-02', '2026-02'], wage_net_job_sales: [7, '2016-02', '2026-02'], wage_net_age_25_29: [5, '2024-02', '2026-02']
+  };
+  const rows = readFileSync(`${ROOT}data/bps-stats.tsv`, 'utf8').split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+  for (const [id, [n, first, last]] of Object.entries(want)) {
+    assert.ok(by[id], id);
+    assert.equal(rows.filter((r) => r[0] === id).length, n, `${id} rows`);
+    assert.equal(by[id].first_period, first, `${id} first`);
+    assert.equal(by[id].last_period, last, `${id} last`);
+    assert.equal(by[id].level, 'provinsi');
+  }
+  assert.equal(by.inflation_yoy_national.regions, 0, 'national-only');
+  assert.equal(by.inflation_yoy_national.has_national_row, true);
+  assert.equal(by.wage_net_edu_none.regions, 0);
+  assert.equal(by.gini_ratio.regions, 38);
+  assert.equal(by.gini_ratio.unit, 'ratio, 0 to 1');
+  assert.ok(by.poverty_depth_p1.source_instrument.includes('503'));
+});
+
+test('economy indicators: known values from the saved responses', async () => {
+  assert.equal(await one('poverty_depth_p1', '2025-03', '11'), 1.84);   // Aceh, var 503
+  assert.equal(await one('poverty_depth_p1', '2025-03', '00'), 1.37);
+  assert.equal(await one('poverty_severity_p2', '2025-09', '95'), 1.71); // Papua Pegunungan, var 504
+  assert.equal(await one('gini_ratio', '2025-03', '31'), 0.441);          // DKI Jakarta, var 98
+  assert.equal(await one('gini_ratio', '2002', '00'), 0.341);             // annual figure where BPS has no semester
+  assert.equal(await one('grdp_growth', '2020', '00'), -2.07);            // var 291
+  assert.equal(await one('grdp_growth', '2025', '11'), 2.97);
+  assert.equal(await one('grdp_current', '2025', '35'), 3403166.85);      // Jawa Timur, billion rupiah, var 286 turvar 530
+  assert.equal(await one('grdp_constant', '2010', '31'), 1075183.48);
+  const inf = await get('/v1/stats/series?indicator=inflation_yoy_national&region_code=00');
+  assert.equal(inf.body.count, 249);
+  assert.equal(inf.body.series.find((p) => p.period === '2006-02').value, 17.92); // statictable 915
+  assert.equal(inf.body.series.find((p) => p.period === '2026-09').value, 3.28);
+  assert.equal((await get('/v1/stats/series?indicator=inflation_yoy_national&region_code=31')).status, 404);
+});
+
+test('employment indicators: known values from the saved responses', async () => {
+  assert.equal(await one('labour_force_participation', '2025-08', '51'), 77.31); // Bali, var 2396
+  assert.equal(await one('underemployment_rate', '2025', '52'), 13.94);          // NTB, var 1181
+  assert.equal(await one('informal_employment_share', '2025', '75'), 61.14);     // Gorontalo, var 2153
+  assert.equal(await one('wage_net_edu_university', '2025-08', '00'), 4804860);  // var 575, vervar 8, turvar 752
+  assert.equal(await one('wage_net_job_professional', '2026-02', '00'), 3918683); // var 575, vervar 9, turvar 744
+  assert.equal(await one('wage_net_age_25_29', '2025-08', '00'), 3123993);       // var 2470, vervar 3, turvar 752
+  // the all-education average of the education table equals the existing wage_employee_net national row for the same month
+  assert.equal(await one('wage_employee_net', '2025-08', '00'), 3331012);
+});
+
+test('food indicators: known values from the saved responses', async () => {
+  assert.equal(await one('calorie_intake_per_capita', '2007', '11'), 2210.02);   // Aceh, statictable 951 ("2 210.02")
+  assert.equal(await one('protein_intake_per_capita', '2025', '11'), 61.56);
+  assert.equal(await one('rice_production', '2024', '32'), 8626879.91);          // Jawa Barat, tonnes, var 1498 turvar 1193
+  assert.equal(await one('rice_harvested_area', '2018', '00'), 11377934.44);     // hectares, turvar 1191
+  assert.equal(await one('rice_yield', '2019', '63'), 37.69);                    // Kalimantan Selatan, ku/ha, turvar 1192
+  assert.equal(await one('spending_food_per_capita', '2025', '11'), 741980);     // statictable 945 ("741 980")
+  assert.equal(await one('spending_total_per_capita', '2011', '00'), 593664);
 });
