@@ -1,8 +1,8 @@
-# Refnusa handover, 2026-10-20 (read this first after a compaction)
+# Refnusa handover, 2026-10-21 (read this first after a compaction)
 
 The newest dated log lines are at the bottom of this file (2026-10-14 to 2026-10-20). The sections under this one are history.
 
-## Live now: https://refnusa.dev (master fc71083, pushed to private a-data3/refnusa, 307 tests)
+## Live now: https://refnusa.dev (master dfcf77c after this line's commit, pushed to private a-data3/refnusa, 325 tests)
 
 - **Brand:** mark "Matriks pudar", palette "Laut Batik dan Jingga" (#0F5EB4 / #FF731D), Red Hat Display, Text and Mono. The old look is removed. The brand book and assets are in `_local_state/brand/book/`; the site tokens are in `site/tokens.css`.
 - **Pages:**
@@ -18,7 +18,7 @@ The newest dated log lines are at the bottom of this file (2026-10-14 to 2026-10
   - UMP 1997-2026 is complete. 2017 comes from Statistik Indonesia 2018, Tabel 3.2.23, and Jabar 2016 is filled.
   - UMK 2026: 139 of 514 (136 decree or portal, 3 BPS table rows). UMK history: 1,172 rows (694 from BPS provincial tables; 280 BPS cells equal to the UMP are excluded, listed in umk-history.json bps_excluded_equal_ump). Inflation dataset: 10,065 values.
   - 31 PIHPS food items in two markets (latest 2026-10-20), plus the monthly series from 2017.
-  - BPS stats, 60 indicators (economy, employment, food added 2026-10-20), including poverty for 2026-03.
+  - BPS stats, 65 indicators (60 from the other session plus 5 monthly inflation series from var 2262-2263, 2387, 2261, 2249; inflation dataset 10,065 values), including poverty for 2026-03.
   - Also: KBLI, tax rates, ojol, zakat, HET (marked "Perlu dicek"), BPJS, fuel, passport, bank codes, wilayah and postal codes.
 - **API and MCP:** 34 REST endpoints, 32 MCP tools, version 0.2.0. `resources/list` and `prompts/list` return empty lists. The Dataset JSON-LD on all 1,656 blocks has description, creator, license and publisher (the Google Search Console fix of 2026-10-19).
 - **Weekly job:** a systemd timer on the VPS, Saturday 03:15 WIB, refreshes PIHPS and pings IndexNow for changed pages. The first scheduled run on 2026-10-17 succeeded. This is the only allowed scheduled job.
@@ -359,3 +359,5 @@ Nothing reached the data files or the live site tonight. The results sit in `_lo
   `observed_on_max` is newer than the repo's (`food_guard`, `FORCE_OLDER_FOOD=1` overrides; test in deploy-kit.test.mjs).
   Never deploy with `PIHPS_FIRST_RUN=0`; the default first run restores the server's newest data. After a weekly run,
   `pihps-pull` then `fetch-pihps.mjs <dir>/pihps-latest --latest --no-fetch` and `<dir>/pihps-history --no-fetch` before committing.
+- 2026-10-21: other session: 44 new BPS indicators (60 in total), FAOSTAT dataset faostat_idn (/data/fao-indonesia/, /v1/faostat/indonesia, MCP get_fao_indonesia), master 7d8dca3, deployed; details in _local_state/HANDOVER-from-kettlehour-2026-10-21.md.
+- 2026-10-21: wave-1020 deployed (merged on top of 7d8dca3; stats now 65 indicators, ids distinct: national long series is inflation_yoy_national, provincial is inflation_yoy). BPS UMK cells equal to the UMP are excluded (280 region-years, 31 of 34 for 2026; reason on file in umk-history.json bps_excluded_equal_ump), UMK 2026 coverage 139 of 514. Jateng 2017-2018 portal rows for Purworejo, Wonosobo and Temanggung dropped (rotated labels), BPS fills them. UMK pages say sama dengan UMP when equal. Inflation dataset has 10,065 values. Generator order: npm run gen-bps (stats, econ, inflation). Food latest 2026-10-20.
