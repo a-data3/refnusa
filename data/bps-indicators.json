@@ -1,6 +1,6 @@
 {
- "retrieved": "2026-10-14",
- "source": "Badan Pusat Statistik (BPS), statistics tables at bps.go.id, read in a browser on 2026-10-12 and saved as CSV; values as shown on the page. Newer periods, where listed per indicator, come from the BPS WebAPI (read 2026-10-14).",
+ "retrieved": "2026-10-20",
+ "source": "Badan Pusat Statistik (BPS), statistics tables at bps.go.id, read in a browser on 2026-10-12 and saved as CSV; values as shown on the page. Newer periods, where listed per indicator, come from the BPS WebAPI (read 2026-10-14). The economy, employment and food indicators from poverty_depth_p1 on were read from the BPS WebAPI on 2026-10-20 (list/model/data and view/model/statictable) and are loaded as published.",
  "indicators": [
   {
    "id": "unemployment_rate",
@@ -161,6 +161,446 @@
    "source_url": "https://www.bps.go.id/id/statistics-table?subject=522",
    "source_files": "bps/angka_harapan_hidup_provinsi/angka_harapan_hidup_provinsi_<year>.csv",
    "note": "Perempuan column, 2010-2024. Period YYYY. Kalimantan Utara is empty for 2010-2012. Province splits: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) and Papua Barat Daya (96) have no values before they were created, and after the split the figures for Papua (91) and Papua Barat (92) cover the smaller territory, so a Papua or Papua Barat series is not like for like across 2021/2022/2023. Kalimantan Utara (65) starts with the 2013 data."
+  },
+  {
+   "id": "poverty_depth_p1",
+   "title": "Poverty depth index P1 (urban and rural)",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 503 \"Indeks Kedalaman Kemiskinan (P1) Menurut Provinsi dan Daerah\", urban + rural",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/503",
+   "source_files": "bps-2026-10-20/v503.json (BPS WebAPI var 503, turvar 191 Perkotaan+Perdesaan)",
+   "note": "Mean distance of the poor below the poverty line, as a share of the line (BPS unit: percent). Period is YYYY-03 (March survey) or YYYY-09 (September); a year with no semester figure carries the annual figure as YYYY. Papua Selatan, Papua Tengah, Papua Pegunungan and Papua Barat Daya start with their creation, and the Papua and Papua Barat figures change territory in 2022/2023."
+  },
+  {
+   "id": "poverty_severity_p2",
+   "title": "Poverty severity index P2 (urban and rural)",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 504 \"Indeks Keparahan Kemiskinan (P2) Menurut Provinsi dan Daerah\", urban + rural",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/504",
+   "source_files": "bps-2026-10-20/v504.json (BPS WebAPI var 504, turvar 191 Perkotaan+Perdesaan)",
+   "note": "Squared-gap measure of inequality among the poor (BPS unit: percent). Period is YYYY-03 (March survey) or YYYY-09 (September); a year with no semester figure carries the annual figure as YYYY. Same Papua territory caveats as poverty_depth_p1."
+  },
+  {
+   "id": "gini_ratio",
+   "title": "Gini ratio (urban and rural)",
+   "unit": "ratio, 0 to 1",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 98 \"Gini Ratio Menurut Provinsi dan Daerah\", urban + rural",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/98",
+   "source_files": "bps-2026-10-20/v98.json (BPS WebAPI var 98, turvar 191 Perkotaan+Perdesaan)",
+   "note": "Expenditure inequality from Susenas; 0 is equal, 1 is one household holding everything. Period is YYYY-03 or YYYY-09; a year with no semester figure carries the annual figure as YYYY. Same Papua territory caveats as poverty_depth_p1."
+  },
+  {
+   "id": "grdp_growth",
+   "title": "GRDP growth rate, constant 2010 prices",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 291 \"[Seri 2010] Laju Pertumbuhan Produk Domestik Regional Bruto Atas Dasar Harga Konstan 2010 Menurut Provinsi\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/291",
+   "source_files": "bps-2026-10-20/v291.json (BPS WebAPI var 291)",
+   "note": "Year-on-year growth of gross regional domestic product, series 2010. Annual, 2011 to 2025. Provinces created in 2022 start in their first reported year."
+  },
+  {
+   "id": "grdp_current",
+   "title": "GRDP at current prices",
+   "unit": "billion rupiah",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 286 \"[Seri 2010] Produk Domestik Regional Bruto\", turvar 530 Harga Berlaku",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/286",
+   "source_files": "bps-2026-10-20/v286.json (BPS WebAPI var 286, turvar 530)",
+   "note": "Gross regional domestic product at current prices, series 2010, in billion rupiah (BPS unit \"Milyar Rupiah\"). Annual, 2010 to 2025. The national row is the sum BPS publishes for Indonesia."
+  },
+  {
+   "id": "grdp_constant",
+   "title": "GRDP at constant 2010 prices",
+   "unit": "billion rupiah",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 286 \"[Seri 2010] Produk Domestik Regional Bruto\", turvar 531 Harga Konstan 2010",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/286",
+   "source_files": "bps-2026-10-20/v286.json (BPS WebAPI var 286, turvar 531)",
+   "note": "Gross regional domestic product at constant 2010 prices, series 2010, in billion rupiah (BPS unit \"Milyar Rupiah\"). Annual, 2010 to 2025."
+  },
+  {
+   "id": "inflation_yoy_national",
+   "title": "Consumer price inflation, year on year (national)",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Tingkat Inflasi Harga Konsumen Nasional Tahunan (Y-on-Y) (2022=100)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/view/model/statictable/lang/ind/domain/0000/id/915",
+   "source_files": "bps-2026-10-20/st915.json (BPS WebAPI statictable 915)",
+   "note": "National figure only (region code 00), one value per month, January 2006 to September 2026. BPS changed the basket and the number of cities several times (66, 82, 90 and 150 cities; the table footnote lists the dates), so the series is not on one basis throughout."
+  },
+  {
+   "id": "labour_force_participation",
+   "title": "Labour force participation rate (TPAK)",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2396 \"Persentase Angkatan Kerja Terhadap Penduduk Usia Kerja (TPAK) menurut Provinsi\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2396",
+   "source_files": "bps-2026-10-20/v2396.json (BPS WebAPI var 2396)",
+   "note": "Labour force as a share of the working-age population (15 and over), from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August). BPS offers this province table from 2021 only."
+  },
+  {
+   "id": "underemployment_rate",
+   "title": "Underemployment rate",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 1181 \"Tingkat Setengah Pengangguran Menurut Provinsi\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/1181",
+   "source_files": "bps-2026-10-20/v1181.json (BPS WebAPI var 1181)",
+   "note": "Share of the employed who work under 35 hours a week and want or look for more, from Sakernas (BPS: tingkat setengah pengangguran). Annual, 2015 to 2025."
+  },
+  {
+   "id": "informal_employment_share",
+   "title": "Share of employment that is informal",
+   "unit": "percent",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2153 \"Proporsi Lapangan Kerja Informal Menurut Provinsi\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2153",
+   "source_files": "bps-2026-10-20/v2153.json (BPS WebAPI var 2153)",
+   "note": "Informal employment as a share of all employment (SDG indicator 8.3.1), from Sakernas. BPS lists no unit; the values are percentages. Annual, 2018 to 2025."
+  },
+  {
+   "id": "wage_net_edu_none",
+   "title": "Average net wage of employees, education: No schooling",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Tidak/belum pernah sekolah\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_edu_primary_incomplete",
+   "title": "Average net wage of employees, education: Primary school not finished",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Tidak/belum tamat SD\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_edu_primary",
+   "title": "Average net wage of employees, education: Primary school",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Sekolah Dasar\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_edu_junior_high",
+   "title": "Average net wage of employees, education: Junior high school",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Sekolah Menengah Pertama\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_edu_senior_general",
+   "title": "Average net wage of employees, education: Senior high school (general)",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Sekolah Menengah Atas (Umum)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_edu_senior_vocational",
+   "title": "Average net wage of employees, education: Senior high school (vocational)",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Sekolah Menengah Atas (Kejuruan)\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_edu_diploma",
+   "title": "Average net wage of employees, education: Diploma I/II/III",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Diploma I/II/III/Akademi\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_edu_university",
+   "title": "Average net wage of employees, education: University",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all occupations, row \"Universitas\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table."
+  },
+  {
+   "id": "wage_net_job_professional",
+   "title": "Average net wage of employees, occupation group: Professional, technical and related",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Tenaga Profesional, Teknisi dan yang Sejenis\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 744)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_job_managerial",
+   "title": "Average net wage of employees, occupation group: Leadership and management",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Tenaga Kepemimpinan dan Ketatalaksanaan\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 745)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_job_clerical",
+   "title": "Average net wage of employees, occupation group: Clerical and related",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Tenaga Tata Usaha dan yang Sejenis\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 746)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_job_sales",
+   "title": "Average net wage of employees, occupation group: Sales",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Tenaga Usaha Penjualan\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 747)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_job_services",
+   "title": "Average net wage of employees, occupation group: Services",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Tenaga Usaha Jasa\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 748)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_job_agriculture",
+   "title": "Average net wage of employees, occupation group: Agriculture, forestry, hunting and fishing",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Tenaga Usaha Pertanian, Kehutanan, Perburuan dan Perikanan\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 749)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_job_production",
+   "title": "Average net wage of employees, occupation group: Production, transport operators and manual labour",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Tenaga Produksi, Operator Alat-alat Angkutan dan Pekerja Kasar\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 750)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_job_other",
+   "title": "Average net wage of employees, occupation group: Other",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 575 \"Rata-rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Pekerjaan Utama\", all education levels (Rata-Rata), main occupation \"Lainnya\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/575",
+   "source_files": "bps-2026-10-20/v575.json (BPS WebAPI var 575, vervar 9 Rata-Rata, turvar 751)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2016, 2024, 2025 and 2026 in this table. BPS classifies the occupation groups by the older KBJI 1982 headings."
+  },
+  {
+   "id": "wage_net_age_15_19",
+   "title": "Average net wage of employees, age group: 15-19",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"15-19\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_20_24",
+   "title": "Average net wage of employees, age group: 20-24",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"20-24\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_25_29",
+   "title": "Average net wage of employees, age group: 25-29",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"25-29\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_30_34",
+   "title": "Average net wage of employees, age group: 30-34",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"30-34\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_35_39",
+   "title": "Average net wage of employees, age group: 35-39",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"35-39\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_40_44",
+   "title": "Average net wage of employees, age group: 40-44",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"40-44\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_45_49",
+   "title": "Average net wage of employees, age group: 45-49",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"45-49\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_50_54",
+   "title": "Average net wage of employees, age group: 50-54",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"50-54\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_55_59",
+   "title": "Average net wage of employees, age group: 55-59",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"55-59\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "wage_net_age_60_plus",
+   "title": "Average net wage of employees, age group: 60 and over",
+   "unit": "rupiah per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 2470 \"Rata-Rata Upah/Gaji Bersih Sebulan Buruh/Karyawan/Pegawai menurut Kelompok Umur dan Jenis Pekerjaan Utama\", all occupations, age \"60 keatas\"",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/2470",
+   "source_files": "bps-2026-10-20/v2470.json (BPS WebAPI var 2470, turvar 752 Jumlah)",
+   "note": "National figure only (region code 00), rupiah per month, from Sakernas. Period is YYYY-02 (February) or YYYY-08 (August); BPS offers 2024, 2025 and 2026 in this table. Age is a proxy for experience, not a measure of it."
+  },
+  {
+   "id": "calorie_intake_per_capita",
+   "title": "Calorie consumption per person per day",
+   "unit": "kilocalories per person per day",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Rata-Rata Konsumsi Kalori dan Protein per Kapita per Hari Menurut Provinsi, 2007-2025\", column Kalori (kkal)",
+   "source_url": "https://webapi.bps.go.id/v1/api/view/model/statictable/lang/ind/domain/0000/id/951",
+   "source_files": "bps-2026-10-20/st951.json (BPS WebAPI statictable 951)",
+   "note": "Susenas consumption survey, annual, 2007 to 2025. The figure is intake as consumed, not as supplied. Provinces created in 2022 start with their first reported year."
+  },
+  {
+   "id": "protein_intake_per_capita",
+   "title": "Protein consumption per person per day",
+   "unit": "grams per person per day",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Rata-Rata Konsumsi Kalori dan Protein per Kapita per Hari Menurut Provinsi, 2007-2025\", column Protein (gram)",
+   "source_url": "https://webapi.bps.go.id/v1/api/view/model/statictable/lang/ind/domain/0000/id/951",
+   "source_files": "bps-2026-10-20/st951.json (BPS WebAPI statictable 951)",
+   "note": "Susenas consumption survey, annual, 2007 to 2025. Provinces created in 2022 start with their first reported year."
+  },
+  {
+   "id": "rice_harvested_area",
+   "title": "Rice harvested area",
+   "unit": "hectares",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 1498 \"Luas Panen, Produksi, dan Produktivitas Padi Menurut Provinsi\", Luas Panen (ha)",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/1498",
+   "source_files": "bps-2026-10-20/v1498.json (BPS WebAPI var 1498, turvar 1191)",
+   "note": "Paddy (padi, unhusked rice), annual, 2018 to 2024, from the BPS area-sampling survey (KSA). Area in hectares, production in tonnes of dry unhusked paddy, yield in quintals per hectare as BPS lists them. Provinces created in 2022 start with their first reported year."
+  },
+  {
+   "id": "rice_yield",
+   "title": "Rice yield",
+   "unit": "quintals per hectare",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 1498 \"Luas Panen, Produksi, dan Produktivitas Padi Menurut Provinsi\", Produktivitas (ku/ha)",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/1498",
+   "source_files": "bps-2026-10-20/v1498.json (BPS WebAPI var 1498, turvar 1192)",
+   "note": "Paddy (padi, unhusked rice), annual, 2018 to 2024, from the BPS area-sampling survey (KSA). Area in hectares, production in tonnes of dry unhusked paddy, yield in quintals per hectare as BPS lists them. Provinces created in 2022 start with their first reported year."
+  },
+  {
+   "id": "rice_production",
+   "title": "Rice production",
+   "unit": "tonnes",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, WebAPI variable 1498 \"Luas Panen, Produksi, dan Produktivitas Padi Menurut Provinsi\", Produksi (ton)",
+   "source_url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/1498",
+   "source_files": "bps-2026-10-20/v1498.json (BPS WebAPI var 1498, turvar 1193)",
+   "note": "Paddy (padi, unhusked rice), annual, 2018 to 2024, from the BPS area-sampling survey (KSA). Area in hectares, production in tonnes of dry unhusked paddy, yield in quintals per hectare as BPS lists them. Provinces created in 2022 start with their first reported year."
+  },
+  {
+   "id": "spending_food_per_capita",
+   "title": "Food spending per person per month",
+   "unit": "rupiah per person per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Rata-Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perkotaan dan Perdesaan Menurut Provinsi (rupiah), 2011-2025\", column Makanan",
+   "source_url": "https://webapi.bps.go.id/v1/api/view/model/statictable/lang/ind/domain/0000/id/945",
+   "source_files": "bps-2026-10-20/st945.json (BPS WebAPI statictable 945)",
+   "note": "Susenas, urban and rural together, annual, 2011 to 2025 (the 2012 to 2014 figures come from the first quarter, as the table notes say). Provinces created in 2022 start with their first reported year; the national row is BPS \"Indonesia\"."
+  },
+  {
+   "id": "spending_nonfood_per_capita",
+   "title": "Non-food spending per person per month",
+   "unit": "rupiah per person per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Rata-Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perkotaan dan Perdesaan Menurut Provinsi (rupiah), 2011-2025\", column Bukan makanan",
+   "source_url": "https://webapi.bps.go.id/v1/api/view/model/statictable/lang/ind/domain/0000/id/945",
+   "source_files": "bps-2026-10-20/st945.json (BPS WebAPI statictable 945)",
+   "note": "Susenas, urban and rural together, annual, 2011 to 2025 (the 2012 to 2014 figures come from the first quarter, as the table notes say). Provinces created in 2022 start with their first reported year; the national row is BPS \"Indonesia\"."
+  },
+  {
+   "id": "spending_total_per_capita",
+   "title": "Total spending per person per month",
+   "unit": "rupiah per person per month",
+   "level": "provinsi",
+   "source_instrument": "Badan Pusat Statistik, tabel \"Rata-Rata Pengeluaran per Kapita Sebulan Untuk Makanan dan Bukan Makanan di Daerah Perkotaan dan Perdesaan Menurut Provinsi (rupiah), 2011-2025\", column Jumlah",
+   "source_url": "https://webapi.bps.go.id/v1/api/view/model/statictable/lang/ind/domain/0000/id/945",
+   "source_files": "bps-2026-10-20/st945.json (BPS WebAPI statictable 945)",
+   "note": "Susenas, urban and rural together, annual, 2011 to 2025 (the 2012 to 2014 figures come from the first quarter, as the table notes say). Provinces created in 2022 start with their first reported year; the national row is BPS \"Indonesia\"."
   }
  ]
 }
