@@ -1,7 +1,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { startServer, api, rpc, ROOT } from './helpers.mjs';
+import { startServer, api, rpc, ROOT, TEST_SITE } from './helpers.mjs';
 import { parseAmount } from '../scripts/build-wage-history.mjs';
 
 const ump = JSON.parse(readFileSync(`${ROOT}data/ump-history.json`, 'utf8'));
@@ -88,10 +88,10 @@ test('/v1/wages/ump/history without province_code returns every province and yea
   assert.equal(m.body.result.structuredContent.history.length, rows.length);
 });
 
-test('UMK history: every row names a decree or a .go.id open-data portal; Jawa Tengah 2022 is complete', () => {
+test('UMK history: every row names a decree, a .go.id open-data portal or a BPS table; Jawa Tengah 2022 is complete', () => {
   for (const d of umk.dropped) assert.ok(d.reason, 'every dropped row says why');
   for (const r of umk.rows) {
-    assert.match(r.source_instrument, /^(Keputusan Gubernur|Portal (Satu )?Data)/);
+    assert.match(r.source_instrument, /^(Keputusan Gubernur|Portal (Satu )?Data|BPS table \d{4}-\d+, ")/);
     assert.match(r.source_url, /^https?:\/\/\S+\.go\.id\//);
     assert.ok(r.year >= 2007 && r.year <= 2025);
   }
@@ -106,7 +106,7 @@ test('UMK history, open-data portals: figures pinned to the saved files, decree 
   assert.equal(at('61.09', 2022), undefined, 'Sekadau 2022 prints 2.486.031,138 and is dropped');
   assert.ok(umk.dropped.some((d) => /2\.486\.031,138/.test(d.amt) && /three decimal/.test(d.reason)));
   assert.equal(at('36.71', 2022).amount_idr, 4285798, 'Kota Tangerang 2022, Banten portal (BPS 3.2.25)');
-  assert.equal(umk.rows.filter((r) => r.province_code === '36').length, 40);
+  assert.equal(umk.rows.filter((r) => r.province_code === '36').length, 88, 'Banten: 40 portal rows (2020-2024) and 48 BPS rows (2014-2019)');
   assert.equal(at('16.71', 2024).amount_idr, 3677592, 'Kota Palembang 2024, Sumsel portal');
   assert.equal(umk.rows.filter((r) => r.province_code === '16').length, 7, 'zero cells are no value');
   assert.equal(at('64.09', 2025).amount_idr, 3957587, 'PPU 2025');
@@ -155,7 +155,7 @@ test('/v1/wages/umk defaults to the newest year; the history route lists all yea
   const old = await api(s.base, '/v1/wages/umk?regency_code=33.74&year=2023');
   assert.equal(old.body.umk[0].amount_idr, umk.rows.find((r) => r.regency_code === '33.74' && r.year === 2023).amount_idr);
   const h = await api(s.base, '/v1/wages/umk/history?regency_code=33.74');
-  assert.deepEqual(h.body.history.map((x) => x.year), [2022, 2023, 2024, 2025, 2026]);
+  assert.deepEqual(h.body.history.map((x) => x.year), [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
   const bali = await api(s.base, '/v1/wages/umk/history?regency_code=51.03');
   assert.deepEqual(bali.body.history.map((x) => x.year).slice(0, 1), [2024]);
   assert.equal((await api(s.base, '/v1/wages/umk/history?regency_code=94.01')).status, 404);
@@ -166,5 +166,46 @@ test('MCP get_ump_history and get_umk_history', async () => {
   const a = await rpc(s.base, 'tools/call', { name: 'get_ump_history', arguments: { province_code: '31' } });
   assert.equal(a.body.result.structuredContent.history[0].year, 1997);
   const b = await rpc(s.base, 'tools/call', { name: 'get_umk_history', arguments: { regency_code: '33.74' } });
-  assert.equal(b.body.result.structuredContent.history.length, 5);
+  assert.equal(b.body.result.structuredContent.history.length, 10);
+});
+
+test('UMK from BPS provincial tables: decree and portal rows win, overlap is reported, 2026 only fills regions without a decree row', async () => {
+  const at = (c, y) => umk.rows.find((r) => r.regency_code === c && r.year === y);
+  assert.equal(at('12.71', 2024).amount_idr, 3769082, 'Kota Medan 2024, BPS table 1200-188');
+  assert.equal(at('33.10', 2024).amount_idr, 2244012, 'Klaten 2024 keeps the decree row; the BPS figure 2,224,012 is not loaded');
+  assert.match(at('33.10', 2021).source_instrument, /^BPS table 3300-708, /);
+  assert.equal(at('53.71', 2019), undefined, 'NTT has no 2019 table');
+  assert.equal(at('21.71', 2025).amount_idr, 4989600);
+  for (const r of umk.rows.filter((x) => /^BPS table/.test(x.source_instrument))) {
+    assert.match(r.source_url, /^https:\/\/[a-z]+\.bps\.go\.id\/$/);
+    assert.equal(r.effective_date, `${r.year}-01-01`);
+  }
+  const o = umk.bps_overlap;
+  assert.deepEqual(Object.keys(o).sort(), ['1200-188', '1800-687', '2100-427', '3300-708', '3400-272', '3600-491', '5300-1419']);
+  assert.equal(o['3300-708'].overlap, 201);
+  assert.equal(o['3300-708'].decree_agree_pct, 98.9);
+  assert.equal(o['3600-491'].agree_pct, 100);
+  for (const t of Object.values(o)) if (t.decree_overlap) assert.ok(t.decree_agree / t.decree_overlap >= 0.98);
+  const um = new Map(ump.rows.map((r) => [`${r.province_code}|${r.year}`, r.amount_idr]));
+  for (const r of umk.rows.filter((x) => /^BPS table/.test(x.source_instrument))) {
+    const u = um.get(`${r.province_code}|${r.year}`);
+    if (u) assert.ok(r.amount_idr >= u - 1, `${r.regency_code} ${r.year} is below the UMP`);
+  }
+  const d26 = JSON.parse(readFileSync(`${ROOT}data/umk-2026.json`, 'utf8')).rows;
+  const b26 = d26.filter((r) => /^BPS table/.test(r.source_instrument));
+  assert.equal(b26.length, 34);
+  assert.equal(d26.length, 170);
+  assert.deepEqual([...new Set(b26.map((r) => r.province_code))].sort(), ['18', '53']);
+  for (const r of b26) assert.equal(d26.filter((x) => x.regency_code === r.regency_code).length, 1, `${r.regency_code} has a decree row too`);
+  const k = await api(s.base, '/v1/wages/umk?regency_code=53.71&year=2026');
+  assert.equal(k.body.umk[0].amount_idr, 2532852);
+  assert.match(k.body.umk[0].source_instrument, /^BPS table 5300-1419/);
+});
+
+test('BPS-sourced region page says Tabel BPS and Tahun, with no decree claim', () => {
+  const p = `${TEST_SITE}/umk/2024/kota-medan/index.html`;
+  const html = readFileSync(p, 'utf8');
+  assert.match(html, /Tabel BPS 1200-188/);
+  assert.match(html, /Tahun 2024/);
+  assert.doesNotMatch(html, /Berlaku sejak|Keputusan Gubernur/);
 });
