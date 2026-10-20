@@ -18,7 +18,7 @@ The newest dated log lines are at the bottom of this file (2026-10-14 to 2026-10
   - UMP 1997-2026 is complete. 2017 comes from Statistik Indonesia 2018, Tabel 3.2.23, and Jabar 2016 is filled.
   - UMK 2026: 128 of 514. UMK history: 484 rows.
   - 31 PIHPS food items in two markets (latest 2026-10-20), plus the monthly series from 2017.
-  - BPS stats, 16 indicators, including poverty for 2026-03.
+  - BPS stats, 60 indicators (economy, employment, food added 2026-10-20), including poverty for 2026-03.
   - Also: KBLI, tax rates, ojol, zakat, HET (marked "Perlu dicek"), BPJS, fuel, passport, bank codes, wilayah and postal codes.
 - **API and MCP:** 34 REST endpoints, 32 MCP tools, version 0.2.0. `resources/list` and `prompts/list` return empty lists. The Dataset JSON-LD on all 1,656 blocks has description, creator, license and publisher (the Google Search Console fix of 2026-10-19).
 - **Weekly job:** a systemd timer on the VPS, Saturday 03:15 WIB, refreshes PIHPS and pings IndexNow for changed pages. The first scheduled run on 2026-10-17 succeeded. This is the only allowed scheduled job.

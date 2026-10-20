@@ -613,7 +613,7 @@
   "stats": {
     "slug": "statistik-wilayah-bps",
     "title": "Statistik wilayah BPS",
-    "description": "16 indikator BPS per wilayah: pengangguran, kemiskinan, garis kemiskinan, IPM, upah dan pendapatan, penduduk, PDRB per kapita dan harapan hidup, dari tabel yang dibaca pada 12 Oktober 2026.",
+    "description": "60 indikator BPS per wilayah. Ekonomi: PDRB, kemiskinan, rasio Gini, IPM. Ketenagakerjaan: pengangguran, partisipasi kerja, pekerja informal, upah menurut pendidikan, umur dan pekerjaan. Pangan: kalori, protein, pengeluaran, produksi padi. Juga penduduk dan harapan hidup. Tabel dibaca 12 dan 20 Oktober 2026.",
     "keywords": [
       "statistik BPS",
       "tingkat pengangguran",

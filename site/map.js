@@ -255,7 +255,7 @@ const statFmt = (v) => {
   const k = statSpec().kind;
   return k === 'pct' ? `${nf(2).format(v)}%` : k === 'idr' ? rupiah(v) : k === 'ribu' ? nf(0).format(v) : k === 'num3' ? nf(3).format(v) : nf(2).format(v);
 };
-const PAPUA = 'Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) dan Papua Barat Daya (96) tidak punya nilai sebelum provinsinya terbentuk. Setelah pemekaran, angka Papua (91) dan Papua Barat (92) hanya mencakup wilayah yang lebih kecil, sehingga deret keduanya tidak sebanding antara 2021, 2022 dan 2023. Kalimantan Utara (65) mulai dari data 2013.';
+const PAPUA = 'Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95) dan Papua Barat Daya (96) tidak punya nilai sebelum provinsinya terbentuk. Setelah pemekaran, angka Papua (91) dan Papua Barat (92) hanya mencakup wilayah yang lebih kecil, sehingga deret keduanya tidak sebanding antara 2021, 2022 dan 2023. Kalimantan Utara (65) mulai antara 2012 dan 2015 menurut indikator, atau pada tahun pertama indikator itu bila lebih baru.';
 const CAVEAT = {
   unemployment_rate: 'Satu angka per wilayah per tahun: survei Agustus bila ada, selain itu angka tahunan (1986 sampai 2004) atau Februari (2026 hanya Februari). 1995 tidak ditawarkan tabel BPS.',
   poverty_rate: 'Survei Maret (2015 sampai 2025) dan September 2025; survei September lainnya tidak tersimpan.',

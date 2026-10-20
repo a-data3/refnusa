@@ -137,13 +137,14 @@ machine-readable spec is at `/openapi.json`. `resources/list`, `prompts/list` an
 - `GET /v1/stats/indicators` (MCP `list_stat_indicators`): Regional statistics from BPS tables: the indicator ids with unit, level (province or kabupaten/kota), every period available, source table and caveats. Includes unemployment (TPT), poverty and poverty lines, HDI (IPM), wages, population, GRDP per capita and life expectancy. Start here, then call get_stat_values or get_stat_series.
 - `GET /v1/stats/values` (MCP `get_stat_values`): One BPS indicator for one period across all regions in a single call (for a map), plus the national figure. Period is YYYY or YYYY-MM as listed by list_stat_indicators; omit it for the latest. A bare year on a semester indicator resolves to the latest period in that year.
 - `GET /v1/stats/series` (MCP `get_stat_series`): The time series of one BPS indicator for one region: a province (2 digits), a kabupaten/kota (5 characters like 32.73, hdi_regency only) or 00 for Indonesia.
+- `GET /v1/faostat/indonesia` (MCP `get_fao_indonesia`): FAOSTAT series for Indonesia: undernourishment, food insecurity, dietary energy and protein supply, and the supply of main staples. FAO methodology and population estimates, not comparable with BPS figures. Call without series for the list, then with series for the values.
 - `POST /v1/validate/nik` (MCP `validate_nik`): Checks the structure of a 16-digit NIK and looks up its region digits in the wilayah table. Send the NIK in the JSON body; it is never logged.
 - `GET /v1/validate/plate` (MCP `validate_plate`): Checks the format of an Indonesian vehicle plate and names the region of its prefix when the prefix table is loaded.
 - `GET /v1/calc/net-salary` (MCP `calculate_net_salary`): Estimated take-home pay from a monthly gross salary: worker BPJS deductions (JHT, JP, JKN), PPh 21 by the PP 58/2023 TER table or the December annual recalculation, and the employer's own contributions, each line with its decree. Give gross, or regency_code to use that kabupaten/kota UMK. An estimate; the employer payslip decides.
 
 ### MCP tools
 
-Thirty-one tools are named next to their REST route above. The thirty-second, `reverse_postal_code`,
+Thirty-two tools are named next to their REST route above. The thirty-third, `reverse_postal_code`,
 answers the same lookup as `GET /v1/postal-codes/reverse`. Two more REST routes have no tool of
 their own: `GET /v1/wilayah/:code` and `GET /v1/tax/pph21-ter/brackets`.
 
