@@ -208,6 +208,14 @@
     "summary_id": "Menambah HET beras (medium dan premium, 8 wilayah) dan HET LPG 3 kg Jawa Timur (Rp18.000)."
   },
   {
+    "dataset": "het_prices",
+    "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras",
+    "effective_date": "2025-08-22",
+    "recorded_at": "2026-10-20",
+    "summary": "Replaced the rice HET rows with Keputusan Kepala Bapanas 299/2025, read from the official PDF: medium rose to Rp13.500 to Rp15.500 per kg by wilayah, premium unchanged (Rp14.900 to Rp15.800). Removed the needs-checking flag.",
+    "summary_id": "Mengganti baris HET beras dengan Keputusan Kepala Bapanas 299/2025 yang dibaca dari PDF resmi: HET medium naik menjadi Rp13.500 sampai Rp15.500 per kg menurut wilayah, premium tidak berubah (Rp14.900 sampai Rp15.800). Tanda perlu dicek dihapus."
+  },
+  {
     "dataset": "food_prices",
     "source_instrument": "PIHPS Nasional, Bank Indonesia (bi.go.id/hargapangan), GetGridData1 grid, commodities 1 to 10, priceType traditional market",
     "effective_date": "2026-10",
