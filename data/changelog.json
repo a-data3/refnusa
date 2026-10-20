@@ -208,6 +208,14 @@
     "summary_id": "Menambah HET beras (medium dan premium, 8 wilayah) dan HET LPG 3 kg Jawa Timur (Rp18.000)."
   },
   {
+    "dataset": "het_prices",
+    "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras",
+    "effective_date": "2025-08-22",
+    "recorded_at": "2026-10-20",
+    "summary": "Replaced the rice HET rows with Keputusan Kepala Bapanas 299/2025, read from the official PDF: medium rose to Rp13.500 to Rp15.500 per kg by wilayah, premium unchanged (Rp14.900 to Rp15.800). Removed the needs-checking flag.",
+    "summary_id": "Mengganti baris HET beras dengan Keputusan Kepala Bapanas 299/2025 yang dibaca dari PDF resmi: HET medium naik menjadi Rp13.500 sampai Rp15.500 per kg menurut wilayah, premium tidak berubah (Rp14.900 sampai Rp15.800). Tanda perlu dicek dihapus."
+  },
+  {
     "dataset": "food_prices",
     "source_instrument": "PIHPS Nasional, Bank Indonesia (bi.go.id/hargapangan), GetGridData1 grid, commodities 1 to 10, priceType traditional market",
     "effective_date": "2026-10",
@@ -342,6 +350,30 @@
     "recorded_at": "2026-10-14",
     "summary": "get_food_prices_latest without market now reads the latest daily snapshot: one row per province and commodity, the traditional-market price when it exists, otherwise the modern-market price; each row names its market. Pass market to get one market only.",
     "summary_id": "Snapshot harian terbaru kini jadi bawaan: get_food_prices_latest tanpa parameter market mengembalikan satu baris per provinsi dan komoditas, yaitu harga pasar tradisional bila ada dan pasar modern bila tidak, dan tiap baris menyebut pasarnya. Isi parameter market untuk satu pasar saja."
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "Keputusan Gubernur Banten Nomor 703 Tahun 2025 tentang Penetapan Upah Minimum Kabupaten/Kota di Provinsi Banten Tahun 2026",
+    "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-20",
+    "summary": "Added all eight Banten kabupaten/kota for 2026 (Pandeglang, Lebak, Tangerang, Serang, Kota Tangerang, Cilegon, Serang, Tangerang Selatan; 136 rows in all) from the decree PDF on ppid.bantenprov.go.id, signed 24 December 2025, in force 1 January 2026. Kalimantan Timur (9) and the three Sulawesi Tenggara decrees (Kolaka, Kendari, Konawe Utara) were already loaded and re-checked against the saved sources; the Kaltim rows cite the Pengumuman Gubernur 500.15.14.1/5096/DTKT.Srk-IV/2025, not a Keputusan.",
+    "summary_id": "Menambah kedelapan kabupaten/kota Banten untuk 2026 (Pandeglang, Lebak, Tangerang, Serang, Kota Tangerang, Cilegon, Serang, Tangerang Selatan; kini 136 baris) dari PDF keputusan di ppid.bantenprov.go.id, ditetapkan 24 Desember 2025, berlaku 1 Januari 2026. Kalimantan Timur (9) dan tiga keputusan Sulawesi Tenggara (Kolaka, Kendari, Konawe Utara) sudah termuat dan dicek ulang terhadap sumber tersimpan; baris Kaltim mengutip Pengumuman Gubernur 500.15.14.1/5096/DTKT.Srk-IV/2025, bukan Keputusan."
+  },
+  {
+    "dataset": "stats",
+    "source_instrument": "Badan Pusat Statistik, WebAPI domain 0000, variables 2262, 2263, 2387, 2261 and 2249 (inflation and consumer price index, 2022=100)",
+    "effective_date": "2026-10-01",
+    "recorded_at": "2026-10-20",
+    "summary": "Added 5 monthly inflation indicators, January 2024 to September 2026 (10,065 values): month-to-month, year-on-year and year-to-date inflation and the CPI for 38 provinces plus the national row, and year-on-year inflation for 149 kabupaten/kota CPI cities. The CPI levels agree with the three inflation series within rounding. Refreshed by hand every month. The March 2026 poverty line was already held and matched the WebAPI table.",
+    "summary_id": "Menambah 5 indikator inflasi bulanan Januari 2024 sampai September 2026 (10.065 nilai): inflasi bulanan, tahunan dan tahun kalender serta IHK untuk 38 provinsi dan angka nasional, ditambah inflasi tahunan 149 kota IHK tingkat kabupaten/kota. Angka IHK sesuai dengan ketiga deret inflasi dalam batas pembulatan. Diperbarui manual setiap bulan. Garis kemiskinan Maret 2026 sudah ada dan cocok dengan tabel WebAPI."
+  },
+  {
+    "dataset": "wages_umk",
+    "source_instrument": "BPS provincial-office tables 1200-188 (Sumatera Utara), 2100-427 (Kepulauan Riau), 3300-708 (Jawa Tengah), 3600-491 (Banten), 5300-1419 (Nusa Tenggara Timur), 1800-687 (Lampung), 3400-272 (DI Yogyakarta), read through the BPS WebAPI",
+    "effective_date": "2026-01-01",
+    "recorded_at": "2026-10-21",
+    "summary": "Added 697 kabupaten/kota minimum wage (UMK) rows from seven BPS provincial tables: 694 history rows (Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 without 2019, Lampung 2017-2025, DI Yogyakarta 2016-2025) and 3 UMK 2026 rows (Lampung 2, Nusa Tenggara Timur 1) that have no decree row yet. BPS cells equal to that year's provincial UMP (280 region-years, 31 of them for 2026) are left out and listed in umk-history.json under bps_excluded_equal_ump: those kabupaten most likely set no UMK and BPS lists the UMP. A decree or portal row always wins over a BPS row. BPS prints one amount per year without a decree number or effective date. UMK 2026 now covers 139 of 514 kabupaten/kota (128 decree or portal rows, 8 Banten decree rows, 3 BPS rows).",
+    "summary_id": "Menambah 697 baris UMK kabupaten/kota dari tujuh tabel BPS provinsi: 694 baris riwayat (Sumatera Utara 2015-2024, Kepulauan Riau 2016-2025, Jawa Tengah 2017-2021, Banten 2014-2019, Nusa Tenggara Timur 2016-2025 tanpa 2019, Lampung 2017-2025, DI Yogyakarta 2016-2025) dan 3 baris UMK 2026 (Lampung 2, Nusa Tenggara Timur 1) yang belum punya baris keputusan. Sel BPS yang sama dengan UMP provinsi tahun itu (280 daerah-tahun, 31 di antaranya 2026) tidak dimuat dan dicatat di umk-history.json pada bps_excluded_equal_ump: kabupaten itu kemungkinan tidak menetapkan UMK dan BPS mencantumkan UMP. Baris keputusan atau portal selalu menang atas baris BPS. BPS mencetak satu angka per tahun tanpa nomor keputusan atau tanggal berlaku. Cakupan UMK 2026 kini 139 dari 514 kabupaten/kota (128 baris keputusan atau portal, 8 baris Banten, 3 baris BPS)."
   },
   {
     "dataset": "faostat_idn",

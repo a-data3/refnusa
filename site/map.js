@@ -233,6 +233,9 @@ const STATS = {
   population_projection: { label: 'Penduduk (proyeksi BPS)', unit: 'ribu jiwa', kind: 'ribu' },
   grdp_per_capita_current: { label: 'PDRB per kapita, harga berlaku', unit: 'ribu rupiah per orang per tahun', kind: 'ribu' },
   grdp_per_capita_constant: { label: 'PDRB per kapita, harga konstan 2010', unit: 'ribu rupiah per orang per tahun', kind: 'ribu' },
+  inflation_yoy: { label: 'Inflasi (YoY)', unit: 'persen, dibanding bulan yang sama tahun lalu', kind: 'pct', bad: true },
+  cpi: { label: 'IHK (2022=100)', unit: 'poin indeks, 2022=100', kind: 'num2' },
+  inflation_yoy_regency: { label: 'Inflasi (YoY) kabupaten/kota', unit: 'persen, dibanding bulan yang sama tahun lalu', kind: 'pct', bad: true },
   poverty_depth_p1: { label: 'Indeks kedalaman kemiskinan (P1)', unit: 'persen', kind: 'pct', bad: true },
   poverty_severity_p2: { label: 'Indeks keparahan kemiskinan (P2)', unit: 'persen', kind: 'pct', bad: true },
   gini_ratio: { label: 'Rasio Gini', unit: 'rasio, 0 sampai 1', kind: 'num3', bad: true },
@@ -273,6 +276,9 @@ const CAVEAT = {
   population_projection: 'Proyeksi BPS untuk 2015 sampai 2020, laki-laki dan perempuan.',
   grdp_per_capita_current: 'Seri 2010, 2010 sampai 2025.',
   grdp_per_capita_constant: 'Seri 2010, 2010 sampai 2025.',
+  inflation_yoy: 'Bulanan, Januari 2024 sampai bulan terbaru, tahun dasar 2022=100. Angka nasional memakai baris INDONESIA BPS. Diperbarui manual setiap bulan.',
+  cpi: 'Bulanan, Januari 2024 sampai bulan terbaru, tahun dasar 2022=100. Setiap provinsi punya indeks sendiri dengan 2022=100, jadi nilainya menunjukkan kenaikan harga sejak 2022, bukan perbandingan tingkat harga antarprovinsi.',
+  inflation_yoy_regency: 'BPS mengukur 150 kota IHK; 149 dicocokkan ke kode kabupaten/kota (Kota Jakarta mencakup seluruh DKI Jakarta dan tidak punya satu kode). Wilayah di luar kota IHK tidak berdata.',
   poverty_depth_p1: 'Survei Maret dan September (tahun tanpa angka semester memakai angka tahunan, 2007 sampai 2009). Ukuran seberapa jauh rata-rata pengeluaran penduduk miskin di bawah garis kemiskinan. Perkotaan dan perdesaan digabung.',
   poverty_severity_p2: 'Survei Maret dan September (tahun tanpa angka semester memakai angka tahunan). Ukuran ketimpangan di antara penduduk miskin. Perkotaan dan perdesaan digabung.',
   gini_ratio: 'Survei Maret dan September; tahun tanpa angka semester memakai angka tahunan (2002 sampai 2009). Perkotaan dan perdesaan digabung. Nol berarti sama rata, satu berarti satu rumah tangga menguasai semuanya.',
@@ -291,7 +297,7 @@ const CAVEAT = {
   spending_nonfood_per_capita: 'Tahunan, 2011 sampai 2025 (Susenas), perkotaan dan perdesaan digabung.',
   spending_total_per_capita: 'Tahunan, 2011 sampai 2025 (Susenas), perkotaan dan perdesaan digabung.'
 };
-const PAPUA_OK = new Set(Object.keys(STATS).filter((k) => !['hdi_regency', 'population_census'].includes(k)));
+const PAPUA_OK = new Set(Object.keys(STATS).filter((k) => !['hdi_regency', 'population_census', 'inflation_yoy', 'cpi', 'inflation_yoy_regency'].includes(k)));
 const caveats = (id) => [CAVEAT[id], PAPUA_OK.has(id) ? PAPUA : ''].filter(Boolean).join(' ');
 
 /* ---------- colour classes ---------- */

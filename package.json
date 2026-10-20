@@ -14,6 +14,7 @@
     "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
     "start": "node --disable-warning=ExperimentalWarning server/server.mjs",
     "freshness": "node --disable-warning=ExperimentalWarning scripts/check-freshness.mjs",
+    "gen-bps": "node scripts/gen-bps-stats.mjs && node scripts/gen-bps-econ.mjs && node scripts/gen-bps-inflation.mjs",
     "site": "node --disable-warning=ExperimentalWarning scripts/build-site.mjs"
   },
   "devDependencies": {

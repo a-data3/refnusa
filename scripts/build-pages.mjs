@@ -23,7 +23,7 @@ const isBps = (r) => /^BPS/.test(r.source_instrument);
 const isPortal = (r) => /^Portal/.test(r.source_instrument);
 // BPS-style tables round to whole rupiah, so a move under Rp2 is rounding, not a change.
 const isSame = (a, b) => Math.abs(a - b) < 2;
-const bpsLabel = (t) => { const m = /^BPS table (\d+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
+const bpsLabel = (t) => { const m = /^BPS table ([\d-]+), "([^"]+?)(?: \([^)]*\))?"/.exec(t); return m ? `Tabel BPS ${m[1]} "${m[2]}"` : t; };
 const dayOf = (iso) => DAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const shortName = (n) => n.replace(/^(Kabupaten|Kota) /, '');
 
@@ -113,7 +113,7 @@ export function buildPages(origin, out, { now = new Date(), extra = {} } = {}) {
   const povUrl = json('bps-indicators.json').indicators.find((i) => i.id === 'poverty_line_total').source_url;
   const perLabel = (p) => `${MONTHS[+p.slice(5) - 1]} ${p.slice(0, 4)}`;
   const median = (a) => { const v = [...a].sort((x, y) => x - y), m = v.length >> 1; return v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2); };
-  const shortSrc = (r) => (isBps(r) ? `Tabel BPS ${/^BPS table (\d+)/.exec(r.source_instrument)?.[1] ?? ''}`.trim() : isPortal(r) ? 'Portal data resmi' : 'Dokumen keputusan');
+  const shortSrc = (r) => (isBps(r) ? `Tabel BPS ${/^BPS table ([\d-]+)/.exec(r.source_instrument)?.[1] ?? ''}`.trim() : isPortal(r) ? 'Portal data resmi' : 'Dokumen keputusan');
 
   // Wage in kg of five staples (traditional market; modern market where the province has no traditional figure) and as a poverty-line multiple.
   function powerBlock(wage, label, prov) {
@@ -199,7 +199,7 @@ export function buildPages(origin, out, { now = new Date(), extra = {} } = {}) {
         : `<h2>UMK di ${esc(region.name)}</h2><p>UMK ${year} untuk provinsi ini belum tercatat di Refnusa. Daftar UMK yang sudah ada ada di <a href="/umk/">indeks UMK</a>.</p>`;
     } else {
       const up = ump.get(year)?.get(region.prov.code);
-      related = `<h2>Perbandingan dengan UMP</h2><p>${up ? `UMP ${esc(region.prov.name)} ${year} adalah ${rp(up.amount_idr)}; UMK ${esc(region.name)} ${amt >= up.amount_idr ? 'lebih tinggi' : 'lebih rendah'} ${rp(Math.abs(amt - up.amount_idr))}. Lihat <a href="/ump/${year}/${region.prov.slug}/">UMP ${esc(region.prov.name)} ${year}</a>.` : `UMP ${esc(region.prov.name)} ${year} belum tercatat. Lihat <a href="/ump/">daftar UMP</a>.`}</p>`;
+      related = `<h2>Perbandingan dengan UMP</h2><p>${up ? `UMP ${esc(region.prov.name)} ${year} adalah ${rp(up.amount_idr)}; UMK ${esc(region.name)} ${Math.abs(amt - up.amount_idr) < 1 ? 'sama dengan UMP' : `${amt > up.amount_idr ? 'lebih tinggi' : 'lebih rendah'} ${rp(Math.abs(amt - up.amount_idr))}`}. Lihat <a href="/ump/${year}/${region.prov.slug}/">UMP ${esc(region.prov.name)} ${year}</a>.` : `UMP ${esc(region.prov.name)} ${year} belum tercatat. Lihat <a href="/ump/">daftar UMP</a>.`}</p>`;
     }
     const last = (isUmp ? umpYears : umkYears).at(-1), mine = series.at(-1).year;
     const power = year === last ? powerBlock(amt, `${label} ${region.name}`, isUmp ? region : region.prov) : '';

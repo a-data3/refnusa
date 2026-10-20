@@ -56,14 +56,14 @@ test('CSV and JSON agree with the database, and no CSV cell starts with = + or @
   db.close();
 });
 
-test('every download is at most 12 MB and all downloads together at most 30 MB', () => {
+test('every download is at most 12 MB and all downloads together at most 35 MB', () => {
   let total = 0;
   for (const f of readdirSync(join(TEST_SITE, 'data')).filter((n) => /\.(csv|json|xlsx)$/.test(n))) {
     const bytes = statSync(join(TEST_SITE, 'data', f)).size;
     assert.ok(bytes <= 12e6, `${f} ${bytes}`);
     total += bytes;
   }
-  assert.ok(total > 0 && total <= 30e6, `downloads ${(total / 1e6).toFixed(1)} MB`);
+  assert.ok(total > 0 && total <= 35e6, `downloads ${(total / 1e6).toFixed(1)} MB`);
 });
 
 test('sitemap-data.xml lists the hub and the 21 dataset pages, and the index names it', () => {
@@ -94,12 +94,12 @@ test('/v1/datasets carries last_checked, licence and catalog_path for all 21, an
   assert.deepEqual(m.body.result.structuredContent, r.body);
 });
 
-test('het_prices is marked Perlu dicek on its page, the hub and the /id/ table, with the Bapanas 299/2025 caveat', () => {
+test('het_prices is no longer flagged Perlu dicek and cites Bapanas 299/2025', () => {
   const page = read('data/harga-eceran-tertinggi/index.html');
-  assert.match(page, /ui-tag warn" data-status[^>]*>Perlu dicek</);
+  assert.doesNotMatch(page, /ui-tag warn" data-status[^>]*>Perlu dicek</);
+  assert.doesNotMatch(page, /belum diverifikasi dari dokumen primer/);
   assert.match(page, /299\/2025/);
-  assert.match(read('data/index.html'), /harga-eceran-tertinggi[\s\S]*?ui-tag warn" data-status[^>]*>Perlu dicek</);
-  assert.match(read('id/index.html'), /harga-eceran-tertinggi[\s\S]*?<span class="status">Perlu dicek<\/span>/);
+  assert.doesNotMatch(read('id/index.html'), /harga-eceran-tertinggi[\s\S]*?<span class="status">Perlu dicek<\/span>/);
 });
 
 test('the Indonesian pages and the feed read summary_id, not the English summary', () => {

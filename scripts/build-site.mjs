@@ -279,7 +279,7 @@ export async function buildSite(origin, out = join(ROOT, 'build/site'), dbPath =
   // Family builders (catalog, stories) are optional files that each return sitemap groups: build({ db, origin, out, today }) -> { name: [{ loc, lastmod }] }.
   const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // WIB date, as buildPages computes it
   const extra = {};
-  for (const name of ['catalog', 'stories']) {
+  for (const name of ['catalog', 'stories', 'inflation']) {
     const file = join(ROOT, `scripts/build-${name}.mjs`);
     if (existsSync(file)) Object.assign(extra, await (await import(pathToFileURL(file).href)).build({ db, origin, out, today }));
   }

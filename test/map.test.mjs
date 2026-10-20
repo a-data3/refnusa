@@ -41,7 +41,7 @@ test('the map page and its script stay within the CSP (no inline script or style
 
 test('the map has a spec and caveat for every BPS indicator, and states the IPM break and the Papua split', () => {
   const js = readFileSync(join(ROOT, 'site/map.js'), 'utf8');
-  const ids = JSON.parse(readFileSync(join(ROOT, 'data/bps-indicators.json'), 'utf8')).indicators.map((i) => i.id);
+  const ids = [...JSON.parse(readFileSync(join(ROOT, 'data/bps-indicators.json'), 'utf8')).indicators.map((i) => i.id), 'inflation_yoy', 'cpi', 'inflation_yoy_regency'];
   // national-only indicators (every row is region 00) have no map and no map spec
   const provincial = new Set(readFileSync(join(ROOT, 'data/bps-stats.tsv'), 'utf8').split('\n').slice(1).filter(Boolean).map((l) => l.split('\t')).filter((r) => r[1] !== '00').map((r) => r[0]));
   for (const id of ids.filter((i) => provincial.has(i))) assert.ok(js.includes(`  ${id}: { label:`), `STATS.${id}`);

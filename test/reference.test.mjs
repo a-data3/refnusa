@@ -129,13 +129,17 @@ test('zakat 2026: fitrah and the penghasilan nisab, with the decree number on ea
   assert.equal((await api(s.base, '/v1/zakat?category=fitrah')).body.figures.length, 3);
 });
 
-test('HET: rice medium and premium per wilayah as Perbadan 5/2024 prints them, and LPG 3 kg Jawa Timur', async () => {
+test('HET: rice medium and premium per wilayah as Keputusan Kepala Bapanas 299/2025 prints them, and LPG 3 kg Jawa Timur', async () => {
   const r = await api(s.base, '/v1/het-prices');
   assert.equal(r.body.prices.length, 17);
-  const want = { jawa_lampung_sumsel: [12500, 14900], sumatera_lain: [13100, 15400], bali_ntb: [12500, 14900], ntt: [13100, 15400], sulawesi: [12500, 14900], kalimantan: [13100, 15400], maluku: [13500, 15800], papua: [13500, 15800] };
+  const want = { jawa_lampung_sumsel: [13500, 14900], sumatera_lain: [14000, 15400], bali_ntb: [13500, 14900], ntt: [14000, 15400], sulawesi: [13500, 14900], kalimantan: [14000, 15400], maluku: [15500, 15800], papua: [15500, 15800] };
   for (const [z, [med, pre]] of Object.entries(want)) {
     assert.equal(by(r.body.prices, 'het_code', `beras_medium_${z}`).amount_idr, med, z);
     assert.equal(by(r.body.prices, 'het_code', `beras_premium_${z}`).amount_idr, pre, z);
+  }
+  for (const p of r.body.prices.filter((x) => x.commodity.startsWith('beras'))) {
+    assert.match(p.source_instrument, /Nomor 299 Tahun 2025/);
+    assert.equal(p.effective_date, '2025-08-22');
   }
   const lpg = by(r.body.prices, 'het_code', 'lpg_3kg_jawa_timur');
   assert.equal(lpg.amount_idr, 18000);
@@ -143,7 +147,7 @@ test('HET: rice medium and premium per wilayah as Perbadan 5/2024 prints them, a
   assert.equal(lpg.effective_date, '2024-12-24');
   const k = await api(s.base, '/v1/het-prices?commodity=beras_medium&region=kalimantan');
   assert.equal(k.body.prices.length, 1);
-  assert.equal(k.body.prices[0].amount_idr, 13100);
+  assert.equal(k.body.prices[0].amount_idr, 14000);
   assert.equal((await api(s.base, '/v1/het-prices?region=%25')).status, 404);
 });
 

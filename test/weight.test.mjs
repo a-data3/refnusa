@@ -9,9 +9,10 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { TEST_SITE } from './helpers.mjs';
 
-const BASELINE_MB = 46.24;
+// Re-baselined 2026-10-21: the BPS provincial UMK tables added about 700 UMK pages (63.5 MB total measured), so the total budget is now 52 x 1.25 = 65 MB.
+const BASELINE_MB = 52;
 const AVG_KB_MAX = { ump: 23, umk: 16, 'jadwal-sholat': 21, 'kode-pos': 31, 'libur-nasional': 21 };
-const FAMILIES = [...Object.keys(AVG_KB_MAX), 'data', 'sorotan', 'id'];
+const FAMILIES = [...Object.keys(AVG_KB_MAX), 'data', 'sorotan', 'id', 'inflasi'];
 
 function pages(dir) {
   if (!existsSync(dir)) return [];

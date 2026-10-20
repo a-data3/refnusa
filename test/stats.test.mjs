@@ -9,11 +9,11 @@ after(() => s.stop());
 
 const get = async (path) => (await api(s.base, path));
 
-test('indicator list: 60 indicators, each with unit, level, source table, periods and a note', async () => {
+test('indicator list: 65 indicators, each with unit, level, source table, periods and a note', async () => {
   const r = await get('/v1/stats/indicators');
   assert.equal(r.status, 200);
   const list = r.body.indicators;
-  assert.equal(list.length, 60);
+  assert.equal(list.length, 65);
   for (const i of list) {
     for (const k of ['id', 'title', 'unit', 'level', 'source_instrument', 'source_url', 'source_files', 'note']) assert.ok(i[k], `${i.id} ${k}`);
     assert.ok(i.periods.length > 0 && i.first_period === i.periods[0] && i.last_period === i.periods.at(-1));
