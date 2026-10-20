@@ -94,12 +94,12 @@ test('/v1/datasets carries last_checked, licence and catalog_path for all 20, an
   assert.deepEqual(m.body.result.structuredContent, r.body);
 });
 
-test('het_prices is marked Perlu dicek on its page, the hub and the /id/ table, with the Bapanas 299/2025 caveat', () => {
+test('het_prices is no longer flagged Perlu dicek and cites Bapanas 299/2025', () => {
   const page = read('data/harga-eceran-tertinggi/index.html');
-  assert.match(page, /ui-tag warn" data-status[^>]*>Perlu dicek</);
+  assert.doesNotMatch(page, /ui-tag warn" data-status[^>]*>Perlu dicek</);
+  assert.doesNotMatch(page, /belum diverifikasi dari dokumen primer/);
   assert.match(page, /299\/2025/);
-  assert.match(read('data/index.html'), /harga-eceran-tertinggi[\s\S]*?ui-tag warn" data-status[^>]*>Perlu dicek</);
-  assert.match(read('id/index.html'), /harga-eceran-tertinggi[\s\S]*?<span class="status">Perlu dicek<\/span>/);
+  assert.doesNotMatch(read('id/index.html'), /harga-eceran-tertinggi[\s\S]*?<span class="status">Perlu dicek<\/span>/);
 });
 
 test('the Indonesian pages and the feed read summary_id, not the English summary', () => {

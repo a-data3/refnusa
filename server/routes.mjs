@@ -160,7 +160,7 @@ export const ROUTES = [
     params: { category: { type: 'string', enum: ['fitrah', 'penghasilan'], description: 'fitrah or penghasilan; omit for all' },
       zakat_code: { type: 'string', pattern: /^[a-z0-9_]+$/, format: 'lowercase code like fitrah_uang', description: 'One figure by code, optional' } },
     handler: tables.zakat },
-  { method: 'GET', path: '/v1/het-prices', tool: 'get_het_prices', description: 'Harga eceran tertinggi: beras medium and premium by wilayah (Perbadan Bapanas 5/2024) and LPG 3 kg in Jawa Timur (Kepgub 801/2024). Needs checking: the press reports Kepala Bapanas decision 299/2025 (Aug 2025) replaced Perbadan 5/2024, not yet verified from the primary document; do not treat these rows as current.',
+  { method: 'GET', path: '/v1/het-prices', tool: 'get_het_prices', description: 'Harga eceran tertinggi: beras medium and premium by wilayah (Keputusan Kepala Bapanas 299/2025, 22 Aug 2025) and LPG 3 kg in Jawa Timur (Kepgub 801/2024).',
     params: { commodity: { type: 'string', enum: ['beras_medium', 'beras_premium', 'lpg_3kg'], description: 'Commodity; omit for all' },
       region: { type: 'string', description: 'Part of the region name, for example Kalimantan, optional' } },
     handler: tables.hetPrices },

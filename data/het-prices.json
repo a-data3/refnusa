@@ -1,17 +1,17 @@
 {
- "retrieved": "2026-10-12",
+ "retrieved": "2026-10-20",
  "rows": [
   {
    "het_code": "beras_medium_jawa_lampung_sumsel",
    "commodity": "beras_medium",
    "region": "Jawa, Lampung dan Sumatera Selatan",
    "unit": "IDR per kg",
-   "amount_idr": 12500,
-   "location": "Lampiran, wilayah nomor 1",
-   "note": "HET table of Perbadan 5/2024 (ditetapkan 3 Jun 2024, berlaku 5 Jun 2024). Press reports a Keputusan Kepala Bapanas 299/2025 (signed 22 Aug 2025) raising the medium HET; its official text was not found, so it is not served and these figures may be superseded.",
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "amount_idr": 13500,
+   "location": "Lampiran (halaman 4), wilayah nomor 1",
+   "note": "Menggantikan Perbadan 5/2024 (Rp12.500 untuk wilayah ini). Berlaku pada tanggal ditetapkan (Diktum KELIMA), yaitu 22 Agustus 2025.",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_jawa_lampung_sumsel",
@@ -19,23 +19,23 @@
    "region": "Jawa, Lampung dan Sumatera Selatan",
    "unit": "IDR per kg",
    "amount_idr": 14900,
-   "location": "Lampiran, wilayah nomor 1",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 1",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_medium_sumatera_lain",
    "commodity": "beras_medium",
    "region": "Aceh, Sumatera Utara, Sumatera Barat, Bengkulu, Riau, Kepulauan Riau, Jambi, dan Kepulauan Bangka Belitung",
    "unit": "IDR per kg",
-   "amount_idr": 13100,
-   "location": "Lampiran, wilayah nomor 2",
+   "amount_idr": 14000,
+   "location": "Lampiran (halaman 4), wilayah nomor 2",
    "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_sumatera_lain",
@@ -43,23 +43,23 @@
    "region": "Aceh, Sumatera Utara, Sumatera Barat, Bengkulu, Riau, Kepulauan Riau, Jambi, dan Kepulauan Bangka Belitung",
    "unit": "IDR per kg",
    "amount_idr": 15400,
-   "location": "Lampiran, wilayah nomor 2",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 2",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_medium_bali_ntb",
    "commodity": "beras_medium",
    "region": "Bali dan Nusa Tenggara Barat",
    "unit": "IDR per kg",
-   "amount_idr": 12500,
-   "location": "Lampiran, wilayah nomor 3",
+   "amount_idr": 13500,
+   "location": "Lampiran (halaman 4), wilayah nomor 3",
    "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_bali_ntb",
@@ -67,23 +67,23 @@
    "region": "Bali dan Nusa Tenggara Barat",
    "unit": "IDR per kg",
    "amount_idr": 14900,
-   "location": "Lampiran, wilayah nomor 3",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 3",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_medium_ntt",
    "commodity": "beras_medium",
    "region": "Nusa Tenggara Timur",
    "unit": "IDR per kg",
-   "amount_idr": 13100,
-   "location": "Lampiran, wilayah nomor 4",
+   "amount_idr": 14000,
+   "location": "Lampiran (halaman 4), wilayah nomor 4",
    "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_ntt",
@@ -91,23 +91,23 @@
    "region": "Nusa Tenggara Timur",
    "unit": "IDR per kg",
    "amount_idr": 15400,
-   "location": "Lampiran, wilayah nomor 4",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 4",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_medium_sulawesi",
    "commodity": "beras_medium",
    "region": "Sulawesi",
    "unit": "IDR per kg",
-   "amount_idr": 12500,
-   "location": "Lampiran, wilayah nomor 5",
+   "amount_idr": 13500,
+   "location": "Lampiran (halaman 4), wilayah nomor 5",
    "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_sulawesi",
@@ -115,23 +115,23 @@
    "region": "Sulawesi",
    "unit": "IDR per kg",
    "amount_idr": 14900,
-   "location": "Lampiran, wilayah nomor 5",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 5",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_medium_kalimantan",
    "commodity": "beras_medium",
    "region": "Kalimantan",
    "unit": "IDR per kg",
-   "amount_idr": 13100,
-   "location": "Lampiran, wilayah nomor 6",
+   "amount_idr": 14000,
+   "location": "Lampiran (halaman 4), wilayah nomor 6",
    "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_kalimantan",
@@ -139,23 +139,23 @@
    "region": "Kalimantan",
    "unit": "IDR per kg",
    "amount_idr": 15400,
-   "location": "Lampiran, wilayah nomor 6",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 6",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_medium_maluku",
    "commodity": "beras_medium",
    "region": "Maluku",
    "unit": "IDR per kg",
-   "amount_idr": 13500,
-   "location": "Lampiran, wilayah nomor 7",
+   "amount_idr": 15500,
+   "location": "Lampiran (halaman 4), wilayah nomor 7",
    "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_maluku",
@@ -163,23 +163,23 @@
    "region": "Maluku",
    "unit": "IDR per kg",
    "amount_idr": 15800,
-   "location": "Lampiran, wilayah nomor 7",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 7",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_medium_papua",
    "commodity": "beras_medium",
    "region": "Papua",
    "unit": "IDR per kg",
-   "amount_idr": 13500,
-   "location": "Lampiran, wilayah nomor 8",
+   "amount_idr": 15500,
+   "location": "Lampiran (halaman 4), wilayah nomor 8",
    "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "beras_premium_papua",
@@ -187,11 +187,11 @@
    "region": "Papua",
    "unit": "IDR per kg",
    "amount_idr": 15800,
-   "location": "Lampiran, wilayah nomor 8",
-   "note": null,
-   "source_instrument": "Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024 tentang Perubahan atas Peraturan Badan Pangan Nasional Nomor 7 Tahun 2023 tentang Harga Eceran Tertinggi Beras, Lampiran",
-   "effective_date": "2024-06-05",
-   "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf"
+   "location": "Lampiran (halaman 4), wilayah nomor 8",
+   "note": "Nilai premium tidak berubah dari Perbadan 5/2024; Keputusan 299/2025 memuatnya kembali di Lampiran (Diktum KEEMPAT: perubahan hanya untuk beras medium).",
+   "source_instrument": "Keputusan Kepala Badan Pangan Nasional Nomor 299 Tahun 2025 tentang Penetapan Harga Eceran Tertinggi Beras, ditetapkan 22 Agustus 2025, Lampiran",
+   "effective_date": "2025-08-22",
+   "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf"
   },
   {
    "het_code": "lpg_3kg_jawa_timur",

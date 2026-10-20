@@ -511,24 +511,23 @@
   "het_prices": {
     "slug": "harga-eceran-tertinggi",
     "title": "Harga eceran tertinggi: beras dan LPG 3 kg",
-    "description": "HET beras medium dan premium untuk delapan wilayah menurut Perbadan 5/2024, dan HET LPG 3 kg di Jawa Timur menurut Kepgub 801/2024. Daerah dan komoditas lain tidak dimuat.",
+    "description": "HET beras medium dan premium untuk delapan wilayah menurut Keputusan Kepala Bapanas 299/2025 (22 Agustus 2025), dan HET LPG 3 kg di Jawa Timur menurut Kepgub 801/2024. Daerah dan komoditas lain tidak dimuat.",
     "keywords": [
       "HET beras",
       "HET LPG 3 kg",
       "harga eceran tertinggi"
     ],
     "publisher": "Badan Pangan Nasional; Gubernur Jawa Timur",
-    "source_url": "https://peraturan.bpk.go.id/Download/366856/5%20TH%202024.pdf",
+    "source_url": "https://badanpangan.go.id/storage/app/media/2025/NOV/20250822_%20Kepbadan%20HET%20Beras%20Medium%20dan%20Premium_HET.pdf",
     "source_label": "Sumber resmi",
-    "licence": "Badan Pangan Nasional: kaki beranda memuat tulisan Copyright 2026 Badan Pangan Nasional dan All Rights Reserved; tautan Terms & Conditions belum dibuka (dicek 14 Oktober 2026). peraturan.bpk.go.id menyatakan dokumen hukum di situsnya bersumber dari situs instansi terkait dan tidak mencantumkan lisensi (dicek 14 Oktober 2026).",
+    "licence": "Badan Pangan Nasional: kaki beranda memuat tulisan Copyright 2026 Badan Pangan Nasional dan All Rights Reserved; tautan Terms & Conditions belum dibuka (dicek 14 Oktober 2026). Salinan Keputusan 299/2025 diunduh dari badanpangan.go.id dan tidak mencantumkan lisensi (dibaca 20 Oktober 2026).",
     "licence_url": null,
     "cadence": "on_issue",
     "cadence_note": "Diperbarui bila Badan Pangan Nasional atau gubernur menerbitkan HET baru.",
     "max_age_days": 180,
     "next_expected": null,
-    "fallback": "Wilayah dan komoditas di luar dokumen tidak ditampilkan; HET tidak diperkirakan. Baris dipertahankan sebagai riwayat Perbadan 5/2024 dan jangan dibaca sebagai HET yang berlaku sekarang.",
-    "needs_check": true,
-    "caveat": "Perlu dicek: kata pers, Kepka Bapanas 299/2025 (Agt 2025) menggantikan Perbadan 5/2024; belum diverifikasi dari dokumen primer.",
+    "fallback": "Wilayah dan komoditas di luar dokumen tidak ditampilkan; HET tidak diperkirakan. Angka beras mengikuti Keputusan 299/2025; bila Badan Pangan Nasional menerbitkan keputusan baru, angka ini perlu diganti.",
+    "caveat": "Beras: Kepka Bapanas 299/2025 (22 Agustus 2025) menaikkan HET medium, premium tetap; dibaca dari PDF resmi.",
     "files": [
       "het-prices.json"
     ],
